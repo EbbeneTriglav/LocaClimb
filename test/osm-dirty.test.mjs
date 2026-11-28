@@ -103,3 +103,14 @@ test("a dirty zone that keeps failing goes to the back of the dirty queue, it ne
   assert.ok(rot.indexOf('LAST="$LAST $d"') > 0 && rot.indexOf('LAST="$LAST $d"') < rot.indexOf("for d in $ORDERED $LAST"));
   assert.doesNotMatch(rot.slice(rot.indexOf("FAILREP=")), /FAILREP[^\n]*continue/, "moved, never dropped: a fixed zone is still built");
 });
+
+test("the end of a chain refreshes the SEO pages (workflow_run does not fire after GITHUB_TOKEN dispatches, 28/11/2026)", () => {
+  const rot = readFileSync(new URL("../.github/workflows/osm-rotate.yml", import.meta.url), "utf8");
+  const seo = readFileSync(new URL("../.github/workflows/seo-pages.yml", import.meta.url), "utf8");
+  const end = rot.slice(rot.indexOf('if [ -n "$CHAIN_AFTER" ]; then'), rot.indexOf("node scripts/osm_priority.mjs --next"));
+  assert.match(end, /gh workflow run seo-pages\.yml[^\n]*\|\| echo/, "launched, never failing the rotate run");
+  assert.ok(end.indexOf("gh workflow run seo-pages.yml") < end.indexOf("exit 0"));
+  assert.match(rot, /permissions:\n  actions: write/, "osm-rotate may dispatch");
+  assert.match(seo, /\n  workflow_dispatch:/, "seo-pages accepts a dispatch");
+  assert.match(seo, /group: seo-pages\n  cancel-in-progress: true/, "a newer run replaces an older one");
+});

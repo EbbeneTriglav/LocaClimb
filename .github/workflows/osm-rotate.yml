@@ -118,7 +118,14 @@ jobs:
             exit 0
           fi
 
-          if [ -n "$CHAIN_AFTER" ]; then echo "Catena: nessuna altra zona sporca, mi fermo (il giro normale resta al cron)"; exit 0; fi
+          # fine catena: le pagine SEO (salite/, sitemap) si rifanno qui. seo-pages parte da solo con workflow_run e
+          # push, ma non dopo gli osm-expand lanciati col GITHUB_TOKEN (GitHub non crea run per quegli eventi):
+          # dal 20/11/2026 le salite ricostruite in catena arrivavano alle pagine solo il lunedi'.
+          if [ -n "$CHAIN_AFTER" ]; then
+            echo "Catena: nessuna altra zona sporca, mi fermo (il giro normale resta al cron)"
+            gh workflow run seo-pages.yml --repo "${{ github.repository }}" && echo "seo-pages lanciato a fine catena" || echo "seo-pages non lanciato (resta il lunedi')"
+            exit 0
+          fi
 
           # 2) la zona: coda di priorita', poi mai costruite, poi la piu' vecchia (scripts/osm_priority.mjs)
           IDX=$(( $(date +%s) / 3600 ))
