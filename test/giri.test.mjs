@@ -1,0 +1,94 @@
+// Giri consigliati: pure helpers (scripts/lib/giri.mjs) and the catalog itself (data/giri/catalogo.json).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { goodMonths, seasons, kmCheck, routeStops, matchClimb, thin, monthlyClimate, validateCatalog, norm } from "../scripts/lib/giri.mjs";
+
+const month = (tTop, tStart = tTop + 8, rain = 6) => ({ tTop, tStart, rain });
+
+test("a mild Apennine climb is good in spring and autumn, not in the summer heat or winter cold", () => {
+  // 1000 m top: Jan 4, Feb 5, Mar 9, Apr 13, May 17, Jun 22, Jul 25, Aug 25, Sep 20, Oct 15, Nov 9, Dec 5 (start +8, Jul/Aug 33)
+  const tops = [4, 5, 9, 13, 17, 22, 25, 25, 20, 15, 9, 5];
+  const m = tops.map((t, i) => month(t, i === 6 || i === 7 ? 33 : t + 8));
+  const good = goodMonths(m, 1000);
+  assert.deepEqual(good.map((g) => g.ok), [false, false, true, true, true, true, false, false, true, true, true, false]);
+  assert.equal(good[6].why, "caldo");
+  assert.equal(good[0].why, "freddo");
+  const s = seasons(good);
+  assert.equal(s.primavera, "ideale");
+  assert.equal(s.autunno, "ideale");
+  assert.equal(s.estate, null);
+  assert.equal(s.inverno, null);
+});
+
+test("a high pass is closed November-May even on a warm spell", () => {
+  const good = goodMonths(Array.from({ length: 12 }, () => month(12, 20)), 2758);
+  assert.deepEqual(good.map((g) => g.ok), [false, false, false, false, false, true, true, true, true, true, false, false]);
+  assert.equal(good[4].why, "chiuso");
+});
+
+test("a Mallorca or Riviera ride is a winter ride", () => {
+  const good = goodMonths([15, 15, 17, 19, 22, 26, 29, 29, 26, 22, 18, 15].map((t) => month(t, t + 1)), 400);
+  assert.equal(seasons(good).inverno, "ideale");
+  assert.equal(good[6].why, "caldo");
+});
+
+test("missing climate data never makes a month good", () => {
+  assert.equal(goodMonths([null, { tTop: null }], 500).every((g) => !g.ok), true);
+});
+
+test("km check: same ride within 12% or 3 km", () => {
+  assert.equal(kmCheck(140, 138), "ok");
+  assert.equal(kmCheck(160, 138), "da_verificare");
+  assert.equal(kmCheck(12, 10), "ok");
+  assert.equal(kmCheck(50, null), null);
+});
+
+test("route stops close loops and come back on out-and-back rides", () => {
+  const S = "S", A = "A", B = "B";
+  assert.deepEqual(routeStops(S, [A, B], "anello"), [S, A, B, S]);
+  assert.deepEqual(routeStops(S, [A, B], "andata-ritorno"), [S, A, B, A, S]);
+  assert.deepEqual(routeStops(S, [A, B], "lineare"), [S, A, B]);
+});
+
+test("a via-point matches our climbs only by full name and only near the start", () => {
+  const climbs = [{ name: "Passo San Pellegrino", lat: 46.38, lon: 11.79 }, { name: "San Pellegrino in Alpe", lat: 44.19, lon: 10.47 }];
+  assert.equal(matchClimb("San Pellegrino in Alpe", climbs, [44.3, 10.6]).lat, 44.19);
+  assert.equal(matchClimb("Passo San Pellegrino", climbs, [44.3, 10.6]), null);   // 260 km away: not the same giro
+  assert.equal(norm("Passo Gavia"), norm("Gavia"));   // "Passo" is noise in a name
+});
+
+test("thin keeps the ends and rounds the coordinates", () => {
+  const tr = Array.from({ length: 101 }, (_, i) => [45 + i * 0.0001, 10, 500 + i]);   // ~11 m apart
+  const t = thin(tr, 80);
+  assert.deepEqual(t[0], [45, 10, 500]);
+  assert.deepEqual(t.at(-1), [45.01, 10, 600]);
+  assert.ok(t.length < 20);
+});
+
+test("monthly climate: mean max temperature and wet days per year", () => {
+  const daily = { time: ["2020-01-01", "2020-01-02", "2021-01-01", "2020-07-01"], temperature_2m_max: [2, 4, 6, 30], precipitation_sum: [0, 3, 1, 0] };
+  const m = monthlyClimate(daily);
+  assert.deepEqual(m[0], { tmax: 4, rain: 1 });
+  assert.deepEqual(m[6], { tmax: 30, rain: 0 });
+  assert.equal(m[3], null);
+});
+
+test("the catalog is valid, has at least 500 giri and cites a source for each", () => {
+  const doc = JSON.parse(fs.readFileSync(new URL("../data/giri/catalogo.json", import.meta.url), "utf8"));
+  assert.deepEqual(validateCatalog(doc), []);
+  assert.ok(doc.giri.length >= 500, `solo ${doc.giri.length} giri`);
+  const sources = new Set(doc.giri.map((g) => g.fonte.tipo));
+  for (const t of ["ente_turistico", "giro_di_rick", "classico"]) assert.ok(sources.has(t), t);
+});
+
+test("validateCatalog catches the mistakes that matter", () => {
+  const bad = { giri: [
+    { id: "a", nome: "A", fonte: { tipo: "ente_turistico", nome: "X" }, stato: "da_tracciare", partenza: null, passaggi: [], forma: "anello", tipo: "strada" },
+    { id: "a", nome: "B", fonte: { tipo: "giro_di_rick", nome: "R", url: "https://www.strava.com/activities/1" }, stato: "da_definire", forma: "anello", tipo: "strada" },
+  ] };
+  const e = validateCatalog(bad).join("\n");
+  assert.match(e, /senza partenza/);
+  assert.match(e, /doppio/);
+  assert.match(e, /Strava/);
+});
