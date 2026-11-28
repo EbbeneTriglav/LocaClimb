@@ -96,8 +96,15 @@ jobs:
           OK12=$(gh run list --repo "${{ github.repository }}" --workflow osm-expand.yml --limit 100 --json displayTitle,conclusion,createdAt \
             --jq '[.[] | select(.displayTitle | startswith("osm-expand ")) | select(.createdAt > (now - 43200 | todate)) | select(.conclusion == "success") | .displayTitle | ltrimstr("osm-expand ")] | join(" ")' || true)
           OK12="$OK12 $CHAIN_DONE"
+          # una zona sporca fallita 2+ volte nelle ultime 48 ore va IN FONDO alle sporche (non saltata): 25-28/11/2026
+          # confine-it-ch falliva a ogni scatto (gate su road_events) e teneva ferme le altre 15 zone sporche per 3 giorni
+          FAILREP=$(gh run list --repo "${{ github.repository }}" --workflow osm-expand.yml --limit 100 --json displayTitle,conclusion,createdAt \
+            --jq '[.[] | select(.displayTitle | startswith("osm-expand ")) | select(.createdAt > (now - 172800 | todate)) | select(.conclusion == "failure") | .displayTitle | ltrimstr("osm-expand ")] | group_by(.) | map(select(length >= 2) | .[0]) | join(" ")' || true)
+          if [ -n "$FAILREP" ]; then echo "Fallite 2+ volte in 48 ore (in fondo alle sporche): $FAILREP"; fi
+          ORDERED=""; LAST=""
+          for d in $DIRTY; do if [[ " $FAILREP " == *" $d "* ]]; then LAST="$LAST $d"; else ORDERED="$ORDERED $d"; fi; done
           T=""
-          for d in $DIRTY; do
+          for d in $ORDERED $LAST; do
             [ "$d" = "@refresh" ] && continue
             [[ " ${TARGETS[*]} " == *" $d "* ]] || continue
             [[ " $FAILED6 " == *" $d "* ]] && { echo "  $d e' fallita da meno di 6 ore: aspetta"; continue; }
