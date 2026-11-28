@@ -13,15 +13,16 @@ export const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "se
 /* Rules for a good riding month (Rick 28/11/2026: "in base alla stagione, alle temperature").
    tTopMin: mean daily max at the highest point; below it the descent is cold and snow is possible.
    tStartMax: mean daily max at the start; above it the valley is an oven.
-   rainDaysMax: mean days with >= 1 mm in the month.
+   Rain is NOT a criterion: ERA5 counts 20-25 "wet days" a month in the Alps in summer (drizzle and afternoon
+   storms), which failed every summer ride in the first run (28/11/2026). The app's forecast handles the day's rain.
    High passes close for snow whatever the temperature says: CLOSED gives the months they are usually shut. */
-export const RULES = { tTopMin: 8, tTopMax: 27, tStartMax: 31, rainDaysMax: 13 };
+export const RULES = { tTopMin: 8, tTopMax: 27, tStartMax: 31 };
 export const CLOSED = [
   { from: 2000, months: [10, 11, 0, 1, 2, 3, 4] },   // >= 2000 m: November-May (Stelvio, Gavia, Iseran open late May/June)
   { from: 1700, months: [11, 0, 1, 2, 3] },            // 1700-2000 m: December-April
 ];
 
-/* months[i] = { tTop, tStart, rain } (means over the climate years); returns 12 booleans + why each month fails */
+/* months[i] = { tTop, tStart } (means over the climate years; rain is ignored, see RULES); returns 12 booleans + why each month fails */
 export function goodMonths(months, quotaMax = 0, rules = RULES) {
   const closed = new Set((CLOSED.find((c) => quotaMax >= c.from) || { months: [] }).months);
   return months.map((m, i) => {
@@ -29,7 +30,6 @@ export function goodMonths(months, quotaMax = 0, rules = RULES) {
     if (closed.has(i)) return { ok: false, why: "chiuso" };
     if (m.tTop < rules.tTopMin) return { ok: false, why: "freddo" };
     if (m.tTop > rules.tTopMax || (m.tStart != null && m.tStart > rules.tStartMax)) return { ok: false, why: "caldo" };
-    if (m.rain != null && m.rain > rules.rainDaysMax) return { ok: false, why: "pioggia" };
     return { ok: true, why: null };
   });
 }
@@ -42,6 +42,19 @@ export function seasons(good) {
     out[s] = n === 3 ? "ideale" : n === 2 ? "buona" : null;
   }
   return out;
+}
+
+/* How hard a giro is, from km and gain (Rick 28/11/2026: "molte volte le persone cercano anche giri facili").
+   facile: an easy morning, little climbing; medio: a proper ride; impegnativo: a long day with real climbs;
+   epico: a granfondo day. Gain per km weighs as much as length: 40 km with 1000 m is not easy. */
+export const LIVELLI = ["facile", "medio", "impegnativo", "epico"];
+export function livello(km, disl) {
+  if (!(km > 0)) return null;
+  const d = disl > 0 ? disl : 0;
+  if (d >= 3000 || km >= 170 || (d >= 2500 && km >= 120)) return "epico";
+  if (d >= 1500 || km >= 110) return "impegnativo";
+  if (d <= 650 && km <= 80 && d / km <= 12) return "facile";
+  return "medio";
 }
 
 /* our km vs the source's: within 12% (or 3 km on short rides) is the same ride */

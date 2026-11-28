@@ -93,9 +93,9 @@
    "regione": "Trentino",
    "tipo": "strada",
    "forma": "lineare",
-   "partenza": "Passo Manghen",
+   "partenza": "Molina di Fiemme",
    "passaggi": [
-    "Fiemme"
+    "Passo Manghen"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -112,9 +112,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Ponte di Legno",
+   "passaggi": [
+    "Passo del Tonale"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -122,8 +124,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "madonna-di-campiglio",
@@ -131,9 +132,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Pinzolo",
+   "passaggi": [
+    "Madonna di Campiglio"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -141,8 +144,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "campionissimi-palu-di-giovo",
@@ -251,9 +253,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Pergine Valsugana",
+   "passaggi": [
+    "Panarotta"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -261,8 +265,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "gardeccia",
@@ -270,9 +273,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Pozza di Fassa",
+   "passaggi": [
+    "Gardeccia"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -280,8 +285,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "monte-velo-santa-barbara-loppio",
@@ -290,10 +294,10 @@
    "regione": "Trentino",
    "tipo": "strada",
    "forma": "lineare",
-   "partenza": "Monte Velo",
+   "partenza": "Loppio",
    "passaggi": [
     "Santa Barbara",
-    "Loppio"
+    "Monte Velo"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -590,9 +594,9 @@
    "regione": "Trentino",
    "tipo": "strada",
    "forma": "lineare",
-   "partenza": "Passo Rolle",
+   "partenza": "Predazzo",
    "passaggi": [
-    "Predazzo"
+    "Passo Rolle"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -663,33 +667,13 @@
    "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
   },
   {
-   "id": "roadbike-salite-da-mito-panarotta",
-   "nome": "Roadbike - Salite da mito - Panarotta",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Salite da mito",
-   "passaggi": [
-    "Panarotta"
-   ],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_tracciare"
-  },
-  {
    "id": "roadbike-salite-da-mito-vetriolo",
    "nome": "Roadbike - Salite da mito - Vetriolo",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Salite da mito",
+   "forma": "andata-ritorno",
+   "partenza": "Levico Terme",
    "passaggi": [
     "Vetriolo"
    ],
@@ -708,9 +692,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Daone",
+   "passaggi": [
+    "Passo Daone"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -718,8 +704,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "monte-velo-passo-santa-barbara-bordala-mori",
@@ -728,11 +713,11 @@
    "regione": "Trentino",
    "tipo": "strada",
    "forma": "lineare",
-   "partenza": "Monte Velo",
+   "partenza": "Mori",
    "passaggi": [
-    "Passo Santa Barbara",
     "Bordala",
-    "Mori"
+    "Passo Santa Barbara",
+    "Monte Velo"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -749,9 +734,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Folgaria",
+   "passaggi": [
+    "Passo Coe"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -759,8 +746,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "salita-menador-grandi-salite-del-trentino",
@@ -768,9 +754,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Caldonazzo",
+   "passaggi": [
+    "Menador"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -778,8 +766,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "giro-della-mendola",
@@ -890,9 +877,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Borgo Valsugana",
+   "passaggi": [
+    "Passo Manghen"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -900,8 +889,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "folgaria-val-d-astico-pedescala-roana-laghetto-di-roana-passo-vezzena-",
@@ -1064,9 +1052,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Tesero",
+   "passaggi": [
+    "Passo Pampeago"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1074,8 +1064,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "valle-dei-mocheni",
@@ -1102,9 +1091,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "San Martino di Castrozza",
+   "passaggi": [
+    "Passo Rolle"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1112,8 +1103,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "da-paganella-alle-giudicarie",
@@ -1159,9 +1149,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Folgaria",
+   "passaggi": [
+    "Malga le Buse dal Sasso"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1169,8 +1161,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "alla-conquista-del-monte-bondone",
@@ -1257,9 +1248,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Cavalese",
+   "passaggi": [
+    "Passo Lavazè"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1267,8 +1260,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "giro-dei-9-laghi",
@@ -1295,9 +1287,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Paneveggio",
+   "passaggi": [
+    "Passo Valles"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1305,8 +1299,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "bressanone-andalo-la-tappa-del-giro-d-italia-2016",
@@ -1317,7 +1310,7 @@
    "forma": "lineare",
    "partenza": "Bressanone",
    "passaggi": [
-    "Andalo, la tappa del Giro d'Italia 2016"
+    "Andalo"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -1353,9 +1346,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Trento",
+   "passaggi": [
+    "Monte Bondone"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1363,8 +1358,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "borghi-e-cascate",
@@ -1481,26 +1475,6 @@
    "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
   },
   {
-   "id": "passo-manghen-valsugana",
-   "nome": "Passo Manghen - Valsugana",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Passo Manghen",
-   "passaggi": [
-    "Valsugana"
-   ],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_tracciare"
-  },
-  {
    "id": "roadbike-coppetta-d-oro",
    "nome": "Roadbike - Coppetta d'oro",
    "paese": "IT",
@@ -1565,9 +1539,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Canazei",
+   "passaggi": [
+    "Passo Pordoi"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1575,8 +1551,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "monte-velo-passo-santa-barbara-monte-bondone",
@@ -1625,9 +1600,9 @@
    "regione": "Trentino",
    "tipo": "strada",
    "forma": "lineare",
-   "partenza": "Passo Rolle",
+   "partenza": "Fiera di Primiero",
    "passaggi": [
-    "Primiero"
+    "Passo Rolle"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -1684,9 +1659,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Tione di Trento",
+   "passaggi": [
+    "Passo Durone"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1694,8 +1671,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "tour-bici-da-strada-di-campiglio-e-comano",
@@ -1760,9 +1736,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Caldaro",
+   "passaggi": [
+    "Passo Mendola"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1770,8 +1748,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "monte-velo",
@@ -1779,29 +1756,10 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "roadbike-pergine-valsugana-panarotta",
-   "nome": "Roadbike - Pergine Valsugana - Panarotta",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Pergine Valsugana",
+   "forma": "andata-ritorno",
+   "partenza": "Arco",
    "passaggi": [
-    "Panarotta"
+    "Monte Velo"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -1839,25 +1797,6 @@
   {
    "id": "giro-della-val-di-cembra-e-pine",
    "nome": "Giro della Val di Cembra e Pinè",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "passo-coe",
-   "nome": "Passo Coe",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
@@ -1913,15 +1852,15 @@
    "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
   },
   {
-   "id": "roadbike-borgo-valsugana-passo-manghen",
-   "nome": "Roadbike - Borgo Valsugana - Passo Manghen",
+   "id": "fai-della-paganella",
+   "nome": "Fai della Paganella",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Borgo Valsugana",
+   "forma": "andata-ritorno",
+   "partenza": "Mezzolombardo",
    "passaggi": [
-    "Passo Manghen"
+    "Fai della Paganella"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -1931,25 +1870,6 @@
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
    "stato": "da_tracciare"
-  },
-  {
-   "id": "fai-della-paganella",
-   "nome": "Fai della Paganella",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
   },
   {
    "id": "tour-del-monte-baldo",
@@ -1976,9 +1896,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Ala",
+   "passaggi": [
+    "Sega di Ala"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1986,8 +1908,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "roadbike-levico-terme-passo-vezzena",
@@ -2360,45 +2281,6 @@
    "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
   },
   {
-   "id": "roadbike-salite-da-mito-passo-manghen",
-   "nome": "Roadbike - Salite da mito - Passo Manghen",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Salite da mito",
-   "passaggi": [
-    "Passo Manghen"
-   ],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_tracciare"
-  },
-  {
-   "id": "menador",
-   "nome": "Menador",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
    "id": "scoprendo-uno-dei-borghi-piu-belli-d-italia",
    "nome": "Scoprendo uno dei borghi più belli d'Italia",
    "paese": "IT",
@@ -2420,25 +2302,6 @@
   {
    "id": "anello-della-bassa-val-di-non-con-salita-in-predaia",
    "nome": "Anello della bassa Val di Non con salita in Predaia",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "passo-pampeago",
-   "nome": "Passo Pampeago",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
@@ -2524,9 +2387,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Cogolo",
+   "passaggi": [
+    "Peio Fonti"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -2534,8 +2399,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "tour-delle-dolomiti-di-brenta",
@@ -2629,9 +2493,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Mori",
+   "passaggi": [
+    "Polsa"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -2639,8 +2505,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "marcialonga-cycling-craft",
@@ -2664,25 +2529,6 @@
   {
    "id": "tour-pampeago-passo-lavaze",
    "nome": "Tour Pampeago - Passo Lavazè",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "vetriolo",
-   "nome": "Vetriolo",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
@@ -2864,26 +2710,6 @@
    "stato": "da_tracciare"
   },
   {
-   "id": "roadbike-salite-da-mito-menador",
-   "nome": "Roadbike - Salite da mito - Menador",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Salite da mito",
-   "passaggi": [
-    "Menador"
-   ],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_tracciare"
-  },
-  {
    "id": "pozza-di-fassa-moena-passo-san-pellegrino-cencenighe-caprile-passo-fed",
    "nome": "Pozza di Fassa - Moena - Passo San Pellegrino - Cencenighe - Caprile - Passo Fedaia - Canazei - Pozza di Fassa",
    "paese": "IT",
@@ -2937,9 +2763,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Canazei",
+   "passaggi": [
+    "Passo Fedaia"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -2947,8 +2775,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "vigo-di-fassa-passo-costalunga-tires-castelrotto-ortisei-passo-sella-c",
@@ -3049,9 +2876,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Moena",
+   "passaggi": [
+    "Passo San Pellegrino"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -3059,31 +2888,11 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "marcialonga-cycling",
    "nome": "Marcialonga Cycling",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "salite-del-giro-d-italia-passo-pordoi",
-   "nome": "Salite del Giro d'Italia - Passo Pordoi",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
@@ -3106,9 +2915,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Vigo di Fassa",
+   "passaggi": [
+    "Passo Costalunga"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -3116,27 +2927,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "salite-del-giro-d-italia-gardeccia",
-   "nome": "Salite del Giro d'Italia - Gardeccia",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "salite-del-giro-d-italia-passo-sella",
@@ -3144,9 +2935,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Canazei",
+   "passaggi": [
+    "Passo Sella"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -3154,8 +2947,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "la-tappa-del-giro-donne-2022",
@@ -11605,6 +11397,1199 @@
    ],
    "km_fonte": 89,
    "disl_fonte": 1155,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "reggio-emilia-peschiera-del-garda-per-la-pianura",
+   "nome": "Reggio Emilia - Peschiera del Garda per la pianura",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "lineare",
+   "partenza": "Reggio Emilia",
+   "passaggi": [
+    "Guastalla",
+    "Mantova",
+    "Peschiera del Garda"
+   ],
+   "km_fonte": 141,
+   "disl_fonte": 320,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "ciclabile-del-danubio-linz-mauthausen-melk",
+   "nome": "Ciclabile del Danubio: Linz - Mauthausen - Melk",
+   "paese": "AT",
+   "regione": "Alta Austria",
+   "tipo": "strada",
+   "forma": "lineare",
+   "partenza": "Linz",
+   "passaggi": [
+    "Mauthausen",
+    "Grein",
+    "Melk"
+   ],
+   "km_fonte": 110,
+   "disl_fonte": 371,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "dall-attersee-a-linz",
+   "nome": "Dall'Attersee a Linz",
+   "paese": "AT",
+   "regione": "Alta Austria",
+   "tipo": "strada",
+   "forma": "lineare",
+   "partenza": "Seewalchen am Attersee",
+   "passaggi": [
+    "Wels",
+    "Linz"
+   ],
+   "km_fonte": 72,
+   "disl_fonte": 226,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "ciclabile-della-drava-lienz-spittal",
+   "nome": "Ciclabile della Drava: Lienz - Spittal",
+   "paese": "AT",
+   "regione": "Carinzia",
+   "tipo": "strada",
+   "forma": "lineare",
+   "partenza": "Lienz",
+   "passaggi": [
+    "Oberdrauburg",
+    "Greifenburg",
+    "Spittal an der Drau"
+   ],
+   "km_fonte": 80,
+   "disl_fonte": 892,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "lungo-l-adda-lodi-lecco-lodi",
+   "nome": "Lungo l'Adda: Lodi - Lecco - Lodi",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Lodi",
+   "passaggi": [
+    "Cassano d'Adda",
+    "Trezzo sull'Adda",
+    "Lecco"
+   ],
+   "km_fonte": 165,
+   "disl_fonte": 471,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "modena-ferrara-per-la-pianura",
+   "nome": "Modena - Ferrara per la pianura",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "lineare",
+   "partenza": "Modena",
+   "passaggi": [
+    "Bomporto",
+    "Finale Emilia",
+    "Ferrara"
+   ],
+   "km_fonte": 78,
+   "disl_fonte": 35,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "pianura-modenese-carpi-e-fossoli",
+   "nome": "Pianura modenese: Carpi e Fossoli",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Modena",
+   "passaggi": [
+    "Soliera",
+    "Carpi",
+    "Fossoli"
+   ],
+   "km_fonte": 80,
+   "disl_fonte": 70,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "carpi-e-correggio-da-reggio",
+   "nome": "Carpi e Correggio da Reggio",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Reggio Emilia",
+   "passaggi": [
+    "Correggio",
+    "Carpi"
+   ],
+   "km_fonte": 64,
+   "disl_fonte": 144,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "saline-di-cervia-e-colline-di-roncofreddo",
+   "nome": "Saline di Cervia e colline di Roncofreddo",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Cervia",
+   "passaggi": [
+    "Saline di Cervia",
+    "Villa Inferno",
+    "Roncofreddo"
+   ],
+   "km_fonte": 61,
+   "disl_fonte": 508,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "collio-da-udine",
+   "nome": "Collio da Udine",
+   "paese": "IT",
+   "regione": "Friuli-Venezia Giulia",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Udine",
+   "passaggi": [
+    "Cividale del Friuli",
+    "Cormons"
+   ],
+   "km_fonte": 72,
+   "disl_fonte": 376,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "reggio-parma-per-i-colli",
+   "nome": "Reggio - Parma per i colli",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Reggio Emilia",
+   "passaggi": [
+    "Quattro Castella",
+    "San Polo d'Enza",
+    "Parma"
+   ],
+   "km_fonte": 70,
+   "disl_fonte": 268,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "colli-bolognesi-vignola-e-monteveglio",
+   "nome": "Colli bolognesi: Vignola e Monteveglio",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Modena",
+   "passaggi": [
+    "Vignola",
+    "Monteveglio",
+    "Bazzano"
+   ],
+   "km_fonte": 71,
+   "disl_fonte": 413,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "terre-del-lambrusco-levizzano-castelvetro-e-vignola",
+   "nome": "Terre del Lambrusco: Levizzano, Castelvetro e Vignola",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Castellarano",
+   "passaggi": [
+    "Levizzano Rangone",
+    "Castelvetro di Modena",
+    "Vignola"
+   ],
+   "km_fonte": 58,
+   "disl_fonte": 387,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "valchiavenna-da-cosio",
+   "nome": "Valchiavenna da Cosio",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "lineare",
+   "partenza": "Cosio Valtellino",
+   "passaggi": [
+    "Colico",
+    "Chiavenna"
+   ],
+   "km_fonte": 75,
+   "disl_fonte": 334,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "da-casale-litta-a-varese-per-il-lago",
+   "nome": "Da Casale Litta a Varese per il lago",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "lineare",
+   "partenza": "Casale Litta",
+   "passaggi": [
+    "Gavirate",
+    "Lago di Varese",
+    "Varese"
+   ],
+   "km_fonte": 58,
+   "disl_fonte": 574,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "tamariu-la-ganga-e-girona",
+   "nome": "Tamariu, la Ganga e Girona",
+   "paese": "ES",
+   "regione": "Catalogna",
+   "tipo": "strada",
+   "forma": "lineare",
+   "partenza": "Palafrugell",
+   "passaggi": [
+    "Tamariu",
+    "Girona"
+   ],
+   "km_fonte": 57,
+   "disl_fonte": 566,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "penisola-del-sinis-da-cabras",
+   "nome": "Penisola del Sinis da Cabras",
+   "paese": "IT",
+   "regione": "Sardegna",
+   "tipo": "gravel",
+   "forma": "anello",
+   "partenza": "Cabras",
+   "passaggi": [
+    "San Salvatore di Sinis",
+    "San Giovanni di Sinis"
+   ],
+   "km_fonte": 56,
+   "disl_fonte": 355,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "la-maddalena-e-caprera",
+   "nome": "La Maddalena e Caprera",
+   "paese": "IT",
+   "regione": "Sardegna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "La Maddalena",
+   "passaggi": [
+    "Caprera"
+   ],
+   "km_fonte": 40,
+   "disl_fonte": 600,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "valle-della-luna-da-trinita-d-agultu",
+   "nome": "Valle della Luna da Trinità d'Agultu",
+   "paese": "IT",
+   "regione": "Sardegna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Trinità d'Agultu",
+   "passaggi": [
+    "Aggius",
+    "Valle della Luna"
+   ],
+   "km_fonte": 41,
+   "disl_fonte": 794,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "cipressa-da-riva-ligure",
+   "nome": "Cipressa da Riva Ligure",
+   "paese": "IT",
+   "regione": "Liguria",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Riva Ligure",
+   "passaggi": [
+    "Cipressa"
+   ],
+   "km_fonte": 55,
+   "disl_fonte": 565,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "canossa-e-casina-da-reggio",
+   "nome": "Canossa e Casina da Reggio",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Reggio Emilia",
+   "passaggi": [
+    "Canossa",
+    "Casina"
+   ],
+   "km_fonte": 77,
+   "disl_fonte": 1066,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "paderna-votigno-e-canossa",
+   "nome": "Paderna, Votigno e Canossa",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Reggio Emilia",
+   "passaggi": [
+    "Paderna",
+    "Votigno",
+    "Canossa"
+   ],
+   "km_fonte": 58,
+   "disl_fonte": 858,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "val-di-zena-da-bologna",
+   "nome": "Val di Zena da Bologna",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Bologna",
+   "passaggi": [
+    "Pianoro",
+    "Zena"
+   ],
+   "km_fonte": 73,
+   "disl_fonte": 942,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "badolo-da-bologna",
+   "nome": "Badolo da Bologna",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Bologna",
+   "passaggi": [
+    "Sasso Marconi",
+    "Badolo"
+   ],
+   "km_fonte": 42,
+   "disl_fonte": 868,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "san-gimignano-da-colle-di-val-d-elsa",
+   "nome": "San Gimignano da Colle di Val d'Elsa",
+   "paese": "IT",
+   "regione": "Toscana",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Colle di Val d'Elsa",
+   "passaggi": [
+    "San Gimignano"
+   ],
+   "km_fonte": 40,
+   "disl_fonte": 808,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "impruneta-greve-in-chianti",
+   "nome": "Impruneta - Greve in Chianti",
+   "paese": "IT",
+   "regione": "Toscana",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Impruneta",
+   "passaggi": [
+    "Greve in Chianti"
+   ],
+   "km_fonte": 49,
+   "disl_fonte": 948,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "san-casciano-greve-e-strada-in-chianti",
+   "nome": "San Casciano, Greve e Strada in Chianti",
+   "paese": "IT",
+   "regione": "Toscana",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "San Casciano in Val di Pesa",
+   "passaggi": [
+    "Greve in Chianti",
+    "Strada in Chianti"
+   ],
+   "km_fonte": 53,
+   "disl_fonte": 873,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "monte-serra-e-pisa-da-altopascio",
+   "nome": "Monte Serra e Pisa da Altopascio",
+   "paese": "IT",
+   "regione": "Toscana",
+   "tipo": "strada",
+   "forma": "lineare",
+   "partenza": "Altopascio",
+   "passaggi": [
+    "Monte Serra",
+    "Calci",
+    "Pisa"
+   ],
+   "km_fonte": 52,
+   "disl_fonte": 928,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "forte-di-oga-da-bormio",
+   "nome": "Forte di Oga da Bormio",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Bormio",
+   "passaggi": [
+    "Forte di Oga"
+   ],
+   "km_fonte": 50,
+   "disl_fonte": 892,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "fumero-da-bormio",
+   "nome": "Fumero da Bormio",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "andata-ritorno",
+   "partenza": "Bormio",
+   "passaggi": [
+    "Fumero"
+   ],
+   "km_fonte": 45,
+   "disl_fonte": 885,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "laghi-di-cancano-da-bormio",
+   "nome": "Laghi di Cancano da Bormio",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "andata-ritorno",
+   "partenza": "Bormio",
+   "passaggi": [
+    "Torri di Fraele",
+    "Laghi di Cancano"
+   ],
+   "km_fonte": 33,
+   "disl_fonte": 775,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "poggiridenti-e-i-terrazzamenti-da-fusine",
+   "nome": "Poggiridenti e i terrazzamenti da Fusine",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "andata-ritorno",
+   "partenza": "Fusine",
+   "passaggi": [
+    "Sondrio",
+    "Poggiridenti"
+   ],
+   "km_fonte": 61,
+   "disl_fonte": 881,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "roncola-panoramica-da-almenno",
+   "nome": "Roncola panoramica da Almenno",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "andata-ritorno",
+   "partenza": "Almenno San Bartolomeo",
+   "passaggi": [
+    "Roncola"
+   ],
+   "km_fonte": 40,
+   "disl_fonte": 877,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "ghisallo-da-lecco-per-bellagio",
+   "nome": "Ghisallo da Lecco per Bellagio",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Lecco",
+   "passaggi": [
+    "Onno",
+    "Bellagio",
+    "Madonna del Ghisallo"
+   ],
+   "km_fonte": 67,
+   "disl_fonte": 837,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "bergamo-stabello-e-poscante-da-san-pellegrino",
+   "nome": "Bergamo, Stabello e Poscante da San Pellegrino",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "San Pellegrino Terme",
+   "passaggi": [
+    "Bergamo",
+    "Stabello",
+    "Poscante"
+   ],
+   "km_fonte": 57,
+   "disl_fonte": 832,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "carona-da-san-pellegrino",
+   "nome": "Carona da San Pellegrino",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "andata-ritorno",
+   "partenza": "San Pellegrino Terme",
+   "passaggi": [
+    "Branzi",
+    "Carona"
+   ],
+   "km_fonte": 58,
+   "disl_fonte": 808,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "val-taleggio-ad-anello-da-san-pellegrino",
+   "nome": "Val Taleggio ad anello da San Pellegrino",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "San Pellegrino Terme",
+   "passaggi": [
+    "San Giovanni Bianco",
+    "Sottochiesa",
+    "Vedeseta"
+   ],
+   "km_fonte": 50,
+   "disl_fonte": 765,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "selvino-salmezza-e-miragolo",
+   "nome": "Selvino, Salmezza e Miragolo",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "San Pellegrino Terme",
+   "passaggi": [
+    "Selvino",
+    "Salmezza",
+    "Miragolo"
+   ],
+   "km_fonte": 46,
+   "disl_fonte": 1009,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "cercino-e-mello-da-cosio",
+   "nome": "Cercino e Mello da Cosio",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Cosio Valtellino",
+   "passaggi": [
+    "Cercino",
+    "Mello"
+   ],
+   "km_fonte": 41,
+   "disl_fonte": 1030,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "val-masino-da-berbenno",
+   "nome": "Val Masino da Berbenno",
+   "paese": "IT",
+   "regione": "Lombardia",
+   "tipo": "strada",
+   "forma": "lineare",
+   "partenza": "Berbenno di Valtellina",
+   "passaggi": [
+    "Ardenno",
+    "Val Masino",
+    "San Martino Val Masino"
+   ],
+   "km_fonte": 44,
+   "disl_fonte": 1123,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "maloja-dalla-val-bregaglia",
+   "nome": "Maloja dalla Val Bregaglia",
+   "paese": "CH",
+   "regione": "Grigioni",
+   "tipo": "strada",
+   "forma": "andata-ritorno",
+   "partenza": "Vicosoprano",
+   "passaggi": [
+    "Passo del Maloja"
+   ],
+   "km_fonte": 41,
+   "disl_fonte": 840,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "val-martello-da-castelbello",
+   "nome": "Val Martello da Castelbello",
+   "paese": "IT",
+   "regione": "Alto Adige",
+   "tipo": "strada",
+   "forma": "andata-ritorno",
+   "partenza": "Castelbello",
+   "passaggi": [
+    "Morter",
+    "Val Martello"
+   ],
+   "km_fonte": 38,
+   "disl_fonte": 751,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "monte-forco-da-prignano",
+   "nome": "Monte Forco da Prignano",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Prignano sulla Secchia",
+   "passaggi": [
+    "Monte Forco"
+   ],
+   "km_fonte": 45,
+   "disl_fonte": 835,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "scalucchia-e-pratizzano-versione-corta",
+   "nome": "Scalucchia e Pratizzano, versione corta",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Ventasso",
+   "passaggi": [
+    "Passo Scalucchia",
+    "Pratizzano"
+   ],
+   "km_fonte": 40,
+   "disl_fonte": 984,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "marola-in-gravel-da-reggio",
+   "nome": "Marola in gravel da Reggio",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "gravel",
+   "forma": "anello",
+   "partenza": "Reggio Emilia",
+   "passaggi": [
+    "Marola"
+   ],
+   "km_fonte": 70,
+   "disl_fonte": 1147,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "a-canossa-risalendo-l-enza-in-gravel",
+   "nome": "A Canossa risalendo l'Enza in gravel",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "gravel",
+   "forma": "anello",
+   "partenza": "Reggio Emilia",
+   "passaggi": [
+    "San Polo d'Enza",
+    "Canossa"
+   ],
+   "km_fonte": 79,
+   "disl_fonte": 941,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "costa-del-sud-da-teulada",
+   "nome": "Costa del Sud da Teulada",
+   "paese": "IT",
+   "regione": "Sardegna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Teulada",
+   "passaggi": [
+    "Capo Malfatano"
+   ],
+   "km_fonte": 55,
+   "disl_fonte": 831,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "baunei-da-tortoli",
+   "nome": "Baunei da Tortolì",
+   "paese": "IT",
+   "regione": "Sardegna",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Tortolì",
+   "passaggi": [
+    "Baunei"
+   ],
+   "km_fonte": 64,
+   "disl_fonte": 1063,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "maiorca-est-porto-cristo-arta",
+   "nome": "Maiorca est: Porto Cristo - Artà",
+   "paese": "ES",
+   "regione": "Baleari",
+   "tipo": "strada",
+   "forma": "lineare",
+   "partenza": "Porto Cristo",
+   "passaggi": [
+    "Manacor",
+    "Artà"
+   ],
+   "km_fonte": 90,
+   "disl_fonte": 1082,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "fedaia-da-rocca-pietore",
+   "nome": "Fedaia da Rocca Pietore",
+   "paese": "IT",
+   "regione": "Veneto",
+   "tipo": "strada",
+   "forma": "andata-ritorno",
+   "partenza": "Rocca Pietore",
+   "passaggi": [
+    "Malga Ciapela",
+    "Passo Fedaia"
+   ],
+   "km_fonte": 39,
+   "disl_fonte": 1144,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "moncenisio-da-susa",
+   "nome": "Moncenisio da Susa",
+   "paese": "IT",
+   "regione": "Piemonte",
+   "tipo": "strada",
+   "forma": "andata-ritorno",
+   "partenza": "Susa",
+   "passaggi": [
+    "Mompantero",
+    "Colle del Moncenisio"
+   ],
+   "km_fonte": 35,
+   "disl_fonte": 1073,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "passo-del-vestito-da-massa",
+   "nome": "Passo del Vestito da Massa",
+   "paese": "IT",
+   "regione": "Toscana",
+   "tipo": "strada",
+   "forma": "andata-ritorno",
+   "partenza": "Massa",
+   "passaggi": [
+    "Passo del Vestito"
+   ],
+   "km_fonte": 41,
+   "disl_fonte": 1041,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "passo-della-busca-da-modigliana",
+   "nome": "Passo della Busca da Modigliana",
+   "paese": "IT",
+   "regione": "Emilia-Romagna",
+   "tipo": "strada",
+   "forma": "andata-ritorno",
+   "partenza": "Modigliana",
+   "passaggi": [
+    "Passo della Busca"
+   ],
+   "km_fonte": 48,
+   "disl_fonte": 1039,
+   "fonte": {
+    "tipo": "giro_di_rick",
+    "nome": "Giri di Rick (LocaRide)",
+    "url": null
+   },
+   "stato": "da_tracciare",
+   "note": "da approvare: rifatto con il nostro router, partenza dal centro del paese"
+  },
+  {
+   "id": "muri-delle-fiandre-da-oudenaarde",
+   "nome": "Muri delle Fiandre da Oudenaarde",
+   "paese": "BE",
+   "regione": "Fiandre",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Oudenaarde",
+   "passaggi": [
+    "Oude Kwaremont",
+    "Paterberg",
+    "Koppenberg"
+   ],
+   "km_fonte": 79,
+   "disl_fonte": 965,
    "fonte": {
     "tipo": "giro_di_rick",
     "nome": "Giri di Rick (LocaRide)",

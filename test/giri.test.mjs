@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { goodMonths, seasons, kmCheck, routeStops, matchClimb, thin, monthlyClimate, validateCatalog, norm } from "../scripts/lib/giri.mjs";
+import { goodMonths, seasons, kmCheck, livello, routeStops, matchClimb, thin, monthlyClimate, validateCatalog, norm } from "../scripts/lib/giri.mjs";
 
 const month = (tTop, tStart = tTop + 8, rain = 6) => ({ tTop, tStart, rain });
 
@@ -91,4 +91,22 @@ test("validateCatalog catches the mistakes that matter", () => {
   assert.match(e, /senza partenza/);
   assert.match(e, /doppio/);
   assert.match(e, /Strava/);
+});
+
+test("livello: easy rides are found, short steep ones are not easy", () => {
+  assert.equal(livello(78, 35), "facile");          // Modena - Ferrara
+  assert.equal(livello(58, 387), "facile");         // Terre del Lambrusco
+  assert.equal(livello(40, 1000), "medio");         // short but steep: not easy
+  assert.equal(livello(141, 320), "impegnativo");   // long flat day
+  assert.equal(livello(98, 2000), "impegnativo");
+  assert.equal(livello(138, 4230), "epico");        // Maratona dles Dolomites
+  assert.equal(livello(null, 500), null);
+});
+
+test("an Alpine summer with many wet days is still a summer ride (ERA5 drizzle, first run 28/11/2026)", () => {
+  // Passo Manghen, 2046 m: Jun-Sep 15-16 C at the top but 21-23 'wet days' a month in ERA5
+  const tops = [-2.2, -0.2, 1.5, 4.7, 8.7, 14.9, 16.4, 16.3, 12, 8.1, 2.1, -0.8];
+  const good = goodMonths(tops.map((t) => ({ tTop: t, tStart: t + 10, rain: 22 })), 2046);
+  assert.deepEqual(good.map((g) => g.ok), [false, false, false, false, false, true, true, true, true, true, false, false]);
+  assert.equal(seasons(good).estate, "ideale");
 });
