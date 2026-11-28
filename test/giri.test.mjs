@@ -102,3 +102,11 @@ test("livello: easy rides are found, short steep ones are not easy", () => {
   assert.equal(livello(138, 4230), "epico");        // Maratona dles Dolomites
   assert.equal(livello(null, 500), null);
 });
+
+test("an Alpine summer with many wet days is still a summer ride (ERA5 drizzle, first run 28/11/2026)", () => {
+  // Passo Manghen, 2046 m: Jun-Sep 15-16 C at the top but 21-23 'wet days' a month in ERA5
+  const tops = [-2.2, -0.2, 1.5, 4.7, 8.7, 14.9, 16.4, 16.3, 12, 8.1, 2.1, -0.8];
+  const good = goodMonths(tops.map((t) => ({ tTop: t, tStart: t + 10, rain: 22 })), 2046);
+  assert.deepEqual(good.map((g) => g.ok), [false, false, false, false, false, true, true, true, true, true, false, false]);
+  assert.equal(seasons(good).estate, "ideale");
+});

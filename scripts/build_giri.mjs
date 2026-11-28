@@ -103,7 +103,7 @@ async function climate(lat, lon, ele) {
 }
 
 /* bump when the output gains a field the app needs: every giro is rebuilt (geocoding and climate come from the cache).
-   2: tappe + livello (28/11/2026) */
+   2: tappe + livello, seasons without the rain rule, Trentino directions fixed (28/11/2026) */
 const BUILD_V = 2;
 function defHash(g) {
   return crypto.createHash("sha1").update(JSON.stringify([BUILD_V, g.partenza, g.passaggi, g.forma, g.tipo])).digest("hex").slice(0, 10);

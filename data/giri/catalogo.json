@@ -93,9 +93,9 @@
    "regione": "Trentino",
    "tipo": "strada",
    "forma": "lineare",
-   "partenza": "Passo Manghen",
+   "partenza": "Molina di Fiemme",
    "passaggi": [
-    "Fiemme"
+    "Passo Manghen"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -112,9 +112,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Ponte di Legno",
+   "passaggi": [
+    "Passo del Tonale"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -122,8 +124,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "madonna-di-campiglio",
@@ -131,9 +132,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Pinzolo",
+   "passaggi": [
+    "Madonna di Campiglio"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -141,8 +144,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "campionissimi-palu-di-giovo",
@@ -251,9 +253,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Pergine Valsugana",
+   "passaggi": [
+    "Panarotta"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -261,8 +265,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "gardeccia",
@@ -270,9 +273,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Pozza di Fassa",
+   "passaggi": [
+    "Gardeccia"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -280,8 +285,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "monte-velo-santa-barbara-loppio",
@@ -290,10 +294,10 @@
    "regione": "Trentino",
    "tipo": "strada",
    "forma": "lineare",
-   "partenza": "Monte Velo",
+   "partenza": "Loppio",
    "passaggi": [
     "Santa Barbara",
-    "Loppio"
+    "Monte Velo"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -590,9 +594,9 @@
    "regione": "Trentino",
    "tipo": "strada",
    "forma": "lineare",
-   "partenza": "Passo Rolle",
+   "partenza": "Predazzo",
    "passaggi": [
-    "Predazzo"
+    "Passo Rolle"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -663,33 +667,13 @@
    "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
   },
   {
-   "id": "roadbike-salite-da-mito-panarotta",
-   "nome": "Roadbike - Salite da mito - Panarotta",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Salite da mito",
-   "passaggi": [
-    "Panarotta"
-   ],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_tracciare"
-  },
-  {
    "id": "roadbike-salite-da-mito-vetriolo",
    "nome": "Roadbike - Salite da mito - Vetriolo",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Salite da mito",
+   "forma": "andata-ritorno",
+   "partenza": "Levico Terme",
    "passaggi": [
     "Vetriolo"
    ],
@@ -708,9 +692,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Daone",
+   "passaggi": [
+    "Passo Daone"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -718,8 +704,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "monte-velo-passo-santa-barbara-bordala-mori",
@@ -728,11 +713,11 @@
    "regione": "Trentino",
    "tipo": "strada",
    "forma": "lineare",
-   "partenza": "Monte Velo",
+   "partenza": "Mori",
    "passaggi": [
-    "Passo Santa Barbara",
     "Bordala",
-    "Mori"
+    "Passo Santa Barbara",
+    "Monte Velo"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -749,9 +734,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Folgaria",
+   "passaggi": [
+    "Passo Coe"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -759,8 +746,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "salita-menador-grandi-salite-del-trentino",
@@ -768,9 +754,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Caldonazzo",
+   "passaggi": [
+    "Menador"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -778,8 +766,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "giro-della-mendola",
@@ -890,9 +877,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Borgo Valsugana",
+   "passaggi": [
+    "Passo Manghen"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -900,8 +889,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "folgaria-val-d-astico-pedescala-roana-laghetto-di-roana-passo-vezzena-",
@@ -1064,9 +1052,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Tesero",
+   "passaggi": [
+    "Passo Pampeago"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1074,8 +1064,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "valle-dei-mocheni",
@@ -1102,9 +1091,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "San Martino di Castrozza",
+   "passaggi": [
+    "Passo Rolle"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1112,8 +1103,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "da-paganella-alle-giudicarie",
@@ -1159,9 +1149,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Folgaria",
+   "passaggi": [
+    "Malga le Buse dal Sasso"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1169,8 +1161,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "alla-conquista-del-monte-bondone",
@@ -1257,9 +1248,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Cavalese",
+   "passaggi": [
+    "Passo Lavazè"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1267,8 +1260,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "giro-dei-9-laghi",
@@ -1295,9 +1287,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Paneveggio",
+   "passaggi": [
+    "Passo Valles"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1305,8 +1299,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "bressanone-andalo-la-tappa-del-giro-d-italia-2016",
@@ -1317,7 +1310,7 @@
    "forma": "lineare",
    "partenza": "Bressanone",
    "passaggi": [
-    "Andalo, la tappa del Giro d'Italia 2016"
+    "Andalo"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -1353,9 +1346,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Trento",
+   "passaggi": [
+    "Monte Bondone"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1363,8 +1358,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "borghi-e-cascate",
@@ -1481,26 +1475,6 @@
    "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
   },
   {
-   "id": "passo-manghen-valsugana",
-   "nome": "Passo Manghen - Valsugana",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Passo Manghen",
-   "passaggi": [
-    "Valsugana"
-   ],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_tracciare"
-  },
-  {
    "id": "roadbike-coppetta-d-oro",
    "nome": "Roadbike - Coppetta d'oro",
    "paese": "IT",
@@ -1565,9 +1539,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Canazei",
+   "passaggi": [
+    "Passo Pordoi"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1575,8 +1551,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "monte-velo-passo-santa-barbara-monte-bondone",
@@ -1625,9 +1600,9 @@
    "regione": "Trentino",
    "tipo": "strada",
    "forma": "lineare",
-   "partenza": "Passo Rolle",
+   "partenza": "Fiera di Primiero",
    "passaggi": [
-    "Primiero"
+    "Passo Rolle"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -1684,9 +1659,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Tione di Trento",
+   "passaggi": [
+    "Passo Durone"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1694,8 +1671,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "tour-bici-da-strada-di-campiglio-e-comano",
@@ -1760,9 +1736,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Caldaro",
+   "passaggi": [
+    "Passo Mendola"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1770,8 +1748,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "monte-velo",
@@ -1779,29 +1756,10 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "roadbike-pergine-valsugana-panarotta",
-   "nome": "Roadbike - Pergine Valsugana - Panarotta",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Pergine Valsugana",
+   "forma": "andata-ritorno",
+   "partenza": "Arco",
    "passaggi": [
-    "Panarotta"
+    "Monte Velo"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -1839,25 +1797,6 @@
   {
    "id": "giro-della-val-di-cembra-e-pine",
    "nome": "Giro della Val di Cembra e Pinè",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "passo-coe",
-   "nome": "Passo Coe",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
@@ -1913,15 +1852,15 @@
    "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
   },
   {
-   "id": "roadbike-borgo-valsugana-passo-manghen",
-   "nome": "Roadbike - Borgo Valsugana - Passo Manghen",
+   "id": "fai-della-paganella",
+   "nome": "Fai della Paganella",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Borgo Valsugana",
+   "forma": "andata-ritorno",
+   "partenza": "Mezzolombardo",
    "passaggi": [
-    "Passo Manghen"
+    "Fai della Paganella"
    ],
    "km_fonte": null,
    "disl_fonte": null,
@@ -1931,25 +1870,6 @@
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
    "stato": "da_tracciare"
-  },
-  {
-   "id": "fai-della-paganella",
-   "nome": "Fai della Paganella",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
   },
   {
    "id": "tour-del-monte-baldo",
@@ -1976,9 +1896,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Ala",
+   "passaggi": [
+    "Sega di Ala"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -1986,8 +1908,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "roadbike-levico-terme-passo-vezzena",
@@ -2360,45 +2281,6 @@
    "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
   },
   {
-   "id": "roadbike-salite-da-mito-passo-manghen",
-   "nome": "Roadbike - Salite da mito - Passo Manghen",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Salite da mito",
-   "passaggi": [
-    "Passo Manghen"
-   ],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_tracciare"
-  },
-  {
-   "id": "menador",
-   "nome": "Menador",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
    "id": "scoprendo-uno-dei-borghi-piu-belli-d-italia",
    "nome": "Scoprendo uno dei borghi più belli d'Italia",
    "paese": "IT",
@@ -2420,25 +2302,6 @@
   {
    "id": "anello-della-bassa-val-di-non-con-salita-in-predaia",
    "nome": "Anello della bassa Val di Non con salita in Predaia",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "passo-pampeago",
-   "nome": "Passo Pampeago",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
@@ -2524,9 +2387,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Cogolo",
+   "passaggi": [
+    "Peio Fonti"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -2534,8 +2399,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "tour-delle-dolomiti-di-brenta",
@@ -2629,9 +2493,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Mori",
+   "passaggi": [
+    "Polsa"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -2639,8 +2505,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "marcialonga-cycling-craft",
@@ -2664,25 +2529,6 @@
   {
    "id": "tour-pampeago-passo-lavaze",
    "nome": "Tour Pampeago - Passo Lavazè",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "vetriolo",
-   "nome": "Vetriolo",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
@@ -2864,26 +2710,6 @@
    "stato": "da_tracciare"
   },
   {
-   "id": "roadbike-salite-da-mito-menador",
-   "nome": "Roadbike - Salite da mito - Menador",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "lineare",
-   "partenza": "Salite da mito",
-   "passaggi": [
-    "Menador"
-   ],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_tracciare"
-  },
-  {
    "id": "pozza-di-fassa-moena-passo-san-pellegrino-cencenighe-caprile-passo-fed",
    "nome": "Pozza di Fassa - Moena - Passo San Pellegrino - Cencenighe - Caprile - Passo Fedaia - Canazei - Pozza di Fassa",
    "paese": "IT",
@@ -2937,9 +2763,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Canazei",
+   "passaggi": [
+    "Passo Fedaia"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -2947,8 +2775,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "vigo-di-fassa-passo-costalunga-tires-castelrotto-ortisei-passo-sella-c",
@@ -3049,9 +2876,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Moena",
+   "passaggi": [
+    "Passo San Pellegrino"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -3059,31 +2888,11 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "marcialonga-cycling",
    "nome": "Marcialonga Cycling",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "salite-del-giro-d-italia-passo-pordoi",
-   "nome": "Salite del Giro d'Italia - Passo Pordoi",
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
@@ -3106,9 +2915,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Vigo di Fassa",
+   "passaggi": [
+    "Passo Costalunga"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -3116,27 +2927,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
-  },
-  {
-   "id": "salite-del-giro-d-italia-gardeccia",
-   "nome": "Salite del Giro d'Italia - Gardeccia",
-   "paese": "IT",
-   "regione": "Trentino",
-   "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
-   "km_fonte": null,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "ente_turistico",
-    "nome": "Visit Trentino",
-    "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
-   },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "salite-del-giro-d-italia-passo-sella",
@@ -3144,9 +2935,11 @@
    "paese": "IT",
    "regione": "Trentino",
    "tipo": "strada",
-   "forma": "da_definire",
-   "partenza": null,
-   "passaggi": [],
+   "forma": "andata-ritorno",
+   "partenza": "Canazei",
+   "passaggi": [
+    "Passo Sella"
+   ],
    "km_fonte": null,
    "disl_fonte": null,
    "fonte": {
@@ -3154,8 +2947,7 @@
     "nome": "Visit Trentino",
     "url": "https://www.visittrentino.info/it/guida/attivita-outdoor/salite-da-mito"
    },
-   "stato": "da_definire",
-   "note": "solo nome dalla fonte: punti di passaggio da leggere sulla scheda"
+   "stato": "da_tracciare"
   },
   {
    "id": "la-tappa-del-giro-donne-2022",

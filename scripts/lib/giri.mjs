@@ -13,15 +13,16 @@ export const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "se
 /* Rules for a good riding month (Rick 28/11/2026: "in base alla stagione, alle temperature").
    tTopMin: mean daily max at the highest point; below it the descent is cold and snow is possible.
    tStartMax: mean daily max at the start; above it the valley is an oven.
-   rainDaysMax: mean days with >= 1 mm in the month.
+   Rain is NOT a criterion: ERA5 counts 20-25 "wet days" a month in the Alps in summer (drizzle and afternoon
+   storms), which failed every summer ride in the first run (28/11/2026). The app's forecast handles the day's rain.
    High passes close for snow whatever the temperature says: CLOSED gives the months they are usually shut. */
-export const RULES = { tTopMin: 8, tTopMax: 27, tStartMax: 31, rainDaysMax: 13 };
+export const RULES = { tTopMin: 8, tTopMax: 27, tStartMax: 31 };
 export const CLOSED = [
   { from: 2000, months: [10, 11, 0, 1, 2, 3, 4] },   // >= 2000 m: November-May (Stelvio, Gavia, Iseran open late May/June)
   { from: 1700, months: [11, 0, 1, 2, 3] },            // 1700-2000 m: December-April
 ];
 
-/* months[i] = { tTop, tStart, rain } (means over the climate years); returns 12 booleans + why each month fails */
+/* months[i] = { tTop, tStart } (means over the climate years; rain is ignored, see RULES); returns 12 booleans + why each month fails */
 export function goodMonths(months, quotaMax = 0, rules = RULES) {
   const closed = new Set((CLOSED.find((c) => quotaMax >= c.from) || { months: [] }).months);
   return months.map((m, i) => {
@@ -29,7 +30,6 @@ export function goodMonths(months, quotaMax = 0, rules = RULES) {
     if (closed.has(i)) return { ok: false, why: "chiuso" };
     if (m.tTop < rules.tTopMin) return { ok: false, why: "freddo" };
     if (m.tTop > rules.tTopMax || (m.tStart != null && m.tStart > rules.tStartMax)) return { ok: false, why: "caldo" };
-    if (m.rain != null && m.rain > rules.rainDaysMax) return { ok: false, why: "pioggia" };
     return { ok: true, why: null };
   });
 }
