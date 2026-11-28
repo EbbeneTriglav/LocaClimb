@@ -1310,6 +1310,17 @@ async function main() {
   for (const [id] of [...byId]) { if (id.indexOf("osm-") === 0 && !liveOsm.has(id)) { byId.delete(id); pruned++; } }
   if (pruned) console.log("  pruned stale OSM orphans: " + pruned);
 
+  // a forced climb a human REMOVED from climbs_extra.json leaves the region file at its next build. The
+  // build starts from the records on disk and the extras loop never deletes (a climb that fails this run
+  // keeps its last good record), so a wrong entry stayed in the app forever after its fix (28/11/2026:
+  // Coll de la Torreta built on a 2429 m peak). Only with a real list: an unreadable or empty file removes nothing.
+  if (!DISC && extraClimbs.length) {
+    const want = new Set(extraClimbs.map((x) => "x-" + x.id));
+    let gone = 0;
+    for (const [id] of [...byId]) { if (id.indexOf("x-") === 0 && !want.has(id)) { byId.delete(id); gone++; } }
+    if (gone) console.log("  forced climbs removed from climbs_extra.json: " + gone);
+  }
+
   // data/not_climbs.json: places a human checked and found are no road climb (glacier cols, pistes,
   // a peak above the road). Dropped BEFORE the cross-pass dedup: one of them must never absorb the
   // real pass next to it (18/11/2026: the peak "Cime des Trois Serrieres" took the Bonette roads and

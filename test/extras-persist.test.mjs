@@ -35,3 +35,12 @@ test("every forced climb id is unique and well formed", async () => {
     assert.ok(Number.isFinite(x.lat) && Number.isFinite(x.lon), x.id);
   }
 });
+
+test("an entry removed from climbs_extra.json leaves its region file, an unreadable or empty list removes nothing (28/11/2026)", () => {
+  const blk = src.slice(src.indexOf("a forced climb a human REMOVED"), src.indexOf("data/not_climbs.json: places a human checked"));
+  assert.ok(blk.length > 200 && src.indexOf("a forced climb a human REMOVED") > src.indexOf("prune stale OSM orphans"), "after the extras loop and the orphan pruning");
+  assert.match(blk, /if \(!DISC && extraClimbs\.length\) \{/, "never on an empty list (climbs_extra.json unreadable) nor in --discover");
+  assert.match(blk, /const want = new Set\(extraClimbs\.map\(\(x\) => "x-" \+ x\.id\)\);/);
+  assert.match(blk, /id\.indexOf\("x-"\) === 0 && !want\.has\(id\)/, "only x- ids that are no longer listed");
+  assert.match(src, /let extraClimbs = \[\];\n  try \{ extraClimbs = JSON\.parse/, "a parse error leaves the list empty");
+});
