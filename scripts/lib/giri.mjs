@@ -133,7 +133,13 @@ export function validateCatalog(doc) {
     ids.add(g.id);
     if (!g.nome) errs.push(`${g.id}: nome mancante`);
     if (!g.fonte || !g.fonte.tipo || !g.fonte.nome) errs.push(`${g.id}: fonte mancante`);
-    if (g.stato === "da_tracciare" && (!g.partenza || !(g.passaggi || []).length)) errs.push(`${g.id}: da tracciare senza partenza o passaggi`);
+    // punti: the route as ordered [lat, lon] points read from the source's own map (Visit Trentino, 29/11/2026);
+    // our router traces between them, no geocoding of names. Without punti: partenza + passaggi, geocoded.
+    if (g.punti !== undefined) {
+      const ok = Array.isArray(g.punti) && g.punti.length >= 2 && g.punti.length <= 30
+        && g.punti.every((p) => Array.isArray(p) && p.length === 2 && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180 && p.every(Number.isFinite));
+      if (!ok) errs.push(`${g.id}: punti non validi (2-30 coppie [lat, lon])`);
+    } else if (g.stato === "da_tracciare" && (!g.partenza || !(g.passaggi || []).length)) errs.push(`${g.id}: da tracciare senza partenza o passaggi`);
     if (!["anello", "lineare", "andata-ritorno", "da_definire"].includes(g.forma)) errs.push(`${g.id}: forma ${g.forma}`);
     if (!["strada", "gravel"].includes(g.tipo)) errs.push(`${g.id}: tipo ${g.tipo}`);
     if (g.fonte?.tipo === "giro_di_rick" && (g.fonte.url || /strava\.com/i.test(JSON.stringify(g)))) errs.push(`${g.id}: un giro di Rick non deve puntare al suo Strava`);
