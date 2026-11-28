@@ -1468,8 +1468,8 @@ async function renderGiri() {
   setMode("giri");
   panel.innerHTML = `<div class="og evp"><div class="handle"></div><h1>${esc(tr("Giri consigliati"))}</h1>
     <p class="note">Giri già tracciati e adatti alla stagione, prima quelli vicini alla zona della mappa. Aprine uno nel Giro: trovi road book, rapporti, acqua e meteo.</p>
-    <div class="days evf" role="group" aria-label="Stagione">${STAGIONI.map(([k, l]) => `<button type="button" data-gs="${k}" aria-pressed="${k === S.giriS}">${l}</button>`).join("")}</div>
-    <div class="days evf" role="group" aria-label="Livello">${GIRI_LIVELLI.map(([k, l]) => `<button type="button" data-gl="${k}" aria-pressed="${k === S.giriL}">${l}</button>`).join("")}</div>
+    <div class="days gscroll" role="group" aria-label="Stagione">${STAGIONI.map(([k, l]) => `<button type="button" data-gs="${k}" aria-pressed="${k === S.giriS}">${l}</button>`).join("")}</div>
+    <div class="days gscroll" role="group" aria-label="Livello">${GIRI_LIVELLI.map(([k, l]) => `<button type="button" data-gl="${k}" aria-pressed="${k === S.giriL}">${l}</button>`).join("")}</div>
     <div id="giriList" class="loading">Carico i giri…</div></div>`;
   const pick = (attr, key) => panel.querySelectorAll(`[${attr}]`).forEach((b) => b.addEventListener("click", () => {
     S[key] = b.getAttribute(attr); S.giriN = GIRI_PAGE;
@@ -1496,9 +1496,9 @@ function giroCard({ g, km }) {
   const src = g.fonte.url ? `<a href="${esc(g.fonte.url)}" target="_blank" rel="noopener">${esc(g.fonte.nome)}</a>` : esc(g.fonte.nome);
   return `<article class="evk gk">
     <div class="evd"><b>${num(k.km, 0)}</b><span>km</span></div>
-    <div class="evb"><div class="evh">${k.livello ? `<span class="pill lv lv-${esc(k.livello)}">${esc(k.livello)}</span>` : ""}${g.tipo === "gravel" ? `<span class="pill na">Gravel</span>` : ""}<small><span data-noi18n>${esc(fmtDist(km, LANG))}</span> <span>da qui</span></small></div>
+    <div class="evb"><div class="evh">${k.livello ? `<span class="pill lv lv-${esc(k.livello)}">${esc(k.livello)}</span>` : ""}${g.tipo === "gravel" ? `<span class="pill na">Gravel</span>` : ""}<small>${g.regione ? `<span data-noi18n>${esc(g.regione)}</span> · ` : ""}<span data-noi18n>${esc(fmtDist(km, LANG))}</span> <span>da qui</span></small></div>
       <h3 data-noi18n>${esc(g.nome)}</h3>
-      <p class="gks"><b data-noi18n>+${esc(num(k.disl, 0))} m</b><span>dislivello</span>${k.quota_max ? `<b data-noi18n>${esc(num(k.quota_max, 0))} m</b><span>quota max</span>` : ""}<span class="mu" data-noi18n>${esc(g.regione || "")}</span></p>
+      <p class="gks"><b data-noi18n>+${esc(num(k.disl, 0))} m</b><span>dislivello</span>${k.quota_max ? `<b data-noi18n>${esc(num(k.quota_max, 0))} m</b><span>quota max</span>` : ""}</p>
       ${runs.length ? `<p class="small"><span>Periodo migliore</span>: ${months}${sea === "buona" ? ` <span class="pill warn">solo in parte</span>` : ""}</p>` : ""}
       <div class="gkf"><a class="btn evu" href="${esc(giroHash(g))}">Apri nel Giro</a><small class="mu"><span>Fonte</span>: <span data-noi18n>${src}</span></small></div></div></article>`;
 }

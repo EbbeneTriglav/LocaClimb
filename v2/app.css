@@ -211,7 +211,10 @@ a { color: var(--acc); }
 .lv-facile { color: var(--g1); } .lv-medio { color: var(--g2); } .lv-impegnativo { color: var(--g3); } .lv-epico { color: var(--g5); }
 .gks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: 13px; color: var(--mu); }
 .gks b { font-family: var(--cond); font-weight: 800; font-size: 18px; color: var(--tx); font-variant-numeric: tabular-nums; }
-.gks span + b { margin-left: 8px; } .gks .mu { margin-left: auto; }
+.gks span + b { margin-left: 8px; }
+/* the two filter rows stay one line each on a phone: swipe for the rest */
+.gscroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 10px -18px; padding: 0 18px; }
+.gscroll::-webkit-scrollbar { display: none; } .gscroll button { flex: none; }
 .gkf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 4px; }
 .gkf small { font-size: 12px; }
 .gidea { margin-left: auto; align-self: center; padding: 6px 12px; border: 1px solid var(--acc); border-radius: 999px; color: var(--acc); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
