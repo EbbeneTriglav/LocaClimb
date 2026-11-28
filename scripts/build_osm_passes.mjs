@@ -34,6 +34,7 @@ import { fetchWithRetry, mixedDumps } from "./lib/download.mjs";
 import { reachable, pickTop } from "./lib/seektop.mjs";
 import { fwdGrade, trimValley, trimParams } from "./lib/walltrim.mjs";
 import { EXTRA_HW, extraBoxes, extractConfigs } from "./lib/extraroads.mjs";
+import { latinName, hasNonLatin } from "./lib/latinname.mjs";
 const { PNG } = createRequire(import.meta.url)("pngjs");
 
 // PBF regions are configurable so the SAME heuristic builds any country.
@@ -187,6 +188,13 @@ const KW_WORD = new Set([
 // German/Ladin toponyms are COMPOUNDS (Timmelsjoch, Gerlospass, Katschberghohe, Hahntennjoch):
 // word-token matching misses them, so match on suffix too.
 const KW_SUFFIX = ["joch","jochl","joechl","pass","passhohe","sattel","scharte","hohe","hoehe","berg","alm","kreuz","kogel","torl","toerl","horn","bichl","spitze","spitz","steig","kopf","eck","warte","blick","prevoj","prijevoj","muur","helling"];
+/* Display name of a place/peak: the Italian name when OSM has one (unchanged since v1), else the name in
+   Latin letters (28/11/2026: names in other scripts become English / romanised, see lib/latinname.mjs).
+   null = only a name we cannot read (kanji, Arabic...): the caller skips it or falls back. */
+function labelName(pr) {
+  const it = pr && pr["name:it"];
+  return it && !hasNonLatin(it) ? it : latinName(pr);
+}
 function deacc(s) {
   return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[łŁ]/g, "l").replace(/[øØ]/g, "o").replace(/[đĐ]/g, "d")
@@ -669,7 +677,7 @@ async function main() {
       return;
     }
     if (f.geometry.type !== "Point") return;
-    if (DISC && (f.properties.natural === "peak" || f.properties.natural === "saddle" || f.properties.mountain_pass === "yes") && f.properties.name) discPeaks.push({ lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], name: f.properties["name:it"] || f.properties.name });
+    if (DISC && (f.properties.natural === "peak" || f.properties.natural === "saddle" || f.properties.mountain_pass === "yes") && f.properties.name && labelName(f.properties)) discPeaks.push({ lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], name: labelName(f.properties) });
     if (f.properties.mountain_pass === "yes") {
       passes.push({ src: "pass", oid: String(f.properties["@id"] || "").replace(/\D/g, ""), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], ele: parseInt(f.properties.ele, 10) || 0, tags: f.properties });
     } else if ((f.properties.natural === "saddle" || f.properties.natural === "peak") && f.properties.name && anyClimbName(f.properties)) {
@@ -677,11 +685,13 @@ async function main() {
       cands.push({ src: f.properties.natural, oid: String(f.properties["@id"] || "").replace(/\D/g, ""), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], ele: parseInt(f.properties.ele, 10) || 0, tags: f.properties });
     } else if ((f.properties.place === "town" || f.properties.place === "village") && f.properties.name) {
       var pr = f.properties, nv = [pr.name, pr["name:it"], pr["name:de"], pr["name:lld"], pr.alt_name].filter(Boolean);
-      var pl = { lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], name: pr["name:it"] || pr.name, names: nv };
-      places.push(pl); hintPlaces.push(pl);                       // town/village: used for auto-labeling AND hints (match on ANY language tag)
+      var pln = labelName(pr); if (pln && nv.indexOf(pln) < 0) nv.push(pln);
+      var pl = { lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], name: pln || pr.name, names: nv };
+      if (pln) places.push(pl);                                   // a town we cannot name in Latin letters never labels a climb
+      hintPlaces.push(pl);                                        // town/village: used for auto-labeling AND hints (match on ANY language tag)
     } else if (f.properties.place === "hamlet" && f.properties.name) {
       var ph = f.properties;
-      hintPlaces.push({ lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], name: ph["name:it"] || ph.name, names: [ph.name, ph["name:it"], ph["name:de"], ph["name:lld"], ph.alt_name].filter(Boolean) }); // hamlets: hint resolution only
+      hintPlaces.push({ lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], name: labelName(ph) || ph.name, names: [ph.name, ph["name:it"], ph["name:de"], ph["name:lld"], ph.alt_name].filter(Boolean) }); // hamlets: hint resolution only
     }
   });
   console.log("  places (towns/villages): " + places.length);
@@ -797,6 +807,7 @@ async function main() {
     } else if (!nearPass(mid[1], mid[0]) && !nearPass(c[0][1], c[0][0]) && !nearPass(c[c.length - 1][1], c[c.length - 1][0])) return;
     if (!rideable(f.properties)) return;
     const t = f.properties, tags = { highway: t.highway, name: t.name, ref: t.ref, surface: t.surface, tracktype: t.tracktype, smoothness: t.smoothness, hgv: t.hgv, maxweight: t.maxweight };
+    if (t.name && hasNonLatin(t.name)) { const ln = latinName(t); if (ln) tags.lname = ln; } // Latin road name, only where needed (memory)
     if (t.tunnel && t.tunnel !== "no") tags.tunnel = t.tunnel;   // DEM is wrong inside tunnels / on bridges:
     if (t.bridge && t.bridge !== "no") tags.bridge = t.bridge;   // their inner vertices get interpolated heights
     const g = new Float32Array(c.length * 2);
@@ -1205,12 +1216,13 @@ async function main() {
     const fresh = dropKnown(tops, known, DISC.knownKm);
     console.log("    cime della rete stradale: " + tops.length + " -> nuove (lontane da salite note): " + fresh.length);
     passes.length = 0;
+    const latinPlaces = hintPlaces.filter((p) => !hasNonLatin(p.name)); // a top is never named in a script the rider cannot read
     for (const t of fresh) {
       const arr = vertexMap.get(vkey(t.lat, t.lon));
       if (!arr || !arr.length) continue;
       const on = arr.find((e) => e.w.tags.name) || arr[0];
       const np = global.nearestPlace(t.lat, t.lon);
-      const name = nameTop(t, discPeaks, hintPlaces, on.w.tags.name, np && np.name);
+      const name = nameTop(t, discPeaks, latinPlaces, on.w.tags.lname || on.w.tags.name, np && np.name);
       passes.push({ src: "roadtop", oid: "rt" + Math.round(t.lat * 1e5) + "x" + Math.round(t.lon * 1e5), lat: t.lat, lon: t.lon, ele: t.ele, prom: t.prom, ch: { w: on.w, idx: on.idx }, tags: { name } });
     }
   }
@@ -1241,11 +1253,20 @@ async function main() {
       }
       kept++;
       const id = "osm-" + el.oid;
-      const rawName = el.tags.name || "Passo";
+      let rawName = el.tags.name || "Passo";
+      const localName = hasNonLatin(rawName) ? rawName : null;
+      if (localName) {   // 28/11/2026 (Rick): names in other scripts are shown in English / Latin letters
+        const ln = latinName(el.tags), np0 = global.nearestPlace(slat0, slon0);
+        rawName = ln || ((el.src === "pass" || el.src === "saddle" ? "Passo presso " : "Salita presso ") + (np0 ? np0.name : "")).trim();
+        if (/presso$/.test(rawName)) rawName = el.src === "pass" || el.src === "saddle" ? "Passo" : "Cima senza nome";
+      }
       const name = NAME_ALIAS[rawName] || rawName; // RAW: escaping happens in the frontend (esc())
       const slat = slat0, slon = slon0;
       const rec = byId.get(id) || { id };
       rec.name = name; rec.lat = slat; rec.lon = slon; rec.elevation = el.ele; rec.snapped = true; rec.nodeId = el.oid;
+      if (localName) rec.nameLocal = localName; else delete rec.nameLocal;   // the name on the local signs
+      // cached sides named after a town in another script ("Da <kanji>") get a Latin town, or their direction
+      if (rec.versanti) for (const v of rec.versanti) if (v && hasNonLatin(v.side)) { const tw = global.nearestPlace(v.startLat, v.startLon); v.side = tw ? "Da " + tw.name : ("Versante " + (v.exposure || "")).trim(); }
       if (el.src === "roadtop") rec.prom = el.prom;
       if (isCand || el.src === "roadcol" || el.src === "roadtop") rec.src = el.src; // "saddle"/"peak": kept via toponym + road-reaches-summit, not mountain_pass=yes
       rec.surfaceLabel = surfaceLabel(ch.w.tags);
