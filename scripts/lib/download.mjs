@@ -57,3 +57,13 @@ export async function fetchWithRetry(url, save, { fetchImpl = fetch, sleep = (ms
   }
   throw new Error("download exhausted: " + url);
 }
+
+/* pure: the URLs that served the parts of one build -> true when they may hold different versions of the
+   same object. Geofabrik writes all its extracts from one daily planet: the same node has the same version
+   in every part and "osmium merge" keeps it once. A mirror (osm.fr) or a cached part may come from another
+   day: merge then keeps BOTH versions and the next "osmium extract" stops with "Node ID twice in input"
+   (confine-fr-es, 24/11 and 27/11/2026, Geofabrik refusing connections). One part never needs it. */
+export function mixedDumps(used) {
+  const u = (used || []);
+  return u.length > 1 && u.some((x) => !/^https:\/\/download\.geofabrik\.de\//.test(String(x || "")));
+}

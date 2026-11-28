@@ -1,7 +1,8 @@
 // scripts/lib/download.mjs - OSM extract download with mirrors and retries (16/11/2026)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mirrors, why, fetchWithRetry, UA, geofabrikFolder } from "../scripts/lib/download.mjs";
+import { mirrors, why, fetchWithRetry, UA, geofabrikFolder, mixedDumps } from "../scripts/lib/download.mjs";
+import { readFile } from "node:fs/promises";
 
 const GF = "https://download.geofabrik.de/north-america/us/maine-latest.osm.pbf";
 const res = (status) => ({ status, ok: status >= 200 && status < 300 });
@@ -49,4 +50,20 @@ test("gives up after the waits with the same error message as before", async () 
 test("why() shows the network cause hidden behind \"fetch failed\"", () => {
   assert.equal(why(Object.assign(new Error("fetch failed"), { cause: { code: "UND_ERR_CONNECT_TIMEOUT" } })), "fetch failed (UND_ERR_CONNECT_TIMEOUT)");
   assert.equal(why(new Error("HTTP 500")), "HTTP 500");
+});
+
+test("parts from different dumps (mirror, cache) are time-filtered after the merge; Geofabrik-only builds are not (28/11/2026)", async () => {
+  const OF = "https://download.openstreetmap.fr/extracts/europe/spain.osm.pbf";
+  const G2 = "https://download.geofabrik.de/europe/france/aquitaine/aquitaine-latest.osm.pbf";
+  assert.equal(mixedDumps([GF, G2]), false, "one Geofabrik planet: same versions, merge keeps one");
+  assert.equal(mixedDumps([OF]), false, "a single part never has two versions");
+  assert.equal(mixedDumps([G2, OF]), true, "confine-fr-es 27/11: Geofabrik refused, osm.fr parts of other days");
+  assert.equal(mixedDumps([OF, OF]), true);
+  assert.equal(mixedDumps([GF, null]), true, "a cached part: its day is unknown");
+  assert.equal(mixedDumps([]), false);
+  const src = await readFile(new URL("../scripts/build_osm_passes.mjs", import.meta.url), "utf8");
+  assert.match(src, /used\.push\(await download\(PBF_URLS\[i\], f\)\)/);
+  assert.match(src, /const mixed = mixedDumps\(used\);[\s\S]{0,400}"time-filter", WORK \+ "\/merged_all\.osm\.pbf", "-o", WORK \+ "\/merged\.osm\.pbf"/,
+    "the newest-version file keeps the name merged.osm.pbf (the shade step of osm-expand reads it)");
+  assert.ok(src.indexOf('"time-filter"') < src.indexOf('osmium extract bbox'), "before the bbox extract that failed");
 });

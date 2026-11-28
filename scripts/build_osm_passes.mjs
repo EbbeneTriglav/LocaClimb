@@ -30,7 +30,7 @@ import { loadNotClimbs } from "./lib/notclimbs.mjs";
 import { difficultyOf } from "./lib/difficulty.mjs";
 import { DISCOVER_REGIONS, inRegion, findRoadTops, dropKnown, nameTop, csrTyped, flatCutBase } from "./lib/discover.mjs";
 import { climbFloor } from "./lib/climbfloor.mjs";
-import { fetchWithRetry } from "./lib/download.mjs";
+import { fetchWithRetry, mixedDumps } from "./lib/download.mjs";
 import { reachable, pickTop } from "./lib/seektop.mjs";
 import { fwdGrade, trimValley, trimParams } from "./lib/walltrim.mjs";
 import { EXTRA_HW, extraBoxes, extractConfigs } from "./lib/extraroads.mjs";
@@ -587,11 +587,12 @@ function buildSide(ptsOut, elevsOut, topLat, topLon, relax, pin) {
 
 /* ----- IO ------------------------------------------------------------------- */
 async function download(url, dest) {
-  try { await access(dest); console.log("  cached " + dest); return; } catch {}
+  try { await access(dest); console.log("  cached " + dest); return null; } catch {}
   // mirrors, retries and the dropped-404 rule: scripts/lib/download.mjs (tested)
   const used = await fetchWithRetry(url, (r) => new Promise((res, rej) => { Readable.fromWeb(r.body).pipe(createWriteStream(dest)).on("finish", res).on("error", rej); }),
     { log: (m) => console.warn(m) });
   console.log("  downloaded " + used);
+  return used;
 }
 function osmium(args) { execFileSync("osmium", args, { stdio: ["ignore", "inherit", "inherit"] }); }
 function streamSeq(file, onF) {
@@ -613,10 +614,15 @@ async function main() {
   const seqFile = WORK + "/filtered.geojsonseq";
 
   if (!SKIP_DL) {
-    const parts = [];
-    for (let i = 0; i < PBF_URLS.length; i++) { const f = WORK + "/part" + i + ".osm.pbf"; await download(PBF_URLS[i], f); parts.push(f); }
+    const parts = [], used = [];
+    for (let i = 0; i < PBF_URLS.length; i++) { const f = WORK + "/part" + i + ".osm.pbf"; used.push(await download(PBF_URLS[i], f)); parts.push(f); }
     console.log("  osmium merge+filter ...");
-    osmium(["merge", ...parts, "-o", WORK + "/merged.osm.pbf", "--overwrite"]);
+    const mixed = mixedDumps(used); // parts from different days (mirror/cache): two versions of the same object
+    osmium(["merge", ...parts, "-o", WORK + (mixed ? "/merged_all.osm.pbf" : "/merged.osm.pbf"), "--overwrite"]);
+    if (mixed) {
+      console.log("  parts from different dumps: osmium time-filter keeps the newest version of each object ...");
+      osmium(["time-filter", WORK + "/merged_all.osm.pbf", "-o", WORK + "/merged.osm.pbf", "--overwrite"]);
+    }
     let srcPbf = WORK + "/merged.osm.pbf";
     if (BBOX) {
       console.log("  osmium extract bbox " + BBOX + " ...");
