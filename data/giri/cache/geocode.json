@@ -521,5 +521,101 @@
   "lat": 46.5080689,
   "lon": 11.7673265,
   "src": "nominatim"
+ },
+ "IT|Molina di Fiemme": {
+  "lat": 46.2732582,
+  "lon": 11.4164828,
+  "src": "nominatim"
+ },
+ "IT|Ponte di Legno": {
+  "lat": 46.2558246,
+  "lon": 10.5125605,
+  "src": "nominatim"
+ },
+ "IT|Gardeccia": {
+  "lat": 46.4500471,
+  "lon": 11.6461112,
+  "src": "nominatim"
+ },
+ "IT|Vetriolo": {
+  "lat": 46.0414165,
+  "lon": 11.3102899,
+  "src": "nominatim"
+ },
+ "IT|Daone": {
+  "lat": 45.9471215,
+  "lon": 10.6210857,
+  "src": "nominatim"
+ },
+ "IT|Menador": {
+  "lat": 45.9809959,
+  "lon": 11.2967582,
+  "src": "nominatim"
+ },
+ "IT|San Martino di Castrozza": {
+  "lat": 46.2623377,
+  "lon": 11.802828,
+  "src": "nominatim"
+ },
+ "IT|Malga le Buse dal Sasso": null,
+ "IT|Cavalese": {
+  "lat": 46.291187,
+  "lon": 11.4604681,
+  "src": "nominatim"
+ },
+ "IT|Passo Lavazè": {
+  "lat": 46.3544802,
+  "lon": 11.491909,
+  "src": "nominatim"
+ },
+ "IT|Paneveggio": {
+  "lat": 46.3096876,
+  "lon": 11.7482419,
+  "src": "nominatim"
+ },
+ "IT|Trento": {
+  "lat": 46.0664228,
+  "lon": 11.1257601,
+  "src": "nominatim"
+ },
+ "IT|Fiera di Primiero": {
+  "lat": 46.1770769,
+  "lon": 11.829606,
+  "src": "nominatim"
+ },
+ "IT|Tione di Trento": {
+  "lat": 46.0390565,
+  "lon": 10.7002873,
+  "src": "nominatim"
+ },
+ "IT|Passo Durone": {
+  "lat": 46.0362696,
+  "lon": 10.7968162,
+  "src": "nominatim"
+ },
+ "IT|Caldaro": {
+  "lat": 46.413467,
+  "lon": 11.2469106,
+  "src": "nominatim"
+ },
+ "IT|Passo Mendola": {
+  "lat": 46.4160339,
+  "lon": 11.2085684,
+  "src": "nominatim"
+ },
+ "IT|Arco": {
+  "lat": 45.9318708,
+  "lon": 10.9171966,
+  "src": "nominatim"
+ },
+ "IT|Mezzolombardo": {
+  "lat": 46.2120936,
+  "lon": 11.0935086,
+  "src": "nominatim"
+ },
+ "IT|Ala": {
+  "lat": 45.7536885,
+  "lon": 11.0421656,
+  "src": "nominatim"
  }
 }
