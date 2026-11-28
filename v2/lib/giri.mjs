@@ -4,7 +4,7 @@
  * A giro opens in the route builder (#/giro?p=...) with its stops: the road book, gears for the rider's W/kg,
  * water, bars and weather come from there, nothing is duplicated here.
  */
-import { encodeStops } from "./route.mjs?v=75";
+import { encodeStops } from "./route.mjs?v=76";
 
 export const STAGIONI = [["inverno", "Inverno"], ["primavera", "Primavera"], ["estate", "Estate"], ["autunno", "Autunno"]];
 export const LIVELLI = [["tutti", "Tutti"], ["facile", "Facile"], ["medio", "Medio"], ["impegnativo", "Impegnativo"], ["epico", "Epico"]];
@@ -41,11 +41,22 @@ export function giroHash(g) {
   return "#/giro?p=" + encodeStops(stops) + (g.tipo === "gravel" ? "&s=gravel" : "");
 }
 
-/* "giu, lug, ago, set" from the 12 month flags */
+/* the good months as runs [first, last] (0-11), across the new year too: nov-feb is one run, not two */
+export function monthRuns(mesi) {
+  if (!Array.isArray(mesi) || mesi.length !== 12) return [];
+  if (mesi.every((x) => x === 1)) return [[0, 11]];
+  const z = mesi.findIndex((x) => x !== 1), runs = [];
+  let cur = null;
+  for (let k = 1; k <= 12; k++) {
+    const i = (z + k) % 12;
+    if (mesi[i] === 1) { if (cur) cur[1] = i; else cur = [i, i]; } else if (cur) { runs.push(cur); cur = null; }
+  }
+  return runs.sort((x, y) => (x[0] > x[1] ? x[0] - 12 : x[0]) - (y[0] > y[1] ? y[0] - 12 : y[0]));   // the run across new year first
+}
+/* "mar–nov" or "dic–feb, giu–ago": short enough for a card, in the page language (names from i18n monthsFor) */
 const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
-export function goodMonthsText(mesi) {
-  if (!Array.isArray(mesi)) return "";
-  return MESI.filter((_, i) => mesi[i] === 1).join(", ");
+export function goodMonthsText(mesi, names = MESI) {
+  return monthRuns(mesi).map(([a, b]) => (a === b ? names[a] : names[a] + "–" + names[b])).join(", ");
 }
 
 export async function loadGiri() {
