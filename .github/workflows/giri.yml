@@ -1,0 +1,62 @@
+name: Giri consigliati (tracciati e stagioni)
+
+# Turns data/giri/catalogo.json (route definitions: start, via-points, the source's numbers) into our own
+# tracks, checked km and seasons from real temperatures: node scripts/build_giri.mjs. No AI.
+# Asked by Rick on 28/11/2026: every 6 hours, 60 new giri per run, until the whole catalog is built
+# (~2 days), then a run only rebuilds what changed. Nominatim 1 request/s, brouter.de one route every 1.5 s.
+# Own concurrency group: it writes only data/giri/, never the OSM data queue.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/giri/catalogo.json"
+      - "scripts/build_giri.mjs"
+      - "scripts/lib/giri.mjs"
+      - ".github/workflows/giri.yml"
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: giri
+  cancel-in-progress: false
+
+jobs:
+  giri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Traccia, controlla e pubblica
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          node scripts/build_giri.mjs --check
+          node --test test/giri.test.mjs
+          node scripts/build_giri.mjs --limit 60
+          mkdir -p /tmp/giri && cp -r data/giri/. /tmp/giri/
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/giri/giri.json data/giri/giri.json
+            mkdir -p data/giri/tracce data/giri/cache
+            cp -r /tmp/giri/tracce/. data/giri/tracce/ 2>/dev/null || true
+            cp -r /tmp/giri/cache/. data/giri/cache/
+            git add -A data/giri/giri.json data/giri/tracce data/giri/cache
+            if git diff --staged --quiet; then echo "Niente di nuovo."; ok=1; break; fi
+            git diff --staged --stat | tail -1
+            git commit -q -m "giri: tracciati e stagioni aggiornati $(date -u +%Y-%m-%d)"
+            if git push; then ok=1; break; fi
+            echo "push preceduto da un altro run, ritento ($attempt)"; sleep $((RANDOM % 5 + 3))
+          done
+          [ "$ok" = 1 ] || { echo "push fallito dopo 5 tentativi"; exit 1; }
