@@ -71,7 +71,10 @@ if (chromium) {
       page.on("pageerror", (e) => errors.push(e.message));
       const A = "45.50000,10.70000", B = "45.60000,10.80000", C = "45.70000,10.90000";
       await page.goto(BASE_URL + `#/giro?p=${A};${B};${C}`);
+      // routing is off: wait for the Giro to give up (it re-renders the list when it does, 28/11 CI race)
+      const settle = () => page.waitForFunction(() => /Percorso non trovato/.test(document.querySelector("#panel")?.textContent || ""), null, { timeout: 30000 });
       await page.waitForSelector("ol.stops [data-grip='0']", { timeout: 45000 });
+      await settle();
       const order = async () => decodeURIComponent(/[?&]p=([^&]+)/.exec(await page.evaluate(() => location.hash))[1]);
       // drag stop 1 below stop 3
       const g = await page.locator("[data-grip='0']").boundingBox(), last = await page.locator("ol.stops li").nth(2).boundingBox();
@@ -82,6 +85,7 @@ if (chromium) {
       await page.waitForFunction((b) => location.hash.includes("p=" + b), B, { timeout: 5000 });
       assert.ok((await order()).startsWith(B), "the second stop is now the first");
       assert.ok((await order()).endsWith(A), "the dragged stop is now the last");
+      await page.waitForTimeout(600); await settle();
       // keyboard: the last stop back up by one
       await page.locator("[data-grip='2']").focus();
       await page.keyboard.press("ArrowUp");
