@@ -1655,7 +1655,7 @@ function openGiro(h) {
 /* Drag the route itself, Google Maps style (24/11/2026, Rick): press on the line, drag, release = a via point
    there, between the two stops around the pressed spot (lib/route.mjs stopIndexes + insertPos). Mouse: a handle
    follows the pointer on the line. Touch: hold the finger on the line ~0.4 s (a quick swipe still pans the map). */
-let LD = null, LH = null, LDT = null;
+let LD = null, LH = null, LDT = null, LDA = null;
 function lineDrag() {
   const hEl = document.createElement("div"); hEl.className = "wp via hd"; hEl.title = "Trascina per cambiare il percorso";
   const ok = () => giroOn() && G.res && G.res.track && G.res.track.length > 1 && G.stops.length < MAX_STOPS;
@@ -1690,11 +1690,11 @@ function lineDrag() {
     if (!ok() || (e.originalEvent.touches || []).length > 1) return;
     const at = e.point;
     clearTimeout(LDT); LDT = setTimeout(() => { start(map.unproject(at)); try { navigator.vibrate && navigator.vibrate(12); } catch { /* no vibration */ } }, 420);
-    LDT.at = at;
+    LDA = at;     // (a timer id is a number in the browser: no property on it - strict mode threw here, 28/11/2026)
   });
   map.on("touchmove", (e) => {
     if (LD) { e.preventDefault(); return move(e); }
-    if (LDT && LDT.at && Math.hypot(e.point.x - LDT.at.x, e.point.y - LDT.at.y) > 8) { clearTimeout(LDT); LDT = null; }
+    if (LDT && LDA && Math.hypot(e.point.x - LDA.x, e.point.y - LDA.y) > 8) { clearTimeout(LDT); LDT = null; }
   });
   map.on("touchend", () => { clearTimeout(LDT); LDT = null; end(); });
   map.on("touchcancel", () => { clearTimeout(LDT); LDT = null; if (LD) { LD.mk.remove(); LD = null; map.dragPan.enable(); } });
