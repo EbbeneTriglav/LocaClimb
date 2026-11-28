@@ -67,6 +67,7 @@ if (chromium) {
     try {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
       await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org|brouter\.de|project-osrm\.org|githubusercontent\.com/, (r) => r.abort());
+      await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });   // the texts waited for below
       const page = await ctx.newPage(), errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
       const A = "45.50000,10.70000", B = "45.60000,10.80000", C = "45.70000,10.90000";

@@ -254,7 +254,9 @@ a { color: var(--acc); }
 
 /* ---------- desktop: side panel ---------- */
 @media (min-width: 900px) {
-  .panel, .panel[data-mode="list"], .panel[data-mode="climb"], .panel[data-mode="giro"] { top: 0; bottom: 0; left: 0; right: auto; width: 440px; max-height: none; border-radius: 0; border-top: 0; border-right: 1px solid var(--line2); overflow: auto; }
+  /* bottom: above the tab bar. It was 0 here, which beat ".panel { bottom: var(--tabs) }" below for these modes:
+     the last row of the Giro buttons (Condividi, Svuota) sat behind the tabs (Rick 29/11/2026: "tasti nascosti") */
+  .panel, .panel[data-mode="list"], .panel[data-mode="climb"], .panel[data-mode="giro"] { top: 0; bottom: var(--tabs); left: 0; right: auto; width: 440px; max-height: none; border-radius: 0; border-top: 0; border-right: 1px solid var(--line2); overflow: auto; }
   .tabs { left: 0; right: auto; width: 440px; }
   .panel { bottom: var(--tabs); }
   .top { left: 456px; width: 380px; right: auto; }
