@@ -1,0 +1,525 @@
+{
+ "IT|Andalo": {
+  "lat": 46.1617028,
+  "lon": 11.0076097,
+  "src": "nominatim"
+ },
+ "IT|Fai della Paganella": {
+  "lat": 46.1793313,
+  "lon": 11.0689304,
+  "src": "nominatim"
+ },
+ "IT|Pergine Valsugana": {
+  "lat": 46.0605291,
+  "lon": 11.2406747,
+  "src": "nominatim"
+ },
+ "IT|Val dei Mocheni": {
+  "lat": 46.1187656,
+  "lon": 11.3238172,
+  "src": "nominatim"
+ },
+ "IT|Lavarone": {
+  "lat": 45.9445551,
+  "lon": 11.2880019,
+  "src": "nominatim"
+ },
+ "IT|Pedescala": {
+  "lat": 45.8484728,
+  "lon": 11.3705525,
+  "src": "nominatim"
+ },
+ "IT|Rotzo": {
+  "lat": 45.9015556,
+  "lon": 11.3906858,
+  "src": "nominatim"
+ },
+ "IT|Roana": {
+  "lat": 45.8827745,
+  "lon": 11.4493306,
+  "src": "nominatim"
+ },
+ "IT|Luserna": {
+  "lat": 45.921417,
+  "lon": 11.3245207,
+  "src": "nominatim"
+ },
+ "IT|Gionghi": {
+  "lat": 45.94085,
+  "lon": 11.269906,
+  "src": "nominatim"
+ },
+ "IT|Passo Manghen": {
+  "lat": 46.1732517,
+  "lon": 11.4414698,
+  "src": "nominatim"
+ },
+ "IT|Fiemme": {
+  "lat": 46.2560555,
+  "lon": 11.4044389,
+  "src": "nominatim"
+ },
+ "IT|Campionissimi": {
+  "lat": 44.7637003,
+  "lon": 8.7787709,
+  "src": "nominatim"
+ },
+ "IT|Palù di Giovo": {
+  "lat": 46.1581266,
+  "lon": 11.1403434,
+  "src": "nominatim"
+ },
+ "IT|Forte Cherle": {
+  "lat": 45.9155913,
+  "lon": 11.2291672,
+  "src": "nominatim"
+ },
+ "IT|Tonezza": {
+  "lat": 45.8643562,
+  "lon": 11.3375388,
+  "src": "nominatim"
+ },
+ "IT|Arsiero": {
+  "lat": 45.8461561,
+  "lon": 11.3017652,
+  "src": "nominatim"
+ },
+ "IT|Grigno": {
+  "lat": 45.9961553,
+  "lon": 11.6329592,
+  "src": "nominatim"
+ },
+ "IT|Altopiano della Marcesina": null,
+ "IT|Siror": {
+  "lat": 46.2262178,
+  "lon": 11.8294004,
+  "src": "nominatim"
+ },
+ "IT|Monte Velo": {
+  "lat": 45.9080094,
+  "lon": 10.936226,
+  "src": "nominatim"
+ },
+ "IT|Loppio": {
+  "lat": 45.8559614,
+  "lon": 10.9310406,
+  "src": "nominatim"
+ },
+ "IT|Serrada": {
+  "lat": 45.8909232,
+  "lon": 11.1577289,
+  "src": "nominatim"
+ },
+ "IT|Passo Borcola": {
+  "lat": 45.8309565,
+  "lon": 11.204298,
+  "src": "nominatim"
+ },
+ "IT|Fondo Grande": {
+  "lat": 45.8924055,
+  "lon": 11.1896302,
+  "src": "nominatim"
+ },
+ "IT|Passo Coe": {
+  "lat": 45.8773236,
+  "lon": 11.2120569,
+  "src": "nominatim"
+ },
+ "IT|Fiorentini": {
+  "lat": 45.8947132,
+  "lon": 11.2616124,
+  "src": "nominatim"
+ },
+ "IT|Folgaria": {
+  "lat": 45.9025878,
+  "lon": 11.1866151,
+  "src": "nominatim"
+ },
+ "IT|Passo della Vena": {
+  "lat": 45.8749932,
+  "lon": 11.3082957,
+  "src": "nominatim"
+ },
+ "IT|Calliano": {
+  "lat": 45.9342109,
+  "lon": 11.0943149,
+  "src": "nominatim"
+ },
+ "IT|Rovereto": {
+  "lat": 45.886548,
+  "lon": 11.0452369,
+  "src": "nominatim"
+ },
+ "IT|Terragnolo": {
+  "lat": 45.8652491,
+  "lon": 11.1774221,
+  "src": "nominatim"
+ },
+ "IT|Mattarello": {
+  "lat": 46.0022741,
+  "lon": 11.1387357,
+  "src": "nominatim"
+ },
+ "IT|Passo del Sommo": {
+  "lat": 45.9195835,
+  "lon": 11.206516,
+  "src": "nominatim"
+ },
+ "IT|Caldonazzo": {
+  "lat": 45.9843304,
+  "lon": 11.2724168,
+  "src": "nominatim"
+ },
+ "IT|Kaiserjaegerweg": {
+  "lat": 47.5800948,
+  "lon": 12.1694158,
+  "src": "nominatim"
+ },
+ "IT|Passo Rolle": {
+  "lat": 46.2964034,
+  "lon": 11.7850596,
+  "src": "nominatim"
+ },
+ "IT|Predazzo": {
+  "lat": 46.3123614,
+  "lon": 11.6026938,
+  "src": "nominatim"
+ },
+ "IT|Limone": {
+  "lat": 45.5745375,
+  "lon": 10.4550721,
+  "src": "nominatim"
+ },
+ "IT|Tignale": {
+  "lat": 45.7397806,
+  "lon": 10.7217649,
+  "src": "nominatim"
+ },
+ "IT|Tremosine": {
+  "lat": 45.8641966,
+  "lon": 10.7729615,
+  "src": "nominatim"
+ },
+ "IT|Salite da mito": null,
+ "IT|Mori": {
+  "lat": 45.8552989,
+  "lon": 10.9678671,
+  "src": "nominatim"
+ },
+ "IT|Barcarola": {
+  "lat": 45.8384763,
+  "lon": 11.3710853,
+  "src": "nominatim"
+ },
+ "IT|Tonezza del Cimone": {
+  "lat": 45.8643562,
+  "lon": 11.3375388,
+  "src": "nominatim"
+ },
+ "IT|Val d'Astico": {
+  "lat": 45.9179742,
+  "lon": 11.2171594,
+  "src": "nominatim"
+ },
+ "IT|laghetto di Roana": {
+  "lat": 45.8900043,
+  "lon": 11.4598554,
+  "src": "nominatim"
+ },
+ "IT|Posina": {
+  "lat": 45.800868,
+  "lon": 11.2593238,
+  "src": "nominatim"
+ },
+ "IT|Vallarsa": {
+  "lat": 45.8033548,
+  "lon": 11.1051097,
+  "src": "nominatim"
+ },
+ "IT|Noriglio": {
+  "lat": 45.8838773,
+  "lon": 11.0686843,
+  "src": "nominatim"
+ },
+ "IT|Pinzolo": {
+  "lat": 46.2142157,
+  "lon": 10.789424,
+  "src": "nominatim"
+ },
+ "IT|Madonna di Campiglio": {
+  "lat": 46.2269942,
+  "lon": 10.8270157,
+  "src": "nominatim"
+ },
+ "IT|Mezzomonte": {
+  "lat": 45.9161799,
+  "lon": 11.1359686,
+  "src": "nominatim"
+ },
+ "IT|Guardia": {
+  "lat": 45.9071208,
+  "lon": 11.1324824,
+  "src": "nominatim"
+ },
+ "IT|Toraro": {
+  "lat": 45.86227,
+  "lon": 11.268748,
+  "src": "nominatim"
+ },
+ "IT|Val di Cembra": {
+  "lat": 46.1859212,
+  "lon": 11.245377,
+  "src": "nominatim"
+ },
+ "IT|Altopiano di Pinè": {
+  "lat": 46.1600848,
+  "lon": 11.2830222,
+  "src": "nominatim"
+ },
+ "IT|Avio": {
+  "lat": 45.7264109,
+  "lon": 10.9043352,
+  "src": "nominatim"
+ },
+ "IT|San Valentino": {
+  "lat": 45.7827813,
+  "lon": 10.9058813,
+  "src": "nominatim"
+ },
+ "IT|Bressanone": {
+  "lat": 46.716413,
+  "lon": 11.657792,
+  "src": "nominatim"
+ },
+ "IT|Andalo, la tappa del Giro d'Italia 2016": null,
+ "IT|Valsugana": {
+  "lat": 46.068406,
+  "lon": 11.435186,
+  "src": "nominatim"
+ },
+ "IT|Ballino": {
+  "lat": 45.9652823,
+  "lon": 10.8112467,
+  "src": "nominatim"
+ },
+ "IT|Durone": {
+  "lat": 46.0251996,
+  "lon": 10.8202219,
+  "src": "nominatim"
+ },
+ "IT|Stenico": {
+  "lat": 46.0779731,
+  "lon": 10.8430574,
+  "src": "nominatim"
+ },
+ "IT|Primiero": {
+  "lat": 46.243723,
+  "lon": 11.8360278,
+  "src": "nominatim"
+ },
+ "IT|Tenno": {
+  "lat": 45.9364699,
+  "lon": 10.8160329,
+  "src": "nominatim"
+ },
+ "IT|Comano": {
+  "lat": 46.0090838,
+  "lon": 10.883608,
+  "src": "nominatim"
+ },
+ "IT|Canazei": {
+  "lat": 46.4768809,
+  "lon": 11.7710748,
+  "src": "nominatim"
+ },
+ "IT|Rocca Pietore": {
+  "lat": 46.4336487,
+  "lon": 11.8623795,
+  "src": "nominatim"
+ },
+ "IT|Caprile": {
+  "lat": 46.5512605,
+  "lon": 11.1440765,
+  "src": "nominatim"
+ },
+ "IT|Arabba": {
+  "lat": 46.4921752,
+  "lon": 11.8677357,
+  "src": "nominatim"
+ },
+ "IT|Borgo Valsugana": {
+  "lat": 46.0533463,
+  "lon": 11.4566004,
+  "src": "nominatim"
+ },
+ "IT|Levico Terme": {
+  "lat": 46.0091259,
+  "lon": 11.3017774,
+  "src": "nominatim"
+ },
+ "IT|Valle del Chiese": {
+  "lat": 45.8851745,
+  "lon": 10.6000336,
+  "src": "nominatim"
+ },
+ "IT|Valle di Ledro": {
+  "lat": 45.8829452,
+  "lon": 10.7406622,
+  "src": "nominatim"
+ },
+ "IT|Roncegno": {
+  "lat": 46.0516232,
+  "lon": 11.4103025,
+  "src": "nominatim"
+ },
+ "IT|Lago di Ledro": {
+  "lat": 45.8777087,
+  "lon": 10.7542698,
+  "src": "nominatim"
+ },
+ "IT|Pregasina": {
+  "lat": 45.8516514,
+  "lon": 10.8247463,
+  "src": "nominatim"
+ },
+ "IT|Lago di Idro": {
+  "lat": 45.7727342,
+  "lon": 10.5121288,
+  "src": "nominatim"
+ },
+ "IT|Castelnuovo": {
+  "lat": 46.0528587,
+  "lon": 11.4932817,
+  "src": "nominatim"
+ },
+ "IT|Val Campelle": {
+  "lat": 46.1499937,
+  "lon": 11.5122361,
+  "src": "nominatim"
+ },
+ "IT|Calceranica": {
+  "lat": 45.9979053,
+  "lon": 11.2421924,
+  "src": "nominatim"
+ },
+ "IT|Molveno": {
+  "lat": 46.1423294,
+  "lon": 10.9637861,
+  "src": "nominatim"
+ },
+ "IT|Nembia": {
+  "lat": 46.0983563,
+  "lon": 10.9337313,
+  "src": "nominatim"
+ },
+ "IT|Aldeno": {
+  "lat": 45.9712268,
+  "lon": 11.090862,
+  "src": "nominatim"
+ },
+ "IT|Lago di Molveno": {
+  "lat": 46.1252418,
+  "lon": 10.9600004,
+  "src": "nominatim"
+ },
+ "IT|Paganella": {
+  "lat": 46.1572963,
+  "lon": 11.0055111,
+  "src": "nominatim"
+ },
+ "IT|Drena": {
+  "lat": 45.969299,
+  "lon": 10.944477,
+  "src": "nominatim"
+ },
+ "IT|Malga Campo": {
+  "lat": 45.8109862,
+  "lon": 10.9098849,
+  "src": "nominatim"
+ },
+ "IT|Val di Sella": {
+  "lat": 46.0156148,
+  "lon": 11.4223064,
+  "src": "nominatim"
+ },
+ "IT|Telve": {
+  "lat": 46.1209174,
+  "lon": 11.4761561,
+  "src": "nominatim"
+ },
+ "IT|Carzano": {
+  "lat": 46.0703249,
+  "lon": 11.4933434,
+  "src": "nominatim"
+ },
+ "IT|Scurelle": {
+  "lat": 46.1160357,
+  "lon": 11.5072858,
+  "src": "nominatim"
+ },
+ "IT|Nosellari": {
+  "lat": 45.9297765,
+  "lon": 11.2475048,
+  "src": "nominatim"
+ },
+ "IT|Pozza di Fassa": {
+  "lat": 46.4302623,
+  "lon": 11.6867947,
+  "src": "nominatim"
+ },
+ "IT|Moena": {
+  "lat": 46.3769434,
+  "lon": 11.6592663,
+  "src": "nominatim"
+ },
+ "IT|Cencenighe": {
+  "lat": 46.3588203,
+  "lon": 11.913873,
+  "src": "nominatim"
+ },
+ "IT|Tesero": {
+  "lat": 46.2780329,
+  "lon": 11.5165038,
+  "src": "nominatim"
+ },
+ "IT|Passo Pampeago": {
+  "lat": 46.3538109,
+  "lon": 11.5398288,
+  "src": "nominatim"
+ },
+ "IT|Ponte Nova": {
+  "lat": 46.4260553,
+  "lon": 11.4791421,
+  "src": "nominatim"
+ },
+ "IT|Passo Costalunga": {
+  "lat": 46.4042798,
+  "lon": 11.6089903,
+  "src": "nominatim"
+ },
+ "IT|Vigo di Fassa": {
+  "lat": 46.4204045,
+  "lon": 11.6726135,
+  "src": "nominatim"
+ },
+ "IT|Tires": {
+  "lat": 46.4709542,
+  "lon": 11.5636823,
+  "src": "nominatim"
+ },
+ "IT|Castelrotto": {
+  "lat": 46.5475389,
+  "lon": 11.6084644,
+  "src": "nominatim"
+ },
+ "IT|Ortisei": {
+  "lat": 46.5752077,
+  "lon": 11.6721382,
+  "src": "nominatim"
+ },
+ "IT|Passo Sella": {
+  "lat": 46.5080689,
+  "lon": 11.7673265,
+  "src": "nominatim"
+ }
+}
