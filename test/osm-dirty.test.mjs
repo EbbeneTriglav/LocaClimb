@@ -95,3 +95,11 @@ test("chain: a good osm-expand relaunches osm-rotate, which then takes only a di
   assert.match(rot, /\$OK12 " == \*" \$d "\*/);
   assert.match(rot, /select\(\(\.databaseId \| tostring\) != /, "the run that called us is not 'busy'");
 });
+
+test("a dirty zone that keeps failing goes to the back of the dirty queue, it never blocks the others (28/11/2026)", () => {
+  const rot = readFileSync(new URL("../.github/workflows/osm-rotate.yml", import.meta.url), "utf8");
+  assert.match(rot, /now - 172800 \| todate\)\) \| select\(\.conclusion == "failure"\)[^\n]*group_by\(\.\) \| map\(select\(length >= 2\)/, "2+ failures in 48 h");
+  assert.match(rot, /for d in \$ORDERED \$LAST; do/, "the others first, the failing ones last");
+  assert.ok(rot.indexOf('LAST="$LAST $d"') > 0 && rot.indexOf('LAST="$LAST $d"') < rot.indexOf("for d in $ORDERED $LAST"));
+  assert.doesNotMatch(rot.slice(rot.indexOf("FAILREP=")), /FAILREP[^\n]*continue/, "moved, never dropped: a fixed zone is still built");
+});

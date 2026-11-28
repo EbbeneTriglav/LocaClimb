@@ -11,7 +11,10 @@
  */
 export const EXTRA_HW = ["track", "service"];
 export const EXTRA_PAD = 0.03;          // degrees around a forced climb (~3 km N-S, 2-2.5 km E-W in Europe)
-export const EXTRA_BOXES_PER_PASS = 200; // osmium extract keeps one id set per box: bounded passes
+// osmium extract keeps one node id set per box (up to hundreds of MB each, the ids of a small area are spread
+// over the whole id range): 153 boxes in one pass killed the osm-refresh runner (Italy, 25-27/11/2026,
+// "The runner has received a shutdown signal" ~1 min into this step); 69 boxes (spain-nord) still ran.
+export const EXTRA_BOXES_PER_PASS = 30;
 
 /* pure: forced climbs [{ lat, lon }] + the build's clip bbox ("minlon,minlat,maxlon,maxlat" or "")
    -> osmium extract boxes [minlon, minlat, maxlon, maxlat] for the climbs inside the clip,
