@@ -5,34 +5,34 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=76";
-import { loadIndex, addLive, search, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHit, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=76";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, profileShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack } from "./lib/climb.mjs?v=76";
-import { poisNear } from "./lib/poi.mjs?v=76";
-import { dayVerdict, advice, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=76";
-import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=76";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=76";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=76";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=76";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=76";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=76";
-import { approvedClimbs } from "./lib/proposals.mjs?v=76";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=76";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=76";
-import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=76";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=76";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=76";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=76";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=76";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=76";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=76";
-import { loadGiri, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=76";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=76";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=76";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=76";
-import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, fingerMoved, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=76";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, shown, hidden, takeBatch } from "./lib/stats.mjs?v=76";
-import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=76";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=77";
+import { loadIndex, addLive, search, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHit, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=77";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, profileShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack } from "./lib/climb.mjs?v=77";
+import { poisNear } from "./lib/poi.mjs?v=77";
+import { dayVerdict, advice, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=77";
+import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=77";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=77";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=77";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=77";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=77";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=77";
+import { approvedClimbs } from "./lib/proposals.mjs?v=77";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=77";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=77";
+import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=77";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=77";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=77";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=77";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=77";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=77";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=77";
+import { loadGiri, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=77";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=77";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=77";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=77";
+import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, fingerMoved, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=77";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, shown, hidden, takeBatch } from "./lib/stats.mjs?v=77";
+import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=77";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -546,7 +546,7 @@ function setSheet(state, keepMap) {
      button stays a click. Sliders, carousels and the profile keep their own gestures. */
   let y0 = 0, h0 = 0, t0 = 0, drag = false, moved = false, onHandle = false, cand = null;
   const zone = (t) => t.closest(".handle, .cl-top, .ph, .ov, .cl h1, .sub, .strip") && !t.closest("a, button, input, select, label");
-  const own = (t) => t.closest("input, select, textarea, .cards, .sides, svg.pf, .seg");
+  const own = (t) => t.closest("input, select, textarea, .cards, .sides, svg.pf, .seg, .grip");
   const begin = (e) => {
     drag = true; y0 = cand.y; t0 = cand.t; h0 = panel.getBoundingClientRect().height;
     panel.classList.add("dragging"); try { panel.setPointerCapture(e.pointerId); } catch { /* pointer gone */ }
@@ -1467,7 +1467,9 @@ let GIRI = null;
 async function renderGiri() {
   setMode("giri");
   panel.innerHTML = `<div class="og evp"><div class="handle"></div><h1>${esc(tr("Giri consigliati"))}</h1>
-    <p class="note">Giri già tracciati e adatti alla stagione, prima quelli vicini alla zona della mappa. Aprine uno nel Giro: trovi road book, rapporti, acqua e meteo.</p>
+    <p class="note">Giri già tracciati e adatti alla stagione. Aprine uno nel Giro: trovi road book, rapporti, acqua e meteo.</p>
+    <div class="seg ogw" role="group" aria-label="Dove cercare"><button type="button" data-w="me" aria-pressed="${S.ogW === "me"}">Vicino a me</button><button type="button" data-w="map" aria-pressed="${S.ogW === "map"}">Zona della mappa</button></div>
+    <p class="note small" id="giriWhere"></p>
     <div class="days gscroll" role="group" aria-label="Stagione">${STAGIONI.map(([k, l]) => `<button type="button" data-gs="${k}" aria-pressed="${k === S.giriS}">${l}</button>`).join("")}</div>
     <div class="days gscroll" role="group" aria-label="Livello">${GIRI_LIVELLI.map(([k, l]) => `<button type="button" data-gl="${k}" aria-pressed="${k === S.giriL}">${l}</button>`).join("")}</div>
     <div id="giriList" class="loading">Carico i giri…</div></div>`;
@@ -1476,15 +1478,21 @@ async function renderGiri() {
     panel.querySelectorAll(`[${attr}]`).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); paintGiri();
   }));
   pick("data-gs", "giriS"); pick("data-gl", "giriL");
-  if (!GIRI) GIRI = await loadGiri().catch(() => []);
+  // where: the same choice as Oggi (Rick 29/11/2026) - near me (GPS) or the area of the map
+  panel.querySelectorAll(".ogw [data-w]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.w !== S.ogW) { ogSetWhere(b.dataset.w); renderGiri(); } }));
+  const [list, here] = await Promise.all([GIRI ? GIRI : loadGiri().catch(() => []), ogHere()]);
+  GIRI = list; S.giriHere = here;
   if (panel.dataset.mode === "giri") paintGiri();
 }
+/* with "Zona della mappa" the list follows the map */
+map.on("moveend", () => { if (panel.dataset.mode !== "giri" || S.ogW !== "map") return; const c = map.getCenter(); S.giriHere = { lat: c.lat, lon: c.lng, src: "mappa" }; paintGiri(); });
 function paintGiri() {
   const box = $("#giriList"); if (!box || panel.dataset.mode !== "giri") return;
   box.className = "";
   if (!GIRI || !GIRI.length) { box.innerHTML = `<p class="note">I giri consigliati sono in preparazione: torna tra poco.</p>`; return; }
-  const c = map.getCenter();
-  const rows = pickGiri(GIRI, { stagione: S.giriS, livello: S.giriL, here: { lat: c.lat, lon: c.lng }, dist: (a, b) => distKm(a.lat, a.lon, b.lat, b.lon) });
+  const c = map.getCenter(), here = S.giriHere || { lat: c.lat, lon: c.lng, src: "mappa" };
+  const w = $("#giriWhere"); if (w) w.textContent = here.src === "gps" ? "Dal più vicino a te." : here.nogps ? "Posizione non disponibile: dal più vicino al centro della mappa." : "Dal più vicino al centro della mappa.";
+  const rows = pickGiri(GIRI, { stagione: S.giriS, livello: S.giriL, here, dist: (a, b) => distKm(a.lat, a.lon, b.lat, b.lon) });
   if (!rows.length) { box.innerHTML = `<p class="note">Nessun giro per questa stagione e questo livello. Prova un altro filtro.</p>`; return; }
   box.innerHTML = rows.slice(0, S.giriN).map(giroCard).join("")
     + (rows.length > S.giriN ? `<button type="button" class="btn" id="giriMore">Mostra altri giri</button>` : "");
@@ -2162,6 +2170,54 @@ async function trainDialog() {
     if (dlg.open) { draw(); wire(); }
   }
 }
+/* reorder the stops from the list (Rick 29/11/2026): drag the grip with mouse or finger, or arrow keys on it.
+   The row follows the pointer, the others make room; the panel scrolls near its edges, so a stop can go
+   from the start to the end of a long list in one drag (or in several). */
+function moveStop(from, to) {
+  if (to < 0 || to >= G.stops.length || to === from) return false;
+  const [s] = G.stops.splice(from, 1); G.stops.splice(to, 0, s); giroChanged(); return true;
+}
+function wireStopDrag(ol) {
+  ol.querySelectorAll("[data-grip]").forEach((h) => {
+    h.addEventListener("keydown", (e) => {
+      const i = +h.dataset.grip, d = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      if (moveStop(i, i + d)) requestAnimationFrame(() => { const b = panel.querySelector(`[data-grip="${i + d}"]`); if (b) b.focus(); });
+    });
+    h.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
+      e.preventDefault(); e.stopPropagation();
+      const li = h.closest("li"), rows = [...ol.children], from = rows.indexOf(li);
+      const tops = rows.map((r) => r.getBoundingClientRect()), hgt = tops[from].height + 4;
+      const y0 = e.clientY, st0 = panel.scrollTop;
+      let to = from, raf = 0, lastY = y0;
+      try { h.setPointerCapture(e.pointerId); } catch { /* pointer gone */ }
+      li.classList.add("drag"); ol.classList.add("sorting");
+      const place = () => {
+        const dy = lastY - y0 + panel.scrollTop - st0, mid = tops[from].top + tops[from].height / 2 + dy;
+        to = from;
+        rows.forEach((r, k) => { const m = tops[k].top + tops[k].height / 2; if (k < from && mid < m) to = Math.min(to, k); if (k > from && mid > m) to = Math.max(to, k); });
+        li.style.transform = `translateY(${dy}px)`;
+        rows.forEach((r, k) => { if (r !== li) r.style.transform = k >= Math.min(from, to) && k <= Math.max(from, to) && k !== from ? `translateY(${to > from ? -hgt : hgt}px)` : ""; });
+      };
+      const edge = () => {
+        const b = panel.getBoundingClientRect(), zone = 56;
+        const v = lastY < b.top + zone ? -10 : lastY > b.bottom - zone - 70 ? 10 : 0;   // 70: the sticky action bar
+        if (v) { panel.scrollTop += v; place(); }
+        raf = requestAnimationFrame(edge);
+      };
+      raf = requestAnimationFrame(edge);
+      const move = (ev) => { lastY = ev.clientY; place(); };
+      const up = () => {
+        cancelAnimationFrame(raf); h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up);
+        rows.forEach((r) => { r.style.transform = ""; }); li.classList.remove("drag"); ol.classList.remove("sorting");
+        if (!moveStop(from, to)) h.focus();
+      };
+      h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+    });
+  });
+}
 /* the stops calcRoute moved onto their road (a pedestrian square, a private yard: BRouter cannot reach them) */
 function movedHtml() {
   const m = G.moved;
@@ -2171,8 +2227,8 @@ function movedHtml() {
 }
 function renderGiro() {
   const n = G.stops.length, r = G.res, sd = G.side;
-  const stops = G.stops.map((s, i) => `<li><span class="wp ${i === 0 ? "a" : i === n - 1 && i ? "z" : ""}">${i + 1}</span><span class="nm">${esc(stopName(s, i))}</span>
-    <button type="button" class="ib sm" data-mv="${i}:-1" aria-label="Sposta su" ${i ? "" : "disabled"}>↑</button><button type="button" class="ib sm" data-mv="${i}:1" aria-label="Sposta giù" ${i < n - 1 ? "" : "disabled"}>↓</button><button type="button" class="ib sm" data-rm="${i}" aria-label="Togli tappa">${ICON.close}</button></li>`).join("");
+  const stops = G.stops.map((s, i) => `<li data-i="${i}">${n > 1 ? `<button type="button" class="grip" data-grip="${i}" aria-label="Sposta la tappa ${i + 1}: trascina, o frecce su e giù">${ICON.grip}</button>` : ""}<span class="wp ${i === 0 ? "a" : i === n - 1 && i ? "z" : ""}">${i + 1}</span><span class="nm">${esc(stopName(s, i))}</span>
+    <button type="button" class="ib sm" data-rm="${i}" aria-label="Togli la tappa ${i + 1}">${ICON.close}</button></li>`).join("");
   let body = "", sum = "";
   if (G.busy) body = `<p class="note" data-peek>Calcolo il percorso…</p>`;
   else if (G.err) body = `<p class="note" data-peek>${esc(G.err)}</p>`;
@@ -2205,15 +2261,25 @@ function renderGiro() {
     <div class="ph" style="padding:4px 0 10px"><h2>Il tuo giro</h2><small>${n ? n + (n === 1 ? " tappa" : " tappe") : "nessuna tappa"}</small>${n ? `<a class="gidea" href="#/giri">Giri consigliati</a>` : ""}</div>
     ${sum}
     ${n ? `<ol class="stops">${stops}</ol>` : ""}
-    ${r && sd ? `<p class="note small mu">${matchMedia("(hover: hover)").matches ? "Trascina la linea per passare da un'altra strada." : "Tieni premuto sulla linea e trascina per passare da un'altra strada."}</p>` : ""}
+    ${n > 1 ? `<p class="note small mu">${matchMedia("(hover: hover)").matches ? "Trascina una tappa (in lista o sulla mappa) per spostarla, la linea per passare da un'altra strada." : "Trascina una tappa dalla maniglia o sulla mappa per spostarla. Tieni premuto sulla linea e trascina per passare da un'altra strada."}</p>` : ""}
     <div class="sides sport" role="group" aria-label="Attività">${SPORTS.map((x) => `<button type="button" data-sport="${x.k}" aria-pressed="${G.sport === x.k}">${esc(x.label)}</button>`).join("")}</div>
     <div class="sides" role="group" aria-label="Tipo di strada">${sportOf(G.sport).profiles.map(([k, l]) => `<button type="button" data-prof="${k}" aria-pressed="${G.profile === k}">${l}</button>`).join("")}</div>
     ${trainHtml()}
     ${body}
-    <div class="actions">${r ? `<button type="button" class="btn pri" id="gnav">Naviga</button><button type="button" class="btn" id="gsend">Manda al dispositivo</button><button type="button" class="btn" id="gsave">Salva</button><button type="button" class="btn" id="gprop">Proponi salita</button><button type="button" class="btn" id="ggpx">GPX</button><button type="button" class="btn" id="gbook">Road book</button><button type="button" class="btn" id="gshare">Condividi</button>` : ""}${n ? `<button type="button" class="btn" id="gclear">Svuota</button>` : ""}</div>
+    ${n ? `<div class="actions gact">${r ? `<button type="button" class="btn pri" id="gnav">${ICON.nav}<span>Naviga</span></button><button type="button" class="btn" id="gsave">Salva</button><button type="button" class="btn" id="gshare">Condividi</button>` : ""}
+      <button type="button" class="btn gmore" id="gmore" aria-expanded="false" aria-controls="gmenu">${ICON.more}<span>${r ? "Altro" : "Opzioni"}</span></button>
+      <div class="gmenu" id="gmenu" role="menu" hidden>${r ? `<button type="button" role="menuitem" id="gsend">Manda al dispositivo</button><button type="button" role="menuitem" id="ggpx">Scarica GPX</button><button type="button" role="menuitem" id="gbook">Road book da stampare</button><button type="button" role="menuitem" id="gprop">Proponi una salita</button>` : ""}<button type="button" role="menuitem" class="danger" id="gclear">Svuota il giro</button></div></div>` : ""}
   </div>`;
   panel.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { G.stops.splice(+b.dataset.rm, 1); giroChanged(); }));
-  panel.querySelectorAll("[data-mv]").forEach((b) => b.addEventListener("click", () => { const [i, d] = b.dataset.mv.split(":").map(Number); const t = G.stops[i]; G.stops[i] = G.stops[i + d]; G.stops[i + d] = t; giroChanged(); }));
+  const ol = panel.querySelector("ol.stops"); if (ol) wireStopDrag(ol);
+  const gm = $("#gmore"), menu = $("#gmenu");
+  if (gm && menu) {
+    const close = () => { menu.hidden = true; gm.setAttribute("aria-expanded", "false"); document.removeEventListener("pointerdown", away, true); };
+    const away = (e) => { if (!e.target.closest("#gmenu, #gmore")) close(); };
+    gm.addEventListener("click", () => { const open = menu.hidden; menu.hidden = !open; gm.setAttribute("aria-expanded", String(open)); if (open) { document.addEventListener("pointerdown", away, true); const f = menu.querySelector("button"); if (f) f.focus(); } else close(); });
+    menu.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); gm.focus(); } });
+    menu.addEventListener("click", (e) => { if (e.target.closest("button")) close(); });
+  }
   panel.querySelectorAll("[data-prof]").forEach((b) => b.addEventListener("click", () => { G.profile = b.dataset.prof; giroChanged(); }));
   panel.querySelectorAll("[data-sport]").forEach((b) => b.addEventListener("click", () => {
     const sp = sportOf(b.dataset.sport); if (sp.k === G.sport) return;
@@ -2229,7 +2295,7 @@ function renderGiro() {
   const gnv = $("#gnav"); if (gnv) gnv.addEventListener("click", navGiro);
   const gh = $("#gshare"); if (gh) gh.addEventListener("click", shareGiroDialog);
   const gb = $("#gbook"); if (gb) gb.addEventListener("click", printRoadbook);
-  const gc = $("#gclear"); if (gc) gc.addEventListener("click", () => { G.title = ""; G.stops = []; G.res = null; G.side = null; G.rp = null; G.risk = []; G.on = []; paintRoute(); giroChanged(); });
+  const gc = $("#gclear"); if (gc) gc.addEventListener("click", () => { if (G.stops.length > 2 && !confirm(tr(`Svuotare il giro? Togli tutte le ${G.stops.length} tappe.`))) return; G.title = ""; G.stops = []; G.res = null; G.side = null; G.rp = null; G.risk = []; G.on = []; paintRoute(); giroChanged(); });
   const gp = $("#giroProf"); if (gp) wireProfile(gp, sd, 170, 8);
   wireTrain(); wireTour();
   if (G.wx) paintGiroWeather();
@@ -2758,6 +2824,8 @@ const ICON = {
   back: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>`,
   share: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg>`,
   close: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+  grip: `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g></svg>`,
+  more: `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg>`,
   train: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/></svg>`
 };
 

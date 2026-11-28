@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=76";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=77";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -215,17 +215,28 @@ export const DICT = {
   "Mostra altri giri": "Show more rides",
   "Apri nel Giro": "Open in Ride",
   "Non sai dove andare? Giri consigliati per la stagione": "Not sure where to ride? Suggested rides for the season",
-  "Giri già tracciati e adatti alla stagione, prima quelli vicini alla zona della mappa. Aprine uno nel Giro: trovi road book, rapporti, acqua e meteo.": "Rides already traced and right for the season, nearest to the map area first. Open one in Ride for the road book, gears, water and weather.",
   "da qui": "away",
   "dislivello": "climbing",
   "Periodo migliore": "Best time",
   "tutto l'anno": "all year",
   "solo in parte": "only partly",
-  "Mostro solo la linea: una tappa non si raggiunge in bici, quindi niente dislivello né fondo. Spostala su una strada vicina.": "Showing the line only: one stop can't be reached by bike, so no climbing or surface. Move it onto a nearby road."
+  "Mostro solo la linea: una tappa non si raggiunge in bici, quindi niente dislivello né fondo. Spostala su una strada vicina.": "Showing the line only: one stop can't be reached by bike, so no climbing or surface. Move it onto a nearby road.",
+  "Giri già tracciati e adatti alla stagione. Aprine uno nel Giro: trovi road book, rapporti, acqua e meteo.": "Rides already traced and right for the season. Open one in Ride for the road book, gears, water and weather.",
+  "Dal più vicino a te.": "Nearest to you first.",
+  "Dal più vicino al centro della mappa.": "Nearest to the map centre first.",
+  "Posizione non disponibile: dal più vicino al centro della mappa.": "Location not available: nearest to the map centre first.",
+  "Trascina una tappa (in lista o sulla mappa) per spostarla, la linea per passare da un'altra strada.": "Drag a stop (in the list or on the map) to move it, the line to take another road.",
+  "Trascina una tappa dalla maniglia o sulla mappa per spostarla. Tieni premuto sulla linea e trascina per passare da un'altra strada.": "Drag a stop by its handle or on the map to move it. Press and hold the line, then drag, to take another road.",
+  "Opzioni": "Options",
+  "Scarica GPX": "Download GPX",
+  "Road book da stampare": "Printable road book",
+  "Proponi una salita": "Suggest a climb",
+  "Svuota il giro": "Clear the ride"
 };
 
 /* dynamic labels: [pattern, replacement] - checked in order, on the whole (trimmed) text */
 export const RULES = [
+  [/^Svuotare il giro\? Togli tutte le (\d+) tappe\.$/, "Clear the ride? This removes all $1 stops."],
   [/^Tappa (\d+) spostata sulla strada più vicina \((\d+) m\): il punto era in una zona pedonale o privata\.$/, "Stop $1 moved to the nearest road ($2 m): the point was in a pedestrian or private area."],
   [/^Tappe (.+) e (\d+) spostate sulla strada più vicina \((\d+) m\): i punti erano in una zona pedonale o privata\.$/, "Stops $1 and $2 moved to the nearest road ($3 m): the points were in a pedestrian or private area."],
   [/^Preparo il road book di (\d+) giorni…$/, "Preparing the road book for $1 days…"],

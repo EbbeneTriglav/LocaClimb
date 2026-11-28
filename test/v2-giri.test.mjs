@@ -26,12 +26,14 @@ test("only giri our pipeline traced and checked are shown", () => {
     giro("failed", { esito: "punto_non_trovato" }),
     { id: "notyet", calcolo: null },
     giro("nostops", { tappe: [[45, 10]] }),
+    giro("nokm", { controllo_km: null }),
+    { ...giro("classic", { controllo_km: null }), fonte: { tipo: "classico", nome: "GPM" } },
   ] });
-  assert.deepEqual(list.map((g) => g.id), ["ok"]);
+  assert.deepEqual(list.map((g) => g.id), ["ok", "classic"]);   // no source km to check against: hidden
   assert.deepEqual(readyGiri(null), []);
 });
 
-test("season and level filter; ideal season first, then nearest", () => {
+test("season and level filter; nearest first wherever you are (Rick 29/11), the ideal season breaks ties", () => {
   const list = [
     giro("far-ideal", { partenza_ll: [46, 11] }),
     giro("near-good", { partenza_ll: [45, 10], stagioni: { primavera: "buona" } }),
@@ -41,7 +43,9 @@ test("season and level filter; ideal season first, then nearest", () => {
   ];
   const dist = (a, b) => Math.hypot(a.lat - b.lat, a.lon - b.lon);
   const ids = pickGiri(list, { stagione: "primavera", livello: "facile", here: { lat: 45, lon: 10 }, dist }).map((r) => r.g.id);
-  assert.deepEqual(ids, ["near-ideal", "far-ideal", "near-good"]);
+  assert.deepEqual(ids, ["near-good", "near-ideal", "far-ideal"]);
+  const tie = [giro("good", { stagioni: { primavera: "buona" } }), giro("ideal")];
+  assert.deepEqual(pickGiri(tie, { stagione: "primavera", here: { lat: 45, lon: 10 }, dist }).map((r) => r.g.id), ["ideal", "good"]);
   assert.deepEqual(pickGiri(list, { stagione: "inverno" }).map((r) => r.g.id), ["winter-only"]);
   assert.equal(pickGiri(list, { stagione: "primavera", livello: "tutti" }).length, 4);
 });
