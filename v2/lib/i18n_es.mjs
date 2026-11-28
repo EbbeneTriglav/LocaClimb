@@ -203,6 +203,31 @@ export const DICT_ES = {
   "Foresto": "Forastero", "Turista del pedale": "Cicloturista", "Cane Sciolto": "Lobo solitario",
   "Servono le quote: ricalcola il percorso": "Faltan las altitudes: recalcula la ruta", "Il mio giro · LocaRide": "Mi ruta · LocaRide",
   "Stima: VAM da W/kg (formula di Ferrari) e velocità tratto per tratto sul profilo. Vento, peso e stanchezza non contano.": "Estimación: VAM a partir de W/kg (fórmula de Ferrari) y velocidad tramo a tramo en el perfil. No cuentan viento, peso ni cansancio.",
+  // Giri consigliati (28/11/2026)
+  "Giri consigliati": "Rutas recomendadas",
+  "Giri già pronti per la stagione, dal più vicino alla zona della mappa. Aprilo nel Giro per road book, rapporti, acqua e meteo.": "Rutas listas para la temporada, primero las más cercanas a la zona del mapa. Ábrela en Ruta para el road book, los desarrollos, el agua y el tiempo.",
+  "Stagione": "Temporada",
+  "Livello": "Nivel",
+  "Inverno": "Invierno",
+  "Primavera": "Primavera",
+  "Estate": "Verano",
+  "Autunno": "Otoño",
+  "Facile": "Fácil",
+  "Medio": "Media",
+  "Impegnativo": "Exigente",
+  "Epico": "Épica",
+  "facile": "fácil",
+  "impegnativo": "exigente",
+  "epico": "épica",
+  "Carico i giri…": "Cargando rutas…",
+  "I giri consigliati sono in preparazione: torna tra poco.": "Las rutas recomendadas se están preparando: vuelve pronto.",
+  "Nessun giro per questa stagione e questo livello. Prova un altro filtro.": "No hay rutas para esta temporada y este nivel. Prueba otro filtro.",
+  "Mostra altri giri": "Mostrar más rutas",
+  "Stagione ideale": "Temporada ideal",
+  "Stagione buona": "Buena temporada",
+  "Mesi buoni": "Meses buenos",
+  "Apri nel Giro": "Abrir en Ruta",
+  "Non sai dove andare? Giri consigliati per la stagione": "¿No sabes adónde ir? Rutas recomendadas para la temporada"
 };
 
 /* dynamic labels, same patterns and order as RULES in i18n.mjs */

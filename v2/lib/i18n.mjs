@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=74";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=75";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -193,7 +193,32 @@ export const DICT = {
   "Vedi": "Show", "Approva": "Approve", "Rifiuta": "Reject", "Conferma rifiuto": "Confirm rejection", "Approvata": "Approved", "Rifiutata": "Rejected", "Non salvata": "Not saved", "Coda vuota.": "Queue is empty.",
   "Foresto": "Out-of-Towner", "Turista del pedale": "Pedal Tourist", "Cane Sciolto": "Stray Dog", "Servono le quote: ricalcola il percorso": "Elevations needed: recompute the route",
   "Il mio giro · LocaRide": "My ride · LocaRide",
-  "Stima: VAM da W/kg (formula di Ferrari) e velocità tratto per tratto sul profilo. Vento, peso e stanchezza non contano.": "Estimate: VAM from W/kg (Ferrari's formula) and speed stretch by stretch on the profile. Wind, weight and fatigue are not counted."
+  "Stima: VAM da W/kg (formula di Ferrari) e velocità tratto per tratto sul profilo. Vento, peso e stanchezza non contano.": "Estimate: VAM from W/kg (Ferrari's formula) and speed stretch by stretch on the profile. Wind, weight and fatigue are not counted.",
+  // Giri consigliati (28/11/2026)
+  "Giri consigliati": "Suggested rides",
+  "Giri già pronti per la stagione, dal più vicino alla zona della mappa. Aprilo nel Giro per road book, rapporti, acqua e meteo.": "Ready-made rides for the season, nearest to the map area first. Open one in Ride for the road book, gears, water and weather.",
+  "Stagione": "Season",
+  "Livello": "Level",
+  "Inverno": "Winter",
+  "Primavera": "Spring",
+  "Estate": "Summer",
+  "Autunno": "Autumn",
+  "Facile": "Easy",
+  "Medio": "Medium",
+  "Impegnativo": "Hard",
+  "Epico": "Epic",
+  "facile": "easy",
+  "impegnativo": "hard",
+  "epico": "epic",
+  "Carico i giri…": "Loading rides…",
+  "I giri consigliati sono in preparazione: torna tra poco.": "Suggested rides are being prepared: come back soon.",
+  "Nessun giro per questa stagione e questo livello. Prova un altro filtro.": "No rides for this season and level. Try another filter.",
+  "Mostra altri giri": "Show more rides",
+  "Stagione ideale": "Ideal season",
+  "Stagione buona": "Good season",
+  "Mesi buoni": "Good months",
+  "Apri nel Giro": "Open in Ride",
+  "Non sai dove andare? Giri consigliati per la stagione": "Not sure where to ride? Suggested rides for the season"
 };
 
 /* dynamic labels: [pattern, replacement] - checked in order, on the whole (trimmed) text */
