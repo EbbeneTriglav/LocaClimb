@@ -24,7 +24,7 @@ import vm from "node:vm";
 import crypto from "node:crypto";
 import { dataPath, DATA_DIR } from "./lib/paths.mjs";
 import { brouterUrl } from "../v2/lib/route.mjs";
-import { goodMonths, seasons, kmCheck, routeStops, matchClimb, thin, monthlyClimate, validateCatalog, havKm } from "./lib/giri.mjs";
+import { goodMonths, seasons, kmCheck, livello, routeStops, matchClimb, thin, monthlyClimate, validateCatalog, havKm } from "./lib/giri.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
 const ONLY = arg("--only", null), LIMIT = +arg("--limit", "1000"), CHECK = process.argv.includes("--check");
@@ -102,8 +102,11 @@ async function climate(lat, lon, ele) {
   return m;
 }
 
+/* bump when the output gains a field the app needs: every giro is rebuilt (geocoding and climate come from the cache).
+   2: tappe + livello (28/11/2026) */
+const BUILD_V = 2;
 function defHash(g) {
-  return crypto.createHash("sha1").update(JSON.stringify([g.partenza, g.passaggi, g.forma, g.tipo])).digest("hex").slice(0, 10);
+  return crypto.createHash("sha1").update(JSON.stringify([BUILD_V, g.partenza, g.passaggi, g.forma, g.tipo])).digest("hex").slice(0, 10);
 }
 
 async function buildOne(g) {
@@ -134,8 +137,9 @@ async function buildOne(g) {
   const t = thin(track);
   writeJson(D(`tracce/${g.id}.json`), { id: g.id, t });
   return {
-    esito: "ok", km, disl, quota_max: quotaMax, controllo_km: kmCheck(km, g.km_fonte),
+    esito: "ok", km, disl, quota_max: quotaMax, livello: livello(km, disl), controllo_km: kmCheck(km, g.km_fonte),
     partenza_ll: [start.lat, start.lon].map((x) => Math.round(x * 1e5) / 1e5),
+    tappe: stops.map((s) => [Math.round(s.lat * 1e5) / 1e5, Math.round(s.lon * 1e5) / 1e5]),   // the app opens these in the route builder
     clima: months ? months.map((m) => m && { cima: m.tTop, partenza: m.tStart, pioggia: m.rain }) : null,
     mesi: good ? good.map((x) => (x.ok ? 1 : x.why)) : null,
     stagioni: good ? seasons(good) : null,

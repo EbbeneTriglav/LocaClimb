@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { goodMonths, seasons, kmCheck, routeStops, matchClimb, thin, monthlyClimate, validateCatalog, norm } from "../scripts/lib/giri.mjs";
+import { goodMonths, seasons, kmCheck, livello, routeStops, matchClimb, thin, monthlyClimate, validateCatalog, norm } from "../scripts/lib/giri.mjs";
 
 const month = (tTop, tStart = tTop + 8, rain = 6) => ({ tTop, tStart, rain });
 
@@ -91,4 +91,14 @@ test("validateCatalog catches the mistakes that matter", () => {
   assert.match(e, /senza partenza/);
   assert.match(e, /doppio/);
   assert.match(e, /Strava/);
+});
+
+test("livello: easy rides are found, short steep ones are not easy", () => {
+  assert.equal(livello(78, 35), "facile");          // Modena - Ferrara
+  assert.equal(livello(58, 387), "facile");         // Terre del Lambrusco
+  assert.equal(livello(40, 1000), "medio");         // short but steep: not easy
+  assert.equal(livello(141, 320), "impegnativo");   // long flat day
+  assert.equal(livello(98, 2000), "impegnativo");
+  assert.equal(livello(138, 4230), "epico");        // Maratona dles Dolomites
+  assert.equal(livello(null, 500), null);
 });

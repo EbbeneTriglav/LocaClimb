@@ -44,6 +44,19 @@ export function seasons(good) {
   return out;
 }
 
+/* How hard a giro is, from km and gain (Rick 28/11/2026: "molte volte le persone cercano anche giri facili").
+   facile: an easy morning, little climbing; medio: a proper ride; impegnativo: a long day with real climbs;
+   epico: a granfondo day. Gain per km weighs as much as length: 40 km with 1000 m is not easy. */
+export const LIVELLI = ["facile", "medio", "impegnativo", "epico"];
+export function livello(km, disl) {
+  if (!(km > 0)) return null;
+  const d = disl > 0 ? disl : 0;
+  if (d >= 3000 || km >= 170 || (d >= 2500 && km >= 120)) return "epico";
+  if (d >= 1500 || km >= 110) return "impegnativo";
+  if (d <= 650 && km <= 80 && d / km <= 12) return "facile";
+  return "medio";
+}
+
 /* our km vs the source's: within 12% (or 3 km on short rides) is the same ride */
 export function kmCheck(km, kmFonte) {
   if (!(km > 0) || !(kmFonte > 0)) return null;
