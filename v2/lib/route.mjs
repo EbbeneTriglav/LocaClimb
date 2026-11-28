@@ -3,7 +3,7 @@
  * Routing is BRouter (same server and profiles as the classic app, js/routebuilder.js), with
  * OSRM as a geometry-only fallback. Nothing here touches the DOM or the map.
  */
-import { havKm, speedKmh, vamFor, gradeColor, GRADE_STOPS } from "./climb.mjs?v=75";
+import { havKm, speedKmh, vamFor, gradeColor, GRADE_STOPS } from "./climb.mjs?v=76";
 
 export const BROUTER = "https://brouter.de/brouter";
 export const PROFILES = [["fastbike", "Solo asfalto"], ["safety", "Più ciclabili"], ["trekking", "Anche sterrato"], ["shortest", "Più corto"]];
@@ -15,6 +15,31 @@ export function brouterUrl(stops, profile = "fastbike") {
 }
 export function osrmUrl(stops) {
   return "https://router.project-osrm.org/route/v1/bike/" + stops.map((s) => (+s.lon).toFixed(5) + "," + (+s.lat).toFixed(5)).join(";") + "?overview=full&geometries=geojson";
+}
+
+/* A stop on a pedestrian square or a private yard sits on an "island" of BRouter's bike graph: the whole route
+   fails (Rick 28/11/2026, Garda: start and finish on the lakefront, the Giro fell back to OSRM, no heights).
+   BRouter names the stop only for a target ("target island detected for section 10" = the stop after section 10);
+   a start island comes back as "no track found at pass=0". OSRM's route already snaps every stop to the nearest
+   road (waypoints[i].location, distance in m): those are the positions to try. */
+export function islandStop(msg) {
+  const m = /target island detected for section (\d+)/.exec(String(msg || ""));
+  return m ? +m[1] + 1 : -1;
+}
+export function osrmSnaps(j) {
+  const w = j && Array.isArray(j.waypoints) ? j.waypoints : [];
+  return w.map((p) => (p && Array.isArray(p.location) ? { lat: +p.location[1].toFixed(5), lon: +p.location[0].toFixed(5), d: Math.round(+p.distance || 0) } : null));
+}
+export const SNAP_MIN_M = 15, SNAP_MAX_M = 400;
+/* the next stop to move onto its road: the one BRouter named, else the unmoved stop farthest from a road.
+   Never more than SNAP_MAX_M (a stop on a mountain hut path must not jump to another valley). -1 = nothing left */
+export function nextSnap(msg, snaps, moved = []) {
+  const ok = (i) => i >= 0 && snaps[i] && !moved.includes(i) && snaps[i].d <= SNAP_MAX_M;
+  const named = islandStop(msg);
+  if (named >= 0) return ok(named) ? named : -1;
+  let best = -1;
+  snaps.forEach((s, i) => { if (ok(i) && s.d >= SNAP_MIN_M && (best < 0 || s.d > snaps[best].d)) best = i; });
+  return best;
 }
 
 /* The standard BRouter profiles do not report tunnel=yes in the WayTags (only the tags a profile uses are kept).

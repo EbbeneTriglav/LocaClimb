@@ -1,7 +1,7 @@
 // Giri consigliati in the v2 app (v2/lib/giri.mjs): which giri show, in which order, and the link to the route builder.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { seasonOf, readyGiri, pickGiri, giroHash, goodMonthsText } from "../v2/lib/giri.mjs";
+import { seasonOf, readyGiri, pickGiri, giroHash, goodMonthsText, monthRuns } from "../v2/lib/giri.mjs";
 import { decodeStops } from "../v2/lib/route.mjs";
 
 const giro = (id, over = {}) => ({
@@ -54,8 +54,13 @@ test("Apri nel Giro: the stops go to the route builder, gravel keeps its sport",
   assert.match(giroHash({ ...giro("g"), tipo: "gravel" }), /&s=gravel$/);
 });
 
-test("good months in words", () => {
-  assert.equal(goodMonthsText([0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]), "mar, apr");
+test("good months as short ranges, across the new year too", () => {
+  assert.equal(goodMonthsText([0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]), "mar–apr");
+  assert.equal(goodMonthsText([0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]), "mar–nov");
+  assert.equal(goodMonthsText([1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1]), "dic–feb, giu–ago");
+  assert.equal(goodMonthsText([0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]), "lug");
+  assert.deepEqual(monthRuns(Array(12).fill(1)), [[0, 11]]);
+  assert.equal(goodMonthsText([0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], ["Jan", "Feb", "Mar", "Apr"]), "Mar–Apr");
   assert.equal(goodMonthsText([0, 0, "freddo", 1, 0, 0, 0, 0, 0, 0, 0, 0]), "apr");
   assert.equal(goodMonthsText(null), "");
 });

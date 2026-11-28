@@ -5,34 +5,34 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=75";
-import { loadIndex, addLive, search, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHit, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=75";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, profileShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack } from "./lib/climb.mjs?v=75";
-import { poisNear } from "./lib/poi.mjs?v=75";
-import { dayVerdict, advice, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=75";
-import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile } from "./lib/route.mjs?v=75";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=75";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=75";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=75";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=75";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=75";
-import { approvedClimbs } from "./lib/proposals.mjs?v=75";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=75";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=75";
-import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=75";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=75";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=75";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=75";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=75";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=75";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=75";
-import { loadGiri, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, LIVELLO_TONE, goodMonthsText, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=75";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=75";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=75";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=75";
-import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, fingerMoved, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=75";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, shown, hidden, takeBatch } from "./lib/stats.mjs?v=75";
-import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=75";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=76";
+import { loadIndex, addLive, search, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHit, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=76";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, profileShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack } from "./lib/climb.mjs?v=76";
+import { poisNear } from "./lib/poi.mjs?v=76";
+import { dayVerdict, advice, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=76";
+import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=76";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=76";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=76";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=76";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=76";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=76";
+import { approvedClimbs } from "./lib/proposals.mjs?v=76";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=76";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=76";
+import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=76";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=76";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=76";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=76";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=76";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=76";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=76";
+import { loadGiri, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=76";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=76";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=76";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=76";
+import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, fingerMoved, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=76";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, shown, hidden, takeBatch } from "./lib/stats.mjs?v=76";
+import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=76";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -1467,7 +1467,7 @@ let GIRI = null;
 async function renderGiri() {
   setMode("giri");
   panel.innerHTML = `<div class="og evp"><div class="handle"></div><h1>${esc(tr("Giri consigliati"))}</h1>
-    <p class="note">Giri già pronti per la stagione, dal più vicino alla zona della mappa. Aprilo nel Giro per road book, rapporti, acqua e meteo.</p>
+    <p class="note">Giri già tracciati e adatti alla stagione, prima quelli vicini alla zona della mappa. Aprine uno nel Giro: trovi road book, rapporti, acqua e meteo.</p>
     <div class="days evf" role="group" aria-label="Stagione">${STAGIONI.map(([k, l]) => `<button type="button" data-gs="${k}" aria-pressed="${k === S.giriS}">${l}</button>`).join("")}</div>
     <div class="days evf" role="group" aria-label="Livello">${GIRI_LIVELLI.map(([k, l]) => `<button type="button" data-gl="${k}" aria-pressed="${k === S.giriL}">${l}</button>`).join("")}</div>
     <div id="giriList" class="loading">Carico i giri…</div></div>`;
@@ -1491,16 +1491,16 @@ function paintGiri() {
   const more = $("#giriMore"); if (more) more.addEventListener("click", () => { S.giriN += GIRI_PAGE; paintGiri(); });
 }
 function giroCard({ g, km }) {
-  const k = g.calcolo, sea = k.stagioni[S.giriS], months = goodMonthsText(k.mesi);
+  const k = g.calcolo, sea = k.stagioni[S.giriS], runs = monthRuns(k.mesi);
+  const months = runs.length === 1 && runs[0][0] === 0 && runs[0][1] === 11 ? `<span>tutto l'anno</span>` : `<span data-noi18n>${esc(goodMonthsText(k.mesi, MONTHS.map((m) => m.toLowerCase())))}</span>`;
   const src = g.fonte.url ? `<a href="${esc(g.fonte.url)}" target="_blank" rel="noopener">${esc(g.fonte.nome)}</a>` : esc(g.fonte.nome);
-  return `<article class="evk">
+  return `<article class="evk gk">
     <div class="evd"><b>${num(k.km, 0)}</b><span>km</span></div>
-    <div class="evb"><div class="evh">${k.livello ? `<span class="pill ${LIVELLO_TONE[k.livello] || "na"}">${esc(k.livello)}</span>` : ""}${sea ? `<span class="pill ${sea === "ideale" ? "good" : "warn"}">${sea === "ideale" ? "Stagione ideale" : "Stagione buona"}</span>` : ""}${g.tipo === "gravel" ? `<span class="pill na">Gravel</span>` : ""}<small>${esc(fmtDist(km, LANG))}</small></div>
+    <div class="evb"><div class="evh">${k.livello ? `<span class="pill lv lv-${esc(k.livello)}">${esc(k.livello)}</span>` : ""}${g.tipo === "gravel" ? `<span class="pill na">Gravel</span>` : ""}<small><span data-noi18n>${esc(fmtDist(km, LANG))}</span> <span>da qui</span></small></div>
       <h3 data-noi18n>${esc(g.nome)}</h3>
-      <p class="mu small" data-noi18n>${esc([g.regione, "+" + num(k.disl, 0) + " m", k.quota_max ? "max " + num(k.quota_max, 0) + " m" : ""].filter(Boolean).join(" · "))}</p>
-      ${months ? `<p class="small"><span>Mesi buoni</span>: <span data-noi18n>${esc(months)}</span></p>` : ""}
-      <p class="small mu"><span>Fonte</span>: <span data-noi18n>${src}</span></p>
-      <a class="btn evu" href="${esc(giroHash(g))}">Apri nel Giro</a></div></article>`;
+      <p class="gks"><b data-noi18n>+${esc(num(k.disl, 0))} m</b><span>dislivello</span>${k.quota_max ? `<b data-noi18n>${esc(num(k.quota_max, 0))} m</b><span>quota max</span>` : ""}<span class="mu" data-noi18n>${esc(g.regione || "")}</span></p>
+      ${runs.length ? `<p class="small"><span>Periodo migliore</span>: ${months}${sea === "buona" ? ` <span class="pill warn">solo in parte</span>` : ""}</p>` : ""}
+      <div class="gkf"><a class="btn evu" href="${esc(giroHash(g))}">Apri nel Giro</a><small class="mu"><span>Fonte</span>: <span data-noi18n>${src}</span></small></div></div></article>`;
 }
 /* ------------------------------------------------------------------ eventi (Rick 12/11/2026)
    Granfondo, bike days, closed roads and races on the climbs (data/road_events.json, each with its official
@@ -1784,24 +1784,48 @@ async function customProfile(base) {
   try { if (BRP[base]) sessionStorage.setItem(key, BRP[base]); } catch { /* private mode */ }
   return BRP[base];
 }
+/* one BRouter call: the parsed route, or the server's error text (it names the stop BRouter cannot reach) */
+async function brouter(stops, profile) {
+  try {
+    const r = await fetch(brouterUrl(stops, profile));
+    if (!r.ok) return { res: null, err: await r.text() };
+    return { res: parseBrouter(await r.json()), err: "" };
+  } catch { return { res: null, err: "" }; }
+}
 async function calcRoute() {
   const seq = ++G.seq;
-  if (G.stops.length < 2) { G.res = null; G.side = null; G.rp = null; G.risk = []; paintRoute(); if (giroOn()) renderGiro(); return; }
-  G.busy = true; G.err = ""; if (giroOn()) renderGiro();
-  let res = null;
+  if (G.stops.length < 2) { G.res = null; G.side = null; G.rp = null; G.risk = []; G.moved = null; paintRoute(); if (giroOn()) renderGiro(); return; }
+  G.busy = true; G.err = ""; G.moved = null; if (giroOn()) renderGiro();
+  let res = null, err = "";
   const cp = FOOT_PROFILES.has(G.profile) ? null : await customProfile(G.profile);   // the tunnel rule is for bikes
   const rst = routeStops();
-  if (cp) { try { res = parseBrouter(await (await fetch(brouterUrl(rst, cp))).json()); } catch { res = null; } }
+  if (cp) ({ res, err } = await brouter(rst, cp));
   if (cp && !res) { try { sessionStorage.removeItem("lr_brp2_" + G.profile); } catch { /* private mode */ } BRP[G.profile] = undefined; }
   // no custom profile: the server one. Never the server "safety" (a trekking profile: trails at 20-40%), asphalt instead
-  if (!res) { try { res = parseBrouter(await (await fetch(brouterUrl(rst, serverProfile(G.profile)))).json()); } catch { res = null; } if (res) res.noTun = true; }
+  if (!res) { ({ res, err } = await brouter(rst, serverProfile(G.profile))); if (res) res.noTun = true; }
   if (!res) {
-    // BRouter down or no route with this profile: OSRM gives the geometry only (no heights, no surface)
-    try {
-      const j = await (await fetch(osrmUrl(rst))).json();
-      const r = j.code === "Ok" && j.routes && j.routes[0];
+    // OSRM snaps every stop to its road: a stop BRouter cannot reach (pedestrian square, private yard) moves there
+    let osrm = null;
+    try { osrm = await (await fetch(osrmUrl(rst))).json(); } catch { osrm = null; }
+    const snaps = osrmSnaps(osrm), st = rst.map((s) => ({ ...s })), moved = [];
+    for (let k = 0; k < 3 && !res && seq === G.seq; k++) {
+      const i = nextSnap(err, snaps, moved);
+      if (i < 0) break;
+      st[i] = { ...st[i], lat: snaps[i].lat, lon: snaps[i].lon }; moved.push(i);
+      ({ res, err } = await brouter(st, serverProfile(G.profile)));
+    }
+    if (seq !== G.seq) return;
+    if (res) {
+      res.noTun = true;
+      const keep = moved.filter((i) => !(i === 0 && rst !== G.stops));   // the train station (routeStops) is not a stop of ours
+      keep.forEach((i) => { G.stops[i] = { ...G.stops[i], lat: st[i].lat, lon: st[i].lon }; });
+      G.moved = keep.length ? { stops: keep.map((i) => i + 1).sort((a, b) => a - b), m: Math.max(...keep.map((i) => snaps[i].d)) } : null;
+      saveGiro(); syncMarkers();
+    } else {
+      // still no bike route: OSRM gives the geometry only (no heights, no surface)
+      const r = osrm && osrm.code === "Ok" && osrm.routes && osrm.routes[0];
       if (r) res = { track: r.geometry.coordinates.map((c) => [c[1], c[0], null]), km: r.distance / 1000, gain: null, surf: null, segs: [], noEle: true };
-    } catch { res = null; }
+    }
   }
   if (seq !== G.seq) return;
   G.busy = false;
@@ -2138,6 +2162,13 @@ async function trainDialog() {
     if (dlg.open) { draw(); wire(); }
   }
 }
+/* the stops calcRoute moved onto their road (a pedestrian square, a private yard: BRouter cannot reach them) */
+function movedHtml() {
+  const m = G.moved;
+  if (!m || !m.stops.length) return "";
+  const which = m.stops.length === 1 ? `Tappa ${m.stops[0]} spostata` : `Tappe ${m.stops.slice(0, -1).join(", ")} e ${m.stops[m.stops.length - 1]} spostate`;
+  return `<p class="note small">${esc(which)} sulla strada più vicina (${esc(m.m)} m): ${m.stops.length === 1 ? "il punto era" : "i punti erano"} in una zona pedonale o privata.</p>`;
+}
 function renderGiro() {
   const n = G.stops.length, r = G.res, sd = G.side;
   const stops = G.stops.map((s, i) => `<li><span class="wp ${i === 0 ? "a" : i === n - 1 && i ? "z" : ""}">${i + 1}</span><span class="nm">${esc(stopName(s, i))}</span>
@@ -2152,7 +2183,7 @@ function renderGiro() {
         <div><b>${r.gain != null ? "+" + esc(r.gain) : "–"}</b><span>metri</span></div>
         <div><b>${r.noEle ? "–" : clock(tot)}</b><span>${sportOf(G.sport).foot ? (sportOf(G.sport).pace === "run" ? "di corsa" : "a piedi") : "in sella"}</span></div>
         <div><b>${sh ? esc(sh.hi) : "–"}</b><span>quota max</span></div></div>`;
-    body = `${r.noEle ? `<p class="note small">Percorso di riserva (OSRM): senza quote né fondo.</p>` : ""}
+    body = `${r.noEle ? `<p class="note warn" data-peek>Mostro solo la linea: una tappa non si raggiunge in bici, quindi niente dislivello né fondo. Spostala su una strada vicina.</p>` : ""}${movedHtml()}
       ${sh ? `<figure class="prof" id="giroProf">${profSvg(sd, 170, 8, "Profilo del giro", G.risk, G.rp ? rideColor : null)}
         <figcaption><span>0 km</span><span>${num(r.km, 0)} km</span></figcaption></figure>` : ""}
       ${G.rp ? `<div class="gleg rleg"><b>Salita</b>${UP_STOPS.map((g) => `<span style="--c:${g.color}">${esc(g.label)}</span>`).join("")}<i class="br"></i><b>Piano</b><span style="--c:#FFFFFF"></span><b>Discesa</b>${DOWN_STOPS.map((g) => `<span style="--c:${g.color}">${esc(g.label)}</span>`).join("")}</div>` : ""}
@@ -2171,7 +2202,7 @@ function renderGiro() {
   } else body = `<p class="note" data-peek>${n ? "Aggiungi almeno un'altra tappa." : "Tocca la mappa per mettere la partenza, poi le tappe. Puoi toccare anche una salita, o usare «+ Giro» nella sua scheda."}</p>`
     + (n ? "" : `<a class="btn pri" href="#/giri" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px">Giri consigliati</a>`);
   panel.innerHTML = `<div class="handle"></div><div class="cl giro">
-    <div class="ph" style="padding:4px 0 10px"><h2>Il tuo giro</h2><small>${n ? n + (n === 1 ? " tappa" : " tappe") : "nessuna tappa"}</small></div>
+    <div class="ph" style="padding:4px 0 10px"><h2>Il tuo giro</h2><small>${n ? n + (n === 1 ? " tappa" : " tappe") : "nessuna tappa"}</small>${n ? `<a class="gidea" href="#/giri">Giri consigliati</a>` : ""}</div>
     ${sum}
     ${n ? `<ol class="stops">${stops}</ol>` : ""}
     ${r && sd ? `<p class="note small mu">${matchMedia("(hover: hover)").matches ? "Trascina la linea per passare da un'altra strada." : "Tieni premuto sulla linea e trascina per passare da un'altra strada."}</p>` : ""}

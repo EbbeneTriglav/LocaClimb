@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=75";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=76";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -196,7 +196,6 @@ export const DICT = {
   "Stima: VAM da W/kg (formula di Ferrari) e velocità tratto per tratto sul profilo. Vento, peso e stanchezza non contano.": "Estimate: VAM from W/kg (Ferrari's formula) and speed stretch by stretch on the profile. Wind, weight and fatigue are not counted.",
   // Giri consigliati (28/11/2026)
   "Giri consigliati": "Suggested rides",
-  "Giri già pronti per la stagione, dal più vicino alla zona della mappa. Aprilo nel Giro per road book, rapporti, acqua e meteo.": "Ready-made rides for the season, nearest to the map area first. Open one in Ride for the road book, gears, water and weather.",
   "Stagione": "Season",
   "Livello": "Level",
   "Inverno": "Winter",
@@ -214,15 +213,21 @@ export const DICT = {
   "I giri consigliati sono in preparazione: torna tra poco.": "Suggested rides are being prepared: come back soon.",
   "Nessun giro per questa stagione e questo livello. Prova un altro filtro.": "No rides for this season and level. Try another filter.",
   "Mostra altri giri": "Show more rides",
-  "Stagione ideale": "Ideal season",
-  "Stagione buona": "Good season",
-  "Mesi buoni": "Good months",
   "Apri nel Giro": "Open in Ride",
-  "Non sai dove andare? Giri consigliati per la stagione": "Not sure where to ride? Suggested rides for the season"
+  "Non sai dove andare? Giri consigliati per la stagione": "Not sure where to ride? Suggested rides for the season",
+  "Giri già tracciati e adatti alla stagione, prima quelli vicini alla zona della mappa. Aprine uno nel Giro: trovi road book, rapporti, acqua e meteo.": "Rides already traced and right for the season, nearest to the map area first. Open one in Ride for the road book, gears, water and weather.",
+  "da qui": "away",
+  "dislivello": "climbing",
+  "Periodo migliore": "Best time",
+  "tutto l'anno": "all year",
+  "solo in parte": "only partly",
+  "Mostro solo la linea: una tappa non si raggiunge in bici, quindi niente dislivello né fondo. Spostala su una strada vicina.": "Showing the line only: one stop can't be reached by bike, so no climbing or surface. Move it onto a nearby road."
 };
 
 /* dynamic labels: [pattern, replacement] - checked in order, on the whole (trimmed) text */
 export const RULES = [
+  [/^Tappa (\d+) spostata sulla strada più vicina \((\d+) m\): il punto era in una zona pedonale o privata\.$/, "Stop $1 moved to the nearest road ($2 m): the point was in a pedestrian or private area."],
+  [/^Tappe (.+) e (\d+) spostate sulla strada più vicina \((\d+) m\): i punti erano in una zona pedonale o privata\.$/, "Stops $1 and $2 moved to the nearest road ($3 m): the points were in a pedestrian or private area."],
   [/^Preparo il road book di (\d+) giorni…$/, "Preparing the road book for $1 days…"],
   [/^Pronto: (\d+) giorni, una pagina di riepilogo e per ogni giorno mappa, salite, profilo e orari\. Da stampare o salvare in PDF\.$/, "Ready: $1 days, a summary page and for every day the map, climbs, profile and times. Print it or save it as PDF."],
   [/^(\d+) kg sulle spalle · circa (.+) ore di cammino al giorno, soste escluse\.$/, "$1 kg on your back · about $2 hours walking a day, stops excluded."],

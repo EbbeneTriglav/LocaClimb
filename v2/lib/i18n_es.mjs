@@ -205,7 +205,6 @@ export const DICT_ES = {
   "Stima: VAM da W/kg (formula di Ferrari) e velocità tratto per tratto sul profilo. Vento, peso e stanchezza non contano.": "Estimación: VAM a partir de W/kg (fórmula de Ferrari) y velocidad tramo a tramo en el perfil. No cuentan viento, peso ni cansancio.",
   // Giri consigliati (28/11/2026)
   "Giri consigliati": "Rutas recomendadas",
-  "Giri già pronti per la stagione, dal più vicino alla zona della mappa. Aprilo nel Giro per road book, rapporti, acqua e meteo.": "Rutas listas para la temporada, primero las más cercanas a la zona del mapa. Ábrela en Ruta para el road book, los desarrollos, el agua y el tiempo.",
   "Stagione": "Temporada",
   "Livello": "Nivel",
   "Inverno": "Invierno",
@@ -223,15 +222,21 @@ export const DICT_ES = {
   "I giri consigliati sono in preparazione: torna tra poco.": "Las rutas recomendadas se están preparando: vuelve pronto.",
   "Nessun giro per questa stagione e questo livello. Prova un altro filtro.": "No hay rutas para esta temporada y este nivel. Prueba otro filtro.",
   "Mostra altri giri": "Mostrar más rutas",
-  "Stagione ideale": "Temporada ideal",
-  "Stagione buona": "Buena temporada",
-  "Mesi buoni": "Meses buenos",
   "Apri nel Giro": "Abrir en Ruta",
-  "Non sai dove andare? Giri consigliati per la stagione": "¿No sabes adónde ir? Rutas recomendadas para la temporada"
+  "Non sai dove andare? Giri consigliati per la stagione": "¿No sabes adónde ir? Rutas recomendadas para la temporada",
+  "Giri già tracciati e adatti alla stagione, prima quelli vicini alla zona della mappa. Aprine uno nel Giro: trovi road book, rapporti, acqua e meteo.": "Rutas ya trazadas y adecuadas a la temporada, primero las cercanas a la zona del mapa. Abre una en Ruta: tienes road book, desarrollos, agua y tiempo.",
+  "da qui": "de aquí",
+  "dislivello": "desnivel",
+  "Periodo migliore": "Mejor época",
+  "tutto l'anno": "todo el año",
+  "solo in parte": "solo en parte",
+  "Mostro solo la linea: una tappa non si raggiunge in bici, quindi niente dislivello né fondo. Spostala su una strada vicina.": "Solo se muestra la línea: una etapa no se alcanza en bici, así que sin desnivel ni firme. Muévela a una carretera cercana."
 };
 
 /* dynamic labels, same patterns and order as RULES in i18n.mjs */
 export const RULES_ES = [
+  [/^Tappa (\d+) spostata sulla strada più vicina \((\d+) m\): il punto era in una zona pedonale o privata\.$/, "Etapa $1 movida a la carretera más cercana ($2 m): el punto estaba en una zona peatonal o privada."],
+  [/^Tappe (.+) e (\d+) spostate sulla strada più vicina \((\d+) m\): i punti erano in una zona pedonale o privata\.$/, "Etapas $1 y $2 movidas a la carretera más cercana ($3 m): los puntos estaban en una zona peatonal o privada."],
   [/^Preparo il road book di (\d+) giorni…$/, "Preparando el road book de $1 días…"],
   [/^Pronto: (\d+) giorni, una pagina di riepilogo e per ogni giorno mappa, salite, profilo e orari\. Da stampare o salvare in PDF\.$/, "Listo: $1 días, una página de resumen y para cada día mapa, subidas, perfil y horarios. Para imprimir o guardar en PDF."],
   [/^(\d+) kg sulle spalle · circa (.+) ore di cammino al giorno, soste escluse\.$/, "$1 kg a la espalda · unas $2 horas caminando al día, sin paradas."],

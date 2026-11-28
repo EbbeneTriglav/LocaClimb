@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { brouterUrl, parseBrouter, surfCat, ascent, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, trackKm, rideColor, rideProfile, rideColors, rideFeatures, riskyDescents, riskyFeatures, cumKm } from "../v2/lib/route.mjs";
+import { brouterUrl, parseBrouter, surfCat, ascent, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, trackKm, rideColor, rideProfile, rideColors, rideFeatures, riskyDescents, riskyFeatures, cumKm, islandStop, osrmSnaps, nextSnap } from "../v2/lib/route.mjs";
 
 // a 10 km northward line: 5 km flat at 500 m, then 5 km climbing to 1000 m (10%)
 const D = 10 / 111.195; // degrees of latitude for 10 km
@@ -205,4 +205,31 @@ test("«Più ciclabili» for a road bike: fastbike tuned, never the server trekk
   assert.equal(ROAD_SAFETY_BASE, "fastbike");
   assert.equal(serverProfile("safety"), "fastbike", "fallback: never the server 'safety'");
   assert.equal(serverProfile("trekking"), "trekking");
+});
+
+// Garda, 28/11/2026: start and finish on the lakefront ("islands" of the bike graph), the whole Giro fell back to OSRM
+test("islandStop: BRouter names the stop after the failing section, start islands stay unnamed", () => {
+  assert.equal(islandStop("target island detected for section 10\n"), 11);
+  assert.equal(islandStop("target island detected for section 0"), 1);
+  assert.equal(islandStop("no track found at pass=0"), -1);
+  assert.equal(islandStop(null), -1);
+});
+
+test("osrmSnaps: the road position OSRM found for every stop", () => {
+  const s = osrmSnaps({ code: "Ok", waypoints: [{ location: [10.724312, 45.580001], distance: 50.4 }, { location: [10.72411, 45.54684], distance: 3 }, {}] });
+  assert.deepEqual(s, [{ lat: 45.58, lon: 10.72431, d: 50 }, { lat: 45.54684, lon: 10.72411, d: 3 }, null]);
+  assert.deepEqual(osrmSnaps(null), []);
+});
+
+test("nextSnap: the named stop first, then the farthest from a road, never a long jump", () => {
+  const snaps = [{ d: 50 }, { d: 3 }, { d: 120 }, { d: 54 }].map((x) => ({ lat: 45, lon: 10, ...x }));
+  assert.equal(nextSnap("target island detected for section 2", snaps), 3);
+  assert.equal(nextSnap("no track found at pass=0", snaps), 2);
+  assert.equal(nextSnap("no track found at pass=0", snaps, [2]), 3);
+  assert.equal(nextSnap("no track found at pass=0", snaps, [2, 3]), 0);
+  assert.equal(nextSnap("no track found at pass=0", snaps, [2, 0, 3]), -1);   // 3 m: already on a road
+  assert.equal(nextSnap("target island detected for section 2", snaps, [3]), -1);
+  const far = [{ lat: 45, lon: 10, d: 900 }, { lat: 45, lon: 10, d: 2 }];
+  assert.equal(nextSnap("no track found at pass=0", far), -1);
+  assert.equal(nextSnap("target island detected for section 0", [{ d: 1 }, { lat: 45, lon: 10, d: 8 }]), 1);
 });
