@@ -106,10 +106,13 @@ async function climate(lat, lon, ele) {
    2: tappe + livello, seasons without the rain rule, Trentino directions fixed (28/11/2026) */
 const BUILD_V = 2;
 function defHash(g) {
-  return crypto.createHash("sha1").update(JSON.stringify([BUILD_V, g.partenza, g.passaggi, g.forma, g.tipo])).digest("hex").slice(0, 10);
+  const def = [BUILD_V, g.partenza, g.passaggi, g.forma, g.tipo];
+  if (g.punti) def.push(g.punti, g.km_fonte ?? null);   // only then: the other giri keep their hash (no full rebuild)
+  return crypto.createHash("sha1").update(JSON.stringify(def)).digest("hex").slice(0, 10);
 }
 
-async function buildOne(g) {
+async function stopsOf(g) {
+  if (g.punti) { const stops = g.punti.map(([lat, lon]) => ({ lat, lon })); return { start: stops[0], stops }; }   // the source's own route
   const start = await geocode(g.partenza, g, null);
   if (!start) return { esito: "partenza_non_trovata" };
   const via = [];
@@ -118,7 +121,13 @@ async function buildOne(g) {
     if (!p) return { esito: "punto_non_trovato", punto: name };
     via.push({ name, lat: p.lat, lon: p.lon });
   }
-  const stops = routeStops({ name: g.partenza, lat: start.lat, lon: start.lon }, via, g.forma === "da_definire" ? "lineare" : g.forma);
+  return { start, stops: routeStops({ name: g.partenza, lat: start.lat, lon: start.lon }, via, g.forma === "da_definire" ? "lineare" : g.forma) };
+}
+
+async function buildOne(g) {
+  const st = await stopsOf(g);
+  if (st.esito) return st;
+  const { start, stops } = st;
   const profile = g.tipo === "gravel" ? "trekking" : "fastbike";
   const res = await getJson(brouterUrl(stops, profile));
   const f = res && res.features && res.features[0];

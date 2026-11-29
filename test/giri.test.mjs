@@ -93,6 +93,17 @@ test("validateCatalog catches the mistakes that matter", () => {
   assert.match(e, /Strava/);
 });
 
+test("validateCatalog: a giro can be defined by the source's own points instead of names", () => {
+  const base = { nome: "T", fonte: { tipo: "ente_turistico", nome: "Visit Trentino" }, stato: "da_tracciare", partenza: null, passaggi: [], forma: "lineare", tipo: "strada" };
+  assert.deepEqual(validateCatalog({ giri: [{ ...base, id: "ok", punti: [[46.2, 11.09], [46.16, 11.05]] }] }), []);
+  const e = validateCatalog({ giri: [
+    { ...base, id: "one", punti: [[46.2, 11.09]] },
+    { ...base, id: "nan", punti: [[46.2, "x"], [46.1, 11]] },
+    { ...base, id: "flip", punti: [[146.2, 11], [46.1, 11]] },
+  ] }).join("\n");
+  assert.match(e, /one: punti/); assert.match(e, /nan: punti/); assert.match(e, /flip: punti/);
+});
+
 test("livello: easy rides are found, short steep ones are not easy", () => {
   assert.equal(livello(78, 35), "facile");          // Modena - Ferrara
   assert.equal(livello(58, 387), "facile");         // Terre del Lambrusco
