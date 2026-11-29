@@ -617,5 +617,350 @@
   "lat": 45.7536885,
   "lon": 11.0421656,
   "src": "nominatim"
+ },
+ "IT|Cogolo": {
+  "lat": 46.3532179,
+  "lon": 10.6920678,
+  "src": "nominatim"
+ },
+ "IT|Peio Fonti": {
+  "lat": 46.3546886,
+  "lon": 10.6628811,
+  "src": "nominatim"
+ },
+ "IT|Polsa": {
+  "lat": 45.7835438,
+  "lon": 10.9440545,
+  "src": "nominatim"
+ },
+ "IT|Agordo": {
+  "lat": 46.2821471,
+  "lon": 12.034981,
+  "src": "nominatim"
+ },
+ "IT|Tonadico": {
+  "lat": 46.2277251,
+  "lon": 11.8797804,
+  "src": "nominatim"
+ },
+ "IT|Pieve Tesino": {
+  "lat": 46.198644,
+  "lon": 11.5440778,
+  "src": "nominatim"
+ },
+ "IT|Val Malene": {
+  "lat": 46.1145753,
+  "lon": 11.6186754,
+  "src": "nominatim"
+ },
+ "IT|San Leonardo in Passiria": {
+  "lat": 46.7876774,
+  "lon": 11.2750506,
+  "src": "nominatim"
+ },
+ "IT|Passo Giovo": {
+  "lat": 46.8394793,
+  "lon": 11.3205278,
+  "src": "nominatim"
+ },
+ "IT|Laces": {
+  "lat": 46.6173435,
+  "lon": 10.8595388,
+  "src": "nominatim"
+ },
+ "IT|Naturno": {
+  "lat": 46.6498856,
+  "lon": 11.0041954,
+  "src": "nominatim"
+ },
+ "IT|Coldrano": {
+  "lat": 46.6217718,
+  "lon": 10.827745,
+  "src": "nominatim"
+ },
+ "IT|Gudon": {
+  "lat": 46.6488221,
+  "lon": 11.6024079,
+  "src": "nominatim"
+ },
+ "IT|Chiusa": {
+  "lat": 46.6399237,
+  "lon": 11.5663497,
+  "src": "nominatim"
+ },
+ "IT|Glorenza": {
+  "lat": 46.6714924,
+  "lon": 10.5539127,
+  "src": "nominatim"
+ },
+ "IT|Vipiteno": {
+  "lat": 46.8963235,
+  "lon": 11.4319398,
+  "src": "nominatim"
+ },
+ "IT|Luson": {
+  "lat": 46.7464659,
+  "lon": 11.7610843,
+  "src": "nominatim"
+ },
+ "IT|Passo delle Erbe": {
+  "lat": 46.6751109,
+  "lon": 11.8143123,
+  "src": "nominatim"
+ },
+ "IT|Sant'Andrea": {
+  "lat": 46.6254673,
+  "lon": 10.9055631,
+  "src": "nominatim"
+ },
+ "IT|Ora": {
+  "lat": 46.3640563,
+  "lon": 11.3096189,
+  "src": "nominatim"
+ },
+ "IT|Riva del Garda": {
+  "lat": 45.886747,
+  "lon": 10.8457733,
+  "src": "nominatim"
+ },
+ "IT|Scena": {
+  "lat": 46.7137995,
+  "lon": 11.2351861,
+  "src": "nominatim"
+ },
+ "IT|Nalles": {
+  "lat": 46.5434871,
+  "lon": 11.2046272,
+  "src": "nominatim"
+ },
+ "IT|Tesimo": {
+  "lat": 46.5638983,
+  "lon": 11.1694971,
+  "src": "nominatim"
+ },
+ "IT|Lana": {
+  "lat": 46.6160189,
+  "lon": 11.1448586,
+  "src": "nominatim"
+ },
+ "IT|Campo Tures": {
+  "lat": 46.9192363,
+  "lon": 11.9551824,
+  "src": "nominatim"
+ },
+ "IT|Brunico": {
+  "lat": 46.7963194,
+  "lon": 11.9355121,
+  "src": "nominatim"
+ },
+ "IT|Malles": {
+  "lat": 46.6879187,
+  "lon": 10.5465492,
+  "src": "nominatim"
+ },
+ "IT|Tanas": {
+  "lat": 46.6397033,
+  "lon": 10.66686,
+  "src": "nominatim"
+ },
+ "IT|Siusi": {
+  "lat": 46.5437283,
+  "lon": 11.5630324,
+  "src": "nominatim"
+ },
+ "IT|Compaccio": {
+  "lat": 46.5402739,
+  "lon": 11.6179132,
+  "src": "nominatim"
+ },
+ "IT|San Cassiano": {
+  "lat": 46.5711429,
+  "lon": 11.9320941,
+  "src": "nominatim"
+ },
+ "IT|Cortina d'Ampezzo": {
+  "lat": 46.5397923,
+  "lon": 12.0986581,
+  "src": "nominatim"
+ },
+ "IT|Misurina": {
+  "lat": 46.622518,
+  "lon": 12.206752,
+  "src": "nominatim"
+ },
+ "IT|Tre Cime di Lavaredo": {
+  "lat": 46.6177504,
+  "lon": 12.2953929,
+  "src": "nominatim"
+ },
+ "IT|Terlano": {
+  "lat": 46.5359124,
+  "lon": 11.2495742,
+  "src": "nominatim"
+ },
+ "IT|Vilpiano": {
+  "lat": 46.5587172,
+  "lon": 11.2238114,
+  "src": "nominatim"
+ },
+ "IT|Passo di San Lugano": {
+  "lat": 46.3123087,
+  "lon": 11.3930437,
+  "src": "nominatim"
+ },
+ "IT|Trodena": {
+  "lat": 46.3221428,
+  "lon": 11.3498119,
+  "src": "nominatim"
+ },
+ "IT|Passo della Mendola": {
+  "lat": 46.4154448,
+  "lon": 11.209017,
+  "src": "nominatim"
+ },
+ "IT|Fondo": {
+  "lat": 46.4400592,
+  "lon": 11.1364982,
+  "src": "nominatim"
+ },
+ "IT|Passo Palade": {
+  "lat": 46.5295938,
+  "lon": 11.111905,
+  "src": "nominatim"
+ },
+ "IT|La Villa": {
+  "lat": 46.5817533,
+  "lon": 11.8970259,
+  "src": "nominatim"
+ },
+ "IT|Selva di Cadore": {
+  "lat": 46.4513856,
+  "lon": 12.0345247,
+  "src": "nominatim"
+ },
+ "IT|Resia": {
+  "lat": 46.8296374,
+  "lon": 10.5183101,
+  "src": "nominatim"
+ },
+ "IT|Landeck": {
+  "lat": 47.1424135,
+  "lon": 10.5704571,
+  "src": "nominatim"
+ },
+ "IT|Sölden": {
+  "lat": 46.9666319,
+  "lon": 11.0072845,
+  "src": "nominatim"
+ },
+ "IT|Passo del Rombo": {
+  "lat": 46.8861878,
+  "lon": 11.1201554,
+  "src": "nominatim"
+ },
+ "IT|Corvara": {
+  "lat": 46.5495743,
+  "lon": 11.8740339,
+  "src": "nominatim"
+ },
+ "IT|Selva di Val Gardena": {
+  "lat": 46.5551877,
+  "lon": 11.7600992,
+  "src": "nominatim"
+ },
+ "IT|Longega": {
+  "lat": 46.7219119,
+  "lon": 11.891597,
+  "src": "nominatim"
+ },
+ "IT|San Martino in Passiria": {
+  "lat": 46.7739449,
+  "lon": 11.184344,
+  "src": "nominatim"
+ },
+ "IT|Prenn": {
+  "lat": 46.7361078,
+  "lon": 11.2271573,
+  "src": "nominatim"
+ },
+ "IT|Laives": {
+  "lat": 46.422819,
+  "lon": 11.3347713,
+  "src": "nominatim"
+ },
+ "IT|Bronzolo": {
+  "lat": 46.4046302,
+  "lon": 11.3198024,
+  "src": "nominatim"
+ },
+ "IT|Lago di Caldaro": {
+  "lat": 46.3787251,
+  "lon": 11.2641297,
+  "src": "nominatim"
+ },
+ "IT|Nova Levante": {
+  "lat": 46.4219834,
+  "lon": 11.5711767,
+  "src": "nominatim"
+ },
+ "IT|Bolzano": {
+  "lat": 46.4984781,
+  "lon": 11.3547399,
+  "src": "nominatim"
+ },
+ "IT|Prato allo Stelvio": {
+  "lat": 46.6037673,
+  "lon": 10.5819093,
+  "src": "nominatim"
+ },
+ "IT|Gomagoi": {
+  "lat": 46.5762418,
+  "lon": 10.540974,
+  "src": "nominatim"
+ },
+ "IT|Solda": {
+  "lat": 46.5280433,
+  "lon": 10.5842617,
+  "src": "nominatim"
+ },
+ "IT|Moso in Passiria": {
+  "lat": 46.8324071,
+  "lon": 11.1480879,
+  "src": "nominatim"
+ },
+ "IT|Plan": {
+  "lat": 46.7952778,
+  "lon": 11.0895074,
+  "src": "nominatim"
+ },
+ "IT|Stulles": {
+  "lat": 46.8280972,
+  "lon": 11.1975279,
+  "src": "nominatim"
+ },
+ "IT|Merano": {
+  "lat": 46.6713536,
+  "lon": 11.1646348,
+  "src": "nominatim"
+ },
+ "IT|Passo Oclini": {
+  "lat": 46.3443805,
+  "lon": 11.4490858,
+  "src": "nominatim"
+ },
+ "IT|Badia": {
+  "lat": 46.610124,
+  "lon": 11.893487,
+  "src": "nominatim"
+ },
+ "IT|San Martino in Badia": {
+  "lat": 46.6509279,
+  "lon": 11.8416768,
+  "src": "nominatim"
+ },
+ "IT|Pedraces": {
+  "lat": 46.6094709,
+  "lon": 11.8936604,
+  "src": "nominatim"
  }
 }
