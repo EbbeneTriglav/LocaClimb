@@ -653,5 +653,10 @@
   "bbox": null,
   "target": "japan-tohoku",
   "builtAt": "2026-11-24"
+ },
+ "osm_passes_us_nh.json": {
+  "bbox": null,
+  "target": "usa-new-hampshire",
+  "builtAt": "2026-11-29"
  }
 }
