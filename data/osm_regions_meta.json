@@ -663,5 +663,10 @@
   "bbox": null,
   "target": "usa-idaho",
   "builtAt": "2026-11-29"
+ },
+ "osm_passes_us_mt.json": {
+  "bbox": null,
+  "target": "usa-montana",
+  "builtAt": "2026-11-29"
  }
 }
