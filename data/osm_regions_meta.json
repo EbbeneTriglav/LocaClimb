@@ -658,5 +658,10 @@
   "bbox": null,
   "target": "usa-new-hampshire",
   "builtAt": "2026-11-29"
+ },
+ "osm_passes_us_id.json": {
+  "bbox": null,
+  "target": "usa-idaho",
+  "builtAt": "2026-11-29"
  }
 }
