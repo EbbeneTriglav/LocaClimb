@@ -224,17 +224,28 @@ export const DICT_ES = {
   "Mostra altri giri": "Mostrar más rutas",
   "Apri nel Giro": "Abrir en Ruta",
   "Non sai dove andare? Giri consigliati per la stagione": "¿No sabes adónde ir? Rutas recomendadas para la temporada",
-  "Giri già tracciati e adatti alla stagione, prima quelli vicini alla zona della mappa. Aprine uno nel Giro: trovi road book, rapporti, acqua e meteo.": "Rutas ya trazadas y adecuadas a la temporada, primero las cercanas a la zona del mapa. Abre una en Ruta: tienes road book, desarrollos, agua y tiempo.",
   "da qui": "de aquí",
   "dislivello": "desnivel",
   "Periodo migliore": "Mejor época",
   "tutto l'anno": "todo el año",
   "solo in parte": "solo en parte",
-  "Mostro solo la linea: una tappa non si raggiunge in bici, quindi niente dislivello né fondo. Spostala su una strada vicina.": "Solo se muestra la línea: una etapa no se alcanza en bici, así que sin desnivel ni firme. Muévela a una carretera cercana."
+  "Mostro solo la linea: una tappa non si raggiunge in bici, quindi niente dislivello né fondo. Spostala su una strada vicina.": "Solo se muestra la línea: una etapa no se alcanza en bici, así que sin desnivel ni firme. Muévela a una carretera cercana.",
+  "Giri già tracciati e adatti alla stagione. Aprine uno nel Giro: trovi road book, rapporti, acqua e meteo.": "Rutas ya trazadas y adecuadas a la temporada. Abre una en Ruta: tienes road book, desarrollos, agua y tiempo.",
+  "Dal più vicino a te.": "Primero las más cercanas a ti.",
+  "Dal più vicino al centro della mappa.": "Primero las más cercanas al centro del mapa.",
+  "Posizione non disponibile: dal più vicino al centro della mappa.": "Ubicación no disponible: primero las más cercanas al centro del mapa.",
+  "Trascina una tappa (in lista o sulla mappa) per spostarla, la linea per passare da un'altra strada.": "Arrastra una etapa (en la lista o en el mapa) para moverla, la línea para ir por otra carretera.",
+  "Trascina una tappa dalla maniglia o sulla mappa per spostarla. Tieni premuto sulla linea e trascina per passare da un'altra strada.": "Arrastra una etapa por su asa o en el mapa para moverla. Mantén pulsada la línea y arrastra para ir por otra carretera.",
+  "Opzioni": "Opciones",
+  "Scarica GPX": "Descargar GPX",
+  "Road book da stampare": "Road book para imprimir",
+  "Proponi una salita": "Proponer una subida",
+  "Svuota il giro": "Vaciar la ruta"
 };
 
 /* dynamic labels, same patterns and order as RULES in i18n.mjs */
 export const RULES_ES = [
+  [/^Svuotare il giro\? Togli tutte le (\d+) tappe\.$/, "¿Vaciar la ruta? Se quitan las $1 etapas."],
   [/^Tappa (\d+) spostata sulla strada più vicina \((\d+) m\): il punto era in una zona pedonale o privata\.$/, "Etapa $1 movida a la carretera más cercana ($2 m): el punto estaba en una zona peatonal o privada."],
   [/^Tappe (.+) e (\d+) spostate sulla strada più vicina \((\d+) m\): i punti erano in una zona pedonale o privata\.$/, "Etapas $1 y $2 movidas a la carretera más cercana ($3 m): los puntos estaban en una zona peatonal o privada."],
   [/^Preparo il road book di (\d+) giorni…$/, "Preparando el road book de $1 días…"],

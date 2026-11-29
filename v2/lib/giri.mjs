@@ -4,7 +4,7 @@
  * A giro opens in the route builder (#/giro?p=...) with its stops: the road book, gears for the rider's W/kg,
  * water, bars and weather come from there, nothing is duplicated here.
  */
-import { encodeStops } from "./route.mjs?v=76";
+import { encodeStops } from "./route.mjs?v=77";
 
 export const STAGIONI = [["inverno", "Inverno"], ["primavera", "Primavera"], ["estate", "Estate"], ["autunno", "Autunno"]];
 export const LIVELLI = [["tutti", "Tutti"], ["facile", "Facile"], ["medio", "Medio"], ["impegnativo", "Impegnativo"], ["epico", "Epico"]];
@@ -20,11 +20,14 @@ export function seasonOf(d = new Date()) {
 /* only giri our pipeline traced and found consistent with their source */
 export function readyGiri(json) {
   const list = json && Array.isArray(json.giri) ? json.giri : [];
-  return list.filter((g) => g && g.calcolo && g.calcolo.esito === "ok" && g.calcolo.controllo_km !== "da_verificare"
+  // a giro shows only when our track matches the source's km: a route guessed from a title (Visit Trentino, 28/11)
+  // has no km to check against and can be nonsense. Classics are single named climbs, checked by hand.
+  return list.filter((g) => g && g.calcolo && g.calcolo.esito === "ok" && (g.calcolo.controllo_km === "ok" || (g.fonte && g.fonte.tipo === "classico"))
     && Array.isArray(g.calcolo.tappe) && g.calcolo.tappe.length >= 2 && g.calcolo.stagioni);
 }
 
-/* giri good in that season (ideal first) and of that level, nearest to `here` first when given */
+/* giri good in that season and of that level, nearest to `here` first (Rick 29/11/2026: "always the same giri"
+   - the ideal-season ones came first wherever you were). The season decides what shows, the distance the order. */
 export function pickGiri(list, { stagione, livello = "tutti", here = null, dist = null } = {}) {
   const rank = (g) => (g.calcolo.stagioni[stagione] === "ideale" ? 0 : 1);
   const km = (g) => (here && dist && g.calcolo.partenza_ll ? dist(here, { lat: g.calcolo.partenza_ll[0], lon: g.calcolo.partenza_ll[1] }) : 0);
@@ -32,7 +35,7 @@ export function pickGiri(list, { stagione, livello = "tutti", here = null, dist 
     .filter((g) => !stagione || g.calcolo.stagioni[stagione])
     .filter((g) => livello === "tutti" || g.calcolo.livello === livello)
     .map((g) => ({ g, rank: rank(g), km: km(g) }))
-    .sort((a, b) => a.rank - b.rank || a.km - b.km || String(a.g.nome).localeCompare(String(b.g.nome)));
+    .sort((a, b) => a.km - b.km || a.rank - b.rank || String(a.g.nome).localeCompare(String(b.g.nome)));
 }
 
 /* the #/giro link that loads the giro's stops into the route builder */
