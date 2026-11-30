@@ -1,52 +1,11 @@
 {
- "date": "2026-11-23",
+ "date": "2026-11-30",
  "regions": 154,
- "searched": 92,
+ "searched": 133,
  "never": [
-  "usa-kentucky",
-  "usa-maine",
-  "canada-british-columbia",
   "colombia",
-  "ecuador",
   "peru",
-  "bolivia",
-  "iceland",
-  "cyprus",
-  "kosovo",
-  "georgia",
-  "armenia",
-  "azores",
-  "reunion",
-  "ukraine-carpazi",
-  "south-africa",
-  "lesotho",
-  "new-zealand",
-  "australia-sud-est",
-  "japan-hokkaido",
-  "japan-tohoku",
-  "japan-chubu",
-  "japan-kansai",
-  "japan-chugoku",
-  "japan-shikoku",
-  "japan-kyushu",
-  "taiwan",
-  "korea-south",
-  "usa-alaska",
-  "usa-hawaii",
-  "usa-arkansas",
-  "usa-alabama",
-  "usa-south-carolina",
-  "usa-maryland",
-  "canada-yukon",
-  "canada-nova-scotia",
   "canada-newfoundland",
-  "oman-emirati",
-  "thailandia-nord",
-  "vietnam-nord",
-  "malaysia",
-  "filippine-luzon",
-  "indonesia-giava",
-  "india-himalaya",
   "nepal",
   "sri-lanka",
   "kirghizistan",
@@ -66,9 +25,9 @@
   "kanto-ovest",
   "kanto-nord"
  ],
- "totSides": 77111,
- "totFlagged": 3340,
- "known": 110,
+ "totSides": 108083,
+ "totFlagged": 5488,
+ "known": 394,
  "missing": [
   {
    "id": "puianello",
@@ -80,15 +39,6 @@
    "zone": "er"
   },
   {
-   "id": "blockhaus",
-   "name": "Blockhaus",
-   "lat": 42.14876,
-   "lon": 14.11381,
-   "nearestKm": 2,
-   "nearest": "Salita da Torre de' Passeri",
-   "zone": "italy-sud"
-  },
-  {
    "id": "puy-de-dome",
    "name": "Puy de Dôme",
    "lat": 45.77265,
@@ -96,42 +46,6 @@
    "nearestKm": 1.2,
    "nearest": "Col de Ceyssat",
    "zone": "france-auvergne"
-  },
-  {
-   "id": "la-mozqueta",
-   "name": "Alto de la Mozqueta",
-   "lat": 43.18039,
-   "lon": -5.53524,
-   "nearestKm": 2.9,
-   "nearest": "Cima senza nome",
-   "zone": "spain-nord"
-  },
-  {
-   "id": "monte-lussari",
-   "name": "Monte Lussari",
-   "lat": 46.47977,
-   "lon": 13.5235,
-   "nearestKm": 2.6,
-   "nearest": "Sella Prasnig",
-   "zone": "veneto-fvg"
-  },
-  {
-   "id": "pico-jano",
-   "name": "Pico Jano",
-   "lat": 43.11743,
-   "lon": -4.70002,
-   "nearestKm": 1.7,
-   "nearest": "Dobarganes",
-   "zone": "spain-nord"
-  },
-  {
-   "id": "bola-del-mundo",
-   "name": "Bola del Mundo (Alto de las Guarramillas)",
-   "lat": 40.78469,
-   "lon": -3.97975,
-   "nearestKm": 2.1,
-   "nearest": "Puerto de Navacerrada",
-   "zone": "spain-centro"
   },
   {
    "id": "laguna-negra",
@@ -240,9 +154,1078 @@
    "nearestKm": 1.7,
    "nearest": "Salita presso Tylorstown",
    "zone": "wales"
+  },
+  {
+   "id": "gt-picco-sant-angelo",
+   "name": "Picco Sant'Angelo",
+   "lat": 41.13661,
+   "lon": 14.72484,
+   "nearestKm": 3.8,
+   "nearest": "Via Moranti",
+   "zone": "italy-sud"
+  },
+  {
+   "id": "gt-campi",
+   "name": "Campi",
+   "lat": 43.47173,
+   "lon": 10.61314,
+   "nearestKm": 3.8,
+   "nearest": "Collemontanino",
+   "zone": "toscana-nord"
+  },
+  {
+   "id": "gt-valico-di-monte-nibbio",
+   "name": "Valico di Monte Nibbio",
+   "lat": 43.36966,
+   "lon": 12.74688,
+   "nearestKm": 1.6,
+   "nearest": "Colle gli Scogli",
+   "zone": "marche-umbria"
+  },
+  {
+   "id": "gt-torricelle",
+   "name": "Torricelle",
+   "lat": 45.4015,
+   "lon": 10.59471,
+   "nearestKm": 4.8,
+   "nearest": "Piccola Vedetta Lombarda",
+   "zone": null
+  },
+  {
+   "id": "gt-ejer-bavneh-j",
+   "name": "Ejer Bavnehøj",
+   "lat": 55.97706,
+   "lon": 9.83066,
+   "nearestKm": 754,
+   "nearest": "Colle Grantshouse",
+   "zone": null
+  },
+  {
+   "id": "gt-jafferau",
+   "name": "Jafferau",
+   "lat": 45.08438,
+   "lon": 6.76815,
+   "nearestKm": 5.8,
+   "nearest": "Passo",
+   "zone": "france-rhone-alpes"
+  },
+  {
+   "id": "gt-crosara",
+   "name": "Crosara",
+   "lat": 45.57536,
+   "lon": 11.64366,
+   "nearestKm": 9.1,
+   "nearest": "Monte Berico",
+   "zone": null
+  },
+  {
+   "id": "gt-monterotondo",
+   "name": "Monterotondo",
+   "lat": 41.93075,
+   "lon": 12.91711,
+   "nearestKm": 1.8,
+   "nearest": "Sella dello Scoiattolo",
+   "zone": "italy-sud"
+  },
+  {
+   "id": "gt-monte-terminio",
+   "name": "Monte Terminio",
+   "lat": 40.83876,
+   "lon": 14.93842,
+   "nearestKm": 2.4,
+   "nearest": "Salita presso Volturara Irpina",
+   "zone": "italy-sud"
+  },
+  {
+   "id": "gt-alpe-di-poti",
+   "name": "Alpe di Poti",
+   "lat": 43.47097,
+   "lon": 11.97759,
+   "nearestKm": 2.5,
+   "nearest": "Poggio al Mignano",
+   "zone": "toscana-nord"
+  },
+  {
+   "id": "gt-passo-di-san-antonio",
+   "name": "Passo di San Antonio",
+   "lat": 46.26671,
+   "lon": 12.43601,
+   "nearestKm": 1.9,
+   "nearest": "Forcella Ferron",
+   "zone": "trentino-aa"
+  },
+  {
+   "id": "gt-sella-di-roa",
+   "name": "Sella di Roa",
+   "lat": 46.17083,
+   "lon": 12.03619,
+   "nearestKm": 2.7,
+   "nearest": "Campanil de Gena",
+   "zone": "trentino-aa"
+  },
+  {
+   "id": "gt-ceresole-reale-lago-serru",
+   "name": "Ceresole Reale-Lago Serru",
+   "lat": 45.45934,
+   "lon": 7.12605,
+   "nearestKm": 2.5,
+   "nearest": "Colle del Nivolet",
+   "zone": "piemonte-nord"
+  },
+  {
+   "id": "gt-san-giacomo",
+   "name": "San Giacomo",
+   "lat": 42.79461,
+   "lon": 12.75059,
+   "nearestKm": 3.7,
+   "nearest": "La Piaggia",
+   "zone": "marche-umbria"
+  },
+  {
+   "id": "gt-i-cappuccini",
+   "name": "I Cappuccini",
+   "lat": 42.99041,
+   "lon": 12.57042,
+   "nearestKm": 3.9,
+   "nearest": "Collemancio",
+   "zone": "marche-umbria"
+  },
+  {
+   "id": "gt-saver",
+   "name": "Saver",
+   "lat": 45.94615,
+   "lon": 13.64308,
+   "nearestKm": 3.5,
+   "nearest": "Krašče",
+   "zone": "veneto-fvg"
+  },
+  {
+   "id": "gt-bardonecchia-jafferau",
+   "name": "Bardonecchia (Jafferau)",
+   "lat": 45.08623,
+   "lon": 6.74239,
+   "nearestKm": 4.6,
+   "nearest": "Passo",
+   "zone": "france-rhone-alpes"
+  },
+  {
+   "id": "gt-andorre-arcalis",
+   "name": "Andorre Arcalis",
+   "lat": 42.61607,
+   "lon": 1.49091,
+   "nearestKm": 1.2,
+   "nearest": "Port de Rat",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-mont-des-alouettes",
+   "name": "Mont des Alouettes",
+   "lat": 46.89477,
+   "lon": -1.01026,
+   "nearestKm": 370.3,
+   "nearest": "Col des Montarons",
+   "zone": null
+  },
+  {
+   "id": "gt-collada-de-la-hoz",
+   "name": "Collada de la Hoz",
+   "lat": 43.01152,
+   "lon": -5.08504,
+   "nearestKm": 1.3,
+   "nearest": "Passo",
+   "zone": "spain-nord"
+  },
+  {
+   "id": "gt-puerto-de-la-ventana",
+   "name": "Puerto de la Ventana",
+   "lat": 36.70917,
+   "lon": -5.27398,
+   "nearestKm": 1.5,
+   "nearest": "Salita presso Benaoján",
+   "zone": "spain-sud"
+  },
+  {
+   "id": "gt-alto-del-moncayo",
+   "name": "Alto del Moncayo",
+   "lat": 41.7662,
+   "lon": -1.82083,
+   "nearestKm": 3,
+   "nearest": "Collado de Juan Abarca",
+   "zone": "spain-nord"
+  },
+  {
+   "id": "gt-alto-monte-faro",
+   "name": "Alto Monte Faro",
+   "lat": 42.216,
+   "lon": -8.91176,
+   "nearestKm": 8.2,
+   "nearest": "Alto da Fanica",
+   "zone": "spain-nord"
+  },
+  {
+   "id": "gt-alto-de-baeza",
+   "name": "Alto de Baeza",
+   "lat": 37.64215,
+   "lon": -4.33852,
+   "nearestKm": 2.3,
+   "nearest": "Cerro de Alensiano",
+   "zone": "spain-sud"
+  },
+  {
+   "id": "gt-alto-la-escrita",
+   "name": "Alto La Escrita",
+   "lat": 42.86403,
+   "lon": -3.90828,
+   "nearestKm": 3.8,
+   "nearest": "La Serna",
+   "zone": "spain-nord"
+  },
+  {
+   "id": "gt-alto-de-babia",
+   "name": "Alto de Babia",
+   "lat": 43.09898,
+   "lon": -6.13115,
+   "nearestKm": 3.6,
+   "nearest": "Torce",
+   "zone": "spain-nord"
+  },
+  {
+   "id": "gt-alto-de-orgiva",
+   "name": "Alto de Orgiva",
+   "lat": 36.90052,
+   "lon": -3.4239,
+   "nearestKm": 3.5,
+   "nearest": "Casas de Piños",
+   "zone": "spain-sud"
+  },
+  {
+   "id": "gt-alto-fuente-de-rubielos",
+   "name": "Alto Fuente de Rubielos",
+   "lat": 40.22752,
+   "lon": -0.6969,
+   "nearestKm": 6.1,
+   "nearest": "Cima senza nome",
+   "zone": "spain-centro"
+  },
+  {
+   "id": "gt-alto-de-san-jeronimo",
+   "name": "Alto de San Jerónimo",
+   "lat": 37.89248,
+   "lon": -4.87377,
+   "nearestKm": 7.8,
+   "nearest": "Puerto Artafi",
+   "zone": "spain-sud"
+  },
+  {
+   "id": "gt-alto-del-cabecico",
+   "name": "Alto del Cabecico",
+   "lat": 37.767,
+   "lon": -1.1497,
+   "nearestKm": 13.1,
+   "nearest": "La Cadena",
+   "zone": "spain-sud"
+  },
+  {
+   "id": "gt-puerto-de-la-forestal",
+   "name": "Puerto de la Forestal",
+   "lat": 38.28455,
+   "lon": -4.87058,
+   "nearestKm": 8.4,
+   "nearest": "Puerto de la Chimorra",
+   "zone": "spain-sud"
+  },
+  {
+   "id": "gt-puerto-del-torcal",
+   "name": "Puerto del Torcal",
+   "lat": 36.97772,
+   "lon": -4.54609,
+   "nearestKm": 2.5,
+   "nearest": "Puerto de Chispa",
+   "zone": "spain-sud"
+  },
+  {
+   "id": "gt-puerto-del-salto-del-caballo",
+   "name": "Puerto del Salto del Caballo",
+   "lat": 36.86529,
+   "lon": -3.8444,
+   "nearestKm": 9.4,
+   "nearest": "Camino de Frigiliana",
+   "zone": "spain-sud"
+  },
+  {
+   "id": "gt-chateau-de-montjuic",
+   "name": "Château de Montjuïc",
+   "lat": 41.36338,
+   "lon": 2.16614,
+   "nearestKm": 6.4,
+   "nearest": "Turó de la Creueta del Coll",
+   "zone": "spain-centro"
+  },
+  {
+   "id": "gt-alto-de-mougas",
+   "name": "Alto de Mougás",
+   "lat": 42.05057,
+   "lon": -8.87386,
+   "nearestKm": 2,
+   "nearest": "Alto da Oliveira",
+   "zone": "spain-nord"
+  },
+  {
+   "id": "gt-san-marino",
+   "name": "San Marino",
+   "lat": 43.93333,
+   "lon": 12.46667,
+   "nearestKm": 3.6,
+   "nearest": "Monte Ventoso",
+   "zone": "er"
+  },
+  {
+   "id": "gt-san-tomaso-agordino",
+   "name": "San Tomaso Agordino",
+   "lat": 46.38333,
+   "lon": 11.98333,
+   "nearestKm": 1.8,
+   "nearest": "Canacede",
+   "zone": "trentino-aa"
+  },
+  {
+   "id": "gt-via-francesco-petrarca",
+   "name": "Via Francesco Petrarca",
+   "lat": 40.81587,
+   "lon": 14.20846,
+   "nearestKm": 5,
+   "nearest": "Collina dei Camaldoli",
+   "zone": "italy-sud"
+  },
+  {
+   "id": "gt-vajont",
+   "name": "Vajont",
+   "lat": 46.1471,
+   "lon": 12.6962,
+   "nearestKm": 5.4,
+   "nearest": "Forcella Claupa",
+   "zone": "veneto-fvg"
+  },
+  {
+   "id": "gt-bosco-delle-pianelle",
+   "name": "Bosco delle Pianelle",
+   "lat": 40.656,
+   "lon": 17.2032,
+   "nearestKm": 16.3,
+   "nearest": "Monte Trazzonara",
+   "zone": "italy-sud"
+  },
+  {
+   "id": "gt-gran-sasso-d-italia",
+   "name": "Gran Sasso d'Italia",
+   "lat": 42.46917,
+   "lon": 13.56528,
+   "nearestKm": 2.8,
+   "nearest": "Campo Imperatore",
+   "zone": "marche-umbria"
+  },
+  {
+   "id": "gt-annifo",
+   "name": "Annifo",
+   "lat": 42.95,
+   "lon": 12.7,
+   "nearestKm": 5,
+   "nearest": "Monte Casalini",
+   "zone": "marche-umbria"
+  },
+  {
+   "id": "gt-visegrad",
+   "name": "Visegrád",
+   "lat": 47.78578,
+   "lon": 18.97024,
+   "nearestKm": 1.5,
+   "nearest": "Nagyvillám-nyereg",
+   "zone": "hungary"
+  },
+  {
+   "id": "gt-budapest",
+   "name": "Budapest",
+   "lat": 47.49833,
+   "lon": 19.04083,
+   "nearestKm": 4.1,
+   "nearest": "Ferenc-hegy",
+   "zone": "hungary"
+  },
+  {
+   "id": "gt-cote-de-campagnette",
+   "name": "Côte de Campagnette",
+   "lat": 50.65998,
+   "lon": 1.89131,
+   "nearestKm": 18.1,
+   "nearest": "Mont Lambert",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-maron",
+   "name": "Côte de Maron",
+   "lat": 48.6355,
+   "lon": 6.0481,
+   "nearestKm": 15.7,
+   "nearest": "Col Sainte-Geneviève",
+   "zone": "france-est"
+  },
+  {
+   "id": "gt-cote-de-boufflers",
+   "name": "Côte de Boufflers",
+   "lat": 49.07674,
+   "lon": 6.25488,
+   "nearestKm": 10.5,
+   "nearest": "Mont Saint-Quentin",
+   "zone": "france-est"
+  },
+  {
+   "id": "gt-cote-de-pamiers",
+   "name": "Côte De Pamiers",
+   "lat": 43.11639,
+   "lon": 1.61083,
+   "nearestKm": 8.1,
+   "nearest": "Chemin du Limouzy",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-benejacq",
+   "name": "Côte de Bénéjacq",
+   "lat": 43.19194,
+   "lon": -0.21306,
+   "nearestKm": 12.5,
+   "nearest": "Croix du Py",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-briis-sous-forges",
+   "name": "Côte de Briis-sous-Forges",
+   "lat": 48.62444,
+   "lon": 2.12389,
+   "nearestKm": 12.5,
+   "nearest": "Côte de Châteaufort",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-dieppe",
+   "name": "Côte De Dieppe",
+   "lat": 49.93333,
+   "lon": 1.08333,
+   "nearestKm": 4.8,
+   "nearest": "Côte De Pourville-Sur-Mer",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-canapville",
+   "name": "Côte de Canapville",
+   "lat": 48.94759,
+   "lon": 0.27045,
+   "nearestKm": 16.7,
+   "nearest": "Mont Hurel",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-viellesegure",
+   "name": "Côte de Vielleségure",
+   "lat": 43.35667,
+   "lon": -0.68389,
+   "nearestKm": 8.7,
+   "nearest": "Côte de Bareille",
+   "zone": "france-aquitaine"
+  },
+  {
+   "id": "gt-cote-de-montory",
+   "name": "Côte de Montory",
+   "lat": 43.09694,
+   "lon": -0.81778,
+   "nearestKm": 1.7,
+   "nearest": "Arbitzeko Lephua",
+   "zone": "france-aquitaine"
+  },
+  {
+   "id": "gt-cote-de-la-pomparie",
+   "name": "Côte de la Pomparie",
+   "lat": 44.42681,
+   "lon": 2.11914,
+   "nearestKm": 19,
+   "nearest": "Col des Estaques",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-la-selve",
+   "name": "Côte de la Selve",
+   "lat": 44.11233,
+   "lon": 2.53412,
+   "nearestKm": 2.8,
+   "nearest": "Cote de Begon",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-pont-de-salars",
+   "name": "Côte de Pont-de-Salars",
+   "lat": 44.28111,
+   "lon": 2.72778,
+   "nearestKm": 6.4,
+   "nearest": "Puech Cavala",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-badaroux",
+   "name": "Côte de Badaroux",
+   "lat": 44.53667,
+   "lon": 3.55,
+   "nearestKm": 4.1,
+   "nearest": "Côte de la Croix Neuve (Montée Laurent Jalabert)",
+   "zone": "france-languedoc"
+  },
+  {
+   "id": "gt-cote-de-torigny-les-villes",
+   "name": "Côte de Torigny-les-Villes",
+   "lat": 49.03556,
+   "lon": -0.97944,
+   "nearestKm": 17.6,
+   "nearest": "Mont Robin",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-montabot",
+   "name": "Côte de Montabot",
+   "lat": 48.93472,
+   "lon": -1.12528,
+   "nearestKm": 2.6,
+   "nearest": "Mont Robin",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-gordes",
+   "name": "Côte de Gordes",
+   "lat": 43.91111,
+   "lon": 5.20028,
+   "nearestKm": 4.6,
+   "nearest": "Salita presso Murs",
+   "zone": "france-paca"
+  },
+  {
+   "id": "gt-cote-d-hauterives",
+   "name": "Côte d'Hauterives",
+   "lat": 45.25556,
+   "lon": 5.02639,
+   "nearestKm": 4.3,
+   "nearest": "Le Charaix",
+   "zone": "france-rhone-alpes"
+  },
+  {
+   "id": "gt-cote-de-massiac",
+   "name": "Côte de Massiac",
+   "lat": 45.25139,
+   "lon": 3.19722,
+   "nearestKm": 1.6,
+   "nearest": "Brousse",
+   "zone": "france-auvergne"
+  },
+  {
+   "id": "gt-cote-de-mont-violette",
+   "name": "Côte de Mont Violette",
+   "lat": 50.62087,
+   "lon": 1.6752,
+   "nearestKm": 11.2,
+   "nearest": "Mont Lambert",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-herquelingue",
+   "name": "Côte de Herquelingue",
+   "lat": 50.6915,
+   "lon": 1.65292,
+   "nearestKm": 3.2,
+   "nearest": "Mont Lambert",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-burs",
+   "name": "Côte de Burs",
+   "lat": 42.91745,
+   "lon": 0.8733,
+   "nearestKm": 2.9,
+   "nearest": "Route de Nabos",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-saint-remy-les-chevreuse",
+   "name": "Côte de Saint-Rémy-Lès-Chevreuse",
+   "lat": 48.70549,
+   "lon": 2.07111,
+   "nearestKm": 3.9,
+   "nearest": "Côte de Châteaufort",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-bagneres-de-bigorre",
+   "name": "Côte de Bagnères-de-Bigorre",
+   "lat": 43.06417,
+   "lon": 0.14972,
+   "nearestKm": 1.5,
+   "nearest": "Col du Bédat",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-villedieu-les-poeles",
+   "name": "Côte de Villedieu-les-Poêles",
+   "lat": 48.83861,
+   "lon": -1.2225,
+   "nearestKm": 11.2,
+   "nearest": "Mont Robin",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-d-urcy",
+   "name": "Côte d'Urcy",
+   "lat": 47.26111,
+   "lon": 4.85222,
+   "nearestKm": 5.9,
+   "nearest": "Flavignerot",
+   "zone": "france-jura"
+  },
+  {
+   "id": "gt-cote-de-domme",
+   "name": "Côte de Domme",
+   "lat": 45.28311,
+   "lon": 0.73221,
+   "nearestKm": 36.1,
+   "nearest": "Puy de Cornut",
+   "zone": "france-auvergne"
+  },
+  {
+   "id": "gt-cote-d-aire-sur-l-adour",
+   "name": "Côte d'Aire-sur-l'Adour",
+   "lat": 43.70306,
+   "lon": -0.26278,
+   "nearestKm": 138.5,
+   "nearest": "Passo",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-du-viaduc-du-viaur",
+   "name": "Côte du viaduc du Viaur",
+   "lat": 44.12352,
+   "lon": 2.33109,
+   "nearestKm": 7.6,
+   "nearest": "Côte de Centrés",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-vix",
+   "name": "Côte de Vix",
+   "lat": 46.36472,
+   "lon": -0.85833,
+   "nearestKm": 236,
+   "nearest": "Toulx-Sainte-Croix",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-pouzauges",
+   "name": "Côte de Pouzauges",
+   "lat": 46.78222,
+   "lon": -0.83722,
+   "nearestKm": 356.9,
+   "nearest": "Signal de Mont",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-trimen",
+   "name": "Côte de Trimen",
+   "lat": 47.79625,
+   "lon": -3.22532,
+   "nearestKm": 43.8,
+   "nearest": "Col de Toulgrand",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-luzencon",
+   "name": "Côte de Luzençon",
+   "lat": 44.06308,
+   "lon": 2.98554,
+   "nearestKm": 4.4,
+   "nearest": "Les Mazels",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-madiran",
+   "name": "Côte De Madiran",
+   "lat": 43.55139,
+   "lon": -0.05944,
+   "nearestKm": 38,
+   "nearest": "Côte de Bougarber",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-d-anos",
+   "name": "Côte d'Anos",
+   "lat": 43.4,
+   "lon": -0.28333,
+   "nearestKm": 16,
+   "nearest": "Côte de Bougarber",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-paulhe",
+   "name": "Côte de Paulhe",
+   "lat": 44.15222,
+   "lon": 3.10361,
+   "nearestKm": 2.9,
+   "nearest": "Quiers",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-d-artiguelouve",
+   "name": "Côte d'Artiguelouve",
+   "lat": 43.3175,
+   "lon": -0.475,
+   "nearestKm": 9,
+   "nearest": "Côte de Bareille",
+   "zone": "france-aquitaine"
+  },
+  {
+   "id": "gt-cote-de-cherveux",
+   "name": "Côte de Cherveux",
+   "lat": 46.41556,
+   "lon": -0.35722,
+   "nearestKm": 197.8,
+   "nearest": "Toulx-Sainte-Croix",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-saint-rivoal",
+   "name": "Côte de Saint-Rivoal",
+   "lat": 48.34917,
+   "lon": -3.99667,
+   "nearestKm": 10.2,
+   "nearest": "Col de Trévézel",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-plumeliau",
+   "name": "Côte de Pluméliau",
+   "lat": 47.95778,
+   "lon": -2.97333,
+   "nearestKm": 28,
+   "nearest": "Côte de Cadoudal (Plumelec)",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-saint-aignan",
+   "name": "Côte de Saint-Aignan",
+   "lat": 47.32834,
+   "lon": 1.15082,
+   "nearestKm": 205.2,
+   "nearest": "Salita da Magny-Lormes",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-domancy",
+   "name": "Côte de Domancy",
+   "lat": 45.91361,
+   "lon": 6.64833,
+   "nearestKm": 3.5,
+   "nearest": "Les Intages",
+   "zone": "switzerland"
+  },
+  {
+   "id": "gt-cote-du-pic-saint-loup",
+   "name": "Côte du Pic Saint-Loup",
+   "lat": 43.77861,
+   "lon": 3.81139,
+   "nearestKm": 8.1,
+   "nearest": "Route du Frouzet",
+   "zone": "france-languedoc"
+  },
+  {
+   "id": "gt-cote-de-bareille",
+   "name": "Côte de Bareille",
+   "lat": 43.3263,
+   "lon": -0.57423,
+   "nearestKm": 1,
+   "nearest": "Côte de Bareille",
+   "zone": "france-aquitaine"
+  },
+  {
+   "id": "gt-cote-d-asn-s-indelukke",
+   "name": "Côte d'Asnæs Indelukke",
+   "lat": 55.84361,
+   "lon": 11.50788,
+   "nearestKm": 859.9,
+   "nearest": "Colle Grantshouse",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-genner-strand",
+   "name": "Côte de Genner Strand",
+   "lat": 55.12822,
+   "lon": 9.46555,
+   "nearestKm": 721.1,
+   "nearest": "Colle Low Hesleyhurst",
+   "zone": null
+  },
+  {
+   "id": "gt-cote-de-saint-hilaire",
+   "name": "Côte de Saint-Hilaire",
+   "lat": 43.09329,
+   "lon": 2.30874,
+   "nearestKm": 1.8,
+   "nearest": "Col du Loup",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-beguey",
+   "name": "Côte de Béguey",
+   "lat": 44.64278,
+   "lon": -0.32333,
+   "nearestKm": 66.9,
+   "nearest": "Côte de Monbazillac",
+   "zone": "france-midi-pyrenees"
+  },
+  {
+   "id": "gt-cote-de-champs-romain",
+   "name": "Côte de Champs-Romain",
+   "lat": 45.53111,
+   "lon": 0.775,
+   "nearestKm": 22.1,
+   "nearest": "Puy Guilhen",
+   "zone": "france-auvergne"
+  },
+  {
+   "id": "gt-cote-de-pontcharraud",
+   "name": "Côte de Pontcharraud",
+   "lat": 45.86417,
+   "lon": 2.27111,
+   "nearestKm": 3.9,
+   "nearest": "Puy Baubier",
+   "zone": "france-auvergne"
+  },
+  {
+   "id": "gt-cote-du-cheval-blanc",
+   "name": "Côte du Cheval Blanc",
+   "lat": 45.12749,
+   "lon": 6.5764,
+   "nearestKm": 7.7,
+   "nearest": "Col du Fréjus / Passo del Frejus",
+   "zone": "france-rhone-alpes"
+  },
+  {
+   "id": "gt-mur-d-aurec-sur-loire",
+   "name": "Mur d'Aurec-sur-Loire",
+   "lat": 45.36985,
+   "lon": 4.20085,
+   "nearestKm": 4,
+   "nearest": "Emilieux",
+   "zone": "france-rhone-alpes"
   }
  ],
  "worst": [
+  {
+   "region": "vietnam-nord",
+   "climbs": 2050,
+   "sides": 2606,
+   "flagged": 486,
+   "rate": 0.186,
+   "flags": {
+    "ripida": 45,
+    "picco": 139,
+    "piatta": 10,
+    "salto": 420,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt2267345x10362518",
+     "name": "Salita presso Y Tý",
+     "side": "Da Dixibei",
+     "flags": [
+      "picco"
+     ],
+     "km": 22.4,
+     "avg": 7.3
+    },
+    {
+     "id": "osm-rt2180754x10419138",
+     "name": "Cima senza nome",
+     "side": "Da Ngã Ba Kim",
+     "flags": [
+      "ripida",
+      "salto"
+     ],
+     "km": 6.1,
+     "avg": 15.7
+    },
+    {
+     "id": "osm-rt2180754x10419138",
+     "name": "Cima senza nome",
+     "side": "Versante Est",
+     "flags": [
+      "salto"
+     ],
+     "km": 3.9,
+     "avg": 14.4
+    },
+    {
+     "id": "osm-rt2274990x10245329",
+     "name": "Đường tuần tra biên giới Việt-Trung",
+     "side": "Da Ló Na",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 1.8,
+     "avg": 9.2
+    },
+    {
+     "id": "osm-rt2181986x10406857",
+     "name": "Cima senza nome",
+     "side": "Da Mù Cang Chải",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 8.2,
+     "avg": 12.3
+    }
+   ]
+  },
+  {
+   "region": "filippine-luzon",
+   "climbs": 429,
+   "sides": 598,
+   "flagged": 96,
+   "rate": 0.161,
+   "flags": {
+    "ripida": 8,
+    "picco": 26,
+    "piatta": 2,
+    "salto": 76,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt1671759x12076144",
+     "name": "Salita presso Gambang",
+     "side": "Da Natubleng",
+     "flags": [
+      "picco"
+     ],
+     "km": 11.2,
+     "avg": 8.5
+    },
+    {
+     "id": "osm-rt1669087x12073010",
+     "name": "Salita presso Madaymen",
+     "side": "Da Pasdong",
+     "flags": [
+      "picco"
+     ],
+     "km": 17.9,
+     "avg": 8.6
+    },
+    {
+     "id": "osm-rt1679482x12090424",
+     "name": "Cima senza nome",
+     "side": "Versante Nord-Ovest",
+     "flags": [
+      "ripida",
+      "picco",
+      "salto"
+     ],
+     "km": 2.2,
+     "avg": 19.9
+    },
+    {
+     "id": "osm-rt1677036x12090213",
+     "name": "Salita presso Ahin",
+     "side": "Versante Sud-Ovest",
+     "flags": [
+      "salto"
+     ],
+     "km": 3.7,
+     "avg": 14
+    },
+    {
+     "id": "osm-rt1656932x12074140",
+     "name": "Mount Toyangan",
+     "side": "Da Nawal",
+     "flags": [
+      "picco"
+     ],
+     "km": 9.2,
+     "avg": 12.1
+    }
+   ]
+  },
+  {
+   "region": "oman-emirati",
+   "climbs": 53,
+   "sides": 62,
+   "flagged": 10,
+   "rate": 0.161,
+   "flags": {
+    "ripida": 0,
+    "picco": 3,
+    "piatta": 0,
+    "salto": 10,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt2330357x5737912",
+     "name": "Cima senza nome",
+     "side": "Da Amq",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 7.2,
+     "avg": 12.2
+    },
+    {
+     "id": "osm-rt2330357x5737912",
+     "name": "Cima senza nome",
+     "side": "Versante Est",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 5.1,
+     "avg": 11.6
+    },
+    {
+     "id": "osm-rt2504724x5621119",
+     "name": "Cima senza nome",
+     "side": "Versante Sud-Est",
+     "flags": [
+      "salto"
+     ],
+     "km": 2,
+     "avg": 6.7
+    },
+    {
+     "id": "osm-rt2343211x5666000",
+     "name": "Salita presso Al Arid",
+     "side": "Da Khudal",
+     "flags": [
+      "salto"
+     ],
+     "km": 3.7,
+     "avg": 10.5
+    },
+    {
+     "id": "osm-rt2288505x5873154",
+     "name": "Shanah Road",
+     "side": "Da Shanah",
+     "flags": [
+      "salto"
+     ],
+     "km": 3,
+     "avg": 5.5
+    }
+   ]
+  },
   {
    "region": "guatemala",
    "climbs": 1496,
@@ -377,6 +1360,346 @@
    ]
   },
   {
+   "region": "iceland",
+   "climbs": 62,
+   "sides": 84,
+   "flagged": 10,
+   "rate": 0.119,
+   "flags": {
+    "ripida": 0,
+    "picco": 6,
+    "piatta": 0,
+    "salto": 9,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt6525925x-1422382",
+     "name": "Fjarðarheiði",
+     "side": "Da Seyðisfjörður",
+     "flags": [
+      "picco"
+     ],
+     "km": 13.4,
+     "avg": 5
+    },
+    {
+     "id": "osm-rt6413598x-1880309",
+     "name": "Veiðivötn",
+     "side": "Versante Sud-Ovest",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 2,
+     "avg": 6.2
+    },
+    {
+     "id": "osm-rt6486476x-2151930",
+     "name": "Brattabrekka",
+     "side": "Versante Sud-Est",
+     "flags": [
+      "salto"
+     ],
+     "km": 4.3,
+     "avg": 4.1
+    },
+    {
+     "id": "osm-rt6600946x-1724995",
+     "name": "Reykjaheiði",
+     "side": "Da Húsavík",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 5.6,
+     "avg": 7.2
+    },
+    {
+     "id": "osm-rt6561337x-1721560",
+     "name": "Norðurlandsvegur",
+     "side": "Versante Nord-Ovest",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 1.6,
+     "avg": 10.4
+    }
+   ]
+  },
+  {
+   "region": "usa-kentucky",
+   "climbs": 308,
+   "sides": 374,
+   "flagged": 44,
+   "rate": 0.118,
+   "flags": {
+    "ripida": 1,
+    "picco": 13,
+    "piatta": 0,
+    "salto": 43,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt3688102x-8297995",
+     "name": "Cima senza nome",
+     "side": "Versante Sud",
+     "flags": [
+      "salto"
+     ],
+     "km": 3.6,
+     "avg": 9.3
+    },
+    {
+     "id": "osm-rt3677141x-8336046",
+     "name": "Potato Knob",
+     "side": "Versante Nord",
+     "flags": [
+      "ripida",
+      "picco",
+      "salto"
+     ],
+     "km": 2.9,
+     "avg": 15.9
+    },
+    {
+     "id": "osm-rt3726744x-8272752",
+     "name": "Beaver Fork",
+     "side": "Versante Est",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 2.8,
+     "avg": 11.1
+    },
+    {
+     "id": "osm-rt3701014x-8320065",
+     "name": "Right Fork of Cutshin Creek Road",
+     "side": "Versante Ovest",
+     "flags": [
+      "salto"
+     ],
+     "km": 2.8,
+     "avg": 6.7
+    },
+    {
+     "id": "osm-rt3729731x-8240525",
+     "name": "Adams Branch Road",
+     "side": "Versante Sud",
+     "flags": [
+      "picco"
+     ],
+     "km": 3,
+     "avg": 10.4
+    }
+   ]
+  },
+  {
+   "region": "india-himalaya",
+   "climbs": 1680,
+   "sides": 2045,
+   "flagged": 235,
+   "rate": 0.115,
+   "flags": {
+    "ripida": 17,
+    "picco": 146,
+    "piatta": 26,
+    "salto": 138,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt3350310x7866801",
+     "name": "Cima senza nome",
+     "side": "Versante Sud-Est",
+     "flags": [
+      "salto"
+     ],
+     "km": 9.6,
+     "avg": 8.4
+    },
+    {
+     "id": "osm-rt3343674x7855630",
+     "name": "Kaksang La",
+     "side": "Versante Nord-Est",
+     "flags": [
+      "piatta"
+     ],
+     "km": 26.4,
+     "avg": 3.4
+    },
+    {
+     "id": "osm-rt3377380x7875313",
+     "name": "Cima senza nome",
+     "side": "Versante Ovest",
+     "flags": [
+      "ripida",
+      "salto"
+     ],
+     "km": 1.6,
+     "avg": 16.7
+    },
+    {
+     "id": "osm-rt3347748x7870520",
+     "name": "Cima senza nome",
+     "side": "Versante Nord-Ovest",
+     "flags": [
+      "salto"
+     ],
+     "km": 2.7,
+     "avg": 10.7
+    },
+    {
+     "id": "osm-rt3362710x7878812",
+     "name": "Chuti Chang La",
+     "side": "Versante Sud-Est",
+     "flags": [
+      "salto"
+     ],
+     "km": 8.3,
+     "avg": 8.4
+    }
+   ]
+  },
+  {
+   "region": "georgia",
+   "climbs": 608,
+   "sides": 726,
+   "flagged": 80,
+   "rate": 0.11,
+   "flags": {
+    "ripida": 1,
+    "picco": 30,
+    "piatta": 4,
+    "salto": 65,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt4261354x4410314",
+     "name": "Сохс",
+     "side": "Da Дæллаг Рукъ",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 12.8,
+     "avg": 12.3
+    },
+    {
+     "id": "osm-rt4250446x4445373",
+     "name": "ჯვრის უღელტეხილი",
+     "side": "Da გუდაური",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 5,
+     "avg": 6
+    },
+    {
+     "id": "osm-rt4175493x4219453",
+     "name": "Salita presso ნაღომვარი",
+     "side": "Da ვარჯანაული",
+     "flags": [
+      "picco"
+     ],
+     "km": 18,
+     "avg": 9.2
+    },
+    {
+     "id": "osm-rt4305825x4211905",
+     "name": "Cima senza nome",
+     "side": "Versante Sud-Est",
+     "flags": [
+      "salto"
+     ],
+     "km": 1.7,
+     "avg": 10.9
+    },
+    {
+     "id": "osm-rt4304107x4288406",
+     "name": "Cima senza nome",
+     "side": "Da მულახი",
+     "flags": [
+      "salto"
+     ],
+     "km": 4.6,
+     "avg": 11.1
+    }
+   ]
+  },
+  {
+   "region": "ukraine-carpazi",
+   "climbs": 302,
+   "sides": 336,
+   "flagged": 37,
+   "rate": 0.11,
+   "flags": {
+    "ripida": 2,
+    "picco": 3,
+    "piatta": 0,
+    "salto": 36,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt4878551x2347984",
+     "name": "Зворець",
+     "side": "Da Верхня Рожанка",
+     "flags": [
+      "ripida"
+     ],
+     "km": 3.1,
+     "avg": 15.3
+    },
+    {
+     "id": "osm-rt4803933x2485810",
+     "name": "Salita presso Голови",
+     "side": "Da Яблуниця",
+     "flags": [
+      "salto"
+     ],
+     "km": 7.7,
+     "avg": 7.8
+    },
+    {
+     "id": "osm-rt4823371x2484666",
+     "name": "Шендрівка",
+     "side": "Da Шепіт",
+     "flags": [
+      "salto"
+     ],
+     "km": 4.4,
+     "avg": 9.1
+    },
+    {
+     "id": "osm-rt4823371x2484666",
+     "name": "Шендрівка",
+     "side": "Da Снідавка",
+     "flags": [
+      "salto"
+     ],
+     "km": 2.5,
+     "avg": 12.1
+    },
+    {
+     "id": "osm-rt4798351x2484982",
+     "name": "Salita presso Гринява",
+     "side": "Da Гринява",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 3.9,
+     "avg": 11.5
+    }
+   ]
+  },
+  {
    "region": "venezuela",
    "climbs": 853,
    "sides": 1149,
@@ -439,6 +1762,72 @@
      ],
      "km": 16.9,
      "avg": 11.8
+    }
+   ]
+  },
+  {
+   "region": "malaysia",
+   "climbs": 82,
+   "sides": 107,
+   "flagged": 11,
+   "rate": 0.103,
+   "flags": {
+    "ripida": 0,
+    "picco": 1,
+    "piatta": 4,
+    "salto": 6,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt342180x10179259",
+     "name": "Genting Highlands",
+     "side": "Versante Ovest",
+     "flags": [
+      "picco"
+     ],
+     "km": 21.2,
+     "avg": 7.9
+    },
+    {
+     "id": "osm-rt458227x10140187",
+     "name": "Jalan Simpang Pulai Blue Valley",
+     "side": "Versante Ovest",
+     "flags": [
+      "piatta"
+     ],
+     "km": 29.2,
+     "avg": 2.8
+    },
+    {
+     "id": "osm-rt444261x10135114",
+     "name": "Cima senza nome",
+     "side": "Versante Est",
+     "flags": [
+      "piatta"
+     ],
+     "km": 25.3,
+     "avg": 2.8
+    },
+    {
+     "id": "osm-rt443410x10137083",
+     "name": "Salita presso Habu",
+     "side": "Versante Est",
+     "flags": [
+      "piatta"
+     ],
+     "km": 29.9,
+     "avg": 2.9
+    },
+    {
+     "id": "osm-rt443413x10140190",
+     "name": "Salita presso Habu",
+     "side": "Versante Est",
+     "flags": [
+      "piatta"
+     ],
+     "km": 29.1,
+     "avg": 3.3
     }
    ]
   },
@@ -509,6 +1898,72 @@
    ]
   },
   {
+   "region": "thailandia-nord",
+   "climbs": 466,
+   "sides": 650,
+   "flagged": 56,
+   "rate": 0.086,
+   "flags": {
+    "ripida": 3,
+    "picco": 3,
+    "piatta": 0,
+    "salto": 53,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt2005614x9916736",
+     "name": "Cima senza nome",
+     "side": "Versante Sud",
+     "flags": [
+      "salto"
+     ],
+     "km": 2.9,
+     "avg": 7.5
+    },
+    {
+     "id": "osm-rt2013631x9948902",
+     "name": "Cima senza nome",
+     "side": "Versante Nord-Ovest",
+     "flags": [
+      "salto"
+     ],
+     "km": 12.6,
+     "avg": 8.5
+    },
+    {
+     "id": "osm-rt2013631x9948902",
+     "name": "Cima senza nome",
+     "side": "Versante Sud-Ovest",
+     "flags": [
+      "salto"
+     ],
+     "km": 11.6,
+     "avg": 7
+    },
+    {
+     "id": "osm-rt1864896x9849266",
+     "name": "Cima senza nome",
+     "side": "Da Ban Khun Wang",
+     "flags": [
+      "salto"
+     ],
+     "km": 2.1,
+     "avg": 9
+    },
+    {
+     "id": "osm-rt1945263x10052845",
+     "name": "Cima senza nome",
+     "side": "Versante Nord-Ovest",
+     "flags": [
+      "salto"
+     ],
+     "km": 3.3,
+     "avg": 14.3
+    }
+   ]
+  },
+  {
    "region": "piemonte-nord",
    "climbs": 215,
    "sides": 239,
@@ -572,678 +2027,6 @@
      ],
      "km": 2.2,
      "avg": 9.9
-    }
-   ]
-  },
-  {
-   "region": "mexico-sud",
-   "climbs": 2575,
-   "sides": 3569,
-   "flagged": 285,
-   "rate": 0.08,
-   "flags": {
-    "ripida": 5,
-    "picco": 72,
-    "piatta": 19,
-    "salto": 224,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt1518233x-9210511",
-     "name": "Cima senza nome",
-     "side": "Versante Nord-Est",
-     "flags": [
-      "salto"
-     ],
-     "km": 2.6,
-     "avg": 7.7
-    },
-    {
-     "id": "osm-rt1518233x-9210511",
-     "name": "Cima senza nome",
-     "side": "Versante Sud-Ovest",
-     "flags": [
-      "ripida",
-      "picco",
-      "salto"
-     ],
-     "km": 2.3,
-     "avg": 22.7
-    },
-    {
-     "id": "osm-rt1613611x-9622099",
-     "name": "Cima senza nome",
-     "side": "Versante Est",
-     "flags": [
-      "picco",
-      "salto"
-     ],
-     "km": 5.7,
-     "avg": 9.3
-    },
-    {
-     "id": "osm-rt1726154x-9631609",
-     "name": "Cima senza nome",
-     "side": "Da Villa Talea de Castro",
-     "flags": [
-      "picco"
-     ],
-     "km": 29,
-     "avg": 5
-    },
-    {
-     "id": "osm-rt1760622x-10050906",
-     "name": "Cima senza nome",
-     "side": "Versante Sud-Ovest",
-     "flags": [
-      "picco",
-      "salto"
-     ],
-     "km": 7.6,
-     "avg": 7.1
-    }
-   ]
-  },
-  {
-   "region": "veneto-fvg",
-   "climbs": 129,
-   "sides": 146,
-   "flagged": 11,
-   "rate": 0.075,
-   "flags": {
-    "ripida": 0,
-    "picco": 1,
-    "piatta": 0,
-    "salto": 11,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt4633238x1310329",
-     "name": "Strada del Monte San Simeone",
-     "side": "Da Bordano",
-     "flags": [
-      "picco",
-      "salto"
-     ],
-     "km": 4.3,
-     "avg": 10
-    },
-    {
-     "id": "osm-rt4644455x1296001",
-     "name": "Salita presso Lauco",
-     "side": "Da Lauco",
-     "flags": [
-      "salto"
-     ],
-     "km": 2.4,
-     "avg": 8.5
-    },
-    {
-     "id": "osm-rt4633138x1342207",
-     "name": "Cima senza nome",
-     "side": "Da Stolvizza",
-     "flags": [
-      "salto"
-     ],
-     "km": 4.5,
-     "avg": 11.3
-    },
-    {
-     "id": "osm-rt4654366x1302614",
-     "name": "Salita presso Zenodis",
-     "side": "Da Paluzza",
-     "flags": [
-      "salto"
-     ],
-     "km": 3.4,
-     "avg": 14.6
-    },
-    {
-     "id": "osm-rt4666639x1111088",
-     "name": "Quadratstraße - Via Quadrat",
-     "side": "Da Parcines",
-     "flags": [
-      "salto"
-     ],
-     "km": 1.9,
-     "avg": 8.2
-    }
-   ]
-  },
-  {
-   "region": "lombardia",
-   "climbs": 275,
-   "sides": 310,
-   "flagged": 22,
-   "rate": 0.071,
-   "flags": {
-    "ripida": 2,
-    "picco": 6,
-    "piatta": 0,
-    "salto": 16,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt4590770x989507",
-     "name": "Salita presso Piario",
-     "side": "Da Parre",
-     "flags": [
-      "ripida",
-      "salto"
-     ],
-     "km": 5.3,
-     "avg": 15.2
-    },
-    {
-     "id": "osm-rt4628255x989788",
-     "name": "Le Prese",
-     "side": "Da Sondrio",
-     "flags": [
-      "picco"
-     ],
-     "km": 22,
-     "avg": 5.3
-    },
-    {
-     "id": "osm-rt4628955x934088",
-     "name": "Strada per Cermine",
-     "side": "Da Gordona",
-     "flags": [
-      "picco"
-     ],
-     "km": 9.9,
-     "avg": 10.5
-    },
-    {
-     "id": "osm-rt4606453x1031918",
-     "name": "Salita presso Sellero",
-     "side": "Da Sellero",
-     "flags": [
-      "ripida"
-     ],
-     "km": 4.7,
-     "avg": 19.1
-    },
-    {
-     "id": "osm-rt4627051x930541",
-     "name": "Strada consortile della Val Bodengo",
-     "side": "Da Gordona",
-     "flags": [
-      "picco"
-     ],
-     "km": 11.1,
-     "avg": 7.3
-    }
-   ]
-  },
-  {
-   "region": "usa-oregon",
-   "climbs": 966,
-   "sides": 1241,
-   "flagged": 84,
-   "rate": 0.068,
-   "flags": {
-    "ripida": 2,
-    "picco": 20,
-    "piatta": 10,
-    "salto": 66,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt4295346x-12217413",
-     "name": "Hillman Peak",
-     "side": "Versante Sud-Est",
-     "flags": [
-      "piatta"
-     ],
-     "km": 29.5,
-     "avg": 3
-    },
-    {
-     "id": "osm-rt4484979x-11866479",
-     "name": "Desolation Butte",
-     "side": "Versante Nord-Ovest",
-     "flags": [
-      "piatta"
-     ],
-     "km": 29.6,
-     "avg": 3.3
-    },
-    {
-     "id": "osm-rt4437049x-11822887",
-     "name": "Cima senza nome",
-     "side": "Versante Nord-Est",
-     "flags": [
-      "salto"
-     ],
-     "km": 3,
-     "avg": 10.5
-    },
-    {
-     "id": "osm-rt4540626x-11771041",
-     "name": "Line Bluff",
-     "side": "Versante Nord-Ovest",
-     "flags": [
-      "piatta"
-     ],
-     "km": 25.9,
-     "avg": 3.4
-    },
-    {
-     "id": "osm-rt4536058x-11732577",
-     "name": "Cima senza nome",
-     "side": "Versante Nord-Est",
-     "flags": [
-      "salto"
-     ],
-     "km": 4.4,
-     "avg": 11.4
-    }
-   ]
-  },
-  {
-   "region": "usa-idaho",
-   "climbs": 1141,
-   "sides": 1383,
-   "flagged": 93,
-   "rate": 0.067,
-   "flags": {
-    "ripida": 3,
-    "picco": 36,
-    "piatta": 3,
-    "salto": 79,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt4436842x-11295148",
-     "name": "Cima senza nome",
-     "side": "Versante Ovest",
-     "flags": [
-      "salto"
-     ],
-     "km": 7.3,
-     "avg": 10.7
-    },
-    {
-     "id": "osm-rt4447524x-11332691",
-     "name": "Cima senza nome",
-     "side": "Versante Est",
-     "flags": [
-      "picco",
-      "salto"
-     ],
-     "km": 6.6,
-     "avg": 10.4
-    },
-    {
-     "id": "osm-rt4425993x-11282571",
-     "name": "Cima senza nome",
-     "side": "Versante Est",
-     "flags": [
-      "picco",
-      "salto"
-     ],
-     "km": 6.2,
-     "avg": 9.7
-    },
-    {
-     "id": "osm-rt4408647x-11411150",
-     "name": "Cima senza nome",
-     "side": "Versante Est",
-     "flags": [
-      "picco",
-      "salto"
-     ],
-     "km": 9,
-     "avg": 7.1
-    },
-    {
-     "id": "osm-rt4414629x-11280772",
-     "name": "Cima senza nome",
-     "side": "Versante Sud",
-     "flags": [
-      "ripida",
-      "picco",
-      "salto"
-     ],
-     "km": 1.9,
-     "avg": 17.3
-    }
-   ]
-  },
-  {
-   "region": "usa-tennessee",
-   "climbs": 416,
-   "sides": 491,
-   "flagged": 33,
-   "rate": 0.067,
-   "flags": {
-    "ripida": 0,
-    "picco": 5,
-    "piatta": 0,
-    "salto": 32,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt3527636x-8421800",
-     "name": "Waucheesi Mountain",
-     "side": "Versante Nord-Est",
-     "flags": [
-      "salto"
-     ],
-     "km": 5.5,
-     "avg": 10
-    },
-    {
-     "id": "osm-rt3616302x-8223038",
-     "name": "Cima senza nome",
-     "side": "Versante Nord-Ovest",
-     "flags": [
-      "picco",
-      "salto"
-     ],
-     "km": 3,
-     "avg": 10
-    },
-    {
-     "id": "osm-rt3619371x-8228041",
-     "name": "Daugherty Road",
-     "side": "Versante Sud",
-     "flags": [
-      "salto"
-     ],
-     "km": 3,
-     "avg": 7.6
-    },
-    {
-     "id": "osm-rt3620573x-8226483",
-     "name": "Stone Mountain",
-     "side": "Versante Sud",
-     "flags": [
-      "salto"
-     ],
-     "km": 2.9,
-     "avg": 7.9
-    },
-    {
-     "id": "osm-rt3633977x-8193961",
-     "name": "Cima senza nome",
-     "side": "Versante Nord-Ovest",
-     "flags": [
-      "salto"
-     ],
-     "km": 3,
-     "avg": 7.3
-    }
-   ]
-  },
-  {
-   "region": "piemonte-sud",
-   "climbs": 172,
-   "sides": 180,
-   "flagged": 12,
-   "rate": 0.067,
-   "flags": {
-    "ripida": 0,
-    "picco": 0,
-    "piatta": 0,
-    "salto": 12,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt4439552x725592",
-     "name": "Salita presso Frise",
-     "side": "Da Pradleves",
-     "flags": [
-      "salto"
-     ],
-     "km": 3.5,
-     "avg": 9.3
-    },
-    {
-     "id": "osm-rt4421968x740394",
-     "name": "Salita presso Entracque",
-     "side": "Da Entracque",
-     "flags": [
-      "salto"
-     ],
-     "km": 2.7,
-     "avg": 11
-    },
-    {
-     "id": "osm-rt4496157x724522",
-     "name": "Serremarchetto",
-     "side": "Versante Nord-Est",
-     "flags": [
-      "salto"
-     ],
-     "km": 3,
-     "avg": 4.5
-    },
-    {
-     "id": "osm-rt4426583x757011",
-     "name": "Via Buscaié",
-     "side": "Versante Nord",
-     "flags": [
-      "salto"
-     ],
-     "km": 1.9,
-     "avg": 9.6
-    },
-    {
-     "id": "osm-rt4435356x742770",
-     "name": "Sirol",
-     "side": "Da Roccasparvera",
-     "flags": [
-      "salto"
-     ],
-     "km": 3.3,
-     "avg": 9.3
-    }
-   ]
-  },
-  {
-   "region": "mexico-nord",
-   "climbs": 961,
-   "sides": 1270,
-   "flagged": 83,
-   "rate": 0.065,
-   "flags": {
-    "ripida": 3,
-    "picco": 22,
-    "piatta": 9,
-    "salto": 68,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt2366003x-10084361",
-     "name": "Salita presso Alamitos de los Díaz",
-     "side": "Da Estación Catorce",
-     "flags": [
-      "picco"
-     ],
-     "km": 20.6,
-     "avg": 5.3
-    },
-    {
-     "id": "osm-rt2368921x-10086958",
-     "name": "Salita presso El Refugio",
-     "side": "Da Estación Catorce",
-     "flags": [
-      "picco"
-     ],
-     "km": 12.2,
-     "avg": 8.8
-    },
-    {
-     "id": "osm-rt2426337x-10599146",
-     "name": "Cima senza nome",
-     "side": "Versante Sud-Est",
-     "flags": [
-      "salto"
-     ],
-     "km": 7,
-     "avg": 5.2
-    },
-    {
-     "id": "osm-rt2268202x-10427479",
-     "name": "Mesa del Venado",
-     "side": "Versante Sud-Est",
-     "flags": [
-      "piatta"
-     ],
-     "km": 29.8,
-     "avg": 3.4
-    },
-    {
-     "id": "osm-rt2300172x-10358560",
-     "name": "Cima senza nome",
-     "side": "Da Mimbres",
-     "flags": [
-      "piatta"
-     ],
-     "km": 28,
-     "avg": 3.2
-    }
-   ]
-  },
-  {
-   "region": "mexico-centro-est",
-   "climbs": 2001,
-   "sides": 2815,
-   "flagged": 173,
-   "rate": 0.061,
-   "flags": {
-    "ripida": 3,
-    "picco": 51,
-    "piatta": 31,
-    "salto": 103,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt1915162x-9980423",
-     "name": "La puerta - Sultepec",
-     "side": "Versante Sud",
-     "flags": [
-      "piatta"
-     ],
-     "km": 27.9,
-     "avg": 3.1
-    },
-    {
-     "id": "osm-rt1907320x-9968085",
-     "name": "Salita presso Colonia Azteca",
-     "side": "Da San Martín Coapaxtongo",
-     "flags": [
-      "piatta"
-     ],
-     "km": 28.4,
-     "avg": 3.4
-    },
-    {
-     "id": "osm-rt1940120x-9943874",
-     "name": "Calle Emiliano Zapata",
-     "side": "Da San Pedro Huiztizilapan",
-     "flags": [
-      "salto"
-     ],
-     "km": 5.5,
-     "avg": 7.5
-    },
-    {
-     "id": "osm-rt1914997x-9986639",
-     "name": "Salita presso La Peñuela",
-     "side": "Da San Miguel Oxtotilpan",
-     "flags": [
-      "salto"
-     ],
-     "km": 5.3,
-     "avg": 7.9
-    },
-    {
-     "id": "osm-rt2018311x-9872533",
-     "name": "Ramal a El Chico",
-     "side": "Da San José Ocotillos",
-     "flags": [
-      "piatta"
-     ],
-     "km": 25.2,
-     "avg": 3.3
-    }
-   ]
-  },
-  {
-   "region": "usa-california-nord",
-   "climbs": 1355,
-   "sides": 1730,
-   "flagged": 104,
-   "rate": 0.06,
-   "flags": {
-    "ripida": 10,
-    "picco": 26,
-    "piatta": 20,
-    "salto": 79,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt3603744x-11826703",
-     "name": "Sherman Pass Road",
-     "side": "Versante Est",
-     "flags": [
-      "piatta"
-     ],
-     "km": 27.2,
-     "avg": 3.2
-    },
-    {
-     "id": "osm-rt4047495x-12150126",
-     "name": "Mount Helen",
-     "side": "Versante Nord",
-     "flags": [
-      "piatta"
-     ],
-     "km": 25.7,
-     "avg": 3.4
-    },
-    {
-     "id": "osm-rt3863888x-11991644",
-     "name": "Blue Lakes Road",
-     "side": "Versante Nord-Est",
-     "flags": [
-      "piatta"
-     ],
-     "km": 28,
-     "avg": 2.9
-    },
-    {
-     "id": "osm-rt3863483x-12014128",
-     "name": "Mud Lake Road",
-     "side": "Versante Ovest",
-     "flags": [
-      "piatta"
-     ],
-     "km": 30,
-     "avg": 2.7
-    },
-    {
-     "id": "osm-rt3863483x-12014128",
-     "name": "Mud Lake Road",
-     "side": "Versante Sud-Ovest",
-     "flags": [
-      "piatta"
-     ],
-     "km": 28.7,
-     "avg": 3.1
     }
    ]
   }
@@ -2342,6 +3125,34 @@
    }
   },
   {
+   "region": "usa-kentucky",
+   "climbs": 308,
+   "sides": 374,
+   "flagged": 44,
+   "rate": 0.118,
+   "flags": {
+    "ripida": 1,
+    "picco": 13,
+    "piatta": 0,
+    "salto": 43,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-maine",
+   "climbs": 160,
+   "sides": 182,
+   "flagged": 1,
+   "rate": 0.005,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 1,
+    "incoerente": 0
+   }
+  },
+  {
    "region": "usa-massachusetts",
    "climbs": 56,
    "sides": 65,
@@ -2352,6 +3163,20 @@
     "picco": 0,
     "piatta": 0,
     "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "canada-british-columbia",
+   "climbs": 536,
+   "sides": 616,
+   "flagged": 11,
+   "rate": 0.018,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 8,
+    "salto": 3,
     "incoerente": 0
    }
   },
@@ -2468,6 +3293,20 @@
    }
   },
   {
+   "region": "ecuador",
+   "climbs": 1839,
+   "sides": 2565,
+   "flagged": 211,
+   "rate": 0.082,
+   "flags": {
+    "ripida": 12,
+    "picco": 66,
+    "piatta": 31,
+    "salto": 150,
+    "incoerente": 0
+   }
+  },
+  {
    "region": "venezuela",
    "climbs": 853,
    "sides": 1149,
@@ -2478,6 +3317,20 @@
     "picco": 42,
     "piatta": 13,
     "salto": 83,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "bolivia",
+   "climbs": 289,
+   "sides": 422,
+   "flagged": 35,
+   "rate": 0.083,
+   "flags": {
+    "ripida": 1,
+    "picco": 12,
+    "piatta": 9,
+    "salto": 22,
     "incoerente": 0
    }
   },
@@ -2534,6 +3387,510 @@
     "picco": 29,
     "piatta": 7,
     "salto": 194,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "iceland",
+   "climbs": 62,
+   "sides": 84,
+   "flagged": 10,
+   "rate": 0.119,
+   "flags": {
+    "ripida": 0,
+    "picco": 6,
+    "piatta": 0,
+    "salto": 9,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "cyprus",
+   "climbs": 117,
+   "sides": 185,
+   "flagged": 5,
+   "rate": 0.027,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 3,
+    "salto": 2,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "kosovo",
+   "climbs": 93,
+   "sides": 106,
+   "flagged": 1,
+   "rate": 0.009,
+   "flags": {
+    "ripida": 0,
+    "picco": 1,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "georgia",
+   "climbs": 608,
+   "sides": 726,
+   "flagged": 80,
+   "rate": 0.11,
+   "flags": {
+    "ripida": 1,
+    "picco": 30,
+    "piatta": 4,
+    "salto": 65,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "armenia",
+   "climbs": 335,
+   "sides": 410,
+   "flagged": 18,
+   "rate": 0.044,
+   "flags": {
+    "ripida": 1,
+    "picco": 1,
+    "piatta": 6,
+    "salto": 11,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "azores",
+   "climbs": 4,
+   "sides": 9,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "reunion",
+   "climbs": 78,
+   "sides": 104,
+   "flagged": 2,
+   "rate": 0.019,
+   "flags": {
+    "ripida": 1,
+    "picco": 1,
+    "piatta": 1,
+    "salto": 1,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "ukraine-carpazi",
+   "climbs": 302,
+   "sides": 336,
+   "flagged": 37,
+   "rate": 0.11,
+   "flags": {
+    "ripida": 2,
+    "picco": 3,
+    "piatta": 0,
+    "salto": 36,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "south-africa",
+   "climbs": 726,
+   "sides": 960,
+   "flagged": 13,
+   "rate": 0.014,
+   "flags": {
+    "ripida": 0,
+    "picco": 1,
+    "piatta": 5,
+    "salto": 8,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "lesotho",
+   "climbs": 80,
+   "sides": 114,
+   "flagged": 1,
+   "rate": 0.009,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 1,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "new-zealand",
+   "climbs": 219,
+   "sides": 311,
+   "flagged": 3,
+   "rate": 0.01,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 3,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "australia-sud-est",
+   "climbs": 548,
+   "sides": 719,
+   "flagged": 12,
+   "rate": 0.017,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 2,
+    "salto": 10,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "japan-hokkaido",
+   "climbs": 813,
+   "sides": 993,
+   "flagged": 17,
+   "rate": 0.017,
+   "flags": {
+    "ripida": 0,
+    "picco": 1,
+    "piatta": 0,
+    "salto": 17,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "japan-tohoku",
+   "climbs": 1695,
+   "sides": 2186,
+   "flagged": 76,
+   "rate": 0.035,
+   "flags": {
+    "ripida": 1,
+    "picco": 7,
+    "piatta": 2,
+    "salto": 72,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "japan-chubu",
+   "climbs": 1390,
+   "sides": 1781,
+   "flagged": 81,
+   "rate": 0.045,
+   "flags": {
+    "ripida": 1,
+    "picco": 15,
+    "piatta": 1,
+    "salto": 76,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "japan-kansai",
+   "climbs": 1185,
+   "sides": 1572,
+   "flagged": 128,
+   "rate": 0.081,
+   "flags": {
+    "ripida": 2,
+    "picco": 28,
+    "piatta": 0,
+    "salto": 124,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "japan-chugoku",
+   "climbs": 1472,
+   "sides": 2024,
+   "flagged": 66,
+   "rate": 0.033,
+   "flags": {
+    "ripida": 0,
+    "picco": 8,
+    "piatta": 0,
+    "salto": 64,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "japan-shikoku",
+   "climbs": 1203,
+   "sides": 1559,
+   "flagged": 104,
+   "rate": 0.067,
+   "flags": {
+    "ripida": 0,
+    "picco": 15,
+    "piatta": 2,
+    "salto": 98,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "japan-kyushu",
+   "climbs": 1875,
+   "sides": 2682,
+   "flagged": 123,
+   "rate": 0.046,
+   "flags": {
+    "ripida": 2,
+    "picco": 26,
+    "piatta": 5,
+    "salto": 112,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "taiwan",
+   "climbs": 434,
+   "sides": 568,
+   "flagged": 36,
+   "rate": 0.063,
+   "flags": {
+    "ripida": 1,
+    "picco": 6,
+    "piatta": 1,
+    "salto": 33,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "korea-south",
+   "climbs": 1726,
+   "sides": 2213,
+   "flagged": 109,
+   "rate": 0.049,
+   "flags": {
+    "ripida": 0,
+    "picco": 4,
+    "piatta": 0,
+    "salto": 108,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-alaska",
+   "climbs": 122,
+   "sides": 155,
+   "flagged": 4,
+   "rate": 0.026,
+   "flags": {
+    "ripida": 1,
+    "picco": 2,
+    "piatta": 0,
+    "salto": 4,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-hawaii",
+   "climbs": 72,
+   "sides": 96,
+   "flagged": 4,
+   "rate": 0.042,
+   "flags": {
+    "ripida": 0,
+    "picco": 2,
+    "piatta": 1,
+    "salto": 1,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-arkansas",
+   "climbs": 210,
+   "sides": 259,
+   "flagged": 6,
+   "rate": 0.023,
+   "flags": {
+    "ripida": 0,
+    "picco": 2,
+    "piatta": 0,
+    "salto": 6,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-alabama",
+   "climbs": 75,
+   "sides": 85,
+   "flagged": 2,
+   "rate": 0.024,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 2,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-south-carolina",
+   "climbs": 13,
+   "sides": 15,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-maryland",
+   "climbs": 83,
+   "sides": 104,
+   "flagged": 1,
+   "rate": 0.01,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 1,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "canada-yukon",
+   "climbs": 26,
+   "sides": 35,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "canada-nova-scotia",
+   "climbs": 37,
+   "sides": 48,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "oman-emirati",
+   "climbs": 53,
+   "sides": 62,
+   "flagged": 10,
+   "rate": 0.161,
+   "flags": {
+    "ripida": 0,
+    "picco": 3,
+    "piatta": 0,
+    "salto": 10,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "thailandia-nord",
+   "climbs": 466,
+   "sides": 650,
+   "flagged": 56,
+   "rate": 0.086,
+   "flags": {
+    "ripida": 3,
+    "picco": 3,
+    "piatta": 0,
+    "salto": 53,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "vietnam-nord",
+   "climbs": 2050,
+   "sides": 2606,
+   "flagged": 486,
+   "rate": 0.186,
+   "flags": {
+    "ripida": 45,
+    "picco": 139,
+    "piatta": 10,
+    "salto": 420,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "malaysia",
+   "climbs": 82,
+   "sides": 107,
+   "flagged": 11,
+   "rate": 0.103,
+   "flags": {
+    "ripida": 0,
+    "picco": 1,
+    "piatta": 4,
+    "salto": 6,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "filippine-luzon",
+   "climbs": 429,
+   "sides": 598,
+   "flagged": 96,
+   "rate": 0.161,
+   "flags": {
+    "ripida": 8,
+    "picco": 26,
+    "piatta": 2,
+    "salto": 76,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "indonesia-giava",
+   "climbs": 228,
+   "sides": 306,
+   "flagged": 13,
+   "rate": 0.042,
+   "flags": {
+    "ripida": 0,
+    "picco": 3,
+    "piatta": 2,
+    "salto": 8,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "india-himalaya",
+   "climbs": 1680,
+   "sides": 2045,
+   "flagged": 235,
+   "rate": 0.115,
+   "flags": {
+    "ripida": 17,
+    "picco": 146,
+    "piatta": 26,
+    "salto": 138,
     "incoerente": 0
    }
   }
