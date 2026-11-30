@@ -962,5 +962,433 @@
   "lat": 46.6094709,
   "lon": 11.8936604,
   "src": "nominatim"
+ },
+ "IT|Lagundo": {
+  "lat": 46.6825194,
+  "lon": 11.1230691,
+  "src": "nominatim"
+ },
+ "IT|Leiter Alm": null,
+ "IT|Arezzo": {
+  "lat": 43.5171442,
+  "lon": 11.7639282,
+  "src": "nominatim"
+ },
+ "IT|Ponte Buriano": {
+  "lat": 43.5060459,
+  "lon": 11.7981913,
+  "src": "nominatim"
+ },
+ "IT|Capolona": {
+  "lat": 43.563998,
+  "lon": 11.8587865,
+  "src": "nominatim"
+ },
+ "IT|Subbiano": {
+  "lat": 43.5748479,
+  "lon": 11.8703692,
+  "src": "nominatim"
+ },
+ "IT|Castiglion Fibocchi": {
+  "lat": 43.5279646,
+  "lon": 11.7631758,
+  "src": "nominatim"
+ },
+ "IT|Pieve San Giovanni": {
+  "lat": 43.5348952,
+  "lon": 11.803086,
+  "src": "nominatim"
+ },
+ "IT|Casavecchia": {
+  "lat": 43.5544736,
+  "lon": 11.8036236,
+  "src": "nominatim"
+ },
+ "IT|Alpe di Poti": {
+  "lat": 43.4775477,
+  "lon": 11.9661717,
+  "src": "nominatim"
+ },
+ "IT|Castellina in Chianti": {
+  "lat": 43.4691786,
+  "lon": 11.2872857,
+  "src": "nominatim"
+ },
+ "IT|Fonterutoli": {
+  "lat": 43.4352485,
+  "lon": 11.3057685,
+  "src": "nominatim"
+ },
+ "IT|Castellina Scalo": {
+  "lat": 43.4057795,
+  "lon": 11.2104071,
+  "src": "nominatim"
+ },
+ "IT|Staggia": {
+  "lat": 43.4076157,
+  "lon": 11.2133184,
+  "src": "nominatim"
+ },
+ "IT|Lecchi": {
+  "lat": 43.4370201,
+  "lon": 11.187575,
+  "src": "nominatim"
+ },
+ "IT|Strolla": {
+  "lat": 43.4514405,
+  "lon": 11.2029962,
+  "src": "nominatim"
+ },
+ "IT|Sant'Agnese": {
+  "lat": 43.482403,
+  "lon": 11.2320606,
+  "src": "nominatim"
+ },
+ "IT|Cedda": {
+  "lat": 43.4791334,
+  "lon": 11.1976942,
+  "src": "nominatim"
+ },
+ "IT|Poggibonsi": {
+  "lat": 43.4677215,
+  "lon": 11.148762,
+  "src": "nominatim"
+ },
+ "IT|Monsanto": {
+  "lat": 43.4954934,
+  "lon": 11.1933339,
+  "src": "nominatim"
+ },
+ "IT|Montaione": {
+  "lat": 43.5529373,
+  "lon": 10.9127727,
+  "src": "nominatim"
+ },
+ "IT|Gambassi Terme": {
+  "lat": 43.5391127,
+  "lon": 10.954075,
+  "src": "nominatim"
+ },
+ "IT|Certaldo": {
+  "lat": 43.5477043,
+  "lon": 11.0409545,
+  "src": "nominatim"
+ },
+ "IT|San Donnino": {
+  "lat": 43.5404283,
+  "lon": 11.1255928,
+  "src": "nominatim"
+ },
+ "IT|Barberino Val d'Elsa": {
+  "lat": 43.5418625,
+  "lon": 11.1714189,
+  "src": "nominatim"
+ },
+ "IT|Marcialla": {
+  "lat": 43.5744557,
+  "lon": 11.1402827,
+  "src": "nominatim"
+ },
+ "IT|Fiano": {
+  "lat": 43.5872507,
+  "lon": 11.1174338,
+  "src": "nominatim"
+ },
+ "IT|Castelfiorentino": {
+  "lat": 43.6056068,
+  "lon": 10.9712484,
+  "src": "nominatim"
+ },
+ "IT|Cavriglia": {
+  "lat": 43.5218737,
+  "lon": 11.4889722,
+  "src": "nominatim"
+ },
+ "IT|Montevarchi": {
+  "lat": 43.5234999,
+  "lon": 11.5675911,
+  "src": "nominatim"
+ },
+ "IT|Capannori": {
+  "lat": 43.8420391,
+  "lon": 10.5735254,
+  "src": "nominatim"
+ },
+ "IT|Sant'Andrea di Compito": {
+  "lat": 43.784285,
+  "lon": 10.5601702,
+  "src": "nominatim"
+ },
+ "IT|Porcari": {
+  "lat": 43.8401177,
+  "lon": 10.6164074,
+  "src": "nominatim"
+ },
+ "IT|Badia Tedalda": {
+  "lat": 43.7092081,
+  "lon": 12.1848762,
+  "src": "nominatim"
+ },
+ "IT|Fresciano": {
+  "lat": 43.726551,
+  "lon": 12.1364439,
+  "src": "nominatim"
+ },
+ "IT|Montebotolino": {
+  "lat": 43.7319906,
+  "lon": 12.1527294,
+  "src": "nominatim"
+ },
+ "IT|Ponte di Gattara": {
+  "lat": 44.116436,
+  "lon": 11.6715807,
+  "src": "nominatim"
+ },
+ "IT|Torre di Bascio": {
+  "lat": 43.7699339,
+  "lon": 12.2133887,
+  "src": "nominatim"
+ },
+ "IT|Montecatini Terme": {
+  "lat": 43.883179,
+  "lon": 10.7709533,
+  "src": "nominatim"
+ },
+ "IT|Massa e Cozzile": {
+  "lat": 43.91741,
+  "lon": 10.7537268,
+  "src": "nominatim"
+ },
+ "IT|Colle di Buggiano": {
+  "lat": 43.8957547,
+  "lon": 10.7349595,
+  "src": "nominatim"
+ },
+ "IT|Buggiano Castello": {
+  "lat": 43.8876063,
+  "lon": 10.7315643,
+  "src": "nominatim"
+ },
+ "IT|Viareggio": {
+  "lat": 43.8672392,
+  "lon": 10.2506055,
+  "src": "nominatim"
+ },
+ "IT|Torre del Lago": {
+  "lat": 43.8190245,
+  "lon": 10.2606079,
+  "src": "nominatim"
+ },
+ "IT|Lago di Massaciuccoli": {
+  "lat": 43.8331799,
+  "lon": 10.3295629,
+  "src": "nominatim"
+ },
+ "IT|Colico": {
+  "lat": 46.1363111,
+  "lon": 9.3738195,
+  "src": "nominatim"
+ },
+ "IT|Morbegno": {
+  "lat": 46.1313095,
+  "lon": 9.5696759,
+  "src": "nominatim"
+ },
+ "IT|Sondrio": {
+  "lat": 46.1712084,
+  "lon": 9.8716216,
+  "src": "nominatim"
+ },
+ "IT|Tirano": {
+  "lat": 46.2156719,
+  "lon": 10.1731777,
+  "src": "nominatim"
+ },
+ "IT|St. Moritz": {
+  "lat": 46.4978958,
+  "lon": 9.8392428,
+  "src": "nominatim"
+ },
+ "IT|Passo del Maloja": {
+  "lat": 46.3310744,
+  "lon": 9.7234866,
+  "src": "nominatim"
+ },
+ "IT|Chiavenna": {
+  "lat": 46.3200662,
+  "lon": 9.4007426,
+  "src": "nominatim"
+ },
+ "IT|Bormio": {
+  "lat": 46.4676705,
+  "lon": 10.3774659,
+  "src": "nominatim"
+ },
+ "IT|Livigno": {
+  "lat": 46.5381734,
+  "lon": 10.1359928,
+  "src": "nominatim"
+ },
+ "IT|Passo della Forcola di Livigno": null,
+ "IT|Fior d'Alpe": {
+  "lat": 46.4840706,
+  "lon": 10.3419415,
+  "src": "nominatim"
+ },
+ "IT|Laghi di Cancano": null,
+ "IT|Santa Caterina Valfurva": {
+  "lat": 46.4121459,
+  "lon": 10.4951981,
+  "src": "nominatim"
+ },
+ "IT|Mazzo di Valtellina": {
+  "lat": 46.2613886,
+  "lon": 10.2708689,
+  "src": "nominatim"
+ },
+ "IT|Lanzada": {
+  "lat": 46.2695995,
+  "lon": 9.8724176,
+  "src": "nominatim"
+ },
+ "IT|Campo Franscia": {
+  "lat": 46.2766208,
+  "lon": 9.8940001,
+  "src": "nominatim"
+ },
+ "IT|Montespluga": {
+  "lat": 46.4892372,
+  "lon": 9.3365387,
+  "src": "nominatim"
+ },
+ "IT|Castel Grumello": {
+  "lat": 46.1736566,
+  "lon": 9.8964469,
+  "src": "nominatim"
+ },
+ "IT|Montagna in Valtellina": {
+  "lat": 46.178495,
+  "lon": 9.90295,
+  "src": "nominatim"
+ },
+ "IT|Poggiridenti": {
+  "lat": 46.1756616,
+  "lon": 9.9262461,
+  "src": "nominatim"
+ },
+ "IT|Albosaggia": {
+  "lat": 46.1472316,
+  "lon": 9.8531698,
+  "src": "nominatim"
+ },
+ "IT|Cesenatico": {
+  "lat": 44.1999283,
+  "lon": 12.3969692,
+  "src": "nominatim"
+ },
+ "IT|Forlimpopoli": {
+  "lat": 44.1873049,
+  "lon": 12.1259056,
+  "src": "nominatim"
+ },
+ "IT|Predappio": {
+  "lat": 44.1022154,
+  "lon": 11.9816196,
+  "src": "nominatim"
+ },
+ "IT|Rocca delle Caminate": {
+  "lat": 44.1144434,
+  "lon": 12.0034345,
+  "src": "nominatim"
+ },
+ "IT|Cesena": {
+  "lat": 44.136352,
+  "lon": 12.2422442,
+  "src": "nominatim"
+ },
+ "IT|Mercato Saraceno": {
+  "lat": 43.9567671,
+  "lon": 12.1959387,
+  "src": "nominatim"
+ },
+ "IT|Bertinoro": {
+  "lat": 44.148665,
+  "lon": 12.134235,
+  "src": "nominatim"
+ },
+ "IT|Montiano": {
+  "lat": 44.082965,
+  "lon": 12.30444,
+  "src": "nominatim"
+ },
+ "IT|Longiano": {
+  "lat": 44.0743778,
+  "lon": 12.3274733,
+  "src": "nominatim"
+ },
+ "IT|Savignano sul Rubicone": {
+  "lat": 44.0925118,
+  "lon": 12.3991309,
+  "src": "nominatim"
+ },
+ "IT|Santarcangelo di Romagna": {
+  "lat": 44.0634029,
+  "lon": 12.4467143,
+  "src": "nominatim"
+ },
+ "IT|San Leo": {
+  "lat": 43.896961,
+  "lon": 12.343644,
+  "src": "nominatim"
+ },
+ "IT|Riccione": {
+  "lat": 43.998274,
+  "lon": 12.6474368,
+  "src": "nominatim"
+ },
+ "IT|Covignano": {
+  "lat": 44.0313259,
+  "lon": 12.5450471,
+  "src": "nominatim"
+ },
+ "IT|Rimini": {
+  "lat": 43.9465433,
+  "lon": 12.630749,
+  "src": "nominatim"
+ },
+ "ES|Palma": {
+  "lat": 39.5695818,
+  "lon": 2.6500745,
+  "src": "nominatim"
+ },
+ "ES|Andratx": {
+  "lat": 39.5745956,
+  "lon": 2.4202061,
+  "src": "nominatim"
+ },
+ "ES|Calvià": {
+  "lat": 39.549557,
+  "lon": 2.5184396,
+  "src": "nominatim"
+ },
+ "ES|Valldemossa": {
+  "lat": 39.7108465,
+  "lon": 2.6230264,
+  "src": "nominatim"
+ },
+ "ES|Deià": {
+  "lat": 39.7477362,
+  "lon": 2.6483432,
+  "src": "nominatim"
+ },
+ "ES|Sóller": {
+  "lat": 39.7663047,
+  "lon": 2.7150538,
+  "src": "nominatim"
+ },
+ "ES|Banyalbufar": {
+  "lat": 39.6874544,
+  "lon": 2.5147715,
+  "src": "nominatim"
  }
 }
