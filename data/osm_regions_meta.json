@@ -668,5 +668,10 @@
   "bbox": null,
   "target": "usa-montana",
   "builtAt": "2026-11-29"
+ },
+ "osm_passes_us_tn.json": {
+  "bbox": null,
+  "target": "usa-tennessee",
+  "builtAt": "2026-11-30"
  }
 }
