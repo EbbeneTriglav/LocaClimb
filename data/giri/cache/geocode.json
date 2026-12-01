@@ -1390,5 +1390,435 @@
   "lat": 39.6874544,
   "lon": 2.5147715,
   "src": "nominatim"
+ },
+ "ES|Porreres": {
+  "lat": 39.5168891,
+  "lon": 3.0227517,
+  "src": "nominatim"
+ },
+ "ES|Llucmajor": {
+  "lat": 39.490845,
+  "lon": 2.8913179,
+  "src": "nominatim"
+ },
+ "ES|Muro": {
+  "lat": 39.7370637,
+  "lon": 3.0567069,
+  "src": "nominatim"
+ },
+ "ES|Bunyola": {
+  "lat": 39.6961887,
+  "lon": 2.6989574,
+  "src": "nominatim"
+ },
+ "ES|Binissalem": {
+  "lat": 39.6889279,
+  "lon": 2.8420532,
+  "src": "nominatim"
+ },
+ "ES|Campos": {
+  "lat": 39.4313098,
+  "lon": 3.0197912,
+  "src": "nominatim"
+ },
+ "ES|Orient": {
+  "lat": 39.5144277,
+  "lon": 2.753038,
+  "src": "nominatim"
+ },
+ "ES|Alaró": {
+  "lat": 39.7061528,
+  "lon": 2.7907216,
+  "src": "nominatim"
+ },
+ "ES|Puigpunyent": {
+  "lat": 39.6273152,
+  "lon": 2.528306,
+  "src": "nominatim"
+ },
+ "ES|Es Capdellà": {
+  "lat": 39.5780466,
+  "lon": 2.4710586,
+  "src": "nominatim"
+ },
+ "ES|Port Adriano": {
+  "lat": 39.4894934,
+  "lon": 2.4758917,
+  "src": "nominatim"
+ },
+ "ES|Sa Calobra": {
+  "lat": 39.8506618,
+  "lon": 2.7998533,
+  "src": "nominatim"
+ },
+ "ES|Port de Pollença": {
+  "lat": 39.908013,
+  "lon": 3.0827842,
+  "src": "nominatim"
+ },
+ "ES|Cap de Formentor": {
+  "lat": 39.9619063,
+  "lon": 3.213861,
+  "src": "nominatim"
+ },
+ "ES|Artà": {
+  "lat": 39.6950088,
+  "lon": 3.3506343,
+  "src": "nominatim"
+ },
+ "ES|Ermita de Betlem": {
+  "lat": 39.7372243,
+  "lon": 3.3112845,
+  "src": "nominatim"
+ },
+ "ES|Sant Feliu de Guíxols": {
+  "lat": 41.7838827,
+  "lon": 3.0283195,
+  "src": "nominatim"
+ },
+ "ES|Sant Grau d'Ardenya": {
+  "lat": 41.7593503,
+  "lon": 2.9483312,
+  "src": "nominatim"
+ },
+ "ES|Sant Esteve d'en Bas": {
+  "lat": 42.1184367,
+  "lon": 2.4577552,
+  "src": "nominatim"
+ },
+ "ES|Oix": {
+  "lat": 42.2309257,
+  "lon": 2.5967415,
+  "src": "nominatim"
+ },
+ "ES|Beget": {
+  "lat": 42.2890478,
+  "lon": 2.3647311,
+  "src": "nominatim"
+ },
+ "ES|Vallter 2000": {
+  "lat": 42.4245573,
+  "lon": 2.2560528,
+  "src": "nominatim"
+ },
+ "ES|Olot": {
+  "lat": 42.1822177,
+  "lon": 2.4890211,
+  "src": "nominatim"
+ },
+ "ES|Camprodon": {
+  "lat": 42.3127896,
+  "lon": 2.364926,
+  "src": "nominatim"
+ },
+ "ES|Ogassa": {
+  "lat": 42.2656267,
+  "lon": 2.2777794,
+  "src": "nominatim"
+ },
+ "ES|Ripoll": {
+  "lat": 42.1982391,
+  "lon": 2.1932496,
+  "src": "nominatim"
+ },
+ "ES|Roda de Ter": {
+  "lat": 41.9814126,
+  "lon": 2.3096755,
+  "src": "nominatim"
+ },
+ "ES|Rupit": {
+  "lat": 42.024334,
+  "lon": 2.4653919,
+  "src": "nominatim"
+ },
+ "ES|Castellfollit de la Roca": {
+  "lat": 42.2193323,
+  "lon": 2.5512465,
+  "src": "nominatim"
+ },
+ "ES|Rocabruna": {
+  "lat": 42.3386785,
+  "lon": 2.4514458,
+  "src": "nominatim"
+ },
+ "ES|Figueres": {
+  "lat": 42.2666314,
+  "lon": 2.9638434,
+  "src": "nominatim"
+ },
+ "ES|Cap de Creus": {
+  "lat": 42.3700204,
+  "lon": 3.1602565,
+  "src": "nominatim"
+ },
+ "ES|Llançà": {
+  "lat": 42.3617316,
+  "lon": 3.1511804,
+  "src": "nominatim"
+ },
+ "ES|Collfred": {
+  "lat": 42.1581757,
+  "lon": 2.3458221,
+  "src": "nominatim"
+ },
+ "ES|Santuari de Bellmunt": {
+  "lat": 42.1019164,
+  "lon": 2.2946584,
+  "src": "nominatim"
+ },
+ "ES|Coll de Bracons": {
+  "lat": 42.1282273,
+  "lon": 2.449004,
+  "src": "nominatim"
+ },
+ "ES|Girona": {
+  "lat": 41.9793006,
+  "lon": 2.8199439,
+  "src": "nominatim"
+ },
+ "ES|La Pera": {
+  "lat": 42.0205464,
+  "lon": 2.9736244,
+  "src": "nominatim"
+ },
+ "ES|Ullastret": {
+  "lat": 42.0008975,
+  "lon": 3.0689759,
+  "src": "nominatim"
+ },
+ "ES|Verges": {
+  "lat": 42.0638953,
+  "lon": 3.0466102,
+  "src": "nominatim"
+ },
+ "ES|Foixà": {
+  "lat": 42.0542404,
+  "lon": 3.0098912,
+  "src": "nominatim"
+ },
+ "ES|Banyuls-sur-Mer": {
+  "lat": 42.4794084,
+  "lon": 3.1275893,
+  "src": "nominatim"
+ },
+ "ES|Espolla": {
+  "lat": 42.3893146,
+  "lon": 2.9994355,
+  "src": "nominatim"
+ },
+ "ES|Maçanet de Cabrenys": {
+  "lat": 42.3861179,
+  "lon": 2.7485579,
+  "src": "nominatim"
+ },
+ "ES|La Bisbal d'Empordà": {
+  "lat": 41.9598687,
+  "lon": 3.039616,
+  "src": "nominatim"
+ },
+ "ES|Els Àngels": {
+  "lat": 41.9847041,
+  "lon": 2.9088703,
+  "src": "nominatim"
+ },
+ "ES|Santa Pellaia": {
+  "lat": 41.9198949,
+  "lon": 2.9172481,
+  "src": "nominatim"
+ },
+ "ES|Sant Martí d'Aravó": {
+  "lat": 42.4324096,
+  "lon": 1.9160917,
+  "src": "nominatim"
+ },
+ "ES|Puigmal": {
+  "lat": 42.3832668,
+  "lon": 2.1167923,
+  "src": "nominatim"
+ },
+ "ES|Puigcerdà": {
+  "lat": 42.4317966,
+  "lon": 1.9278693,
+  "src": "nominatim"
+ },
+ "ES|La Molina": {
+  "lat": 42.3445181,
+  "lon": 1.955812,
+  "src": "nominatim"
+ },
+ "ES|Banyoles": {
+  "lat": 42.1180477,
+  "lon": 2.7653607,
+  "src": "nominatim"
+ },
+ "ES|Rocacorba": {
+  "lat": 42.0726072,
+  "lon": 2.6861012,
+  "src": "nominatim"
+ },
+ "ES|Santuari de la Mare de Déu del Mont": {
+  "lat": 42.2583936,
+  "lon": 2.7071614,
+  "src": "nominatim"
+ },
+ "ES|Monells": {
+  "lat": 41.9295183,
+  "lon": 2.9619312,
+  "src": "nominatim"
+ },
+ "ES|Sant Hilari Sacalm": {
+  "lat": 41.8780822,
+  "lon": 2.5131751,
+  "src": "nominatim"
+ },
+ "ES|Lloret de Mar": {
+  "lat": 41.6973503,
+  "lon": 2.8392392,
+  "src": "nominatim"
+ },
+ "ES|Calonge": {
+  "lat": 41.8621762,
+  "lon": 3.0660825,
+  "src": "nominatim"
+ },
+ "ES|Romanyà de la Selva": {
+  "lat": 41.8532348,
+  "lon": 2.9845171,
+  "src": "nominatim"
+ },
+ "ES|Blanes": {
+  "lat": 41.6756178,
+  "lon": 2.7932391,
+  "src": "nominatim"
+ },
+ "ES|Tossa de Mar": {
+  "lat": 41.7197773,
+  "lon": 2.9312155,
+  "src": "nominatim"
+ },
+ "ES|Llagostera": {
+  "lat": 41.8289064,
+  "lon": 2.8920386,
+  "src": "nominatim"
+ },
+ "ES|Sils": {
+  "lat": 41.8098347,
+  "lon": 2.743055,
+  "src": "nominatim"
+ },
+ "ES|Santa Coloma de Farners": {
+  "lat": 41.8603109,
+  "lon": 2.6659047,
+  "src": "nominatim"
+ },
+ "ES|Anglès": {
+  "lat": 41.9559224,
+  "lon": 2.6359493,
+  "src": "nominatim"
+ },
+ "ES|Arbúcies": {
+  "lat": 41.8160629,
+  "lon": 2.5141453,
+  "src": "nominatim"
+ },
+ "ES|Turó de l'Home": {
+  "lat": 41.7964773,
+  "lon": 2.9798881,
+  "src": "nominatim"
+ },
+ "ES|Hostalric": {
+  "lat": 41.7451889,
+  "lon": 2.6330963,
+  "src": "nominatim"
+ },
+ "ES|Arenys de Mar": {
+  "lat": 41.5797031,
+  "lon": 2.5491562,
+  "src": "nominatim"
+ },
+ "ES|Sant Gregori": {
+  "lat": 41.9910304,
+  "lon": 2.7564765,
+  "src": "nominatim"
+ },
+ "ES|Estanyol": {
+  "lat": 41.9410702,
+  "lon": 2.7410605,
+  "src": "nominatim"
+ },
+ "ES|Roses": {
+  "lat": 42.2632018,
+  "lon": 3.1755328,
+  "src": "nominatim"
+ },
+ "ES|Cadaqués": {
+  "lat": 42.2893484,
+  "lon": 3.2752159,
+  "src": "nominatim"
+ },
+ "ES|El Port de la Selva": {
+  "lat": 42.3373159,
+  "lon": 3.2047232,
+  "src": "nominatim"
+ },
+ "ES|Sant Pere de Rodes": {
+  "lat": 42.3233837,
+  "lon": 3.1652066,
+  "src": "nominatim"
+ },
+ "ES|Les Salines": {
+  "lat": 42.4210733,
+  "lon": 2.7490474,
+  "src": "nominatim"
+ },
+ "ES|Calpe": {
+  "lat": 38.6443252,
+  "lon": 0.046012,
+  "src": "nominatim"
+ },
+ "ES|Benissa": {
+  "lat": 38.7163735,
+  "lon": 0.0534016,
+  "src": "nominatim"
+ },
+ "ES|Xaló": {
+  "lat": 38.7408285,
+  "lon": -0.0116019,
+  "src": "nominatim"
+ },
+ "ES|Parcent": {
+  "lat": 38.7452557,
+  "lon": -0.0653423,
+  "src": "nominatim"
+ },
+ "ES|Vall de Laguar": {
+  "lat": 38.7673726,
+  "lon": -0.1330206,
+  "src": "nominatim"
+ },
+ "ES|Altea": {
+  "lat": 38.6028245,
+  "lon": -0.0472059,
+  "src": "nominatim"
+ },
+ "ES|Polop": {
+  "lat": 38.6226795,
+  "lon": -0.1275385,
+  "src": "nominatim"
+ },
+ "ES|Serra d'Oltà": {
+  "lat": 38.6529262,
+  "lon": 0.0229721,
+  "src": "nominatim"
+ },
+ "ES|Benitatxell": {
+  "lat": 38.7322971,
+  "lon": 0.1438442,
+  "src": "nominatim"
+ },
+ "ES|Dénia": {
+  "lat": 38.8408382,
+  "lon": 0.1061105,
+  "src": "nominatim"
  }
 }
