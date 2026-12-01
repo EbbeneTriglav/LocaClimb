@@ -673,5 +673,10 @@
   "bbox": null,
   "target": "usa-tennessee",
   "builtAt": "2026-11-30"
+ },
+ "osm_passes_us_va.json": {
+  "bbox": null,
+  "target": "usa-virginia",
+  "builtAt": "2026-12-01"
  }
 }
