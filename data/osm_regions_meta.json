@@ -678,5 +678,10 @@
   "bbox": null,
   "target": "usa-virginia",
   "builtAt": "2026-12-01"
+ },
+ "osm_passes_us_wv.json": {
+  "bbox": null,
+  "target": "usa-west-virginia",
+  "builtAt": "2026-12-02"
  }
 }
