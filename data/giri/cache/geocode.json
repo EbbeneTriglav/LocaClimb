@@ -1820,5 +1820,512 @@
   "lat": 38.8408382,
   "lon": 0.1061105,
   "src": "nominatim"
+ },
+ "ES|Tàrbena": {
+  "lat": 38.6936688,
+  "lon": -0.1020792,
+  "src": "nominatim"
+ },
+ "ES|Ermita Vella": {
+  "lat": 40.4831208,
+  "lon": 0.1079847,
+  "src": "nominatim"
+ },
+ "ES|La Rosina": {
+  "lat": 38.6780463,
+  "lon": 0.0638085,
+  "src": "nominatim"
+ },
+ "FR|Annecy": {
+  "lat": 45.8992348,
+  "lon": 6.1288847,
+  "src": "nominatim"
+ },
+ "FR|Thonon-les-Bains": {
+  "lat": 46.3731303,
+  "lon": 6.4779448,
+  "src": "nominatim"
+ },
+ "FR|Bonneville": {
+  "lat": 46.0775797,
+  "lon": 6.4086189,
+  "src": "nominatim"
+ },
+ "FR|Villard": {
+  "lat": 46.2167418,
+  "lon": 6.4393324,
+  "src": "nominatim"
+ },
+ "FR|Morzine": {
+  "lat": 46.1799561,
+  "lon": 6.7091057,
+  "src": "nominatim"
+ },
+ "FR|Avoriaz": {
+  "lat": 46.1925439,
+  "lon": 6.7702857,
+  "src": "nominatim"
+ },
+ "FR|Vailly": {
+  "lat": 46.3038795,
+  "lon": 6.5438702,
+  "src": "nominatim"
+ },
+ "FR|Les Clefs": {
+  "lat": 45.8606819,
+  "lon": 6.3286235,
+  "src": "nominatim"
+ },
+ "FR|Cluses": {
+  "lat": 46.0603171,
+  "lon": 6.5804218,
+  "src": "nominatim"
+ },
+ "FR|Sixt-Fer-à-Cheval": {
+  "lat": 46.0547052,
+  "lon": 6.775372,
+  "src": "nominatim"
+ },
+ "FR|Cirque du Fer-à-Cheval": {
+  "lat": 46.0724341,
+  "lon": 6.4557848,
+  "src": "nominatim"
+ },
+ "FR|Bons-en-Chablais": {
+  "lat": 46.264918,
+  "lon": 6.3702817,
+  "src": "nominatim"
+ },
+ "FR|Bonnevaux": {
+  "lat": 46.298035,
+  "lon": 6.6709455,
+  "src": "nominatim"
+ },
+ "FR|Essert-Romand": {
+  "lat": 46.2017134,
+  "lon": 6.6703081,
+  "src": "nominatim"
+ },
+ "FR|Thorens-Glières": {
+  "lat": 45.9873594,
+  "lon": 6.3062245,
+  "src": "nominatim"
+ },
+ "FR|Plateau des Glières": {
+  "lat": 45.9663301,
+  "lon": 6.3351632,
+  "src": "nominatim"
+ },
+ "FR|Le Grand-Bornand": {
+  "lat": 45.9418675,
+  "lon": 6.4271457,
+  "src": "nominatim"
+ },
+ "FR|Mieussy": {
+  "lat": 46.134722,
+  "lon": 6.523333,
+  "src": "nominatim"
+ },
+ "FR|La Clusaz": {
+  "lat": 45.9043659,
+  "lon": 6.4239011,
+  "src": "nominatim"
+ },
+ "ES|Puerto de la Cruz": {
+  "lat": 28.4159024,
+  "lon": -16.5532956,
+  "src": "nominatim"
+ },
+ "ES|La Orotava": {
+  "lat": 28.3898829,
+  "lon": -16.5235692,
+  "src": "nominatim"
+ },
+ "ES|Parador de Las Cañadas del Teide": {
+  "lat": 28.2244208,
+  "lon": -16.626973,
+  "src": "nominatim"
+ },
+ "ES|Ingenio": {
+  "lat": 27.9296471,
+  "lon": -15.4235148,
+  "src": "nominatim"
+ },
+ "IT|Alassio": {
+  "lat": 44.0080109,
+  "lon": 8.1730265,
+  "src": "nominatim"
+ },
+ "IT|Capo Mele": {
+  "lat": 43.9614632,
+  "lon": 8.168361,
+  "src": "nominatim"
+ },
+ "IT|Capo Cervo": {
+  "lat": 43.9265094,
+  "lon": 8.1277692,
+  "src": "nominatim"
+ },
+ "IT|Capo Berta": {
+  "lat": 43.8949969,
+  "lon": 8.077608,
+  "src": "nominatim"
+ },
+ "IT|Cipressa": {
+  "lat": 43.8510162,
+  "lon": 7.9309503,
+  "src": "nominatim"
+ },
+ "IT|Poggio di Sanremo": {
+  "lat": 43.8310177,
+  "lon": 7.8138689,
+  "src": "nominatim"
+ },
+ "IT|Sanremo": {
+  "lat": 43.8170397,
+  "lon": 7.7750646,
+  "src": "nominatim"
+ },
+ "IT|Bellagio": {
+  "lat": 45.9872549,
+  "lon": 9.2613001,
+  "src": "nominatim"
+ },
+ "IT|Madonna del Ghisallo": {
+  "lat": 45.9252379,
+  "lon": 9.2708985,
+  "src": "nominatim"
+ },
+ "IT|Asso": {
+  "lat": 45.8612989,
+  "lon": 9.2694511,
+  "src": "nominatim"
+ },
+ "IT|Nesso": {
+  "lat": 45.9114218,
+  "lon": 9.1571129,
+  "src": "nominatim"
+ },
+ "IT|Monte Tiffi": null,
+ "IT|Carpegna": {
+  "lat": 43.7814344,
+  "lon": 12.3364462,
+  "src": "nominatim"
+ },
+ "IT|Cippo di Carpegna": {
+  "lat": 43.7898602,
+  "lon": 12.3368378,
+  "src": "nominatim"
+ },
+ "IT|Monno": {
+  "lat": 46.2115706,
+  "lon": 10.3398783,
+  "src": "nominatim"
+ },
+ "IT|Trafoi": {
+  "lat": 46.5522462,
+  "lon": 10.5102872,
+  "src": "nominatim"
+ },
+ "IT|Giogo di Santa Maria": {
+  "lat": 46.5416453,
+  "lon": 10.4331767,
+  "src": "nominatim"
+ },
+ "IT|Santa Maria Val Müstair": {
+  "lat": 46.60127,
+  "lon": 10.4232771,
+  "src": "nominatim"
+ },
+ "IT|Pocol": {
+  "lat": 46.5246327,
+  "lon": 12.1146088,
+  "src": "nominatim"
+ },
+ "IT|Colle Santa Lucia": {
+  "lat": 46.4700436,
+  "lon": 12.0184586,
+  "src": "nominatim"
+ },
+ "IT|Auronzo di Cadore": {
+  "lat": 46.5511562,
+  "lon": 12.4430387,
+  "src": "nominatim"
+ },
+ "IT|Rifugio Auronzo": {
+  "lat": 46.6122031,
+  "lon": 12.2960957,
+  "src": "nominatim"
+ },
+ "IT|Ovaro": {
+  "lat": 46.4829428,
+  "lon": 12.8653894,
+  "src": "nominatim"
+ },
+ "IT|Romano d'Ezzelino": {
+  "lat": 45.7940318,
+  "lon": 11.7562674,
+  "src": "nominatim"
+ },
+ "IT|Cima Grappa": {
+  "lat": 45.8613938,
+  "lon": 11.8043568,
+  "src": "nominatim"
+ },
+ "IT|Susa": {
+  "lat": 45.1383808,
+  "lon": 7.0493387,
+  "src": "nominatim"
+ },
+ "IT|Meana di Susa": {
+  "lat": 45.0975732,
+  "lon": 7.0662212,
+  "src": "nominatim"
+ },
+ "IT|Pragelato": {
+  "lat": 44.9814858,
+  "lon": 6.9391604,
+  "src": "nominatim"
+ },
+ "IT|Sestriere": {
+  "lat": 44.9584528,
+  "lon": 6.8786855,
+  "src": "nominatim"
+ },
+ "IT|Cesana Torinese": {
+  "lat": 44.9524431,
+  "lon": 6.7906727,
+  "src": "nominatim"
+ },
+ "IT|Oulx": {
+  "lat": 45.0330519,
+  "lon": 6.83251,
+  "src": "nominatim"
+ },
+ "IT|Casteldelfino": {
+  "lat": 44.5896382,
+  "lon": 7.0703201,
+  "src": "nominatim"
+ },
+ "IT|Chianale": {
+  "lat": 44.6466527,
+  "lon": 6.9986918,
+  "src": "nominatim"
+ },
+ "IT|Colle dell'Agnello": {
+  "lat": 44.6838851,
+  "lon": 6.9795875,
+  "src": "nominatim"
+ },
+ "IT|Pradleves": {
+  "lat": 44.4123696,
+  "lon": 7.2732387,
+  "src": "nominatim"
+ },
+ "IT|Vinadio": {
+  "lat": 44.2761309,
+  "lon": 7.0947094,
+  "src": "nominatim"
+ },
+ "IT|Santuario di Sant'Anna di Vinadio": {
+  "lat": 44.2317251,
+  "lon": 7.1059582,
+  "src": "nominatim"
+ },
+ "IT|Colle della Lombarda": {
+  "lat": 44.202669,
+  "lon": 7.1500964,
+  "src": "nominatim"
+ },
+ "IT|Ceresole Reale": {
+  "lat": 45.4324775,
+  "lon": 7.232401,
+  "src": "nominatim"
+ },
+ "IT|Aosta": {
+  "lat": 45.7373075,
+  "lon": 7.3204025,
+  "src": "nominatim"
+ },
+ "IT|Etroubles": {
+  "lat": 45.8205823,
+  "lon": 7.230574,
+  "src": "nominatim"
+ },
+ "IT|Colle del Gran San Bernardo": {
+  "lat": 45.8690526,
+  "lon": 7.1704088,
+  "src": "nominatim"
+ },
+ "IT|Roccamorice": {
+  "lat": 42.2134993,
+  "lon": 14.0245894,
+  "src": "nominatim"
+ },
+ "IT|Assergi": {
+  "lat": 42.4153196,
+  "lon": 13.5071805,
+  "src": "nominatim"
+ },
+ "IT|Rieti": {
+  "lat": 42.4147364,
+  "lon": 12.8858881,
+  "src": "nominatim"
+ },
+ "IT|Lisciano": {
+  "lat": 42.4490277,
+  "lon": 12.9184602,
+  "src": "nominatim"
+ },
+ "IT|Terminillo": {
+  "lat": 42.4625516,
+  "lon": 12.9778873,
+  "src": "nominatim"
+ },
+ "IT|Abbadia San Salvatore": {
+  "lat": 42.8809558,
+  "lon": 11.6723792,
+  "src": "nominatim"
+ },
+ "IT|Vetta Amiata": {
+  "lat": 42.8827762,
+  "lon": 11.6662696,
+  "src": "nominatim"
+ },
+ "IT|Nicolosi": {
+  "lat": 37.6147106,
+  "lon": 15.0263488,
+  "src": "nominatim"
+ },
+ "IT|Dicomano": {
+  "lat": 43.8912911,
+  "lon": 11.5237068,
+  "src": "nominatim"
+ },
+ "IT|San Godenzo": {
+  "lat": 43.9260641,
+  "lon": 11.6180418,
+  "src": "nominatim"
+ },
+ "IT|Gaiole in Chianti": {
+  "lat": 43.4682951,
+  "lon": 11.4342003,
+  "src": "nominatim"
+ },
+ "IT|Radda in Chianti": {
+  "lat": 43.4870518,
+  "lon": 11.3747003,
+  "src": "nominatim"
+ },
+ "IT|Castelnuovo Berardenga": {
+  "lat": 43.3455237,
+  "lon": 11.5018883,
+  "src": "nominatim"
+ },
+ "IT|Siena": {
+  "lat": 43.1672059,
+  "lon": 11.467561,
+  "src": "nominatim"
+ },
+ "IT|Monteroni d'Arbia": {
+  "lat": 43.2310941,
+  "lon": 11.4214524,
+  "src": "nominatim"
+ },
+ "IT|Buonconvento": {
+  "lat": 43.1381881,
+  "lon": 11.482096,
+  "src": "nominatim"
+ },
+ "IT|Montalcino": {
+  "lat": 43.0575578,
+  "lon": 11.4902818,
+  "src": "nominatim"
+ },
+ "IT|Bologna": {
+  "lat": 44.4938203,
+  "lon": 11.3426327,
+  "src": "nominatim"
+ },
+ "IT|Santuario della Madonna di San Luca": {
+  "lat": 44.4790955,
+  "lon": 11.2981698,
+  "src": "nominatim"
+ },
+ "FR|Bédoin": {
+  "lat": 44.1240383,
+  "lon": 5.1806559,
+  "src": "nominatim"
+ },
+ "FR|Chalet Reynard": {
+  "lat": 44.1523405,
+  "lon": 5.3189938,
+  "src": "nominatim"
+ },
+ "FR|Le Bourg-d'Oisans": {
+  "lat": 45.054713,
+  "lon": 6.0306625,
+  "src": "nominatim"
+ },
+ "FR|Saint-Michel-de-Maurienne": {
+  "lat": 45.2178751,
+  "lon": 6.4750846,
+  "src": "nominatim"
+ },
+ "FR|Valloire": {
+  "lat": 45.165,
+  "lon": 6.4296372,
+  "src": "nominatim"
+ },
+ "FR|Saint-Jean-de-Maurienne": {
+  "lat": 45.2775475,
+  "lon": 6.345172,
+  "src": "nominatim"
+ },
+ "FR|La Chambre": {
+  "lat": 45.3589345,
+  "lon": 6.2998643,
+  "src": "nominatim"
+ },
+ "FR|Briançon": {
+  "lat": 44.8984037,
+  "lon": 6.6436313,
+  "src": "nominatim"
+ },
+ "FR|Cervières": {
+  "lat": 44.8701678,
+  "lon": 6.7216219,
+  "src": "nominatim"
+ },
+ "FR|Luz-Saint-Sauveur": {
+  "lat": 42.8721142,
+  "lon": -0.0043418,
+  "src": "nominatim"
+ },
+ "FR|Barèges": {
+  "lat": 42.8958816,
+  "lon": 0.0622368,
+  "src": "nominatim"
+ },
+ "FR|Argelès-Gazost": {
+  "lat": 43.00511,
+  "lon": -0.0997681,
+  "src": "nominatim"
+ },
+ "ES|La Vega": {
+  "lat": 43.5025606,
+  "lon": -5.7838995,
+  "src": "nominatim"
+ },
+ "ES|Alto de l'Angliru": null,
+ "ES|Cangas de Onís": {
+  "lat": 43.3136138,
+  "lon": -5.0658503,
+  "src": "nominatim"
+ },
+ "ES|Covadonga": {
+  "lat": 43.3042052,
+  "lon": -5.0615406,
+  "src": "nominatim"
  }
 }
