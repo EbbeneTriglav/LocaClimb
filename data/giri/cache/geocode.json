@@ -2327,5 +2327,562 @@
   "lat": 43.3042052,
   "lon": -5.0615406,
   "src": "nominatim"
+ },
+ "AT|Heiligenblut": {
+  "lat": 47.0385366,
+  "lon": 12.8408209,
+  "src": "nominatim"
+ },
+ "AT|Fuscher Törl": {
+  "lat": 47.1167877,
+  "lon": 12.8239057,
+  "src": "nominatim"
+ },
+ "SI|Kranjska Gora": {
+  "lat": 46.4502123,
+  "lon": 13.8434055,
+  "src": "nominatim"
+ },
+ "SI|Passo Vršič": {
+  "lat": 46.4347793,
+  "lon": 13.7437123,
+  "src": "nominatim"
+ },
+ "SI|Trenta": {
+  "lat": 46.3808092,
+  "lon": 13.7518434,
+  "src": "nominatim"
+ },
+ "CH|Andermatt": {
+  "lat": 46.6340499,
+  "lon": 8.5948148,
+  "src": "nominatim"
+ },
+ "CH|Realp": {
+  "lat": 46.5988457,
+  "lon": 8.5020509,
+  "src": "nominatim"
+ },
+ "CH|Gletsch": {
+  "lat": 46.562189,
+  "lon": 8.3616178,
+  "src": "nominatim"
+ },
+ "CH|Innertkirchen": {
+  "lat": 46.6866774,
+  "lon": 8.2377624,
+  "src": "nominatim"
+ },
+ "CH|Wassen": {
+  "lat": 46.7068488,
+  "lon": 8.5995804,
+  "src": "nominatim"
+ },
+ "CH|Airolo": {
+  "lat": 46.5290309,
+  "lon": 8.6086045,
+  "src": "nominatim"
+ },
+ "IT|Vezza d'Oglio": {
+  "lat": 46.2402134,
+  "lon": 10.3997325,
+  "src": "nominatim"
+ },
+ "IT|Tolmezzo": {
+  "lat": 46.4053676,
+  "lon": 13.0158357,
+  "src": "nominatim"
+ },
+ "IT|Ampezzo": {
+  "lat": 46.4170855,
+  "lon": 12.7902735,
+  "src": "nominatim"
+ },
+ "IT|Passo Pura": {
+  "lat": 46.423085,
+  "lon": 12.7435416,
+  "src": "nominatim"
+ },
+ "IT|Sutrio": {
+  "lat": 46.512002,
+  "lon": 12.9907568,
+  "src": "nominatim"
+ },
+ "IT|Toano": {
+  "lat": 44.376357,
+  "lon": 10.561197,
+  "src": "nominatim"
+ },
+ "IT|Passo delle Radici": {
+  "lat": 44.2093309,
+  "lon": 10.4887546,
+  "src": "nominatim"
+ },
+ "IT|Parco dell'Orecchiella": null,
+ "IT|Lama Mocogno": {
+  "lat": 44.3072628,
+  "lon": 10.7317768,
+  "src": "nominatim"
+ },
+ "IT|Barigazzo": {
+  "lat": 44.3133131,
+  "lon": 10.632928,
+  "src": "nominatim"
+ },
+ "IT|Reggio Emilia": {
+  "lat": 44.6086674,
+  "lon": 10.5940667,
+  "src": "nominatim"
+ },
+ "IT|Castelnovo ne' Monti": {
+  "lat": 44.4376153,
+  "lon": 10.4122143,
+  "src": "nominatim"
+ },
+ "IT|Passo del Cerreto": {
+  "lat": 44.3117257,
+  "lon": 10.2800813,
+  "src": "nominatim"
+ },
+ "IT|Lago di Gramolazzo": {
+  "lat": 44.1651114,
+  "lon": 10.2526452,
+  "src": "nominatim"
+ },
+ "IT|Firenze": {
+  "lat": 44.4708001,
+  "lon": 11.3857664,
+  "src": "nominatim"
+ },
+ "IT|Cervasca": {
+  "lat": 44.3911311,
+  "lon": 7.4856503,
+  "src": "nominatim"
+ },
+ "IT|Incudine": {
+  "lat": 46.23333,
+  "lon": 10.3581978,
+  "src": "nominatim"
+ },
+ "IT|Santa Cristina": {
+  "lat": 46.1732667,
+  "lon": 10.1377652,
+  "src": "nominatim"
+ },
+ "IT|Valdidentro": {
+  "lat": 46.5089085,
+  "lon": 10.2908053,
+  "src": "nominatim"
+ },
+ "IT|Villa Minozzo": {
+  "lat": 44.365056,
+  "lon": 10.465995,
+  "src": "nominatim"
+ },
+ "IT|Passo d'Eira": {
+  "lat": 46.5381247,
+  "lon": 10.165748,
+  "src": "nominatim"
+ },
+ "IT|Pratizzano": {
+  "lat": 44.3727163,
+  "lon": 10.2538961,
+  "src": "nominatim"
+ },
+ "IT|Passo Scalucchia": {
+  "lat": 44.3656109,
+  "lon": 10.2475348,
+  "src": "nominatim"
+ },
+ "IT|Miscoso": {
+  "lat": 44.3790176,
+  "lon": 10.177337,
+  "src": "nominatim"
+ },
+ "IT|Frassinoro": {
+  "lat": 44.2957717,
+  "lon": 10.573046,
+  "src": "nominatim"
+ },
+ "IT|Civago": {
+  "lat": 44.2537054,
+  "lon": 10.4752504,
+  "src": "nominatim"
+ },
+ "IT|Piandelagotti": {
+  "lat": 44.2269437,
+  "lon": 10.517752,
+  "src": "nominatim"
+ },
+ "IT|Roccapelago": {
+  "lat": 44.2049404,
+  "lon": 10.5903321,
+  "src": "nominatim"
+ },
+ "IT|Riolunato": {
+  "lat": 44.2299738,
+  "lon": 10.6515646,
+  "src": "nominatim"
+ },
+ "IT|Montecreto": {
+  "lat": 44.245955,
+  "lon": 10.717602,
+  "src": "nominatim"
+ },
+ "ES|Granada": {
+  "lat": 37.1734995,
+  "lon": -3.5995337,
+  "src": "nominatim"
+ },
+ "ES|Pradollano": {
+  "lat": 37.0954175,
+  "lon": -3.4004168,
+  "src": "nominatim"
+ },
+ "ES|Pico Veleta": {
+  "lat": 37.0560211,
+  "lon": -3.3656885,
+  "src": "nominatim"
+ },
+ "FR|La Salle-les-Alpes": {
+  "lat": 44.9453843,
+  "lon": 6.5719809,
+  "src": "nominatim"
+ },
+ "SI|Bovec": {
+  "lat": 46.3563397,
+  "lon": 13.6144183,
+  "src": "nominatim"
+ },
+ "SI|Strada del Mangart": {
+  "lat": 46.4410185,
+  "lon": 13.6585538,
+  "src": "nominatim"
+ },
+ "SI|Passo del Predil": {
+  "lat": 46.418553,
+  "lon": 13.5781717,
+  "src": "nominatim"
+ },
+ "SI|Tarvisio": {
+  "lat": 46.5052624,
+  "lon": 13.5783734,
+  "src": "nominatim"
+ },
+ "IT|Modena": {
+  "lat": 44.5384728,
+  "lon": 10.9359609,
+  "src": "nominatim"
+ },
+ "IT|Pavullo nel Frignano": {
+  "lat": 44.339694,
+  "lon": 10.8341135,
+  "src": "nominatim"
+ },
+ "IT|Sestola": {
+  "lat": 44.230455,
+  "lon": 10.771404,
+  "src": "nominatim"
+ },
+ "IT|Monte Cimone": {
+  "lat": 44.1937735,
+  "lon": 10.6988799,
+  "src": "nominatim"
+ },
+ "CH|Ulrichen": {
+  "lat": 46.5065607,
+  "lon": 8.3049713,
+  "src": "nominatim"
+ },
+ "CH|Nufenenpass": {
+  "lat": 46.5006546,
+  "lon": 8.3310212,
+  "src": "nominatim"
+ },
+ "IT|Aulla": {
+  "lat": 44.216065,
+  "lon": 9.9661975,
+  "src": "nominatim"
+ },
+ "IT|Marina di Massa": {
+  "lat": 44.0094968,
+  "lon": 10.1019306,
+  "src": "nominatim"
+ },
+ "IT|Sasso Marconi": {
+  "lat": 44.3996319,
+  "lon": 11.247554,
+  "src": "nominatim"
+ },
+ "IT|Monte Sole": {
+  "lat": 44.3158226,
+  "lon": 11.2157825,
+  "src": "nominatim"
+ },
+ "IT|Ligonchio": {
+  "lat": 44.316254,
+  "lon": 10.341393,
+  "src": "nominatim"
+ },
+ "IT|Regnano": {
+  "lat": 44.5676862,
+  "lon": 10.5852785,
+  "src": "nominatim"
+ },
+ "IT|Casina": {
+  "lat": 44.5215238,
+  "lon": 10.5016079,
+  "src": "nominatim"
+ },
+ "IT|Felina": {
+  "lat": 44.4634047,
+  "lon": 10.4589839,
+  "src": "nominatim"
+ },
+ "IT|Levanto": {
+  "lat": 44.6312746,
+  "lon": 10.9371933,
+  "src": "nominatim"
+ },
+ "IT|San Pellegrino Terme": {
+  "lat": 45.8386307,
+  "lon": 9.6647313,
+  "src": "nominatim"
+ },
+ "IT|Lenna": {
+  "lat": 45.9439828,
+  "lon": 9.6786963,
+  "src": "nominatim"
+ },
+ "IT|Foppolo": {
+  "lat": 46.0437409,
+  "lon": 9.7511844,
+  "src": "nominatim"
+ },
+ "IT|Casalgrande": {
+  "lat": 44.5880091,
+  "lon": 10.7373209,
+  "src": "nominatim"
+ },
+ "IT|Castelvecchio": {
+  "lat": 44.4918597,
+  "lon": 10.61688,
+  "src": "nominatim"
+ },
+ "IT|Palagano": {
+  "lat": 44.320957,
+  "lon": 10.6461,
+  "src": "nominatim"
+ },
+ "IT|Serramazzoni": {
+  "lat": 44.4224625,
+  "lon": 10.789147,
+  "src": "nominatim"
+ },
+ "ES|Pollença": {
+  "lat": 39.8792073,
+  "lon": 3.0157098,
+  "src": "nominatim"
+ },
+ "IT|Ramiseto": {
+  "lat": 44.412375,
+  "lon": 10.271507,
+  "src": "nominatim"
+ },
+ "IT|Valbona": {
+  "lat": 44.4492985,
+  "lon": 10.4763235,
+  "src": "nominatim"
+ },
+ "ES|Inca": {
+  "lat": 39.7211448,
+  "lon": 2.9111493,
+  "src": "nominatim"
+ },
+ "ES|Lluc": {
+  "lat": 39.8224068,
+  "lon": 2.8844056,
+  "src": "nominatim"
+ },
+ "IT|Taleggio": {
+  "lat": 45.9183442,
+  "lon": 9.5702913,
+  "src": "nominatim"
+ },
+ "IT|Valtorta": {
+  "lat": 45.977787,
+  "lon": 9.534945,
+  "src": "nominatim"
+ },
+ "IT|San Daniele del Friuli": {
+  "lat": 46.1600501,
+  "lon": 13.0105965,
+  "src": "nominatim"
+ },
+ "IT|Sauris": {
+  "lat": 46.4653657,
+  "lon": 12.7087174,
+  "src": "nominatim"
+ },
+ "IT|Pian Cavallaro": {
+  "lat": 44.1995077,
+  "lon": 10.7059108,
+  "src": "nominatim"
+ },
+ "IT|Ventasso": {
+  "lat": 44.3688304,
+  "lon": 10.2693097,
+  "src": "nominatim"
+ },
+ "IT|Diga di Ballano": null,
+ "IT|Marano sul Panaro": {
+  "lat": 44.4558978,
+  "lon": 10.9663838,
+  "src": "nominatim"
+ },
+ "IT|Santa Sofia": {
+  "lat": 43.9472672,
+  "lon": 11.9084513,
+  "src": "nominatim"
+ },
+ "IT|Stia": {
+  "lat": 43.801537,
+  "lon": 11.7067347,
+  "src": "nominatim"
+ },
+ "IT|Badia Prataglia": {
+  "lat": 43.7947734,
+  "lon": 11.8773845,
+  "src": "nominatim"
+ },
+ "IT|Acquaria": {
+  "lat": 44.2789119,
+  "lon": 10.7642513,
+  "src": "nominatim"
+ },
+ "IT|Fanano": {
+  "lat": 44.2077372,
+  "lon": 10.7938365,
+  "src": "nominatim"
+ },
+ "IT|Bormio 2000": {
+  "lat": 46.4442603,
+  "lon": 10.3888941,
+  "src": "nominatim"
+ },
+ "AT|Winklern": {
+  "lat": 46.8704513,
+  "lon": 12.8776815,
+  "src": "nominatim"
+ },
+ "IT|Edolo": {
+  "lat": 46.1806346,
+  "lon": 10.3332567,
+  "src": "nominatim"
+ },
+ "IT|Aprica": {
+  "lat": 46.1540136,
+  "lon": 10.152581,
+  "src": "nominatim"
+ },
+ "IT|Busana": {
+  "lat": 44.3688185,
+  "lon": 10.3239126,
+  "src": "nominatim"
+ },
+ "IT|Fiesole": {
+  "lat": 43.8066689,
+  "lon": 11.2930735,
+  "src": "nominatim"
+ },
+ "IT|Settignano": {
+  "lat": 43.7829916,
+  "lon": 11.3208169,
+  "src": "nominatim"
+ },
+ "IT|San Casciano in Val di Pesa": {
+  "lat": 43.6569596,
+  "lon": 11.1856679,
+  "src": "nominatim"
+ },
+ "IT|Greve in Chianti": {
+  "lat": 43.6069451,
+  "lon": 11.3320081,
+  "src": "nominatim"
+ },
+ "IT|Dobbiaco": {
+  "lat": 45.5098544,
+  "lon": 12.2622628,
+  "src": "nominatim"
+ },
+ "IT|Passo Giau": {
+  "lat": 46.4824847,
+  "lon": 12.0535786,
+  "src": "nominatim"
+ },
+ "IT|Passo Tre Croci": {
+  "lat": 45.6968398,
+  "lon": 11.1386998,
+  "src": "nominatim"
+ },
+ "IT|Langhirano": {
+  "lat": 44.6130645,
+  "lon": 10.2661136,
+  "src": "nominatim"
+ },
+ "IT|Bosco di Corniglio": {
+  "lat": 44.4461409,
+  "lon": 10.0358148,
+  "src": "nominatim"
+ },
+ "IT|Passo del Cirone": {
+  "lat": 44.439483,
+  "lon": 10.0032621,
+  "src": "nominatim"
+ },
+ "IT|Pontremoli": {
+  "lat": 44.8355939,
+  "lon": 10.1021737,
+  "src": "nominatim"
+ },
+ "IT|Berceto": {
+  "lat": 44.5106079,
+  "lon": 9.9896546,
+  "src": "nominatim"
+ },
+ "IT|Lago di Cei": {
+  "lat": 45.9509626,
+  "lon": 11.0201302,
+  "src": "nominatim"
+ },
+ "IT|Lagolo": {
+  "lat": 46.0380138,
+  "lon": 11.0044542,
+  "src": "nominatim"
+ },
+ "IT|Dro": {
+  "lat": 45.961471,
+  "lon": 10.9111105,
+  "src": "nominatim"
+ },
+ "IT|Castelnuovo di Garfagnana": {
+  "lat": 44.110022,
+  "lon": 10.4117858,
+  "src": "nominatim"
+ },
+ "IT|Lago di Vagli": {
+  "lat": 44.1146515,
+  "lon": 10.293184,
+  "src": "nominatim"
+ },
+ "IT|Montefiorino": {
+  "lat": 44.3580054,
+  "lon": 10.6229898,
+  "src": "nominatim"
+ },
+ "IT|Monte Modino": {
+  "lat": 44.3184009,
+  "lon": 10.5683337,
+  "src": "nominatim"
  }
 }
