@@ -688,5 +688,10 @@
   "bbox": null,
   "target": "usa-pennsylvania",
   "builtAt": "2026-12-02"
+ },
+ "osm_passes_us_wa.json": {
+  "bbox": null,
+  "target": "usa-washington",
+  "builtAt": "2026-12-03"
  }
 }
