@@ -2884,5 +2884,300 @@
   "lat": 44.3184009,
   "lon": 10.5683337,
   "src": "nominatim"
+ },
+ "IT|Borgo San Lorenzo": {
+  "lat": 43.954248,
+  "lon": 11.3864681,
+  "src": "nominatim"
+ },
+ "IT|Passo della Colla": {
+  "lat": 44.0387192,
+  "lon": 11.4838707,
+  "src": "nominatim"
+ },
+ "IT|Marradi": {
+  "lat": 44.0757376,
+  "lon": 11.6128962,
+  "src": "nominatim"
+ },
+ "IT|Guiglia": {
+  "lat": 44.4281931,
+  "lon": 10.9569048,
+  "src": "nominatim"
+ },
+ "IT|Pradole": {
+  "lat": 44.2701766,
+  "lon": 10.8555997,
+  "src": "nominatim"
+ },
+ "IT|Luminasio": {
+  "lat": 44.3599153,
+  "lon": 11.1904456,
+  "src": "nominatim"
+ },
+ "IT|Mezzoldo": {
+  "lat": 46.012403,
+  "lon": 9.664874,
+  "src": "nominatim"
+ },
+ "IT|Dossena": {
+  "lat": 45.8951221,
+  "lon": 9.7015775,
+  "src": "nominatim"
+ },
+ "IT|Falcade": {
+  "lat": 46.3694965,
+  "lon": 11.8024279,
+  "src": "nominatim"
+ },
+ "IT|Badolo": {
+  "lat": 44.3613332,
+  "lon": 11.2779448,
+  "src": "nominatim"
+ },
+ "IT|Monzuno": {
+  "lat": 44.2792634,
+  "lon": 11.266408,
+  "src": "nominatim"
+ },
+ "IT|Novafeltria": {
+  "lat": 43.8957266,
+  "lon": 12.2903985,
+  "src": "nominatim"
+ },
+ "IT|Monteriggioni": {
+  "lat": 43.3899772,
+  "lon": 11.2235936,
+  "src": "nominatim"
+ },
+ "IT|Canossa": {
+  "lat": 44.5716221,
+  "lon": 10.4603674,
+  "src": "nominatim"
+ },
+ "IT|Cervarezza": {
+  "lat": 44.3887769,
+  "lon": 10.3308975,
+  "src": "nominatim"
+ },
+ "IT|Sparone": {
+  "lat": 45.413854,
+  "lon": 7.543412,
+  "src": "nominatim"
+ },
+ "IT|Pont Canavese": {
+  "lat": 45.4205265,
+  "lon": 7.5968553,
+  "src": "nominatim"
+ },
+ "IT|Noasca": {
+  "lat": 45.4539721,
+  "lon": 7.3145537,
+  "src": "nominatim"
+ },
+ "IT|Monfumo": {
+  "lat": 45.8355549,
+  "lon": 11.9342099,
+  "src": "nominatim"
+ },
+ "IT|Traversetolo": {
+  "lat": 44.6392123,
+  "lon": 10.3817954,
+  "src": "nominatim"
+ },
+ "IT|Rigoso": {
+  "lat": 44.369309,
+  "lon": 10.1365303,
+  "src": "nominatim"
+ },
+ "IT|Valditacca": {
+  "lat": 44.3891105,
+  "lon": 10.0983532,
+  "src": "nominatim"
+ },
+ "IT|Monchio delle Corti": {
+  "lat": 44.4129554,
+  "lon": 10.1241904,
+  "src": "nominatim"
+ },
+ "IT|Cosio Valtellino": {
+  "lat": 46.1340815,
+  "lon": 9.5305513,
+  "src": "nominatim"
+ },
+ "IT|Gerola Alta": {
+  "lat": 46.0593815,
+  "lon": 9.5508018,
+  "src": "nominatim"
+ },
+ "IT|Chianocco": {
+  "lat": 45.1486267,
+  "lon": 7.1681539,
+  "src": "nominatim"
+ },
+ "IT|Abetone": {
+  "lat": 44.1357415,
+  "lon": 10.6774501,
+  "src": "nominatim"
+ },
+ "IT|Lago Santo": {
+  "lat": 44.4022905,
+  "lon": 10.007719,
+  "src": "nominatim"
+ },
+ "IT|Zafferana Etnea": {
+  "lat": 37.6932846,
+  "lon": 15.1064599,
+  "src": "nominatim"
+ },
+ "IT|Feltre": {
+  "lat": 46.0463692,
+  "lon": 11.9323564,
+  "src": "nominatim"
+ },
+ "IT|San Marino": {
+  "lat": 43.964055,
+  "lon": 12.2309646,
+  "src": "nominatim"
+ },
+ "IT|Paluzza": {
+  "lat": 46.5308146,
+  "lon": 13.0182065,
+  "src": "nominatim"
+ },
+ "IT|Passo di Monte Croce Carnico": {
+  "lat": 46.6035575,
+  "lon": 12.9451319,
+  "src": "nominatim"
+ },
+ "IT|Val Taleggio": {
+  "lat": 45.8724092,
+  "lon": 9.5867462,
+  "src": "nominatim"
+ },
+ "IT|Valle Imagna": {
+  "lat": 45.7950855,
+  "lon": 9.5498417,
+  "src": "nominatim"
+ },
+ "IT|Valle Brembilla": {
+  "lat": 45.8016188,
+  "lon": 9.6176327,
+  "src": "nominatim"
+ },
+ "IT|Albaredo per San Marco": {
+  "lat": 46.1027328,
+  "lon": 9.5901791,
+  "src": "nominatim"
+ },
+ "IT|Civo": {
+  "lat": 46.154359,
+  "lon": 9.5597048,
+  "src": "nominatim"
+ },
+ "IT|Montescudo": {
+  "lat": 43.9246801,
+  "lon": 12.526632,
+  "src": "nominatim"
+ },
+ "IT|Ospedaletto": {
+  "lat": 43.9832823,
+  "lon": 12.5695541,
+  "src": "nominatim"
+ },
+ "IT|Campitello di Fassa": {
+  "lat": 46.4878005,
+  "lon": 11.6981304,
+  "src": "nominatim"
+ },
+ "IT|Erba": {
+  "lat": 45.8162193,
+  "lon": 9.2202533,
+  "src": "nominatim"
+ },
+ "IT|Val Masino": {
+  "lat": 46.2456547,
+  "lon": 9.6378883,
+  "src": "nominatim"
+ },
+ "IT|Predarossa": {
+  "lat": 46.2277594,
+  "lon": 9.6980195,
+  "src": "nominatim"
+ },
+ "IT|Sassuolo": {
+  "lat": 44.5409769,
+  "lon": 10.7829023,
+  "src": "nominatim"
+ },
+ "ES|Besalú": {
+  "lat": 42.1986443,
+  "lon": 2.6959559,
+  "src": "nominatim"
+ },
+ "IT|Talada": {
+  "lat": 44.3836484,
+  "lon": 10.3551049,
+  "src": "nominatim"
+ },
+ "IT|Pennabilli": {
+  "lat": 43.8171097,
+  "lon": 12.2652492,
+  "src": "nominatim"
+ },
+ "IT|Culmine San Pietro": {
+  "lat": 45.9021908,
+  "lon": 9.4939074,
+  "src": "nominatim"
+ },
+ "IT|Leguigno": {
+  "lat": 44.5172182,
+  "lon": 10.4579849,
+  "src": "nominatim"
+ },
+ "IT|Gessi Triassici": {
+  "lat": 44.3792622,
+  "lon": 10.3759187,
+  "src": "nominatim"
+ },
+ "IT|Carpineti": {
+  "lat": 44.4610177,
+  "lon": 10.5203387,
+  "src": "nominatim"
+ },
+ "IT|Torino": {
+  "lat": 45.0677551,
+  "lon": 7.6824892,
+  "src": "nominatim"
+ },
+ "AD|Encamp": {
+  "lat": 42.5360425,
+  "lon": 1.5836096,
+  "src": "nominatim"
+ },
+ "AD|Andorra la Vella": {
+  "lat": 42.5069391,
+  "lon": 1.5212467,
+  "src": "nominatim"
+ },
+ "AD|La Rabassa": {
+  "lat": 42.4353428,
+  "lon": 1.5207202,
+  "src": "nominatim"
+ },
+ "AD|La Comella": {
+  "lat": 42.5007842,
+  "lon": 1.528981,
+  "src": "nominatim"
+ },
+ "IT|Val Dolo": {
+  "lat": 44.265452,
+  "lon": 10.4967507,
+  "src": "nominatim"
+ },
+ "IT|Val Dragone": {
+  "lat": 46.099319,
+  "lon": 11.6654641,
+  "src": "nominatim"
  }
 }
