@@ -3179,5 +3179,301 @@
   "lat": 46.099319,
   "lon": 11.6654641,
   "src": "nominatim"
+ },
+ "IT|Scarperia": {
+  "lat": 43.9960778,
+  "lon": 11.3550688,
+  "src": "nominatim"
+ },
+ "IT|Bibbiena": {
+  "lat": 43.7361344,
+  "lon": 11.8483386,
+  "src": "nominatim"
+ },
+ "IT|Anghiari": {
+  "lat": 43.5409662,
+  "lon": 12.0545815,
+  "src": "nominatim"
+ },
+ "IT|Campodolcino": {
+  "lat": 46.4043271,
+  "lon": 9.3497395,
+  "src": "nominatim"
+ },
+ "IT|Baiso": {
+  "lat": 44.4968268,
+  "lon": 10.6016783,
+  "src": "nominatim"
+ },
+ "IT|Milo": {
+  "lat": 37.7224446,
+  "lon": 15.1157393,
+  "src": "nominatim"
+ },
+ "IT|Linguaglossa": {
+  "lat": 37.8409138,
+  "lon": 15.1437161,
+  "src": "nominatim"
+ },
+ "IT|Piano Provenzana": {
+  "lat": 37.7981416,
+  "lon": 15.0384207,
+  "src": "nominatim"
+ },
+ "AD|Ordino": {
+  "lat": 42.55615,
+  "lon": 1.5334945,
+  "src": "nominatim"
+ },
+ "AD|Arcalís": {
+  "lat": 42.6160656,
+  "lon": 1.4909114,
+  "src": "nominatim"
+ },
+ "IT|Branzi": {
+  "lat": 46.0053774,
+  "lon": 9.7599743,
+  "src": "nominatim"
+ },
+ "IT|Passo di Spino": {
+  "lat": 45.6754805,
+  "lon": 10.5630264,
+  "src": "nominatim"
+ },
+ "IT|Bracca": {
+  "lat": 45.8238863,
+  "lon": 9.7078713,
+  "src": "nominatim"
+ },
+ "IT|Serina": {
+  "lat": 45.8324196,
+  "lon": 9.7419373,
+  "src": "nominatim"
+ },
+ "IT|Selvino": {
+  "lat": 45.7811435,
+  "lon": 9.7516751,
+  "src": "nominatim"
+ },
+ "IT|Nago": {
+  "lat": 45.8511589,
+  "lon": 10.8850788,
+  "src": "nominatim"
+ },
+ "IT|Torbole": {
+  "lat": 45.8511589,
+  "lon": 10.8850788,
+  "src": "nominatim"
+ },
+ "IT|Londa": {
+  "lat": 43.8605674,
+  "lon": 11.5668116,
+  "src": "nominatim"
+ },
+ "IT|Grosio": {
+  "lat": 46.2989301,
+  "lon": 10.2745156,
+  "src": "nominatim"
+ },
+ "IT|Grassano": {
+  "lat": 44.5963348,
+  "lon": 10.4569369,
+  "src": "nominatim"
+ },
+ "IT|Lizzano in Belvedere": {
+  "lat": 44.1618295,
+  "lon": 10.8940436,
+  "src": "nominatim"
+ },
+ "IT|Porretta Terme": {
+  "lat": 44.1591596,
+  "lon": 10.9723006,
+  "src": "nominatim"
+ },
+ "FR|Bourg-Saint-Maurice": {
+  "lat": 45.6186105,
+  "lon": 6.7695277,
+  "src": "nominatim"
+ },
+ "FR|Le Châtelet": {
+  "lat": 45.5966003,
+  "lon": 6.8665648,
+  "src": "nominatim"
+ },
+ "FR|Val-d'Isère": {
+  "lat": 45.449556,
+  "lon": 6.9787389,
+  "src": "nominatim"
+ },
+ "FR|Séez": {
+  "lat": 45.6229873,
+  "lon": 6.8001912,
+  "src": "nominatim"
+ },
+ "FR|Les Chapieux": {
+  "lat": 45.6966794,
+  "lon": 6.7335808,
+  "src": "nominatim"
+ },
+ "FR|Landry": {
+  "lat": 45.57,
+  "lon": 6.73991,
+  "src": "nominatim"
+ },
+ "FR|Aime-la-Plagne": {
+  "lat": 45.5660919,
+  "lon": 6.6121397,
+  "src": "nominatim"
+ },
+ "FR|Les Chapelles": {
+  "lat": 45.5888,
+  "lon": 6.72856,
+  "src": "nominatim"
+ },
+ "FR|Montvalezan": {
+  "lat": 45.6121437,
+  "lon": 6.8457969,
+  "src": "nominatim"
+ },
+ "FR|Villaroger": {
+  "lat": 45.5914173,
+  "lon": 6.8744445,
+  "src": "nominatim"
+ },
+ "FR|Peisey-Vallandry": {
+  "lat": 45.5759319,
+  "lon": 6.8133608,
+  "src": "nominatim"
+ },
+ "FR|Arc 1600": {
+  "lat": 45.5955659,
+  "lon": 6.7930252,
+  "src": "nominatim"
+ },
+ "FR|Courbaton": {
+  "lat": 45.6033385,
+  "lon": 6.7970288,
+  "src": "nominatim"
+ },
+ "FR|Les Brévières": {
+  "lat": 45.514895,
+  "lon": 6.9149239,
+  "src": "nominatim"
+ },
+ "FR|Lac du Chevril": {
+  "lat": 45.482214,
+  "lon": 6.9377355,
+  "src": "nominatim"
+ },
+ "FR|Tignes": {
+  "lat": 45.4697293,
+  "lon": 6.907594,
+  "src": "nominatim"
+ },
+ "FR|Val Claret": {
+  "lat": 45.4584754,
+  "lon": 6.8981192,
+  "src": "nominatim"
+ },
+ "FR|Plagne Centre": {
+  "lat": 45.5067276,
+  "lon": 6.6757305,
+  "src": "nominatim"
+ },
+ "FR|Plagne 1800": {
+  "lat": 45.513431,
+  "lon": 6.6687094,
+  "src": "nominatim"
+ },
+ "FR|Peisey-Nancroix": {
+  "lat": 45.5466581,
+  "lon": 6.7552739,
+  "src": "nominatim"
+ },
+ "FR|Rosuel": {
+  "lat": 45.5195639,
+  "lon": 6.7976671,
+  "src": "nominatim"
+ },
+ "FR|La Plagne-Tarentaise": {
+  "lat": 45.5685467,
+  "lon": 6.6946573,
+  "src": "nominatim"
+ },
+ "FR|Les Chacruets": {
+  "lat": 45.5496936,
+  "lon": 6.6811419,
+  "src": "nominatim"
+ },
+ "FR|Longefoy": {
+  "lat": 45.5377416,
+  "lon": 6.626973,
+  "src": "nominatim"
+ },
+ "FR|Montalbert": {
+  "lat": 45.5344669,
+  "lon": 6.6371771,
+  "src": "nominatim"
+ },
+ "FR|Dou de la Ramaz": {
+  "lat": 45.526564,
+  "lon": 6.6349375,
+  "src": "nominatim"
+ },
+ "FR|Granier": {
+  "lat": 45.5725991,
+  "lon": 6.6507245,
+  "src": "nominatim"
+ },
+ "FR|Laval": {
+  "lat": 45.7909565,
+  "lon": 5.8901583,
+  "src": "nominatim"
+ },
+ "FR|Montchavin": {
+  "lat": 45.5459737,
+  "lon": 6.7322193,
+  "src": "nominatim"
+ },
+ "FR|Les Coches": {
+  "lat": 45.5540311,
+  "lon": 6.7323867,
+  "src": "nominatim"
+ },
+ "FR|Les Bauches": {
+  "lat": 45.5247239,
+  "lon": 6.7401165,
+  "src": "nominatim"
+ },
+ "FR|Tessens": {
+  "lat": 45.558089,
+  "lon": 6.6260339,
+  "src": "nominatim"
+ },
+ "FR|Chapieu": {
+  "lat": 45.7175507,
+  "lon": 5.8339733,
+  "src": "nominatim"
+ },
+ "FR|Praz Salvard": null,
+ "FR|Sainte-Foy-Tarentaise": {
+  "lat": 45.590355,
+  "lon": 6.8849094,
+  "src": "nominatim"
+ },
+ "FR|La Masure": {
+  "lat": 45.600609,
+  "lon": 6.8874474,
+  "src": "nominatim"
+ },
+ "FR|Viclaire": {
+  "lat": 45.6038197,
+  "lon": 6.8600641,
+  "src": "nominatim"
+ },
+ "FR|Lac du Saut": {
+  "lat": 45.5395718,
+  "lon": 6.5467587,
+  "src": "nominatim"
  }
 }
