@@ -3736,5 +3736,390 @@
   "lat": 42.831581,
   "lon": 11.5858657,
   "src": "nominatim"
+ },
+ "IT|Misano Adriatico": {
+  "lat": 43.9774954,
+  "lon": 12.6986947,
+  "src": "nominatim"
+ },
+ "IT|Gradara": {
+  "lat": 43.9807071,
+  "lon": 12.6394972,
+  "src": "nominatim"
+ },
+ "IT|Tavullia": {
+  "lat": 43.9370623,
+  "lon": 12.714262,
+  "src": "nominatim"
+ },
+ "IT|Peschiera del Garda": {
+  "lat": 45.4317826,
+  "lon": 10.6871578,
+  "src": "nominatim"
+ },
+ "IT|Salò": {
+  "lat": 45.6056775,
+  "lon": 10.520069,
+  "src": "nominatim"
+ },
+ "IT|Limone sul Garda": {
+  "lat": 45.8141083,
+  "lon": 10.7915342,
+  "src": "nominatim"
+ },
+ "IT|Malcesine": {
+  "lat": 45.7643442,
+  "lon": 10.8100598,
+  "src": "nominatim"
+ },
+ "IT|Fusino": {
+  "lat": 46.3272849,
+  "lon": 10.2478643,
+  "src": "nominatim"
+ },
+ "IT|Lecco": {
+  "lat": 45.9005485,
+  "lon": 9.4120248,
+  "src": "nominatim"
+ },
+ "IT|Varenna": {
+  "lat": 46.0099785,
+  "lon": 9.2831593,
+  "src": "nominatim"
+ },
+ "IT|Esino Lario": {
+  "lat": 45.993918,
+  "lon": 9.3331745,
+  "src": "nominatim"
+ },
+ "IT|Passo Agueglio": {
+  "lat": 46.0059276,
+  "lon": 9.322553,
+  "src": "nominatim"
+ },
+ "IT|Ornica": {
+  "lat": 45.9889712,
+  "lon": 9.5794792,
+  "src": "nominatim"
+ },
+ "IT|Averara": {
+  "lat": 45.9886802,
+  "lon": 9.6313982,
+  "src": "nominatim"
+ },
+ "IT|Costaferrata": {
+  "lat": 44.5500542,
+  "lon": 10.492968,
+  "src": "nominatim"
+ },
+ "ES|la Vall de Bianya": {
+  "lat": 42.2415208,
+  "lon": 2.4326305,
+  "src": "nominatim"
+ },
+ "IT|Passo Resia": {
+  "lat": 46.8343532,
+  "lon": 10.5102464,
+  "src": "nominatim"
+ },
+ "IT|Aviatico": {
+  "lat": 45.8003072,
+  "lon": 9.7716558,
+  "src": "nominatim"
+ },
+ "IT|Ballabio": {
+  "lat": 45.8960629,
+  "lon": 9.4239921,
+  "src": "nominatim"
+ },
+ "IT|Guspini": {
+  "lat": 39.54134,
+  "lon": 8.633131,
+  "src": "nominatim"
+ },
+ "IT|Montevecchio": {
+  "lat": 39.5559722,
+  "lon": 8.5689687,
+  "src": "nominatim"
+ },
+ "IT|Ingurtosu": {
+  "lat": 39.5201069,
+  "lon": 8.5108104,
+  "src": "nominatim"
+ },
+ "ES|Son Servera": {
+  "lat": 39.6222728,
+  "lon": 3.3605983,
+  "src": "nominatim"
+ },
+ "IT|Guastalla": {
+  "lat": 44.9213206,
+  "lon": 10.654197,
+  "src": "nominatim"
+ },
+ "IT|Mantova": {
+  "lat": 44.8044077,
+  "lon": 10.354535,
+  "src": "nominatim"
+ },
+ "AT|Linz": {
+  "lat": 48.3059078,
+  "lon": 14.286198,
+  "src": "nominatim"
+ },
+ "AT|Mauthausen": {
+  "lat": 48.2404063,
+  "lon": 14.5162667,
+  "src": "nominatim"
+ },
+ "AT|Grein": {
+  "lat": 48.2271779,
+  "lon": 14.8551948,
+  "src": "nominatim"
+ },
+ "AT|Melk": {
+  "lat": 48.0764208,
+  "lon": 15.2233799,
+  "src": "nominatim"
+ },
+ "AT|Seewalchen am Attersee": {
+  "lat": 47.954761,
+  "lon": 13.5675194,
+  "src": "nominatim"
+ },
+ "AT|Wels": {
+  "lat": 48.1565472,
+  "lon": 14.0243752,
+  "src": "nominatim"
+ },
+ "AT|Lienz": {
+  "lat": 46.6207556,
+  "lon": 14.2834582,
+  "src": "nominatim"
+ },
+ "AT|Oberdrauburg": {
+  "lat": 46.7483693,
+  "lon": 12.9701278,
+  "src": "nominatim"
+ },
+ "AT|Greifenburg": {
+  "lat": 46.7506053,
+  "lon": 13.1804131,
+  "src": "nominatim"
+ },
+ "AT|Spittal an der Drau": {
+  "lat": 46.7982211,
+  "lon": 13.4963308,
+  "src": "nominatim"
+ },
+ "IT|Lodi": {
+  "lat": 45.2613104,
+  "lon": 9.4916781,
+  "src": "nominatim"
+ },
+ "IT|Cassano d'Adda": {
+  "lat": 45.5263333,
+  "lon": 9.5214907,
+  "src": "nominatim"
+ },
+ "IT|Trezzo sull'Adda": {
+  "lat": 45.6095134,
+  "lon": 9.5193394,
+  "src": "nominatim"
+ },
+ "IT|Bomporto": {
+  "lat": 44.72977,
+  "lon": 11.038401,
+  "src": "nominatim"
+ },
+ "IT|Finale Emilia": {
+  "lat": 44.834574,
+  "lon": 11.293905,
+  "src": "nominatim"
+ },
+ "IT|Ferrara": {
+  "lat": 44.8372737,
+  "lon": 11.6186451,
+  "src": "nominatim"
+ },
+ "IT|Soliera": {
+  "lat": 44.7383497,
+  "lon": 10.9247932,
+  "src": "nominatim"
+ },
+ "IT|Carpi": {
+  "lat": 44.7835699,
+  "lon": 10.8854523,
+  "src": "nominatim"
+ },
+ "IT|Fossoli": {
+  "lat": 44.8224156,
+  "lon": 10.889199,
+  "src": "nominatim"
+ },
+ "IT|Correggio": {
+  "lat": 44.7557102,
+  "lon": 10.762808,
+  "src": "nominatim"
+ },
+ "IT|Cervia": {
+  "lat": 44.2609836,
+  "lon": 12.3495462,
+  "src": "nominatim"
+ },
+ "IT|Saline di Cervia": {
+  "lat": 44.2429731,
+  "lon": 12.3422401,
+  "src": "nominatim"
+ },
+ "IT|Villa Inferno": {
+  "lat": 44.2320159,
+  "lon": 12.3151341,
+  "src": "nominatim"
+ },
+ "IT|Udine": {
+  "lat": 46.0634632,
+  "lon": 13.2358377,
+  "src": "nominatim"
+ },
+ "IT|Cividale del Friuli": {
+  "lat": 46.0936233,
+  "lon": 13.4303277,
+  "src": "nominatim"
+ },
+ "IT|Cormons": {
+  "lat": 45.954628,
+  "lon": 13.4620352,
+  "src": "nominatim"
+ },
+ "IT|Quattro Castella": {
+  "lat": 44.6356048,
+  "lon": 10.4724248,
+  "src": "nominatim"
+ },
+ "IT|San Polo d'Enza": {
+  "lat": 44.6283964,
+  "lon": 10.4336496,
+  "src": "nominatim"
+ },
+ "IT|Parma": {
+  "lat": 44.80153,
+  "lon": 10.3279843,
+  "src": "nominatim"
+ },
+ "IT|Monteveglio": {
+  "lat": 44.4693884,
+  "lon": 11.0921962,
+  "src": "nominatim"
+ },
+ "IT|Bazzano": {
+  "lat": 44.5040658,
+  "lon": 11.0821527,
+  "src": "nominatim"
+ },
+ "IT|Levizzano Rangone": {
+  "lat": 44.48606,
+  "lon": 10.9076781,
+  "src": "nominatim"
+ },
+ "IT|Castelvetro di Modena": {
+  "lat": 44.5034615,
+  "lon": 10.9432999,
+  "src": "nominatim"
+ },
+ "IT|Casale Litta": {
+  "lat": 45.7673316,
+  "lon": 8.7400873,
+  "src": "nominatim"
+ },
+ "IT|Gavirate": {
+  "lat": 45.8428264,
+  "lon": 8.7176706,
+  "src": "nominatim"
+ },
+ "IT|Lago di Varese": {
+  "lat": 45.815946,
+  "lon": 8.7367448,
+  "src": "nominatim"
+ },
+ "IT|Varese": {
+  "lat": 45.8399103,
+  "lon": 8.754179,
+  "src": "nominatim"
+ },
+ "ES|Palafrugell": {
+  "lat": 41.9183618,
+  "lon": 3.1619905,
+  "src": "nominatim"
+ },
+ "ES|Tamariu": {
+  "lat": 41.9184381,
+  "lon": 3.2064315,
+  "src": "nominatim"
+ },
+ "IT|Cabras": {
+  "lat": 39.9279284,
+  "lon": 8.4819274,
+  "src": "nominatim"
+ },
+ "IT|San Salvatore di Sinis": {
+  "lat": 39.9264687,
+  "lon": 8.455325,
+  "src": "nominatim"
+ },
+ "IT|San Giovanni di Sinis": {
+  "lat": 39.8834419,
+  "lon": 8.4390236,
+  "src": "nominatim"
+ },
+ "IT|La Maddalena": {
+  "lat": 41.2128379,
+  "lon": 9.4054906,
+  "src": "nominatim"
+ },
+ "IT|Caprera": {
+  "lat": 41.2071406,
+  "lon": 9.4648731,
+  "src": "nominatim"
+ },
+ "IT|Trinità d'Agultu": {
+  "lat": 40.9861118,
+  "lon": 8.9141396,
+  "src": "nominatim"
+ },
+ "IT|Aggius": {
+  "lat": 40.9293453,
+  "lon": 9.0652223,
+  "src": "nominatim"
+ },
+ "IT|Valle della Luna": {
+  "lat": 41.2384057,
+  "lon": 9.1413847,
+  "src": "nominatim"
+ },
+ "IT|Riva Ligure": {
+  "lat": 43.8383252,
+  "lon": 7.8826679,
+  "src": "nominatim"
+ },
+ "IT|Paderna": {
+  "lat": 44.5699348,
+  "lon": 10.5179552,
+  "src": "nominatim"
+ },
+ "IT|Votigno": {
+  "lat": 44.5649348,
+  "lon": 10.4719771,
+  "src": "nominatim"
+ },
+ "IT|Pianoro": {
+  "lat": 44.385633,
+  "lon": 11.3435428,
+  "src": "nominatim"
+ },
+ "IT|Zena": {
+  "lat": 44.5845769,
+  "lon": 11.487145,
+  "src": "nominatim"
  }
 }
