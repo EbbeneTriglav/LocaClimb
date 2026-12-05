@@ -3475,5 +3475,266 @@
   "lat": 45.5395718,
   "lon": 6.5467587,
   "src": "nominatim"
+ },
+ "ES|Zarautz": {
+  "lat": 43.2834873,
+  "lon": -2.1723467,
+  "src": "nominatim"
+ },
+ "ES|Zumaia": {
+  "lat": 43.296653,
+  "lon": -2.2571182,
+  "src": "nominatim"
+ },
+ "ES|Lekeitio": {
+  "lat": 43.3637081,
+  "lon": -2.5059965,
+  "src": "nominatim"
+ },
+ "ES|Gernika": {
+  "lat": 43.3143976,
+  "lon": -2.6778593,
+  "src": "nominatim"
+ },
+ "IT|Sordiglio": {
+  "lat": 44.5614684,
+  "lon": 10.484844,
+  "src": "nominatim"
+ },
+ "IT|Poiano": {
+  "lat": 44.3828332,
+  "lon": 10.4355995,
+  "src": "nominatim"
+ },
+ "IT|Brentonico": {
+  "lat": 45.8079885,
+  "lon": 10.9444371,
+  "src": "nominatim"
+ },
+ "IT|Monte Altissimo": {
+  "lat": 45.9877588,
+  "lon": 10.7486552,
+  "src": "nominatim"
+ },
+ "IT|Castellarano": {
+  "lat": 44.5102806,
+  "lon": 10.7286395,
+  "src": "nominatim"
+ },
+ "IT|Vitriola": {
+  "lat": 44.3554985,
+  "lon": 10.6333113,
+  "src": "nominatim"
+ },
+ "IT|Savignano sul Panaro": {
+  "lat": 44.4805382,
+  "lon": 11.0351093,
+  "src": "nominatim"
+ },
+ "IT|Savigno": {
+  "lat": 44.3919473,
+  "lon": 11.0745599,
+  "src": "nominatim"
+ },
+ "IT|Castiglione del Bosco": {
+  "lat": 42.8024681,
+  "lon": 10.7441418,
+  "src": "nominatim"
+ },
+ "IT|Piazza Brembana": {
+  "lat": 45.9477858,
+  "lon": 9.675623,
+  "src": "nominatim"
+ },
+ "IT|Prignano sulla Secchia": {
+  "lat": 44.4363671,
+  "lon": 10.6960485,
+  "src": "nominatim"
+ },
+ "IT|Polinago": {
+  "lat": 44.344758,
+  "lon": 10.723501,
+  "src": "nominatim"
+ },
+ "IT|Sacile": {
+  "lat": 45.9548046,
+  "lon": 12.5034415,
+  "src": "nominatim"
+ },
+ "IT|Aviano": {
+  "lat": 46.0685438,
+  "lon": 12.5891138,
+  "src": "nominatim"
+ },
+ "IT|Valdisotto": {
+  "lat": 46.4264649,
+  "lon": 10.3554873,
+  "src": "nominatim"
+ },
+ "IT|Arzachena": {
+  "lat": 41.0808915,
+  "lon": 9.4279079,
+  "src": "nominatim"
+ },
+ "IT|Baja Sardinia": {
+  "lat": 41.1370937,
+  "lon": 9.478708,
+  "src": "nominatim"
+ },
+ "IT|Porto Cervo": {
+  "lat": 41.1318983,
+  "lon": 9.5353646,
+  "src": "nominatim"
+ },
+ "IT|San Pantaleo": {
+  "lat": 41.0467078,
+  "lon": 9.4672873,
+  "src": "nominatim"
+ },
+ "IT|Giandeto": {
+  "lat": 44.5079075,
+  "lon": 10.5352443,
+  "src": "nominatim"
+ },
+ "IT|Passo del Foscagno": null,
+ "IT|Monte Fuso": {
+  "lat": 44.0258903,
+  "lon": 11.7353135,
+  "src": "nominatim"
+ },
+ "IT|Scurano": {
+  "lat": 44.5014577,
+  "lon": 10.3052295,
+  "src": "nominatim"
+ },
+ "IT|Gombio": {
+  "lat": 44.5051331,
+  "lon": 10.4330556,
+  "src": "nominatim"
+ },
+ "IT|San Giovanni Bianco": {
+  "lat": 45.8740752,
+  "lon": 9.653022,
+  "src": "nominatim"
+ },
+ "IT|Valestra": {
+  "lat": 44.4600344,
+  "lon": 10.5883049,
+  "src": "nominatim"
+ },
+ "IT|Castiadas": {
+  "lat": 39.2363591,
+  "lon": 9.4992501,
+  "src": "nominatim"
+ },
+ "IT|Villasimius": {
+  "lat": 39.14314,
+  "lon": 9.520854,
+  "src": "nominatim"
+ },
+ "IT|Cagliari": {
+  "lat": 39.3638288,
+  "lon": 9.1555067,
+  "src": "nominatim"
+ },
+ "IT|Capovalle": {
+  "lat": 45.7544353,
+  "lon": 10.54469,
+  "src": "nominatim"
+ },
+ "IT|San Baronto": {
+  "lat": 43.8359091,
+  "lon": 10.9189364,
+  "src": "nominatim"
+ },
+ "IT|Pinone": {
+  "lat": 43.7867942,
+  "lon": 10.9894374,
+  "src": "nominatim"
+ },
+ "IT|Urbino": {
+  "lat": 43.7262608,
+  "lon": 12.6363135,
+  "src": "nominatim"
+ },
+ "IT|Urbania": {
+  "lat": 43.668257,
+  "lon": 12.5241126,
+  "src": "nominatim"
+ },
+ "IT|Cereggio": {
+  "lat": 44.4429306,
+  "lon": 10.277879,
+  "src": "nominatim"
+ },
+ "IT|Bardolino": {
+  "lat": 45.5312007,
+  "lon": 10.6918015,
+  "src": "nominatim"
+ },
+ "IT|San Zeno di Montagna": {
+  "lat": 45.6314451,
+  "lon": 10.7254491,
+  "src": "nominatim"
+ },
+ "IT|Monchio": {
+  "lat": 44.3851012,
+  "lon": 10.6493608,
+  "src": "nominatim"
+ },
+ "IT|Riolo Terme": {
+  "lat": 44.2767786,
+  "lon": 11.7252583,
+  "src": "nominatim"
+ },
+ "IT|Brisighella": {
+  "lat": 44.22286,
+  "lon": 11.7735979,
+  "src": "nominatim"
+ },
+ "IT|Sogliano al Rubicone": {
+  "lat": 44.004663,
+  "lon": 12.300541,
+  "src": "nominatim"
+ },
+ "IT|Impruneta": {
+  "lat": 43.6960381,
+  "lon": 11.2573981,
+  "src": "nominatim"
+ },
+ "IT|San Donato in Poggio": {
+  "lat": 43.7023953,
+  "lon": 10.9885137,
+  "src": "nominatim"
+ },
+ "IT|Montespertoli": {
+  "lat": 43.6467537,
+  "lon": 11.0669289,
+  "src": "nominatim"
+ },
+ "ES|Esporles": {
+  "lat": 39.6692405,
+  "lon": 2.5775624,
+  "src": "nominatim"
+ },
+ "ES|Estellencs": {
+  "lat": 39.6535102,
+  "lon": 2.4810336,
+  "src": "nominatim"
+ },
+ "IT|Vetto": {
+  "lat": 44.4843413,
+  "lon": 10.3414194,
+  "src": "nominatim"
+ },
+ "IT|Rosano": {
+  "lat": 44.4583124,
+  "lon": 10.3832937,
+  "src": "nominatim"
+ },
+ "IT|Santa Fiora": {
+  "lat": 42.831581,
+  "lon": 11.5858657,
+  "src": "nominatim"
  }
 }
