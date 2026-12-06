@@ -4121,5 +4121,211 @@
   "lat": 44.5845769,
   "lon": 11.487145,
   "src": "nominatim"
+ },
+ "IT|Colle di Val d'Elsa": {
+  "lat": 43.4226367,
+  "lon": 11.1263856,
+  "src": "nominatim"
+ },
+ "IT|San Gimignano": {
+  "lat": 43.4677993,
+  "lon": 11.0432115,
+  "src": "nominatim"
+ },
+ "IT|Strada in Chianti": {
+  "lat": 43.6585752,
+  "lon": 11.2980724,
+  "src": "nominatim"
+ },
+ "IT|Altopascio": {
+  "lat": 43.8150413,
+  "lon": 10.6743961,
+  "src": "nominatim"
+ },
+ "IT|Calci": {
+  "lat": 43.725799,
+  "lon": 10.5152807,
+  "src": "nominatim"
+ },
+ "IT|Pisa": {
+  "lat": 43.7159395,
+  "lon": 10.4018624,
+  "src": "nominatim"
+ },
+ "IT|Forte di Oga": {
+  "lat": 46.4572754,
+  "lon": 10.3562392,
+  "src": "nominatim"
+ },
+ "IT|Fusine": {
+  "lat": 46.106058,
+  "lon": 9.7572921,
+  "src": "nominatim"
+ },
+ "IT|Almenno San Bartolomeo": {
+  "lat": 45.742681,
+  "lon": 9.582251,
+  "src": "nominatim"
+ },
+ "IT|Roncola": {
+  "lat": 45.7680066,
+  "lon": 9.5612978,
+  "src": "nominatim"
+ },
+ "IT|Onno": {
+  "lat": 45.9115272,
+  "lon": 9.2934451,
+  "src": "nominatim"
+ },
+ "IT|Bergamo": {
+  "lat": 45.7566557,
+  "lon": 9.7542192,
+  "src": "nominatim"
+ },
+ "IT|Stabello": {
+  "lat": 45.7862714,
+  "lon": 9.6542505,
+  "src": "nominatim"
+ },
+ "IT|Poscante": {
+  "lat": 45.7842959,
+  "lon": 9.6884874,
+  "src": "nominatim"
+ },
+ "IT|Sottochiesa": {
+  "lat": 45.8926605,
+  "lon": 9.5655122,
+  "src": "nominatim"
+ },
+ "IT|Vedeseta": {
+  "lat": 45.8908697,
+  "lon": 9.5400571,
+  "src": "nominatim"
+ },
+ "IT|Salmezza": {
+  "lat": 45.7817519,
+  "lon": 9.7324261,
+  "src": "nominatim"
+ },
+ "IT|Miragolo": {
+  "lat": 45.811022,
+  "lon": 9.7198626,
+  "src": "nominatim"
+ },
+ "IT|Cercino": {
+  "lat": 46.1577291,
+  "lon": 9.5072841,
+  "src": "nominatim"
+ },
+ "IT|Mello": {
+  "lat": 46.1541948,
+  "lon": 9.5479018,
+  "src": "nominatim"
+ },
+ "IT|Berbenno di Valtellina": {
+  "lat": 46.1689955,
+  "lon": 9.7434178,
+  "src": "nominatim"
+ },
+ "IT|Ardenno": {
+  "lat": 46.1715712,
+  "lon": 9.6519439,
+  "src": "nominatim"
+ },
+ "IT|San Martino Val Masino": {
+  "lat": 46.2406314,
+  "lon": 9.6280018,
+  "src": "nominatim"
+ },
+ "CH|Vicosoprano": {
+  "lat": 46.3507401,
+  "lon": 9.6216495,
+  "src": "nominatim"
+ },
+ "CH|Passo del Maloja": {
+  "lat": 46.3310744,
+  "lon": 9.7234866,
+  "src": "nominatim"
+ },
+ "IT|Castelbello": {
+  "lat": 46.6282398,
+  "lon": 10.9017612,
+  "src": "nominatim"
+ },
+ "IT|Morter": {
+  "lat": 46.6063309,
+  "lon": 10.822251,
+  "src": "nominatim"
+ },
+ "IT|Val Martello": {
+  "lat": 46.5380517,
+  "lon": 10.7597758,
+  "src": "nominatim"
+ },
+ "IT|Monte Forco": {
+  "lat": 44.4393415,
+  "lon": 10.4018426,
+  "src": "nominatim"
+ },
+ "IT|Teulada": {
+  "lat": 38.96743,
+  "lon": 8.772242,
+  "src": "nominatim"
+ },
+ "IT|Capo Malfatano": {
+  "lat": 38.8940435,
+  "lon": 8.7987365,
+  "src": "nominatim"
+ },
+ "IT|Tortolì": {
+  "lat": 39.9266045,
+  "lon": 9.6591551,
+  "src": "nominatim"
+ },
+ "ES|Porto Cristo": {
+  "lat": 39.5423251,
+  "lon": 3.3344312,
+  "src": "nominatim"
+ },
+ "ES|Manacor": {
+  "lat": 39.5696458,
+  "lon": 3.2106461,
+  "src": "nominatim"
+ },
+ "IT|Malga Ciapela": {
+  "lat": 46.4326598,
+  "lon": 11.9044059,
+  "src": "nominatim"
+ },
+ "IT|Mompantero": {
+  "lat": 45.1420677,
+  "lon": 7.0644111,
+  "src": "nominatim"
+ },
+ "IT|Colle del Moncenisio": {
+  "lat": 41.7808928,
+  "lon": 12.8355633,
+  "src": "nominatim"
+ },
+ "IT|Massa": {
+  "lat": 44.0359323,
+  "lon": 10.1395519,
+  "src": "nominatim"
+ },
+ "IT|Modigliana": {
+  "lat": 44.161163,
+  "lon": 11.793528,
+  "src": "nominatim"
+ },
+ "IT|Passo della Busca": null,
+ "BE|Oudenaarde": {
+  "lat": 50.2878585,
+  "lon": 2.7786623,
+  "src": "nominatim"
+ },
+ "BE|Oude Kwaremont": {
+  "lat": 43.8858185,
+  "lon": 10.3372093,
+  "src": "nominatim"
  }
 }
