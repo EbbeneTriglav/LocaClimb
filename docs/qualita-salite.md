@@ -1,15 +1,17 @@
-# Qualita' della ricerca salite (2026-11-30)
+# Qualita' della ricerca salite (2026-12-07)
 
 Generato da `scripts/discover_quality.mjs` (ogni lunedi', discover-quality.yml). Un segnale = "vai a guardare", non "sbagliato".
 
-- Regioni cercate: 133 su 154; mai cercate: 21
-- Versanti trovati: 108083; con almeno un segnale: 5488 (5.1%)
+- Regioni cercate: 151 su 154; mai cercate: 3
+- Versanti trovati: 123836; con almeno un segnale: 6851 (5.5%)
 - Salite note senza salita pubblicata entro 1 km: 110 su 394
 
 ## Regioni con piu' segnali (prime 15)
 
 | Regione | Salite | Versanti | Segnali | % | ripida | picco | piatta | salto | incoerente |
 |---|---|---|---|---|---|---|---|---|---|
+| faroe | 20 | 29 | 8 | 27.6 | 1 | 6 | 0 | 7 | 0 |
+| nepal | 2589 | 3541 | 680 | 19.2 | 57 | 323 | 52 | 482 | 0 |
 | vietnam-nord | 2050 | 2606 | 486 | 18.6 | 45 | 139 | 10 | 420 | 0 |
 | filippine-luzon | 429 | 598 | 96 | 16.1 | 8 | 26 | 2 | 76 | 0 |
 | oman-emirati | 53 | 62 | 10 | 16.1 | 0 | 3 | 0 | 10 | 0 |
@@ -23,8 +25,6 @@ Generato da `scripts/discover_quality.mjs` (ogni lunedi', discover-quality.yml).
 | venezuela | 853 | 1149 | 123 | 10.7 | 17 | 42 | 13 | 83 | 0 |
 | malaysia | 82 | 107 | 11 | 10.3 | 0 | 1 | 4 | 6 | 0 |
 | spain-canarie | 117 | 171 | 15 | 8.8 | 0 | 6 | 0 | 11 | 0 |
-| thailandia-nord | 466 | 650 | 56 | 8.6 | 3 | 3 | 0 | 53 | 0 |
-| piemonte-nord | 215 | 239 | 20 | 8.4 | 0 | 5 | 0 | 19 | 0 |
 
 Segnali:
 - **ripida**: pendenza media sopra il 15% per almeno 1,5 km (DEM, galleria o ponte)
@@ -119,6 +119,10 @@ Segnali:
 
 ## Esempi da controllare (2 per regione, le peggiori)
 
+- faroe: Gjánoyrarvegur - Da Norðskáli (1.9 km al 24.4%): ripida, picco, salto - https://locaride.app/#/s/osm-rt6222596x-704288
+- faroe: Oyndarfjarðarvegur - Da Hellurnar (4.6 km al 8.9%): picco, salto - https://locaride.app/#/s/osm-rt6223743x-687706
+- nepal: Cima senza nome - Versante Sud-Ovest (3.2 km al 48.7%): ripida, picco, salto - https://locaride.app/#/s/osm-rt2960028x8254981
+- nepal: Cima senza nome - Versante Ovest (4.3 km al 8.6%): picco, salto - https://locaride.app/#/s/osm-rt2914948x8225039
 - vietnam-nord: Salita presso Y Tý - Da Dixibei (22.4 km al 7.3%): picco - https://locaride.app/#/s/osm-rt2267345x10362518
 - vietnam-nord: Cima senza nome - Da Ngã Ba Kim (6.1 km al 15.7%): ripida, salto - https://locaride.app/#/s/osm-rt2180754x10419138
 - filippine-luzon: Salita presso Gambang - Da Natubleng (11.2 km al 8.5%): picco - https://locaride.app/#/s/osm-rt1671759x12076144
@@ -145,11 +149,7 @@ Segnali:
 - malaysia: Jalan Simpang Pulai Blue Valley - Versante Ovest (29.2 km al 2.8%): piatta - https://locaride.app/#/s/osm-rt458227x10140187
 - spain-canarie: Salita presso San Pedro de Breña Alta - Da San Pedro de Breña Alta (3.6 km al 6.5%): salto - https://locaride.app/#/s/osm-rt2865438x-1781940
 - spain-canarie: Cima senza nome - Da Villa de Arico (4.7 km al 13.3%): salto - https://locaride.app/#/s/osm-rt2821175x-1649977
-- thailandia-nord: Cima senza nome - Versante Sud (2.9 km al 7.5%): salto - https://locaride.app/#/s/osm-rt2005614x9916736
-- thailandia-nord: Cima senza nome - Versante Nord-Ovest (12.6 km al 8.5%): salto - https://locaride.app/#/s/osm-rt2013631x9948902
-- piemonte-nord: Morasco - Versante Sud (21.9 km al 4.9%): picco, salto - https://locaride.app/#/s/osm-rt4642675x840063
-- piemonte-nord: Trovinasse - Da Montestrutto (14.2 km al 8.7%): picco - https://locaride.app/#/s/osm-rt4557620x786153
 
 ## Regioni mai cercate
 
-colombia, peru, canada-newfoundland, nepal, sri-lanka, kirghizistan, tagikistan, kazakistan-almaty, ruanda, kenya, usa-south-dakota, australia-queensland, liechtenstein, isola-di-man, faroe, rep-dominicana, antille-francesi, turkey-centro, turkey-oriente, kanto-ovest, kanto-nord
+colombia, peru, usa-south-dakota
