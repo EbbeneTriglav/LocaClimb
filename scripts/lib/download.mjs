@@ -7,7 +7,23 @@
  * ~10 minutes in total, the log says the network cause, and requests carry a User-Agent.
  */
 export const UA = "LocaRide-osm/1.0 (+https://locaride.app)";
-export const WAITS = [8, 16, 32, 64, 120, 120, 120, 120];   // seconds between attempts (~10 min)
+export const WAITS = [15, 30, 60, 120, 180, 240, 300, 300];   // seconds between attempts (~20 min, 07/12/2026)
+
+/* Geofabrik answers https://.../x-latest.osm.pbf with 301/307 to http://.../x-<date>.osm.pbf. On the GitHub
+   runners colombia and usa-south-dakota failed every run with ECONNREFUSED on that hop while peru, same
+   layout and same run, went through (06/12/2026). Follow the redirects here and stay on https. */
+export async function fetchFollow(url, fetchImpl, headers, max = 6) {
+  let cur = url;
+  for (let i = 0; i < max; i++) {
+    const r = await fetchImpl(cur, { redirect: "manual", headers });
+    const loc = r && r.status >= 300 && r.status < 400 && r.headers && r.headers.get && r.headers.get("location");
+    if (!loc) return r;
+    const nx = new URL(loc, cur);
+    if (nx.protocol === "http:" && /(^|\.)geofabrik\.de$/.test(nx.hostname)) nx.protocol = "https:";
+    cur = nx.href;
+  }
+  throw new Error("too many redirects: " + url);
+}
 
 /* Geofabrik's current layout (seen 21/11/2026): every extract sits in its own folder,
    <parent>/<id>/<id>-latest.osm.pbf. The old <parent>/<id>-latest.osm.pbf answers 301 to a broken path
@@ -39,12 +55,13 @@ export function why(e) {
 }
 
 /* fetches until one candidate answers 2xx; save(response) writes the body. Injected fetch/sleep/log for tests. */
-export async function fetchWithRetry(url, save, { fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), log = console.warn, waits = WAITS } = {}) {
+export async function fetchWithRetry(url, save, { fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), log = console.warn, waits = WAITS, jitter = process.env.CI ? 45 : 0 } = {}) {
   let cands = mirrors(url);
+  if (jitter > 0) await sleep(Math.floor(Math.random() * jitter * 1000));   // parallel jobs of one run do not all knock at once
   for (let attempt = 0; attempt <= waits.length && cands.length; attempt++) {
     const u = cands[attempt % cands.length];
     try {
-      const r = await fetchImpl(u, { redirect: "follow", headers: { "User-Agent": UA } });
+      const r = await fetchFollow(u, fetchImpl, { "User-Agent": UA });
       if (r.status === 404 || r.status === 410) { log("  ! " + u + ": HTTP " + r.status + ", mirror dropped"); cands = cands.filter((x) => x !== u); attempt--; continue; }
       if (!r.ok) throw new Error("HTTP " + r.status);
       await save(r);

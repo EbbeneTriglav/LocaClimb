@@ -127,10 +127,12 @@ on:
           - mexico-sud
           - costa-rica
           - guatemala
-          - colombia
+
+
           - ecuador
           - venezuela
-          - peru
+
+
           - bolivia
           - chile
           - argentina
@@ -189,6 +191,12 @@ on:
           - antille-francesi
           - turkey-centro
           - turkey-oriente
+          - colombia-sud
+          - colombia-centro
+          - colombia-nord
+          - peru-nord
+          - peru-centro
+          - peru-sud
           - kanto-ovest
           - kanto-nord
       region:
