@@ -2634,6 +2634,7 @@ async function postDialog(c, v) {
   }));
   $("#pcFile").addEventListener("change", async (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (f.size > 25 * 1024 * 1024) { toast("Foto troppo grande (max 25 MB)"); return; }
     try { st.photo = await createImageBitmap(f, { imageOrientation: "from-image" }); }
     catch { try { st.photo = await createImageBitmap(f); } catch { toast("Non riesco ad aprire questa foto"); return; } }
     st.src = "photo"; st.focus = 0.5; $("#pcRange").value = 50;
