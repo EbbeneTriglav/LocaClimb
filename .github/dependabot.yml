@@ -1,0 +1,11 @@
+# Dependabot (security checklist 07/12/2026): weekly PRs when an action used by the workflows has a new
+# version or a security fix. Rick reviews and merges; nothing updates by itself.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels: ["dipendenze"]
