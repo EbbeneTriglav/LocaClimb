@@ -83,6 +83,23 @@ document.getElementById("bzout").addEventListener("click", () => map.zoomOut());
 const bnorth = document.getElementById("bnorth");
 bnorth.addEventListener("click", () => map.easeTo({ bearing: 0, pitch: S.three ? 58 : 0, duration: 600 }));
 map.on("rotate", () => { bnorth.firstElementChild.style.transform = `rotate(${-map.getBearing()}deg)`; });
+/* turn and tilt like Google Earth (Rick 07/12/2026): hold the mouse wheel and drag, left/right turns, up/down tilts.
+   MapLibre already does it with the right button or Ctrl+drag, and on phones with two fingers (twist to turn,
+   slide up/down to tilt); the wheel button was the missing one. preventDefault stops the browser's autoscroll. */
+{ const cv = map.getCanvas(); let mid = null;
+  cv.addEventListener("mousedown", (e) => {
+    if (e.button !== 1) return;
+    e.preventDefault(); map.stop();
+    mid = { x: e.clientX, y: e.clientY, b: map.getBearing(), p: map.getPitch() }; cv.style.cursor = "grabbing";
+  });
+  window.addEventListener("mousemove", (e) => {
+    if (!mid) return;
+    const pitch = Math.max(0, Math.min(map.getMaxPitch(), mid.p - (e.clientY - mid.y) * 0.3));
+    map.jumpTo({ bearing: mid.b + (e.clientX - mid.x) * 0.4, pitch });
+  });
+  window.addEventListener("mouseup", (e) => { if (e.button === 1 && mid) { mid = null; cv.style.cursor = ""; } });
+  cv.addEventListener("auxclick", (e) => { if (e.button === 1) e.preventDefault(); });   // no middle-click paste / new tab
+}
 /* basemap unreachable (offline, blocked network): the app must still work - plain dark ground */
 let mapLoaded = false;
 map.once("load", () => { mapLoaded = true; });
@@ -335,6 +352,24 @@ function set3d(on, btn = $("#b3d")) {
   if (!map.getSource("dem")) return;
   map.setTerrain(on ? { source: "dem", exaggeration: 1.35 } : null);
   map.easeTo({ pitch: on ? 58 : 0, duration: 900 });
+  if (on) rotHint();
+}
+/* the first time 3D goes on: how to turn and tilt the map, for a phone or for a mouse */
+function rotHint() {
+  try { if (localStorage.getItem("lr_hint_rot")) return; localStorage.setItem("lr_hint_rot", "1"); } catch { return; }
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const H = {
+    it: ["Tieni premuta la rotella e trascina per girare e inclinare la mappa (va bene anche il tasto destro). La bussola la rimette a nord.",
+         "Due dita per girare la mappa, due dita in su o in giù per inclinarla. La bussola la rimette a nord."],
+    en: ["Hold the wheel and drag to turn and tilt the map (right-click works too). The compass puts north back on top.",
+         "Twist two fingers to turn the map, slide two fingers up or down to tilt it. The compass puts north back on top."],
+    es: ["Mantén pulsada la rueda y arrastra para girar e inclinar el mapa (también con el botón derecho). La brújula vuelve a poner el norte arriba.",
+         "Gira el mapa con dos dedos y deslízalos arriba o abajo para inclinarlo. La brújula vuelve a poner el norte arriba."]
+  }[LANG] || null;
+  if (!H) return;
+  const d = document.createElement("div"); d.textContent = H[touch ? 1 : 0];   // longer and wider than toast(): a tip to read
+  d.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;background:#E8EDF2;color:#0B0F14;padding:10px 16px;border-radius:18px;font-weight:600;max-width:min(92vw,520px);text-align:center;line-height:1.35";
+  d.addEventListener("click", () => d.remove()); document.body.appendChild(d); setTimeout(() => d.remove(), 7000);
 }
 /* ---- my position: a blue dot, live (Rick, 11/11/2026; lib/locate.mjs). One DOM marker moved on every fix,
    no style layers (it survives basemap switches). The GPS stops when the page is hidden (battery) and restarts. */
