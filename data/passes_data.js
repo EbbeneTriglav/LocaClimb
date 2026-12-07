@@ -28,7 +28,7 @@ versanti:[
 {side:"Ponte di Legno",startLat:46.2585,startLon:10.5080,startElevation:1258,endElevation:2621,distance_km:17.3,avgGradient:7.9,maxGradient:16.0,traffic:"basso",exposure:"Sud",elevationProfile:[1258,1380,1520,1660,1780,1900,2020,2140,2250,2350,2430,2500,2560,2600,2621]},
 {side:"Bormio",startLat:46.4683,startLon:10.3708,startElevation:1225,endElevation:2621,distance_km:25.6,avgGradient:5.4,maxGradient:14.0,traffic:"basso",exposure:"Nord",elevationProfile:[1225,1350,1450,1560,1680,1780,1880,1970,2060,2140,2220,2300,2380,2450,2520,2570,2600,2621]}
 ]},
-{id:"mortirolo",name:"Passo del Mortirolo",lat:46.2486,lon:10.2961,elevation:1852,region:"Lombardia",status:"open",difficulty:10,
+{id:"mortirolo",name:"Passo del Mortirolo",lat:46.24804,lon:10.29871,elevation:1852,region:"Lombardia",status:"open",difficulty:10,
 description:"Considerato la salita piu dura d'Italia. Pendenze costanti sopra il 10% dal versante di Mazzo. Monumento a Pantani in vetta.",
 tips:["Versante Mazzo: 12km di inferno, portare rapporti agili","Poco traffico auto, strada stretta","Acqua alla fontana a meta salita","Il versante da Monno e piu pedalabile"],
 versanti:[
