@@ -182,15 +182,15 @@ function setContours(on) {
   try { localStorage.setItem(CONTOUR_KEY, on ? "1" : "0"); } catch { /* private mode */ }
   if (!map.isStyleLoaded() && !map.getSource("climbs")) return;            // addOurLayers() calls it again
   const dark = BASE.id === "notte" || BASE.id === "satellite";
-  const col = dark ? "#9FB3C6" : "#8A7A5C", halo = dark ? "#0E141B" : "#F2EFE6";
+  const col = dark ? "#9FB3C6" : "#8A7A5C", lab = dark ? "#DCE6EF" : "#5E5440", halo = dark ? "#0E141B" : "#F2EFE6";
   if (on && !map.getLayer("contour-line")) {
     if (!map.getSource("contours")) map.addSource("contours", contourSource());
     const before = map.getLayer("sel-glow") ? "sel-glow" : undefined;    // under the climbs and the ride
     map.addLayer({ id: "contour-line", type: "line", source: "contours", "source-layer": "contours", minzoom: 11,
       paint: { "line-color": col, "line-opacity": dark ? 0.45 : 0.6, "line-width": ["match", ["get", "level"], 1, 1.3, 0.6] } }, before);
     map.addLayer({ id: "contour-lab", type: "symbol", source: "contours", "source-layer": "contours", minzoom: 12, filter: [">", ["get", "level"], 0],
-      layout: { "symbol-placement": "line", "text-field": ["concat", ["number-format", ["get", "ele"], {}], " m"], "text-font": ["Noto Sans Regular"], "text-size": 10 },
-      paint: { "text-color": col, "text-halo-color": halo, "text-halo-width": 1.5 } }, before);
+      layout: { "symbol-placement": "line", "symbol-spacing": 220, "text-max-angle": 30, "text-field": ["concat", ["number-format", ["get", "ele"], {}], " m"], "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 12, 11, 15, 13] },
+      paint: { "text-color": lab, "text-halo-color": halo, "text-halo-width": 2 } }, before);
   } else if (!on && map.getLayer("contour-line")) { map.removeLayer("contour-lab"); map.removeLayer("contour-line"); }
 }
 /* main roads over any basemap (lib/maps.mjs trafficLayer), remembered like the basemap */
