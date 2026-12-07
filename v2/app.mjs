@@ -6,6 +6,7 @@
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
 import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=77";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs";
 import { loadIndex, addLive, search, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHit, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=77";
 import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, profileShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack } from "./lib/climb.mjs?v=77";
 import { poisNear } from "./lib/poi.mjs?v=77";
@@ -144,6 +145,7 @@ function addOurLayers() {
   map.addLayer({ id: "c-dot", type: "circle", source: "climbs", paint: { "circle-color": DIFF_COLOR, "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 1.6, 9, 4, 13, 7], "circle-stroke-color": "#0B0F14", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 0, 9, 1.2] } });
   map.addLayer({ id: "c-lab", type: "symbol", source: "climbs", minzoom: 9.5, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, 1.1], "text-anchor": "top", "text-optional": true, "symbol-sort-key": ["-", 0, ["get", "d"]] }, paint: { "text-color": "#E8EDF2", "text-halo-color": "#0B0F14", "text-halo-width": 1.4 } });
   setTraffic(trafficOn);
+  setContours(contoursOn);
   map.addSource("cur", { type: "geojson", data: EMPTY });
   map.addLayer({ id: "cur-dot", type: "circle", source: "cur", paint: { "circle-radius": 7, "circle-color": "#E8EDF2", "circle-stroke-color": "#0B0F14", "circle-stroke-width": 3 } });
   applyFilter(); paintRoute(); rideVisible(panel.dataset.mode === "giro"); if (S.poi) loadPoi();
@@ -159,6 +161,37 @@ function setBase(id, auto = false) {
   // then left the map black (24/11/2026). Switch once the first style is in.
   if (!mapLoaded) { map.once("load", () => setBase(id, auto)); return; }
   BASE = b; map.setStyle(b.style, { diff: false });
+}
+/* Isoipse (Rick 07/12/2026): contour lines drawn in the browser from the Terrarium DEM already used for the
+   hillshade and the 3D (maplibre-contour, shared web worker from a blob: URL, allowed by worker-src). Remembered like
+   the traffic layer. Thin line every 10-50 m by zoom, thicker index line with the height in metres. */
+const CONTOUR_KEY = "lr_contours";
+let contoursOn = (() => { try { return localStorage.getItem(CONTOUR_KEY) === "1"; } catch { return false; } })();
+let demContour = null;
+function contourSource() {
+  if (!demContour) {
+    demContour = new mlcontour.DemSource({ url: TERRAIN.tiles[0], encoding: "terrarium", maxzoom: 13, worker: true });
+    demContour.setupMaplibre(maplibregl);
+  }
+  return { type: "vector", maxzoom: 15, attribution: TERRAIN.attribution, tiles: [demContour.contourProtocolUrl({
+    thresholds: { 11: [100, 500], 12: [50, 250], 13: [20, 100], 14: [20, 100], 15: [10, 50] },
+    elevationKey: "ele", levelKey: "level", contourLayer: "contours" })] };
+}
+function setContours(on) {
+  contoursOn = on;
+  try { localStorage.setItem(CONTOUR_KEY, on ? "1" : "0"); } catch { /* private mode */ }
+  if (!map.isStyleLoaded() && !map.getSource("climbs")) return;            // addOurLayers() calls it again
+  const dark = BASE.id === "notte" || BASE.id === "satellite";
+  const col = dark ? "#9FB3C6" : "#8A7A5C", halo = dark ? "#0E141B" : "#F2EFE6";
+  if (on && !map.getLayer("contour-line")) {
+    if (!map.getSource("contours")) map.addSource("contours", contourSource());
+    const before = map.getLayer("sel-glow") ? "sel-glow" : undefined;    // under the climbs and the ride
+    map.addLayer({ id: "contour-line", type: "line", source: "contours", "source-layer": "contours", minzoom: 11,
+      paint: { "line-color": col, "line-opacity": dark ? 0.45 : 0.6, "line-width": ["match", ["get", "level"], 1, 1.3, 0.6] } }, before);
+    map.addLayer({ id: "contour-lab", type: "symbol", source: "contours", "source-layer": "contours", minzoom: 12, filter: [">", ["get", "level"], 0],
+      layout: { "symbol-placement": "line", "text-field": ["concat", ["number-format", ["get", "ele"], {}], " m"], "text-font": ["Noto Sans Regular"], "text-size": 10 },
+      paint: { "text-color": col, "text-halo-color": halo, "text-halo-width": 1.5 } }, before);
+  } else if (!on && map.getLayer("contour-line")) { map.removeLayer("contour-lab"); map.removeLayer("contour-line"); }
 }
 /* main roads over any basemap (lib/maps.mjs trafficLayer), remembered like the basemap */
 const TRAFFIC_KEY = "lr_traffic";
@@ -182,10 +215,12 @@ $("#bmaps").addEventListener("click", () => {
   const d = openDialog(`<form method="dialog" class="dform maps"><h2>Mappe</h2>
     <div class="mlist">${BASEMAPS.map((b) => `<button type="button" data-map="${b.id}" aria-pressed="${b.id === BASE.id}"><i style="background:${b.swatch}"></i><b>${esc(b.label)}</b><span>${esc(b.sub)}</span></button>`).join("")}</div>
     <label class="tgl"><input type="checkbox" id="trafChk" ${trafficOn ? "checked" : ""}><span><b>Strade trafficate</b><small>Autostrade, statali e provinciali principali in evidenza, su ogni mappa: di solito più auto e camion. È la classe della strada, non un conteggio del traffico.</small></span></label>
+    <label class="tgl"><input type="checkbox" id="contChk" ${contoursOn ? "checked" : ""}><span><b>Isoipse</b><small>Curve di livello ogni 10-50 m secondo lo zoom, con la quota: si vede subito dove la strada sale ripida.</small></span></label>
     <p class="note small mu">Nel Giro la mappa passa da sola a Ciclabile; uscendo torna la tua.</p>
     <button class="btn" value="x">Chiudi</button></form>`);
   d.querySelectorAll("[data-map]").forEach((b) => b.addEventListener("click", () => { setBase(b.dataset.map); closeDialog(); }));
   $("#trafChk").addEventListener("change", (e) => setTraffic(e.target.checked));
+  $("#contChk").addEventListener("change", (e) => setContours(e.target.checked));
 });
 
 map.on("load", async () => {
