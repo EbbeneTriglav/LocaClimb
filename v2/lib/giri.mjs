@@ -4,7 +4,7 @@
  * A giro opens in the route builder (#/giro?p=...) with its stops: the road book, gears for the rider's W/kg,
  * water, bars and weather come from there, nothing is duplicated here.
  */
-import { encodeStops } from "./route.mjs?v=78";
+import { encodeStops } from "./route.mjs?v=79";
 
 export const STAGIONI = [["inverno", "Inverno"], ["primavera", "Primavera"], ["estate", "Estate"], ["autunno", "Autunno"]];
 export const LIVELLI = [["tutti", "Tutti"], ["facile", "Facile"], ["medio", "Medio"], ["impegnativo", "Impegnativo"], ["epico", "Epico"]];
