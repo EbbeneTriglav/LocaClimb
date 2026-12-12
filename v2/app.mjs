@@ -5,35 +5,35 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=79";
-import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=79";
-import { loadIndex, addLive, search, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHit, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=79";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, profileShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack } from "./lib/climb.mjs?v=79";
-import { poisNear } from "./lib/poi.mjs?v=79";
-import { dayVerdict, advice, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=79";
-import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=79";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=79";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=79";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=79";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=79";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=79";
-import { approvedClimbs } from "./lib/proposals.mjs?v=79";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=79";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=79";
-import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=79";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=79";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=79";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=79";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=79";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=79";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=79";
-import { loadGiri, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=79";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=79";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=79";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=79";
-import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=79";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, shown, hidden, takeBatch } from "./lib/stats.mjs?v=79";
-import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=79";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=80";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=80";
+import { loadIndex, addLive, search, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHit, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=80";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, profileShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack } from "./lib/climb.mjs?v=80";
+import { poisNear } from "./lib/poi.mjs?v=80";
+import { dayVerdict, advice, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=80";
+import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=80";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=80";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=80";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=80";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=80";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=80";
+import { approvedClimbs } from "./lib/proposals.mjs?v=80";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=80";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=80";
+import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=80";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=80";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=80";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=80";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=80";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=80";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=80";
+import { loadGiri, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=80";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=80";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=80";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=80";
+import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=80";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, shown, hidden, takeBatch } from "./lib/stats.mjs?v=80";
+import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=80";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -1212,12 +1212,13 @@ function stopRide() {
    on a climb link) to the hash at load: the route is ridden at 30 km/h x 6. */
 const NAVSIM = /[?&]navsim=1/.test(location.hash);   // read at load: the Giro rewrites the hash
 const NAV_VOICE_KEY = "lr_navvoice";
-const NAV = { on: false, t: null, c: null, ms: [], g: null, last: 0, el: null, mk: null, watch: null, sim: null, lock: null, cue: {}, off: {}, rr: {}, busy: false, stops: [], profile: "", own: false, voice: true, done: false, follow: true, p: null, along: 0 };
+const NAV = { on: false, t: null, c: null, ms: [], g: null, last: 0, el: null, mk: null, watch: null, sim: null, lock: null, cue: {}, off: {}, rr: {}, busy: false, stops: [], profile: "", own: false, voice: true, done: false, follow: true, p: null, along: 0, pk: null };
 const NAV_TIMEOUT_MS = 8000;   // a route request that takes longer is dropped: the rider keeps the old line
 const NAV_ICON = {
   arrow: (deg) => `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><g transform="rotate(${Math.max(-160, Math.min(160, deg))} 24 24)"><path d="M24 6l10 12h-7v20h-6V18h-7z" fill="currentColor"/></g></svg>`,
   round: (n) => `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="26" r="10" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 4l8 10h-5v6h-6v-6h-5z" fill="currentColor"/><text x="24" y="31" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${n || ""}</text></svg>`,
   uturn: `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M30 40V18a8 8 0 0 0-16 0v6h-6l9 11 9-11h-6v-6a2 2 0 0 1 4 0v22z" fill="currentColor"/></svg>`,
+  pocket: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6.5" y="1" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 3.6h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 10h18v6.5L12 23l-9-6.5z" style="fill:var(--s1)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.6 12.4h12.8v3L12 20 5.6 15.4z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="1.6 1.4" stroke-linejoin="round"/></svg>`,
   flag: `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M12 6v36h4V28h20l-4-8 4-8H16V6z" fill="currentColor"/></svg>`,
   voice: (on) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${on ? '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`
 };
@@ -1254,7 +1255,8 @@ function navStart(res, stops, profile) {
   NAV.el = document.createElement("div"); NAV.el.className = "nav"; NAV.el.setAttribute("role", "status");
   NAV.el.innerHTML = `<div class="navtop"><span class="nvi"></span><div class="nvx"><b class="nvd"></b><span class="nvt"></span></div></div>
     <div class="navthen" hidden></div>
-    <button type="button" class="btn navre" id="navR" hidden>${ICON.nav}Ricentra</button>
+    <div class="navrow"><button type="button" class="btn navre" id="navR" hidden>${ICON.nav}Ricentra</button>
+      <button type="button" class="navpk" id="navP" aria-label="Modalità tasca">${NAV_ICON.pocket}In tasca</button></div>
     <div class="navbot"><div><b class="nvk"></b><span>km</span></div><div><b class="nvg"></b><span>metri</span></div><div><b class="nva"></b><span>arrivo</span></div>
       <button type="button" class="ib nvv" id="navM" aria-label="Mappe" title="Mappe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
       <button type="button" class="ib nvv" id="navV" aria-label="Voce" aria-pressed="${NAV.voice}">${NAV_ICON.voice(NAV.voice)}</button>
@@ -1262,6 +1264,7 @@ function navStart(res, stops, profile) {
   document.body.appendChild(NAV.el);
   $("#navX").addEventListener("click", navStop);
   $("#navR").addEventListener("click", () => navFollow(true));
+  $("#navP").addEventListener("click", pocketOn);
   $("#navM").addEventListener("click", () => $("#bmaps").click());   // the same "Mappe" picker, also while navigating (Rick 14/11)
   $("#navV").addEventListener("click", (e) => {
     NAV.voice = !NAV.voice; try { localStorage.setItem(NAV_VOICE_KEY, NAV.voice ? "1" : "0"); } catch { /* private mode */ }
@@ -1286,6 +1289,7 @@ document.addEventListener("visibilitychange", () => {
 });
 function navStop() {
   NAV.on = false;
+  pocketOff();
   if (NAV.watch != null) navigator.geolocation.clearWatch(NAV.watch);
   if (NAV.sim) clearInterval(NAV.sim);
   if (NAV.lock) NAV.lock.release().catch(() => {});
@@ -1352,7 +1356,7 @@ function navFollow(on) {
 function navCamera(p, along, ms = 450) {
   const brg = routeBearing(NAV.t, NAV.c, along);
   NAV.mk.setRotation(brg);
-  if (NAV.follow && !TOUCH.n) map.easeTo({ center: [p.lon, p.lat], bearing: brg, pitch: 55, zoom: 16.3, duration: ms, offset: [0, 140] });
+  if (NAV.follow && !TOUCH.n && !NAV.pk) map.easeTo({ center: [p.lon, p.lat], bearing: brg, pitch: 55, zoom: 16.3, duration: ms, offset: [0, 140] });
 }
 for (const ev of ["dragstart", "zoomstart", "rotatestart", "pitchstart"]) map.on(ev, (e) => { if (NAV.on && NAV.follow && e.originalEvent) navFollow(false); });
 /* Rick 12/11/2026: moving the map during navigation still snapped back to the rider. A GPS fix every second
@@ -1396,7 +1400,40 @@ function navPaint(L, p) {
     if (cue === "near") { try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch { /* not supported */ } }
   }
   if (p) { NAV.p = p; NAV.along = along; navCamera(p, along); }   // camera and arrow follow the road ahead, not the GPS jitter
+  pocketPaint();
 }
+/* "In tasca" (Rick 12/12/2026). A web page gets no GPS with the screen off, so the phone rides in the pocket with
+   the screen ON but black: voice and GPS keep going, an OLED screen showing black costs little, pocket touches
+   hit nothing. The next turn stays on screen in dark grey for a glance (also a battery saver). Only the rider
+   turns it on; out with a long press on the lock (POCKET_HOLD_MS); the map stops animating underneath. */
+const POCKET_HOLD_MS = 1500;
+function pocketOn() {
+  if (!NAV.on || NAV.pk) return;
+  if (!NAV.voice) $("#navV").click();   // in the pocket the voice is the navigator
+  const d = document.createElement("div"); d.className = "navpocket"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Modalità tasca");
+  d.innerHTML = `<div class="pkx"><span class="pki"></span><b class="pkd"></b><span class="pkt"></span><small>Voce e GPS attivi</small></div>
+    <p class="pkw">Non premere il tasto di accensione: il navigatore si fermerebbe</p>
+    <button type="button" class="pkl" aria-label="Tieni premuto per sbloccare"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle class="pkr" cx="32" cy="32" r="28" fill="none" stroke-width="3" transform="rotate(-90 32 32)"/><rect x="24" y="30" width="16" height="12" rx="2" fill="currentColor"/><path d="M27 30v-4a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    <small class="pkh">Tieni premuto per sbloccare</small>`;
+  const lock = d.querySelector(".pkl"); let t = null;
+  const stop = () => { clearTimeout(t); t = null; lock.classList.remove("hold"); };
+  lock.addEventListener("pointerdown", (e) => { e.preventDefault(); stop(); lock.classList.add("hold"); t = setTimeout(pocketOff, POCKET_HOLD_MS); });
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) lock.addEventListener(ev, stop);
+  d.addEventListener("contextmenu", (e) => e.preventDefault());
+  document.body.appendChild(d); NAV.pk = d;
+  pocketPaint();
+}
+function pocketOff() {
+  if (!NAV.pk) return;
+  NAV.pk.remove(); NAV.pk = null;
+  if (NAV.on) navFollow(true);   // back on the map: catch up with the rider
+}
+/* the pocket shows what the green banner shows */
+function pocketPaint() {
+  if (!NAV.pk || !NAV.el) return;
+  for (const [from, to] of [[".nvi", ".pki"], [".nvd", ".pkd"], [".nvt", ".pkt"]]) NAV.pk.querySelector(to).innerHTML = NAV.el.querySelector(from).innerHTML;
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && NAV.pk) pocketOff(); });   // keyboard way out
 /* the Giro's "Naviga" */
 function navGiro() { navStart(G.res, routeStops().map((s) => ({ lat: s.lat, lon: s.lon })), G.profile); }
 /* where the rider is now: the blue dot if fresh, else one GPS fix (null = no position) */

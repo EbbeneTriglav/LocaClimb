@@ -100,3 +100,43 @@ if (chromium) {
     } finally { await browser.close(); }
   });
 }
+
+/* "In tasca" (Rick 12/12/2026): navigating on a climb, the black pocket screen covers everything, shows the next
+   turn, a short press does nothing, a long press on the lock brings the map back and navigation goes on.
+   BRouter is answered with a fake 2 km route (one left turn); the ride is simulated (LR_NAVSIM). */
+if (chromium) {
+  test("navigator: pocket mode on, touches blocked, long press to unlock", { timeout: 90000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 46.5285, longitude: 10.4535 }, permissions: ["geolocation"] });
+      await ctx.addInitScript(() => { window.LR_NAVSIM = 1; window.LR_NAVSIM_X = 1; try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });
+      await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org/, (r) => r.abort());
+      const line = []; for (let i = 0; i <= 10; i++) line.push([10.4535, 46.5285 + i * 0.0009, 1000 + i * 10]);
+      for (let i = 1; i <= 10; i++) line.push([10.4535 - i * 0.0013, 46.5375, 1100 + i * 10]);
+      await ctx.route(/brouter/, (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ type: "FeatureCollection", features: [{ type: "Feature", properties: { voicehints: [[10, 2, 0, 1000, -90]] }, geometry: { type: "LineString", coordinates: line } }] }) }));
+      const page = await ctx.newPage(), errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(BASE_URL + "#/s/stelvio");
+      await page.waitForSelector("#panel h1", { timeout: 45000 });
+      await page.getByRole("button", { name: "Naviga fino alla salita" }).first().click();
+      const side = page.locator(".spbtn").first();
+      if (await side.isVisible({ timeout: 3000 }).catch(() => false)) await side.click();
+      await page.waitForSelector(".nav .navpk", { timeout: 20000 });
+      await page.click("#navP");
+      const pk = page.locator(".navpocket");
+      await pk.waitFor();
+      assert.match(await pk.locator(".pkd").innerText(), /\d/, "distance to the next turn on the black screen");
+      assert.equal(await page.evaluate(() => !!document.elementFromPoint(195, 420).closest(".navpocket")), true, "a touch on the screen hits the pocket, not the map");
+      const box = await pk.locator(".pkl").boundingBox(), x = box.x + box.width / 2, y = box.y + box.height / 2;
+      await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(500); await page.mouse.up();
+      assert.equal(await pk.count(), 1, "a short press does not unlock");
+      await page.mouse.down(); await page.waitForTimeout(1800); await page.mouse.up();
+      assert.equal(await page.locator(".navpocket").count(), 0, "a long press unlocks");
+      assert.equal(await page.locator(".nav").count(), 1, "navigation goes on");
+      await page.click("#navP"); await page.locator(".navpocket").waitFor();
+      await page.keyboard.press("Escape");
+      assert.equal(await page.locator(".navpocket").count(), 0, "Escape unlocks (keyboard)");
+      assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  });
+}
