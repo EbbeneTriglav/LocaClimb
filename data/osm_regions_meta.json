@@ -693,5 +693,10 @@
   "bbox": null,
   "target": "usa-washington",
   "builtAt": "2026-12-03"
+ },
+ "osm_passes_us_me.json": {
+  "bbox": null,
+  "target": "usa-maine",
+  "builtAt": "2026-12-12"
  }
 }

@@ -67,7 +67,10 @@ const nearKnownTop = (p) => otherTops.some((k) => Math.abs(k.lat - p.lat) < 0.02
   && Math.hypot((k.lat - p.lat) * 111, (k.lon - p.lon) * 111 * Math.cos(p.lat * Math.PI / 180)) < 1.5);
 
 const out = [], stat = {};
+let badDem = 0;   // sides dropped for DEM no data
 for (const p of disc) {
+  /* DEM "no data" (sea, -32768) inside a profile makes an impossible climb (Peru, El Ñuro: top 305 m, +5578 m): drop the side */
+  if (p.versanti) { const ok = p.versanti.filter((v) => !(Array.isArray(v.elevationProfile) && v.elevationProfile.some((x) => x < -450)) && !(v.startElevation < -450)); badDem += p.versanti.length - ok.length; p.versanti = ok; }
   if (!p.versanti || !p.versanti.length) continue;
   let mn = 1;
   for (const v of p.versanti) mn = Math.min(mn, ctx.dvOverlap(v.track, grid));

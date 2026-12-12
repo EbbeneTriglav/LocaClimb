@@ -5,34 +5,36 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=77";
-import { loadIndex, addLive, search, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHit, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=77";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, profileShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack } from "./lib/climb.mjs?v=77";
-import { poisNear } from "./lib/poi.mjs?v=77";
-import { dayVerdict, advice, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=77";
-import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=77";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=77";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=77";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=77";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=77";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=77";
-import { approvedClimbs } from "./lib/proposals.mjs?v=77";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=77";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=77";
-import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=77";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=77";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=77";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=77";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=77";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=77";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=77";
-import { loadGiri, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=77";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=77";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=77";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=77";
-import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, fingerMoved, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=77";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, shown, hidden, takeBatch } from "./lib/stats.mjs?v=77";
-import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=77";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=80";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=80";
+import { loadIndex, addLive, search, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHit, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=80";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, profileShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack } from "./lib/climb.mjs?v=80";
+import { poisNear } from "./lib/poi.mjs?v=80";
+import { pointAfter, streetsQuery, streetNames, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=80";
+import { dayVerdict, advice, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=80";
+import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=80";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=80";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=80";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=80";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=80";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=80";
+import { approvedClimbs } from "./lib/proposals.mjs?v=80";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=80";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=80";
+import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=80";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=80";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=80";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=80";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=80";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=80";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=80";
+import { loadGiri, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=80";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=80";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=80";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=80";
+import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=80";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, shown, hidden, takeBatch } from "./lib/stats.mjs?v=80";
+import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=80";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -82,6 +84,23 @@ document.getElementById("bzout").addEventListener("click", () => map.zoomOut());
 const bnorth = document.getElementById("bnorth");
 bnorth.addEventListener("click", () => map.easeTo({ bearing: 0, pitch: S.three ? 58 : 0, duration: 600 }));
 map.on("rotate", () => { bnorth.firstElementChild.style.transform = `rotate(${-map.getBearing()}deg)`; });
+/* turn and tilt like Google Earth (Rick 07/12/2026): hold the mouse wheel and drag, left/right turns, up/down tilts.
+   MapLibre already does it with the right button or Ctrl+drag, and on phones with two fingers (twist to turn,
+   slide up/down to tilt); the wheel button was the missing one. preventDefault stops the browser's autoscroll. */
+{ const cv = map.getCanvas(); let mid = null;
+  cv.addEventListener("mousedown", (e) => {
+    if (e.button !== 1) return;
+    e.preventDefault(); map.stop();
+    mid = { x: e.clientX, y: e.clientY, b: map.getBearing(), p: map.getPitch() }; cv.style.cursor = "grabbing";
+  });
+  window.addEventListener("mousemove", (e) => {
+    if (!mid) return;
+    const pitch = Math.max(0, Math.min(map.getMaxPitch(), mid.p - (e.clientY - mid.y) * 0.3));
+    map.jumpTo({ bearing: mid.b + (e.clientX - mid.x) * 0.4, pitch });
+  });
+  window.addEventListener("mouseup", (e) => { if (e.button === 1 && mid) { mid = null; cv.style.cursor = ""; } });
+  cv.addEventListener("auxclick", (e) => { if (e.button === 1) e.preventDefault(); });   // no middle-click paste / new tab
+}
 /* basemap unreachable (offline, blocked network): the app must still work - plain dark ground */
 let mapLoaded = false;
 map.once("load", () => { mapLoaded = true; });
@@ -144,6 +163,7 @@ function addOurLayers() {
   map.addLayer({ id: "c-dot", type: "circle", source: "climbs", paint: { "circle-color": DIFF_COLOR, "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 1.6, 9, 4, 13, 7], "circle-stroke-color": "#0B0F14", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 0, 9, 1.2] } });
   map.addLayer({ id: "c-lab", type: "symbol", source: "climbs", minzoom: 9.5, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, 1.1], "text-anchor": "top", "text-optional": true, "symbol-sort-key": ["-", 0, ["get", "d"]] }, paint: { "text-color": "#E8EDF2", "text-halo-color": "#0B0F14", "text-halo-width": 1.4 } });
   setTraffic(trafficOn);
+  setContours(contoursOn);
   map.addSource("cur", { type: "geojson", data: EMPTY });
   map.addLayer({ id: "cur-dot", type: "circle", source: "cur", paint: { "circle-radius": 7, "circle-color": "#E8EDF2", "circle-stroke-color": "#0B0F14", "circle-stroke-width": 3 } });
   applyFilter(); paintRoute(); rideVisible(panel.dataset.mode === "giro"); if (S.poi) loadPoi();
@@ -159,6 +179,37 @@ function setBase(id, auto = false) {
   // then left the map black (24/11/2026). Switch once the first style is in.
   if (!mapLoaded) { map.once("load", () => setBase(id, auto)); return; }
   BASE = b; map.setStyle(b.style, { diff: false });
+}
+/* Isoipse (Rick 07/12/2026): contour lines drawn in the browser from the Terrarium DEM already used for the
+   hillshade and the 3D (maplibre-contour, shared web worker from a blob: URL, allowed by worker-src). Remembered like
+   the traffic layer. Thin line every 10-50 m by zoom, thicker index line with the height in metres. */
+const CONTOUR_KEY = "lr_contours";
+let contoursOn = (() => { try { return localStorage.getItem(CONTOUR_KEY) === "1"; } catch { return false; } })();
+let demContour = null;
+function contourSource() {
+  if (!demContour) {
+    demContour = new mlcontour.DemSource({ url: TERRAIN.tiles[0], encoding: "terrarium", maxzoom: 13, worker: true });
+    demContour.setupMaplibre(maplibregl);
+  }
+  return { type: "vector", maxzoom: 15, attribution: TERRAIN.attribution, tiles: [demContour.contourProtocolUrl({
+    thresholds: { 11: [100, 500], 12: [50, 250], 13: [20, 100], 14: [20, 100], 15: [10, 50] },
+    elevationKey: "ele", levelKey: "level", contourLayer: "contours" })] };
+}
+function setContours(on) {
+  contoursOn = on;
+  try { localStorage.setItem(CONTOUR_KEY, on ? "1" : "0"); } catch { /* private mode */ }
+  if (!map.isStyleLoaded() && !map.getSource("climbs")) return;            // addOurLayers() calls it again
+  const dark = BASE.id === "notte" || BASE.id === "satellite";
+  const col = dark ? "#9FB3C6" : "#8A7A5C", lab = dark ? "#DCE6EF" : "#5E5440", halo = dark ? "#0E141B" : "#F2EFE6";
+  if (on && !map.getLayer("contour-line")) {
+    if (!map.getSource("contours")) map.addSource("contours", contourSource());
+    const before = map.getLayer("sel-glow") ? "sel-glow" : undefined;    // under the climbs and the ride
+    map.addLayer({ id: "contour-line", type: "line", source: "contours", "source-layer": "contours", minzoom: 11,
+      paint: { "line-color": col, "line-opacity": dark ? 0.45 : 0.6, "line-width": ["match", ["get", "level"], 1, 1.3, 0.6] } }, before);
+    map.addLayer({ id: "contour-lab", type: "symbol", source: "contours", "source-layer": "contours", minzoom: 12, filter: [">", ["get", "level"], 0],
+      layout: { "symbol-placement": "line", "symbol-spacing": 220, "text-max-angle": 30, "text-field": ["concat", ["number-format", ["get", "ele"], {}], " m"], "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 12, 11, 15, 13] },
+      paint: { "text-color": lab, "text-halo-color": halo, "text-halo-width": 2 } }, before);
+  } else if (!on && map.getLayer("contour-line")) { map.removeLayer("contour-lab"); map.removeLayer("contour-line"); }
 }
 /* main roads over any basemap (lib/maps.mjs trafficLayer), remembered like the basemap */
 const TRAFFIC_KEY = "lr_traffic";
@@ -182,10 +233,12 @@ $("#bmaps").addEventListener("click", () => {
   const d = openDialog(`<form method="dialog" class="dform maps"><h2>Mappe</h2>
     <div class="mlist">${BASEMAPS.map((b) => `<button type="button" data-map="${b.id}" aria-pressed="${b.id === BASE.id}"><i style="background:${b.swatch}"></i><b>${esc(b.label)}</b><span>${esc(b.sub)}</span></button>`).join("")}</div>
     <label class="tgl"><input type="checkbox" id="trafChk" ${trafficOn ? "checked" : ""}><span><b>Strade trafficate</b><small>Autostrade, statali e provinciali principali in evidenza, su ogni mappa: di solito più auto e camion. È la classe della strada, non un conteggio del traffico.</small></span></label>
+    <label class="tgl"><input type="checkbox" id="contChk" ${contoursOn ? "checked" : ""}><span><b>Isoipse</b><small>Curve di livello ogni 10-50 m secondo lo zoom, con la quota: si vede subito dove la strada sale ripida.</small></span></label>
     <p class="note small mu">Nel Giro la mappa passa da sola a Ciclabile; uscendo torna la tua.</p>
     <button class="btn" value="x">Chiudi</button></form>`);
   d.querySelectorAll("[data-map]").forEach((b) => b.addEventListener("click", () => { setBase(b.dataset.map); closeDialog(); }));
   $("#trafChk").addEventListener("change", (e) => setTraffic(e.target.checked));
+  $("#contChk").addEventListener("change", (e) => setContours(e.target.checked));
 });
 
 map.on("load", async () => {
@@ -300,6 +353,24 @@ function set3d(on, btn = $("#b3d")) {
   if (!map.getSource("dem")) return;
   map.setTerrain(on ? { source: "dem", exaggeration: 1.35 } : null);
   map.easeTo({ pitch: on ? 58 : 0, duration: 900 });
+  if (on) rotHint();
+}
+/* the first time 3D goes on: how to turn and tilt the map, for a phone or for a mouse */
+function rotHint() {
+  try { if (localStorage.getItem("lr_hint_rot")) return; localStorage.setItem("lr_hint_rot", "1"); } catch { return; }
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const H = {
+    it: ["Tieni premuta la rotella e trascina per girare e inclinare la mappa (va bene anche il tasto destro). La bussola la rimette a nord.",
+         "Due dita per girare la mappa, due dita in su o in giù per inclinarla. La bussola la rimette a nord."],
+    en: ["Hold the wheel and drag to turn and tilt the map (right-click works too). The compass puts north back on top.",
+         "Twist two fingers to turn the map, slide two fingers up or down to tilt it. The compass puts north back on top."],
+    es: ["Mantén pulsada la rueda y arrastra para girar e inclinar el mapa (también con el botón derecho). La brújula vuelve a poner el norte arriba.",
+         "Gira el mapa con dos dedos y deslízalos arriba o abajo para inclinarlo. La brújula vuelve a poner el norte arriba."]
+  }[LANG] || null;
+  if (!H) return;
+  const d = document.createElement("div"); d.textContent = H[touch ? 1 : 0];   // longer and wider than toast(): a tip to read
+  d.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;background:#E8EDF2;color:#0B0F14;padding:10px 16px;border-radius:18px;font-weight:600;max-width:min(92vw,520px);text-align:center;line-height:1.35";
+  d.addEventListener("click", () => d.remove()); document.body.appendChild(d); setTimeout(() => d.remove(), 7000);
 }
 /* ---- my position: a blue dot, live (Rick, 11/11/2026; lib/locate.mjs). One DOM marker moved on every fix,
    no style layers (it survives basemap switches). The GPS stops when the page is hidden (battery) and restarts. */
@@ -1088,7 +1159,7 @@ async function share(c) {
   const url = location.origin + location.pathname + "#/s/" + encodeURIComponent(c.id);
   try { if (navigator.share) await navigator.share({ title: c.name + " · LocaRide", url }); else { await navigator.clipboard.writeText(url); toast("Link copiato"); } } catch { /* cancelled */ }
 }
-function toast(t) { const d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;background:#E8EDF2;color:#0B0F14;padding:8px 14px;border-radius:18px;font-weight:600"; document.body.appendChild(d); setTimeout(() => d.remove(), 1600); }
+function toast(t, ms = 1600) { const d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;background:#E8EDF2;color:#0B0F14;padding:8px 14px;border-radius:18px;font-weight:600"; document.body.appendChild(d); setTimeout(() => d.remove(), ms); }
 
 /* ------------------------------------------------------------------ modalità salita */
 /* PARKED (31/10/2026, Rick): live "modalità salita" on the phone. Not reachable from the UI any more -
@@ -1123,7 +1194,10 @@ function startRide(c, v) {
     S.ride.watch = navigator.geolocation.watchPosition((p) => { if (S.ride && S.ride.sim == null) paint({ lat: p.coords.latitude, lon: p.coords.longitude }); },
       () => paint(null, "Posizione non disponibile: attiva il GPS o usa il cursore qui sotto."), { enableHighAccuracy: true, maximumAge: 5000 });
   }
-  try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then((w) => { if (S.ride) S.ride.lock = w; }).catch(() => {}); } catch { /* optional */ }
+  rideLock();
+}
+function rideLock() {
+  try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then((w) => { if (S.ride) S.ride.lock = w; else w.release().catch(() => {}); }).catch(() => {}); } catch { /* optional */ }
 }
 function stopRide() {
   if (S.ride) { if (S.ride.watch != null) navigator.geolocation.clearWatch(S.ride.watch); if (S.ride.lock) S.ride.lock.release().catch(() => {}); }
@@ -1139,16 +1213,18 @@ function stopRide() {
    on a climb link) to the hash at load: the route is ridden at 30 km/h x 6. */
 const NAVSIM = /[?&]navsim=1/.test(location.hash);   // read at load: the Giro rewrites the hash
 const NAV_VOICE_KEY = "lr_navvoice";
-const NAV = { on: false, t: null, c: null, ms: [], g: null, last: 0, el: null, mk: null, watch: null, sim: null, lock: null, cue: {}, off: {}, rr: {}, busy: false, stops: [], profile: "", own: false, voice: true, done: false, follow: true, p: null, along: 0 };
+const NAV = { on: false, t: null, c: null, ms: [], g: null, last: 0, el: null, mk: null, watch: null, sim: null, lock: null, cue: {}, off: {}, rr: {}, busy: false, stops: [], profile: "", own: false, voice: true, done: false, follow: true, p: null, along: 0, pk: null, radio: "corsa", lc: {} };
 const NAV_TIMEOUT_MS = 8000;   // a route request that takes longer is dropped: the rider keeps the old line
 const NAV_ICON = {
   arrow: (deg) => `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><g transform="rotate(${Math.max(-160, Math.min(160, deg))} 24 24)"><path d="M24 6l10 12h-7v20h-6V18h-7z" fill="currentColor"/></g></svg>`,
   round: (n) => `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="26" r="10" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 4l8 10h-5v6h-6v-6h-5z" fill="currentColor"/><text x="24" y="31" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${n || ""}</text></svg>`,
   uturn: `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M30 40V18a8 8 0 0 0-16 0v6h-6l9 11 9-11h-6v-6a2 2 0 0 1 4 0v22z" fill="currentColor"/></svg>`,
+  pocket: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8.2 2.6 4.2 4.6 1.6 9.2l3 1.6 1.6-2V21.4h11.6V8.8l1.6 2 3-1.6-2.6-4.6-4-2c-1.2 1.3-6.4 1.3-7.6 0z" fill="#2B3D52" stroke="#E8EDF2" stroke-width="1.9" stroke-linejoin="round"/><g transform="rotate(-10 12 12)"><rect x="9.2" y="6.6" width="5.4" height="9.6" rx="1.2" fill="#C8F560"/><rect x="10.1" y="7.9" width="3.6" height="5.4" rx=".5" fill="#0B0F14"/></g><path d="M6.2 15.2h11.6v6.2H6.2z" fill="#243344" stroke="#E8EDF2" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 15.2v6.2M14 15.2v6.2" stroke="#E8EDF2" stroke-width="1.4"/><path d="M16.1 8.6a3 3 0 0 1 .3 4M18.3 7.2a5.2 5.2 0 0 1 .5 6.8" fill="none" stroke="#C8F560" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   flag: `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M12 6v36h4V28h20l-4-8 4-8H16V6z" fill="currentColor"/></svg>`,
   voice: (on) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${on ? '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`
 };
-try { NAV.voice = localStorage.getItem(NAV_VOICE_KEY) !== "0"; } catch { /* private mode */ }
+const NAV_RADIO_KEY = "lr_navradio";
+try { NAV.voice = localStorage.getItem(NAV_VOICE_KEY) !== "0"; NAV.radio = localStorage.getItem(NAV_RADIO_KEY) === "local" ? "local" : "corsa"; } catch { /* private mode */ }
 function navIcon(m) {
   if (!m) return NAV_ICON.flag;
   if (m.k === "roundabout") return NAV_ICON.round(m.exit);
@@ -1157,12 +1233,12 @@ function navIcon(m) {
   return NAV_ICON.arrow(a ?? m.angle);
 }
 const tr = (s) => (LANG === "it" ? s : translate(s, LANG));
-function navSpeak(s) {
+function navSpeak(s, queue = false) {   // queue: wait for the line being spoken (Radio Local never cuts a turn)
   if (!NAV.voice || !s || typeof speechSynthesis === "undefined") return;
-  try { const u = new SpeechSynthesisUtterance(s); u.lang = LOC; u.rate = 1.05; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { /* no voice */ }
+  try { const u = new SpeechSynthesisUtterance(s); u.lang = LOC; u.rate = 1.05; if (!queue) speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { /* no voice */ }
 }
 function navLoad(res) {
-  NAV.t = res.track; NAV.c = navCum(res.track); NAV.ms = maneuvers(res.hints, res.track.length); NAV.g = gainLeft(res.track); NAV.last = 0; NAV.cue = {}; NAV.off = {}; NAV.done = false;
+  NAV.t = res.track; NAV.c = navCum(res.track); NAV.ms = maneuvers(res.hints, res.track.length); NAV.g = gainLeft(res.track); NAV.last = 0; NAV.cue = {}; NAV.lc = {}; NAV.off = {}; NAV.done = false;
 }
 /* own = the route is not the Giro's (climb navigation, or a new route after leaving the line): drawn as one line */
 function navDraw(track) {
@@ -1176,12 +1252,13 @@ function navStart(res, stops, profile) {
   if (!res || !res.track || res.track.length < 2) return;
   if (NAV.on) navStop();
   navLoad(res);
-  NAV.on = true; NAV.stops = stops; NAV.profile = profile; NAV.own = false; NAV.follow = true; NAV.p = null; NAV.rr = {};
+  NAV.on = true; NAV.stops = stops; NAV.profile = profile; NAV.own = false; NAV.follow = true; NAV.p = null; NAV.rr = {}; NAV.noStreets = false;
   document.body.classList.add("navon");
   NAV.el = document.createElement("div"); NAV.el.className = "nav"; NAV.el.setAttribute("role", "status");
   NAV.el.innerHTML = `<div class="navtop"><span class="nvi"></span><div class="nvx"><b class="nvd"></b><span class="nvt"></span></div></div>
     <div class="navthen" hidden></div>
-    <button type="button" class="btn navre" id="navR" hidden>${ICON.nav}Ricentra</button>
+    <div class="navrow"><button type="button" class="btn navre" id="navR" hidden>${ICON.nav}Ricentra</button>
+      <button type="button" class="navpk" id="navP" aria-label="Telefono in tasca">${NAV_ICON.pocket}<span data-noi18n>${NAV.radio === "local" ? "Radio Local" : "Radio Corsa"}</span></button></div>
     <div class="navbot"><div><b class="nvk"></b><span>km</span></div><div><b class="nvg"></b><span>metri</span></div><div><b class="nva"></b><span>arrivo</span></div>
       <button type="button" class="ib nvv" id="navM" aria-label="Mappe" title="Mappe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
       <button type="button" class="ib nvv" id="navV" aria-label="Voce" aria-pressed="${NAV.voice}">${NAV_ICON.voice(NAV.voice)}</button>
@@ -1189,6 +1266,7 @@ function navStart(res, stops, profile) {
   document.body.appendChild(NAV.el);
   $("#navX").addEventListener("click", navStop);
   $("#navR").addEventListener("click", () => navFollow(true));
+  $("#navP").addEventListener("click", radioPick);
   $("#navM").addEventListener("click", () => $("#bmaps").click());   // the same "Mappe" picker, also while navigating (Rick 14/11)
   $("#navV").addEventListener("click", (e) => {
     NAV.voice = !NAV.voice; try { localStorage.setItem(NAV_VOICE_KEY, NAV.voice ? "1" : "0"); } catch { /* private mode */ }
@@ -1197,14 +1275,24 @@ function navStart(res, stops, profile) {
   });
   const me = document.createElement("div"); me.className = "navme"; me.innerHTML = "<i></i>";
   NAV.mk = new maplibregl.Marker({ element: me, rotationAlignment: "map", pitchAlignment: "map" }).setLngLat([NAV.t[0][1], NAV.t[0][0]]).addTo(map);
-  try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then((w) => { NAV.lock = w; }).catch(() => {}); } catch { /* optional */ }
+  navLock();
   navSpeak(tr("Navigazione avviata"));   // from the tap: iOS lets the page speak only after a user gesture
+  radioEnrich();
   if (NAVSIM || window.LR_NAVSIM) navSim();
   else if (navigator.geolocation) NAV.watch = navigator.geolocation.watchPosition((g) => navFix({ lat: g.coords.latitude, lon: g.coords.longitude, speed: g.coords.speed }), () => toast("Posizione non disponibile: attiva il GPS"), { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
   navPaint(null);
 }
+/* keep the screen on while navigating; asked again each time the page comes back (lib/nav.mjs needsWakeLock) */
+function navLock() {
+  try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then((w) => { if (NAV.on) NAV.lock = w; else w.release().catch(() => {}); }).catch(() => {}); } catch { /* optional */ }
+}
+document.addEventListener("visibilitychange", () => {
+  if (needsWakeLock(NAV.on, document.hidden, NAV.lock)) navLock();
+  if (needsWakeLock(!!S.ride, document.hidden, S.ride && S.ride.lock)) rideLock();
+});
 function navStop() {
   NAV.on = false;
+  pocketOff();
   if (NAV.watch != null) navigator.geolocation.clearWatch(NAV.watch);
   if (NAV.sim) clearInterval(NAV.sim);
   if (NAV.lock) NAV.lock.release().catch(() => {});
@@ -1215,6 +1303,31 @@ function navStop() {
   map.easeTo({ pitch: 0, bearing: 0, duration: 600 });
   if (NAV.own) { paintRoute(); rideVisible(panel.dataset.mode === "giro"); NAV.own = false; }   // the Giro's own colours back
   if (panel.dataset.mode === "giro" && G.res) fitRoute();
+}
+/* Radio Local (lib/radiolocal.mjs): the street after each turn from one Overpass request per route, the landmark at
+   each turn from our POI tiles (no network needed). Names land on the maneuvers (m.street, m.mark): the banner shows
+   the street, the voice says both in Radio Local. Overpass down or no signal: the rider is told once, the voice
+   goes on with landmarks only. A newer route (reroute) wins over an older answer. */
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+async function radioEnrich() {
+  const ms = NAV.ms, t = NAV.t, c = NAV.c;
+  if (!ms.length) return;
+  const at = ms.map((m) => ({ lat: t[m.i][0], lon: t[m.i][1] })), after = ms.map((m) => pointAfter(t, c, m.i));
+  poisNear(t).then(({ points }) => { if (NAV.ms === ms) ms.forEach((m, k) => { m.mark = landmarkAt(at[k], points); }); }).catch(() => { /* no tiles: no landmarks */ });
+  let ways = null;
+  for (const url of OVERPASS) {
+    try {
+      const r = await fetch(url, { method: "POST", body: "data=" + encodeURIComponent(streetsQuery(after)), signal: AbortSignal.timeout(25000) });   // public Overpass: 27-36 s measured on 12/12/2026
+      if (r.ok) { ways = (await r.json()).elements || []; break; }
+    } catch { /* next mirror */ }
+  }
+  if (!NAV.on || NAV.ms !== ms) return;
+  if (ways) { const names = streetNames(after, ways); ms.forEach((m, k) => { m.street = names[k]; }); return; }
+  if (NAV.noStreets) return;
+  NAV.noStreets = true;
+  const msg = "Nomi delle vie non disponibili: ti guido con fontane e bar";
+  toast(msg, 5000);
+  if (NAV.radio === "local") navSpeak(tr(msg), true);
 }
 /* simulated ride: 30 km/h, 6x faster, a fix every 0.5 s (window.LR_NAVSIM_X changes the speed-up) */
 function navSim() {
@@ -1260,7 +1373,7 @@ async function navReroute(p) {
   rerouteDone(NAV.rr, Date.now(), !!res);   // some seconds to join the new line before the next reroute
   if (!res) { navBanner("Fuori percorso: torna sulla linea"); return; }
   navLoad(res); navDraw(res.track);
-  navBanner("");
+  navBanner(""); radioEnrich();
 }
 /* the rider moves the map with the fingers: stop following until "Ricentra" */
 function navFollow(on) {
@@ -1271,7 +1384,7 @@ function navFollow(on) {
 function navCamera(p, along, ms = 450) {
   const brg = routeBearing(NAV.t, NAV.c, along);
   NAV.mk.setRotation(brg);
-  if (NAV.follow && !TOUCH.n) map.easeTo({ center: [p.lon, p.lat], bearing: brg, pitch: 55, zoom: 16.3, duration: ms, offset: [0, 140] });
+  if (NAV.follow && !TOUCH.n && !NAV.pk) map.easeTo({ center: [p.lon, p.lat], bearing: brg, pitch: 55, zoom: 16.3, duration: ms, offset: [0, 140] });
 }
 for (const ev of ["dragstart", "zoomstart", "rotatestart", "pitchstart"]) map.on(ev, (e) => { if (NAV.on && NAV.follow && e.originalEvent) navFollow(false); });
 /* Rick 12/11/2026: moving the map during navigation still snapped back to the rider. A GPS fix every second
@@ -1299,7 +1412,8 @@ function navPaint(L, p) {
   const left = Math.max(0, total - along), done = left < 0.03;
   NAV.el.querySelector(".nvi").innerHTML = done ? NAV_ICON.flag : navIcon(u.next);
   NAV.el.querySelector(".nvd").textContent = done ? "Sei arrivato" : fmtDistNav(u.distM, globalThis.LR_DEC);
-  NAV.el.querySelector(".nvt").textContent = done ? "" : u.next ? u.next.text : "Arrivo";
+  const st = !done && u.next && u.next.street;
+  NAV.el.querySelector(".nvt").innerHTML = done ? "" : `<span>${esc(u.next ? u.next.text : "Arrivo")}</span>` + (st ? `<span class="nvst" data-noi18n> · ${esc(st)}</span>` : "");
   if (!NAV.busy) {
     const th = NAV.el.querySelector(".navthen"); th.hidden = !(u.then && u.distM < 600);
     if (!th.hidden) th.innerHTML = `<span>poi</span> <span class="nvs">${navIcon(u.then)}</span> <span class="nvtt">${esc(u.then.text)}</span>`;
@@ -1311,11 +1425,62 @@ function navPaint(L, p) {
   if (L && done && !NAV.done) { NAV.done = true; navSpeak(tr("Sei arrivato")); try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch { /* not supported */ } }
   const cue = L && !done ? voiceCue(NAV.cue, u.next, u.distM) : null;
   if (cue) {
-    navSpeak(voiceText(tr(u.next.text), cue === "far" ? u.distM : null, LANG));
+    const line = NAV.radio === "local" ? turnLine(tr(u.next.text), u.next, cue === "near", LANG) : tr(u.next.text);   // Radio Local: street + landmark
+    navSpeak(voiceText(line, cue === "far" ? u.distM : null, LANG));
     if (cue === "near") { try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch { /* not supported */ } }
+  } else if (L && !done && NAV.radio === "local") {
+    const lc = localCue(NAV.lc, along, u.next, u.distM, left, NAV.g[L.seg]);
+    if (lc) navSpeak(localText(lc, LANG), true);
   }
   if (p) { NAV.p = p; NAV.along = along; navCamera(p, along); }   // camera and arrow follow the road ahead, not the GPS jitter
+  pocketPaint();
 }
+/* "In tasca" (Rick 12/12/2026). A web page gets no GPS with the screen off, so the phone rides in the pocket with
+   the screen ON but black: voice and GPS keep going, an OLED screen showing black costs little, pocket touches
+   hit nothing. The next turn stays on screen in dark grey for a glance (also a battery saver). Only the rider
+   turns it on; out with a long press on the lock (POCKET_HOLD_MS); the map stops animating underneath. */
+const POCKET_HOLD_MS = 1500;
+/* "Radio Corsa" (turns only) or "Radio Local" (turns + company between them, lib/nav.mjs localCue): the choice
+   is remembered and also holds with the screen on; then the black pocket screen */
+function radioPick() {
+  const opt = (k, name, txt) => `<button type="button" class="spbtn${NAV.radio === k ? " cur" : ""}" data-radio="${k}"><b data-noi18n>${name}</b><small>${txt}</small></button>`;
+  const d = openDialog(`<div class="dform"><div class="dh"><h2>Telefono in tasca: quanta voce vuoi?</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div>
+    <div class="splist">${opt("corsa", "Radio Corsa", "Solo le svolte, come la radiolina dei pro")}${opt("local", "Radio Local", "Le svolte e in più: la strada da seguire, i km che mancano, la conferma che sei sulla strada giusta")}</div>
+    <p class="note small mu">Poi lo schermo diventa nero: tieni premuto il lucchetto per uscire.</p></div>`);
+  d.querySelectorAll("[data-radio]").forEach((b) => b.addEventListener("click", () => {
+    NAV.radio = b.dataset.radio; NAV.lc = {};
+    try { localStorage.setItem(NAV_RADIO_KEY, NAV.radio); } catch { /* private mode */ }
+    const l = $("#navP span"); if (l) l.textContent = NAV.radio === "local" ? "Radio Local" : "Radio Corsa";
+    closeDialog(); pocketOn();
+  }));
+}
+function pocketOn() {
+  if (!NAV.on || NAV.pk) return;
+  if (!NAV.voice) $("#navV").click();   // in the pocket the voice is the navigator
+  const d = document.createElement("div"); d.className = "navpocket"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Telefono in tasca");
+  d.innerHTML = `<div class="pkx"><span class="pki"></span><b class="pkd"></b><span class="pkt"></span><small><span data-noi18n>${NAV.radio === "local" ? "Radio Local" : "Radio Corsa"}</span> · <span>Voce e GPS attivi</span></small></div>
+    <p class="pkw">Non premere il tasto di accensione: il navigatore si fermerebbe</p>
+    <button type="button" class="pkl" aria-label="Tieni premuto per sbloccare"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle class="pkr" cx="32" cy="32" r="28" fill="none" stroke-width="3" transform="rotate(-90 32 32)"/><rect x="24" y="30" width="16" height="12" rx="2" fill="currentColor"/><path d="M27 30v-4a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    <small class="pkh">Tieni premuto per sbloccare</small>`;
+  const lock = d.querySelector(".pkl"); let t = null;
+  const stop = () => { clearTimeout(t); t = null; lock.classList.remove("hold"); };
+  lock.addEventListener("pointerdown", (e) => { e.preventDefault(); stop(); lock.classList.add("hold"); t = setTimeout(pocketOff, POCKET_HOLD_MS); });
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) lock.addEventListener(ev, stop);
+  d.addEventListener("contextmenu", (e) => e.preventDefault());
+  document.body.appendChild(d); NAV.pk = d;
+  pocketPaint();
+}
+function pocketOff() {
+  if (!NAV.pk) return;
+  NAV.pk.remove(); NAV.pk = null;
+  if (NAV.on) navFollow(true);   // back on the map: catch up with the rider
+}
+/* the pocket shows what the green banner shows */
+function pocketPaint() {
+  if (!NAV.pk || !NAV.el) return;
+  for (const [from, to] of [[".nvi", ".pki"], [".nvd", ".pkd"], [".nvt", ".pkt"]]) NAV.pk.querySelector(to).innerHTML = NAV.el.querySelector(from).innerHTML;
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && NAV.pk) pocketOff(); });   // keyboard way out
 /* the Giro's "Naviga" */
 function navGiro() { navStart(G.res, routeStops().map((s) => ({ lat: s.lat, lon: s.lon })), G.profile); }
 /* where the rider is now: the blue dot if fresh, else one GPS fix (null = no position) */
@@ -2634,6 +2799,7 @@ async function postDialog(c, v) {
   }));
   $("#pcFile").addEventListener("change", async (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (f.size > 25 * 1024 * 1024) { toast("Foto troppo grande (max 25 MB)"); return; }
     try { st.photo = await createImageBitmap(f, { imageOrientation: "from-image" }); }
     catch { try { st.photo = await createImageBitmap(f); } catch { toast("Non riesco ad aprire questa foto"); return; } }
     st.src = "photo"; st.focus = 0.5; $("#pcRange").value = 50;

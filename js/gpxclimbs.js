@@ -321,6 +321,7 @@ function gcPick() {
   inp.addEventListener("change", function () {
     if (ri) { riHandleFiles(Array.prototype.slice.call(inp.files || [])); return; }
     var f = inp.files && inp.files[0]; if (!f) return;
+    if (f.size > 12 * 1024 * 1024) { alert(gcT("File troppo grande (max 12 MB).", "File too large (max 12 MB).")); return; }
     var rd = new FileReader();
     rd.onload = function () {
       /* i versanti OSM arrivano in background: aspettali, se non ci sono ancora */

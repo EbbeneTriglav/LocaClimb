@@ -207,6 +207,10 @@ function riWalk(files, onRide, onStep) {
 /* ----------------------------------------------------------------- UI */
 function riHandleFiles(files) {
   if (!files || !files.length || RI.busy) return;
+  /* size caps (security checklist 07/12/2026): a single ride file is a few MB; a Strava export zip can be big */
+  var tot = 0, tooBig = false;
+  for (var i = 0; i < files.length; i++) { tot += files[i].size || 0; var kk = riKind(files[i].name); if (kk && kk.fmt !== "zip" && files[i].size > 50 * 1024 * 1024) tooBig = true; }
+  if (tooBig || tot > 2 * 1024 * 1024 * 1024) { alert(riT("File troppo grande (max 50 MB per giro, 2 GB per un archivio).", "File too large (max 50 MB per ride, 2 GB per archive).")); return; }
   var passesReady = (typeof osmFullPending !== "undefined" && osmFullPending && osmFullPending.then) ? osmFullPending : Promise.resolve();
   var single = files.length === 1 && riKind(files[0].name) && riKind(files[0].name).fmt !== "zip";
   if (typeof lrcModal === "function") lrcModal("<h3>" + riT("Analizzo i giri...", "Analysing rides...") + '</h3><p class="lrc-sub" id="ri-prog"></p>');

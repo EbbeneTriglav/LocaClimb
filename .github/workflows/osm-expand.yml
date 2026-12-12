@@ -199,6 +199,25 @@ on:
           - faroe
           - rep-dominicana
           - antille-francesi
+          - usa-texas
+          - usa-missouri
+          - usa-ohio
+          - usa-wisconsin
+          - usa-oklahoma
+          - usa-new-jersey
+          - usa-connecticut
+          - usa-puerto-rico
+          - canada-new-brunswick
+          - honduras
+          - nicaragua
+          - el-salvador
+          - panama
+          - belize
+          - cuba
+          - jamaica
+          - brazil-nordeste
+          - brazil-centro-oeste
+          - uruguay
       dry_run:
         description: "Solo verifica: risolve il target e si ferma"
         required: false
