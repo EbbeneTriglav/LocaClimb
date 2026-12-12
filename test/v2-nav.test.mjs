@@ -1,7 +1,7 @@
 // Bike navigator on the Giro (v2/lib/nav.mjs, Rick 11/11/2026)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { maneuvers, cumKm, gainLeft, locate, upcoming, fmtDistNav, routeBearing, offRoute, voiceCue, voiceText, spokenDist, fingerMoved, REROUTE, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "../v2/lib/nav.mjs";
+import { maneuvers, cumKm, gainLeft, locate, upcoming, fmtDistNav, routeBearing, offRoute, voiceCue, voiceText, spokenDist, fingerMoved, REROUTE, rerouteDue, rerouteDone, sayReroute, sidesByDistance, needsWakeLock } from "../v2/lib/nav.mjs";
 
 // a 2 km "L": 1 km north, then 1 km east (~ 0.009 deg lat = 1 km)
 const T = [];
@@ -106,4 +106,12 @@ test("sides by distance: the rider picks the side; the nearest base is marked, t
   assert.equal(r.find((x) => x.near).i, 1, "San Pellegrino is the nearest base");
   assert.ok(r[1].km < 1 && r[0].km > 3);
   assert.deepEqual(sidesByDistance(vs, null).map((x) => [x.i, x.km, x.near]), [[0, null, false], [1, null, false]], "no GPS: no distances");
+});
+
+test("nav: the screen lock is asked again when the page comes back (screen off -> on)", () => {
+  assert.equal(needsWakeLock(true, false, null), true, "navigating, visible, no lock yet");
+  assert.equal(needsWakeLock(true, false, { released: true }), true, "the browser dropped it while the screen was off");
+  assert.equal(needsWakeLock(true, false, { released: false }), false, "a live lock is kept, not stacked");
+  assert.equal(needsWakeLock(true, true, null), false, "hidden page: the browser would refuse it");
+  assert.equal(needsWakeLock(false, false, null), false, "not navigating");
 });
