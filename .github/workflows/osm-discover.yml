@@ -238,7 +238,7 @@ jobs:
       regions: ${{ steps.r.outputs.regions }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Elenco regioni
@@ -272,7 +272,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Baseline - errors already on main (the data gate fails only on NEW ones, 19/11/2026)

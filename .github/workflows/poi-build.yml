@@ -33,7 +33,7 @@ jobs:
         france/rhone-alpes france/provence-alpes-cote-d-azur
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Install tools
