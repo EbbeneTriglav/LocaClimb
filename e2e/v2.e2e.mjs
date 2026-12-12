@@ -105,7 +105,7 @@ if (chromium) {
    turn, a short press does nothing, a long press on the lock brings the map back and navigation goes on.
    BRouter is answered with a fake 2 km route (one left turn); the ride is simulated (LR_NAVSIM). */
 if (chromium) {
-  test("navigator: pocket mode on, touches blocked, long press to unlock", { timeout: 90000 }, async () => {
+  test("navigator: Radio Corsa/Local picker, black pocket screen, touches blocked, long press to unlock", { timeout: 90000 }, async () => {
     const browser = await chromium.launch();
     try {
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 46.5285, longitude: 10.4535 }, permissions: ["geolocation"] });
@@ -122,7 +122,9 @@ if (chromium) {
       const side = page.locator(".spbtn").first();
       if (await side.isVisible({ timeout: 3000 }).catch(() => false)) await side.click();
       await page.waitForSelector(".nav .navpk", { timeout: 20000 });
+      assert.equal(await page.locator("#navP").innerText(), "Radio Corsa", "default level");
       await page.click("#navP");
+      await page.click("[data-radio=local]");   // the level picker, then the black screen
       const pk = page.locator(".navpocket");
       await pk.waitFor();
       assert.match(await pk.locator(".pkd").innerText(), /\d/, "distance to the next turn on the black screen");
@@ -133,7 +135,9 @@ if (chromium) {
       await page.mouse.down(); await page.waitForTimeout(1800); await page.mouse.up();
       assert.equal(await page.locator(".navpocket").count(), 0, "a long press unlocks");
       assert.equal(await page.locator(".nav").count(), 1, "navigation goes on");
-      await page.click("#navP"); await page.locator(".navpocket").waitFor();
+      assert.equal(await page.locator("#navP").innerText(), "Radio Local", "the chosen level shows on the button");
+      assert.equal(await page.evaluate(() => localStorage.getItem("lr_navradio")), "local", "and is remembered");
+      await page.click("#navP"); await page.click("[data-radio=corsa]"); await page.locator(".navpocket").waitFor();
       await page.keyboard.press("Escape");
       assert.equal(await page.locator(".navpocket").count(), 0, "Escape unlocks (keyboard)");
       assert.deepEqual(errors, []);

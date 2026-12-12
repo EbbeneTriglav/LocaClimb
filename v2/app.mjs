@@ -31,7 +31,7 @@ import { loadGiri, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVEL
 import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=80";
 import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=80";
 import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=80";
-import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=80";
+import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=80";
 import { allowed as statsAllowed, createSession, addClimb, addSearch, shown, hidden, takeBatch } from "./lib/stats.mjs?v=80";
 import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=80";
 
@@ -1212,17 +1212,18 @@ function stopRide() {
    on a climb link) to the hash at load: the route is ridden at 30 km/h x 6. */
 const NAVSIM = /[?&]navsim=1/.test(location.hash);   // read at load: the Giro rewrites the hash
 const NAV_VOICE_KEY = "lr_navvoice";
-const NAV = { on: false, t: null, c: null, ms: [], g: null, last: 0, el: null, mk: null, watch: null, sim: null, lock: null, cue: {}, off: {}, rr: {}, busy: false, stops: [], profile: "", own: false, voice: true, done: false, follow: true, p: null, along: 0, pk: null };
+const NAV = { on: false, t: null, c: null, ms: [], g: null, last: 0, el: null, mk: null, watch: null, sim: null, lock: null, cue: {}, off: {}, rr: {}, busy: false, stops: [], profile: "", own: false, voice: true, done: false, follow: true, p: null, along: 0, pk: null, radio: "corsa", lc: {} };
 const NAV_TIMEOUT_MS = 8000;   // a route request that takes longer is dropped: the rider keeps the old line
 const NAV_ICON = {
   arrow: (deg) => `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><g transform="rotate(${Math.max(-160, Math.min(160, deg))} 24 24)"><path d="M24 6l10 12h-7v20h-6V18h-7z" fill="currentColor"/></g></svg>`,
   round: (n) => `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="26" r="10" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 4l8 10h-5v6h-6v-6h-5z" fill="currentColor"/><text x="24" y="31" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${n || ""}</text></svg>`,
   uturn: `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M30 40V18a8 8 0 0 0-16 0v6h-6l9 11 9-11h-6v-6a2 2 0 0 1 4 0v22z" fill="currentColor"/></svg>`,
-  pocket: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6.5" y="1" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 3.6h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 10h18v6.5L12 23l-9-6.5z" style="fill:var(--s1)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.6 12.4h12.8v3L12 20 5.6 15.4z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="1.6 1.4" stroke-linejoin="round"/></svg>`,
+  pocket: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8.2 2.6 4.2 4.6 1.6 9.2l3 1.6 1.6-2V21.4h11.6V8.8l1.6 2 3-1.6-2.6-4.6-4-2c-1.2 1.3-6.4 1.3-7.6 0z" fill="#2B3D52" stroke="#E8EDF2" stroke-width="1.9" stroke-linejoin="round"/><g transform="rotate(-10 12 12)"><rect x="9.2" y="6.6" width="5.4" height="9.6" rx="1.2" fill="#C8F560"/><rect x="10.1" y="7.9" width="3.6" height="5.4" rx=".5" fill="#0B0F14"/></g><path d="M6.2 15.2h11.6v6.2H6.2z" fill="#243344" stroke="#E8EDF2" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 15.2v6.2M14 15.2v6.2" stroke="#E8EDF2" stroke-width="1.4"/><path d="M16.1 8.6a3 3 0 0 1 .3 4M18.3 7.2a5.2 5.2 0 0 1 .5 6.8" fill="none" stroke="#C8F560" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   flag: `<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M12 6v36h4V28h20l-4-8 4-8H16V6z" fill="currentColor"/></svg>`,
   voice: (on) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${on ? '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`
 };
-try { NAV.voice = localStorage.getItem(NAV_VOICE_KEY) !== "0"; } catch { /* private mode */ }
+const NAV_RADIO_KEY = "lr_navradio";
+try { NAV.voice = localStorage.getItem(NAV_VOICE_KEY) !== "0"; NAV.radio = localStorage.getItem(NAV_RADIO_KEY) === "local" ? "local" : "corsa"; } catch { /* private mode */ }
 function navIcon(m) {
   if (!m) return NAV_ICON.flag;
   if (m.k === "roundabout") return NAV_ICON.round(m.exit);
@@ -1231,12 +1232,12 @@ function navIcon(m) {
   return NAV_ICON.arrow(a ?? m.angle);
 }
 const tr = (s) => (LANG === "it" ? s : translate(s, LANG));
-function navSpeak(s) {
+function navSpeak(s, queue = false) {   // queue: wait for the line being spoken (Radio Local never cuts a turn)
   if (!NAV.voice || !s || typeof speechSynthesis === "undefined") return;
-  try { const u = new SpeechSynthesisUtterance(s); u.lang = LOC; u.rate = 1.05; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { /* no voice */ }
+  try { const u = new SpeechSynthesisUtterance(s); u.lang = LOC; u.rate = 1.05; if (!queue) speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { /* no voice */ }
 }
 function navLoad(res) {
-  NAV.t = res.track; NAV.c = navCum(res.track); NAV.ms = maneuvers(res.hints, res.track.length); NAV.g = gainLeft(res.track); NAV.last = 0; NAV.cue = {}; NAV.off = {}; NAV.done = false;
+  NAV.t = res.track; NAV.c = navCum(res.track); NAV.ms = maneuvers(res.hints, res.track.length); NAV.g = gainLeft(res.track); NAV.last = 0; NAV.cue = {}; NAV.lc = {}; NAV.off = {}; NAV.done = false;
 }
 /* own = the route is not the Giro's (climb navigation, or a new route after leaving the line): drawn as one line */
 function navDraw(track) {
@@ -1256,7 +1257,7 @@ function navStart(res, stops, profile) {
   NAV.el.innerHTML = `<div class="navtop"><span class="nvi"></span><div class="nvx"><b class="nvd"></b><span class="nvt"></span></div></div>
     <div class="navthen" hidden></div>
     <div class="navrow"><button type="button" class="btn navre" id="navR" hidden>${ICON.nav}Ricentra</button>
-      <button type="button" class="navpk" id="navP" aria-label="Modalità tasca">${NAV_ICON.pocket}In tasca</button></div>
+      <button type="button" class="navpk" id="navP" aria-label="Telefono in tasca">${NAV_ICON.pocket}<span data-noi18n>${NAV.radio === "local" ? "Radio Local" : "Radio Corsa"}</span></button></div>
     <div class="navbot"><div><b class="nvk"></b><span>km</span></div><div><b class="nvg"></b><span>metri</span></div><div><b class="nva"></b><span>arrivo</span></div>
       <button type="button" class="ib nvv" id="navM" aria-label="Mappe" title="Mappe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
       <button type="button" class="ib nvv" id="navV" aria-label="Voce" aria-pressed="${NAV.voice}">${NAV_ICON.voice(NAV.voice)}</button>
@@ -1264,7 +1265,7 @@ function navStart(res, stops, profile) {
   document.body.appendChild(NAV.el);
   $("#navX").addEventListener("click", navStop);
   $("#navR").addEventListener("click", () => navFollow(true));
-  $("#navP").addEventListener("click", pocketOn);
+  $("#navP").addEventListener("click", radioPick);
   $("#navM").addEventListener("click", () => $("#bmaps").click());   // the same "Mappe" picker, also while navigating (Rick 14/11)
   $("#navV").addEventListener("click", (e) => {
     NAV.voice = !NAV.voice; try { localStorage.setItem(NAV_VOICE_KEY, NAV.voice ? "1" : "0"); } catch { /* private mode */ }
@@ -1398,6 +1399,9 @@ function navPaint(L, p) {
   if (cue) {
     navSpeak(voiceText(tr(u.next.text), cue === "far" ? u.distM : null, LANG));
     if (cue === "near") { try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch { /* not supported */ } }
+  } else if (L && !done && NAV.radio === "local") {
+    const lc = localCue(NAV.lc, along, u.next, u.distM, left, NAV.g[L.seg]);
+    if (lc) navSpeak(localText(lc, LANG), true);
   }
   if (p) { NAV.p = p; NAV.along = along; navCamera(p, along); }   // camera and arrow follow the road ahead, not the GPS jitter
   pocketPaint();
@@ -1407,11 +1411,25 @@ function navPaint(L, p) {
    hit nothing. The next turn stays on screen in dark grey for a glance (also a battery saver). Only the rider
    turns it on; out with a long press on the lock (POCKET_HOLD_MS); the map stops animating underneath. */
 const POCKET_HOLD_MS = 1500;
+/* "Radio Corsa" (turns only) or "Radio Local" (turns + company between them, lib/nav.mjs localCue): the choice
+   is remembered and also holds with the screen on; then the black pocket screen */
+function radioPick() {
+  const opt = (k, name, txt) => `<button type="button" class="spbtn${NAV.radio === k ? " cur" : ""}" data-radio="${k}"><b data-noi18n>${name}</b><small>${txt}</small></button>`;
+  const d = openDialog(`<div class="dform"><div class="dh"><h2>Telefono in tasca: quanta voce vuoi?</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div>
+    <div class="splist">${opt("corsa", "Radio Corsa", "Solo le svolte, come la radiolina dei pro")}${opt("local", "Radio Local", "Le svolte e in più: la strada da seguire, i km che mancano, la conferma che sei sulla strada giusta")}</div>
+    <p class="note small mu">Poi lo schermo diventa nero: tieni premuto il lucchetto per uscire.</p></div>`);
+  d.querySelectorAll("[data-radio]").forEach((b) => b.addEventListener("click", () => {
+    NAV.radio = b.dataset.radio; NAV.lc = {};
+    try { localStorage.setItem(NAV_RADIO_KEY, NAV.radio); } catch { /* private mode */ }
+    const l = $("#navP span"); if (l) l.textContent = NAV.radio === "local" ? "Radio Local" : "Radio Corsa";
+    closeDialog(); pocketOn();
+  }));
+}
 function pocketOn() {
   if (!NAV.on || NAV.pk) return;
   if (!NAV.voice) $("#navV").click();   // in the pocket the voice is the navigator
-  const d = document.createElement("div"); d.className = "navpocket"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Modalità tasca");
-  d.innerHTML = `<div class="pkx"><span class="pki"></span><b class="pkd"></b><span class="pkt"></span><small>Voce e GPS attivi</small></div>
+  const d = document.createElement("div"); d.className = "navpocket"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Telefono in tasca");
+  d.innerHTML = `<div class="pkx"><span class="pki"></span><b class="pkd"></b><span class="pkt"></span><small><span data-noi18n>${NAV.radio === "local" ? "Radio Local" : "Radio Corsa"}</span> · <span>Voce e GPS attivi</span></small></div>
     <p class="pkw">Non premere il tasto di accensione: il navigatore si fermerebbe</p>
     <button type="button" class="pkl" aria-label="Tieni premuto per sbloccare"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle class="pkr" cx="32" cy="32" r="28" fill="none" stroke-width="3" transform="rotate(-90 32 32)"/><rect x="24" y="30" width="16" height="12" rx="2" fill="currentColor"/><path d="M27 30v-4a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
     <small class="pkh">Tieni premuto per sbloccare</small>`;
