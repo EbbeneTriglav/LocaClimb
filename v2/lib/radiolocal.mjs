@@ -30,24 +30,38 @@ export function pointAfter(t, c, i, aheadKm = 0.03) {
 /* one Overpass request: roads and trails within 15 m of each point that have a name or a ref (trails: "sentiero 101",
    Rick 12/12/2026: Radio Local on foot too); at most `max` points */
 export function streetsQuery(points, max = 80) {
-  const ps = points.slice(0, max).map((p) => `way(around:15,${p.lat.toFixed(5)},${p.lon.toFixed(5)})["highway"][~"^(name|ref)$"~"."];`).join("");
-  return `[out:json][timeout:20];(${ps});out tags geom;`;
+  const ps = points.slice(0, max).map((p) => {
+    const at = `around:15,${(+p.lat).toFixed(5)},${(+p.lon).toFixed(5)}`;
+    return `way(${at})["highway"][~"^(name|ref)$"~"."];way(${at})["highway"~"^(path|footway|track|bridleway|steps)$"];`;
+  }).join("");
+  // hiking routes the paths belong to: in OSM the CAI number often sits on the route, not on each path
+  // (Tre Cime, 13/12/2026: no ref on the ways) -> "sentiero 101" from the relation
+  return `[out:json][timeout:25];(${ps});out tags geom;rel(bw)["route"~"^(hiking|foot)$"]["ref"];out body;`;
 }
 
 /* the road under p: the nearest way within maxM that can be named -> { name } (a street, a named trail) or
    { trail: ref } (an unnamed path/track with a number, e.g. CAI 101) or null. A road known only by its ref
    ("SP41") is not said: it reads badly aloud. */
 const TRAILS = new Set(["path", "footway", "track", "bridleway", "steps", "cycleway"]);
-function label(tags) {
+function label(tags, routeRef) {
   if (!tags) return null;
   if (tags.name) return { name: tags.name };
-  if (tags.ref && TRAILS.has(tags.highway)) return { trail: String(tags.ref).split(/[;,]/)[0].trim() };
+  const ref = tags.ref || routeRef;
+  if (ref && TRAILS.has(tags.highway)) return { trail: String(ref).split(/[;,]/)[0].trim() };
   return null;
 }
-export function roadAt(p, ways, maxM = 15) {
+/* way id -> ref of the first hiking route it belongs to */
+function routeRefs(elements) {
+  const m = new Map();
+  for (const r of elements || []) if (r.type === "relation" && r.tags && r.tags.ref) for (const x of r.members || []) if (x.type === "way" && !m.has(x.ref)) m.set(x.ref, r.tags.ref);
+  return m;
+}
+/* elements: Overpass answer (ways with geometry, optionally hiking-route relations) */
+export function roadAt(p, elements, maxM = 15, refs = routeRefs(elements)) {
   let best = null, bd = maxM;
-  for (const w of ways || []) {
-    const g = w.geometry, l = label(w.tags);
+  for (const w of elements || []) {
+    if (w.type && w.type !== "way") continue;
+    const g = w.geometry, l = label(w.tags, refs.get(w.id));
     if (!l || !Array.isArray(g)) continue;
     for (let i = 0; i < g.length - 1; i++) { const d = segM(p, g[i], g[i + 1]); if (d <= bd) { bd = d; best = l; } }
   }
@@ -63,10 +77,11 @@ export function roadLabel(r, lang = "it", cap = false) {
 }
 
 /* the roads to say, one per turn: a road is named only when it changes ("Via Valassina" once, not at every bend) */
-export function roadNames(points, ways) {
+export function roadNames(points, elements) {
   let prev = "";
+  const refs = routeRefs(elements);
   return points.map((p) => {
-    const r = roadAt(p, ways); if (!r) return null;
+    const r = roadAt(p, elements, 15, refs); if (!r) return null;
     const k = r.name || "#" + r.trail, say = k !== prev ? r : null; prev = k; return say;
   });
 }
@@ -75,7 +90,16 @@ export function roadNames(points, ways) {
    kumi and private.coffee 200 with an HTML error page, lz4/z no answer in 25 s, maps.mail.ru JSON in 12 s), so a
    mirror counts only if it returns real Overpass JSON, and the app retries quietly while the rider goes. */
 export const OVERPASS = ["https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
-export async function fetchRoads(points, { fetchFn = fetch, urls = OVERPASS, timeoutMs = 20000 } = {}) {
+/* First our Worker (/api/roads, cf/roads.js: same mirrors with more patience, answers cached 30 days and shared
+   by every rider on the same route), then the mirrors straight from the phone. */
+export async function fetchRoads(points, { fetchFn = fetch, urls = OVERPASS, timeoutMs = 20000, proxy = "/api/roads" } = {}) {
+  if (proxy) {
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 45000);
+    try {
+      const r = await fetchFn(proxy, { method: "POST", body: JSON.stringify({ points: points.slice(0, 80).map((p) => [+(+p.lat).toFixed(5), +(+p.lon).toFixed(5)]) }), headers: { "Content-Type": "application/json" }, signal: ac.signal });
+      if (r.ok) { const j = JSON.parse(await r.text()); if (j && Array.isArray(j.elements)) return j.elements; }
+    } catch { /* worker unreachable (e.g. local dev): the mirrors */ } finally { clearTimeout(tm); }
+  }
   const body = "data=" + encodeURIComponent(streetsQuery(points));
   for (const url of urls) {
     const ac = new AbortController(), tm = setTimeout(() => ac.abort(), timeoutMs);   // AbortSignal.timeout is missing on older phones
