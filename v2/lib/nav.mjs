@@ -1,7 +1,7 @@
 /* Turn-by-turn navigation along the Giro (Rick 11/11/2026: "come Google Maps, ma per bici").
    BRouter gives the turns with &timode=2: voicehints = [[track index, command, roundabout exit, distance, angle], ...].
    Pure helpers, tested in test/v2-nav.test.mjs; the screen, the GPS and the camera live in app.mjs. */
-import { havKm } from "./climb.mjs?v=79";
+import { havKm } from "./climb.mjs?v=80";
 
 /* BRouter VoiceHint commands */
 const CMD = {
@@ -149,6 +149,35 @@ export function voiceText(text, distM, lang = "it") {
    The browser drops the lock whenever the page is hidden (screen off, another app) and never gives it back:
    ask again when the page is visible, a ride/navigation is on and no live lock is held. */
 export function needsWakeLock(on, hidden, lock) { return !!on && !hidden && (!lock || lock.released === true); }
+
+/* Radio Local (Rick 12/12/2026): more voice than "Radio Corsa" (turns only), to ride without looking at the
+   phone. Between turns, never within 400 m of the next one, at most one line per km:
+   - "turn" : just past a turn, the next one is > 1.5 km away -> "follow the road for X km"
+   - "left" : every 5 km ridden, > 2 km left -> "X km left and Y m of climbing"
+   - "ok"   : > 3 km to the next turn and 3 km of silence -> "you're on the right road"
+   st = { m, k5, said } kept by the caller (km values); -> { k, km, gain } | null */
+export function localCue(st, along, next, distM, leftKm, gainM) {
+  if (!next && distM == null) return null;
+  const quiet = distM < 400 || (st.said != null && along - st.said < 1);
+  const say = (c) => { st.said = along; return c; };
+  if (next && st.m !== next.i) { const first = st.m === undefined; st.m = next.i; if (!first && !quiet && distM > 1500) return say({ k: "turn", km: distM / 1000 }); }
+  const k5 = Math.floor(along / 5);
+  if (st.k5 === undefined) st.k5 = k5;
+  if (k5 > st.k5) { st.k5 = k5; if (!quiet && leftKm > 2) return say({ k: "left", km: leftKm, gain: gainM }); }
+  if (!quiet && distM > 3000 && along - (st.said ?? 0) >= 3) return say({ k: "ok" });
+  return null;
+}
+const LOCAL = {
+  it: { turn: (d) => `Ora segui la strada per ${d}`, left: (d, g) => `Mancano ${d}` + (g ? ` e ${g} metri di salita` : ""), ok: "Sei sulla strada giusta" },
+  en: { turn: (d) => `Now follow the road for ${d}`, left: (d, g) => `${d} to go` + (g ? `, ${g} metres of climbing` : ""), ok: "You're on the right road" },
+  es: { turn: (d) => `Ahora sigue la carretera durante ${d}`, left: (d, g) => `Faltan ${d}` + (g ? ` y ${g} metros de subida` : ""), ok: "Vas por buen camino" }
+};
+export function localText(c, lang = "it") {
+  const L = LOCAL[lang] || LOCAL.it;
+  if (c.k === "ok") return L.ok;
+  const d = spokenDist(Math.round(c.km * 1000), lang), g = c.gain >= 20 ? Math.round(c.gain / 10) * 10 : 0;
+  return c.k === "turn" ? L.turn(d) : L.left(d, g);
+}
 
 /* a finger on the map has really moved (not a tap): more than px from where it went down */
 export function fingerMoved(down, e, px = 6) { return Math.hypot(e.clientX - down.x, e.clientY - down.y) > px; }
