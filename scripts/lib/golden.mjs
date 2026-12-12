@@ -67,7 +67,9 @@ export async function loadEffective() {
   const osmRaw = [].concat(...parts.map((x) => (Array.isArray(x) ? x : [])));
   // Mirror js/data.js adoptOsm(): OSM passes within ~800 m of a curated one are hidden, and the
   // curated pass adopts their clearly-different sides (newSidesFor, shared with the app).
-  const merged = app.mergeColocated(JSON.parse(JSON.stringify(osmRaw)));
+  // No deep copy: osmRaw is freshly parsed and not used again (the copy doubled the peak heap and the
+  // osm-expand Gate 2 ran out of the default ~4 GB once the Americas discover files landed, 12/2026).
+  const merged = app.mergeColocated(osmRaw);
   const near = (a, b) => Math.abs(a.lat - b.lat) < 0.008 && Math.abs(a.lon - b.lon) < 0.008;
   const osm = [];
   for (const op of merged) {
