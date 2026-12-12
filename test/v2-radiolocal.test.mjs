@@ -1,7 +1,7 @@
 // Radio Local: street names and landmarks at the turns (v2/lib/radiolocal.mjs, Rick 12/12/2026)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pointAfter, streetsQuery, streetAt, streetNames, landmarkAt, turnLine } from "../v2/lib/radiolocal.mjs";
+import { pointAfter, streetsQuery, roadAt, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "../v2/lib/radiolocal.mjs";
 import { cumKm } from "../v2/lib/nav.mjs";
 
 // 1 km north then 1 km east; the turn is at index 10
@@ -25,16 +25,41 @@ test("radiolocal: one Overpass request for all turns, capped", () => {
   assert.equal((streetsQuery(Array(200).fill({ lat: 46, lon: 10 })).match(/way\(/g) || []).length, 80);
 });
 
-test("radiolocal: street = nearest named road within 15 m, else nothing", () => {
+test("radiolocal: road = nearest named way (or numbered trail) within 15 m, else nothing", () => {
   const p = pointAfter(T, C, 10);
   const ways = [
-    { tags: { name: "Via Roma" }, geometry: [{ lat: 46.00905, lon: 10 }, { lat: 46.00905, lon: 10.01 }] },     // ~6 m away
-    { tags: { name: "Via Lontana" }, geometry: [{ lat: 46.0093, lon: 10 }, { lat: 46.0093, lon: 10.01 }] },   // ~33 m
-    { tags: {}, geometry: [{ lat: 46.009, lon: 10 }, { lat: 46.009, lon: 10.01 }] }                            // no name
+    { tags: { highway: "residential", name: "Via Roma" }, geometry: [{ lat: 46.00905, lon: 10 }, { lat: 46.00905, lon: 10.01 }] },     // ~6 m away
+    { tags: { highway: "residential", name: "Via Lontana" }, geometry: [{ lat: 46.0093, lon: 10 }, { lat: 46.0093, lon: 10.01 }] },   // ~33 m
+    { tags: { highway: "residential" }, geometry: [{ lat: 46.009, lon: 10 }, { lat: 46.009, lon: 10.01 }] }                            // no name
   ];
-  assert.equal(streetAt(p, ways), "Via Roma");
-  assert.equal(streetAt(p, ways.slice(1)), "", "only a road 33 m away: say no name");
-  assert.equal(streetAt(p, null), "");
+  assert.deepEqual(roadAt(p, ways), { name: "Via Roma" });
+  assert.equal(roadAt(p, ways.slice(1)), null, "only a road 33 m away: say no name");
+  assert.equal(roadAt(p, null), null);
+  const trail = (tags) => [{ tags, geometry: [{ lat: 46.009, lon: 10 }, { lat: 46.009, lon: 10.01 }] }];
+  assert.deepEqual(roadAt(p, trail({ highway: "path", ref: "101;102" })), { trail: "101" }, "a CAI path: its (first) number");
+  assert.deepEqual(roadAt(p, trail({ highway: "path", ref: "101", name: "Sentiero dei Fiori" })), { name: "Sentiero dei Fiori" }, "a name wins");
+  assert.equal(roadAt(p, trail({ highway: "secondary", ref: "SP41" })), null, "a road known only by ref: not read aloud");
+  assert.equal(roadAt(p, trail({ highway: "path" })), null, "a path with no name and no number: silence");
+});
+
+test("radiolocal: labels for voice and banner", () => {
+  assert.equal(roadLabel({ name: "Via Roma" }), "Via Roma");
+  assert.equal(roadLabel({ trail: "101" }), "sentiero 101");
+  assert.equal(roadLabel({ trail: "101" }, "it", true), "Sentiero 101");
+  assert.equal(roadLabel({ trail: "101" }, "en"), "trail 101");
+  assert.equal(roadLabel(null), "");
+});
+
+test("radiolocal: Overpass mirrors - a busy one, an HTML page with status 200, then real JSON", async () => {
+  const calls = [];
+  const fake = (answers) => async (url) => { calls.push(url); const a = answers.shift(); if (a instanceof Error) throw a; return { ok: a.status === 200, text: async () => a.body }; };
+  const els = [{ type: "way", tags: { name: "Via Roma" }, geometry: [] }];
+  const got = await fetchRoads([{ lat: 46, lon: 10 }], { fetchFn: fake([{ status: 502, body: "# 502 at capacity" }, { status: 200, body: "<?xml version=\"1.0\"?><html>" }, { status: 200, body: JSON.stringify({ elements: els }) }]), urls: ["a", "b", "c"] });
+  assert.deepEqual(got, els);
+  assert.deepEqual(calls, ["a", "b", "c"], "kept trying until real JSON");
+  assert.equal(await fetchRoads([{ lat: 46, lon: 10 }], { fetchFn: fake([new Error("offline"), { status: 504, body: "" }]), urls: ["a", "b"] }), null, "all down: null (the app tells the rider)");
+  const slow = (url, o) => new Promise((res, rej) => o.signal.addEventListener("abort", () => rej(new Error("aborted"))));
+  assert.equal(await fetchRoads([{ lat: 46, lon: 10 }], { fetchFn: slow, urls: ["a"], timeoutMs: 30 }), null, "a mirror that never answers is dropped after the timeout");
 });
 
 test("radiolocal: landmark = a fountain before a named bar, within 40 m; unnamed bars never", () => {
@@ -48,21 +73,22 @@ test("radiolocal: landmark = a fountain before a named bar, within 40 m; unnamed
 });
 
 test("radiolocal: the sentence, landmark only at the turn, street always", () => {
-  const m = { k: "right", street: "Via Roma", mark: { kind: "water", name: "" } };
+  const m = { k: "right", road: { name: "Via Roma" }, mark: { kind: "water", name: "" } };
   assert.equal(turnLine("Gira a destra", m, false), "Gira a destra in Via Roma");
   assert.equal(turnLine("Gira a destra", m, true), "Alla fontana, gira a destra in Via Roma");
   assert.equal(turnLine("Gira a destra", { k: "right", mark: { kind: "bar", name: "Bar Gino" } }, true), "Al Bar Gino, gira a destra");
   assert.equal(turnLine("Gira a destra", { k: "right", mark: { kind: "bar", name: "Da Gino" } }, true), "Al bar Da Gino, gira a destra");
-  assert.equal(turnLine("Alla rotonda prendi la 2ª uscita", { k: "roundabout", street: "Via Roma", mark: { kind: "water" } }, true), "Alla rotonda prendi la 2ª uscita");
+  assert.equal(turnLine("Alla rotonda prendi la 2ª uscita", { k: "roundabout", road: { name: "Via Roma" }, mark: { kind: "water" } }, true), "Alla rotonda prendi la 2ª uscita");
   assert.equal(turnLine("Turn right", m, true, "en"), "At the fountain, turn right onto Via Roma");
   assert.equal(turnLine("Gira a la derecha", { k: "right", mark: { kind: "bar", name: "Gino" } }, true, "es"), "En el bar Gino, gira a la derecha");
   assert.equal(turnLine("Gira a destra", null, true), "Gira a destra");
+  assert.equal(turnLine("Gira a sinistra", { k: "left", road: { trail: "101" }, mark: { kind: "water", name: "" } }, true), "Alla fontana, gira a sinistra in sentiero 101", "on foot: the trail number");
 });
 
 test("radiolocal: a road is named once, not at every bend", () => {
-  const w = (n, lat) => ({ tags: { name: n }, geometry: [{ lat, lon: 10 }, { lat, lon: 10.01 }] });
+  const w = (n, lat) => ({ tags: { highway: "residential", name: n }, geometry: [{ lat, lon: 10 }, { lat, lon: 10.01 }] });
   const ways = [w("Via Valassina", 46), w("Via Colombo", 46.01)];
   const p = (lat) => ({ lat, lon: 10.005 });
-  assert.deepEqual(streetNames([p(46), p(46), p(46.005), p(46.01), p(46)], ways), ["Via Valassina", "", "", "Via Colombo", "Via Valassina"],
+  assert.deepEqual(roadNames([p(46), p(46), p(46.005), p(46.01), p(46)], ways), [{ name: "Via Valassina" }, null, null, { name: "Via Colombo" }, { name: "Via Valassina" }],
     "repeat dropped; an unnamed spot does not reset it; a new road is said");
 });

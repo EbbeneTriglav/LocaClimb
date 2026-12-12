@@ -154,7 +154,7 @@ if (chromium) {
       try {
         const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 46.5285, longitude: 10.4535 }, permissions: ["geolocation"] });
         await ctx.addInitScript(() => {
-          window.LR_NAVSIM = 1; window.LR_NAVSIM_X = 6;
+          window.LR_NAVSIM = 1; window.LR_NAVSIM_X = 6; window.LR_ROADS_RETRY_MS = 1000;
           try { localStorage.setItem("locaride_lang", "it"); localStorage.setItem("lr_navradio", "local"); } catch { /* ignore */ }
           window.__said = []; if (window.speechSynthesis) speechSynthesis.speak = (u) => { window.__said.push(u.text); };
         });
@@ -172,7 +172,7 @@ if (chromium) {
         if (await side.isVisible({ timeout: 3000 }).catch(() => false)) await side.click();
         await page.waitForSelector(".nav", { timeout: 20000 });
         if (down) {
-          await page.waitForFunction(() => window.__said.some((s) => /Nomi delle vie non disponibili/.test(s)), null, { timeout: 30000 });
+          await page.waitForFunction(() => window.__said.some((s) => /Nomi delle vie non disponibili/.test(s)), null, { timeout: 30000 });   // after the second round (90 s apart in the app, 1 s here)
         } else {
           await page.waitForFunction(() => /Via Roma/.test(document.querySelector(".nav .nvt").textContent), null, { timeout: 20000 });
           await page.waitForFunction(() => window.__said.some((s) => /gira a sinistra in Via Roma/i.test(s)), null, { timeout: 40000 });
