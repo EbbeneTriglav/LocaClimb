@@ -10,6 +10,7 @@ import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=80
 import { loadIndex, addLive, search, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHit, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=80";
 import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, profileShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack } from "./lib/climb.mjs?v=80";
 import { poisNear } from "./lib/poi.mjs?v=80";
+import { pointAfter, streetsQuery, streetNames, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=80";
 import { dayVerdict, advice, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=80";
 import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=80";
 import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=80";
@@ -1158,7 +1159,7 @@ async function share(c) {
   const url = location.origin + location.pathname + "#/s/" + encodeURIComponent(c.id);
   try { if (navigator.share) await navigator.share({ title: c.name + " · LocaRide", url }); else { await navigator.clipboard.writeText(url); toast("Link copiato"); } } catch { /* cancelled */ }
 }
-function toast(t) { const d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;background:#E8EDF2;color:#0B0F14;padding:8px 14px;border-radius:18px;font-weight:600"; document.body.appendChild(d); setTimeout(() => d.remove(), 1600); }
+function toast(t, ms = 1600) { const d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;background:#E8EDF2;color:#0B0F14;padding:8px 14px;border-radius:18px;font-weight:600"; document.body.appendChild(d); setTimeout(() => d.remove(), ms); }
 
 /* ------------------------------------------------------------------ modalità salita */
 /* PARKED (31/10/2026, Rick): live "modalità salita" on the phone. Not reachable from the UI any more -
@@ -1251,7 +1252,7 @@ function navStart(res, stops, profile) {
   if (!res || !res.track || res.track.length < 2) return;
   if (NAV.on) navStop();
   navLoad(res);
-  NAV.on = true; NAV.stops = stops; NAV.profile = profile; NAV.own = false; NAV.follow = true; NAV.p = null; NAV.rr = {};
+  NAV.on = true; NAV.stops = stops; NAV.profile = profile; NAV.own = false; NAV.follow = true; NAV.p = null; NAV.rr = {}; NAV.noStreets = false;
   document.body.classList.add("navon");
   NAV.el = document.createElement("div"); NAV.el.className = "nav"; NAV.el.setAttribute("role", "status");
   NAV.el.innerHTML = `<div class="navtop"><span class="nvi"></span><div class="nvx"><b class="nvd"></b><span class="nvt"></span></div></div>
@@ -1276,6 +1277,7 @@ function navStart(res, stops, profile) {
   NAV.mk = new maplibregl.Marker({ element: me, rotationAlignment: "map", pitchAlignment: "map" }).setLngLat([NAV.t[0][1], NAV.t[0][0]]).addTo(map);
   navLock();
   navSpeak(tr("Navigazione avviata"));   // from the tap: iOS lets the page speak only after a user gesture
+  radioEnrich();
   if (NAVSIM || window.LR_NAVSIM) navSim();
   else if (navigator.geolocation) NAV.watch = navigator.geolocation.watchPosition((g) => navFix({ lat: g.coords.latitude, lon: g.coords.longitude, speed: g.coords.speed }), () => toast("Posizione non disponibile: attiva il GPS"), { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
   navPaint(null);
@@ -1301,6 +1303,31 @@ function navStop() {
   map.easeTo({ pitch: 0, bearing: 0, duration: 600 });
   if (NAV.own) { paintRoute(); rideVisible(panel.dataset.mode === "giro"); NAV.own = false; }   // the Giro's own colours back
   if (panel.dataset.mode === "giro" && G.res) fitRoute();
+}
+/* Radio Local (lib/radiolocal.mjs): the street after each turn from one Overpass request per route, the landmark at
+   each turn from our POI tiles (no network needed). Names land on the maneuvers (m.street, m.mark): the banner shows
+   the street, the voice says both in Radio Local. Overpass down or no signal: the rider is told once, the voice
+   goes on with landmarks only. A newer route (reroute) wins over an older answer. */
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+async function radioEnrich() {
+  const ms = NAV.ms, t = NAV.t, c = NAV.c;
+  if (!ms.length) return;
+  const at = ms.map((m) => ({ lat: t[m.i][0], lon: t[m.i][1] })), after = ms.map((m) => pointAfter(t, c, m.i));
+  poisNear(t).then(({ points }) => { if (NAV.ms === ms) ms.forEach((m, k) => { m.mark = landmarkAt(at[k], points); }); }).catch(() => { /* no tiles: no landmarks */ });
+  let ways = null;
+  for (const url of OVERPASS) {
+    try {
+      const r = await fetch(url, { method: "POST", body: "data=" + encodeURIComponent(streetsQuery(after)), signal: AbortSignal.timeout(25000) });   // public Overpass: 27-36 s measured on 12/12/2026
+      if (r.ok) { ways = (await r.json()).elements || []; break; }
+    } catch { /* next mirror */ }
+  }
+  if (!NAV.on || NAV.ms !== ms) return;
+  if (ways) { const names = streetNames(after, ways); ms.forEach((m, k) => { m.street = names[k]; }); return; }
+  if (NAV.noStreets) return;
+  NAV.noStreets = true;
+  const msg = "Nomi delle vie non disponibili: ti guido con fontane e bar";
+  toast(msg, 5000);
+  if (NAV.radio === "local") navSpeak(tr(msg), true);
 }
 /* simulated ride: 30 km/h, 6x faster, a fix every 0.5 s (window.LR_NAVSIM_X changes the speed-up) */
 function navSim() {
@@ -1346,7 +1373,7 @@ async function navReroute(p) {
   rerouteDone(NAV.rr, Date.now(), !!res);   // some seconds to join the new line before the next reroute
   if (!res) { navBanner("Fuori percorso: torna sulla linea"); return; }
   navLoad(res); navDraw(res.track);
-  navBanner("");
+  navBanner(""); radioEnrich();
 }
 /* the rider moves the map with the fingers: stop following until "Ricentra" */
 function navFollow(on) {
@@ -1385,7 +1412,8 @@ function navPaint(L, p) {
   const left = Math.max(0, total - along), done = left < 0.03;
   NAV.el.querySelector(".nvi").innerHTML = done ? NAV_ICON.flag : navIcon(u.next);
   NAV.el.querySelector(".nvd").textContent = done ? "Sei arrivato" : fmtDistNav(u.distM, globalThis.LR_DEC);
-  NAV.el.querySelector(".nvt").textContent = done ? "" : u.next ? u.next.text : "Arrivo";
+  const st = !done && u.next && u.next.street;
+  NAV.el.querySelector(".nvt").innerHTML = done ? "" : `<span>${esc(u.next ? u.next.text : "Arrivo")}</span>` + (st ? `<span class="nvst" data-noi18n> · ${esc(st)}</span>` : "");
   if (!NAV.busy) {
     const th = NAV.el.querySelector(".navthen"); th.hidden = !(u.then && u.distM < 600);
     if (!th.hidden) th.innerHTML = `<span>poi</span> <span class="nvs">${navIcon(u.then)}</span> <span class="nvtt">${esc(u.then.text)}</span>`;
@@ -1397,7 +1425,8 @@ function navPaint(L, p) {
   if (L && done && !NAV.done) { NAV.done = true; navSpeak(tr("Sei arrivato")); try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch { /* not supported */ } }
   const cue = L && !done ? voiceCue(NAV.cue, u.next, u.distM) : null;
   if (cue) {
-    navSpeak(voiceText(tr(u.next.text), cue === "far" ? u.distM : null, LANG));
+    const line = NAV.radio === "local" ? turnLine(tr(u.next.text), u.next, cue === "near", LANG) : tr(u.next.text);   // Radio Local: street + landmark
+    navSpeak(voiceText(line, cue === "far" ? u.distM : null, LANG));
     if (cue === "near") { try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch { /* not supported */ } }
   } else if (L && !done && NAV.radio === "local") {
     const lc = localCue(NAV.lc, along, u.next, u.distM, left, NAV.g[L.seg]);

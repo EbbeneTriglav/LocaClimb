@@ -597,7 +597,7 @@ body.navon .maplibregl-ctrl-bottom-right { bottom: calc(var(--safe-b, 0px) + 96p
 .navtop .nvi { flex: none; width: 64px; height: 64px; display: grid; place-items: center; }
 .navtop .nvx { display: flex; flex-direction: column; min-width: 0; }
 .navtop .nvd { font-family: var(--cond); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: .01em; }
-.navtop .nvt { font-size: 18px; font-weight: 600; opacity: .95; }
+.navtop .nvt { font-size: 18px; font-weight: 600; opacity: .95; } .navtop .nvst { font-weight: 500; }
 .navthen { align-self: flex-start; margin-top: 6px; padding: 6px 12px 6px 8px; border-radius: 0 0 14px 14px; background: #0A4F2C; color: #fff; font-weight: 600; display: flex; align-items: center; gap: 6px; }
 .navthen[hidden] { display: none; }
 .navthen .nvs svg { width: 26px; height: 26px; }
