@@ -1,7 +1,7 @@
 // Bike navigator on the Giro (v2/lib/nav.mjs, Rick 11/11/2026)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { maneuvers, cumKm, gainLeft, locate, upcoming, fmtDistNav, routeBearing, offRoute, voiceCue, voiceText, spokenDist, fingerMoved, REROUTE, rerouteDue, rerouteDone, sayReroute, sidesByDistance, needsWakeLock, localCue, localText } from "../v2/lib/nav.mjs";
+import { maneuvers, cumKm, gainLeft, locate, upcoming, fmtDistNav, routeBearing, offRoute, voiceCue, voiceText, spokenDist, fingerMoved, REROUTE, rerouteDue, rerouteDone, sayReroute, sidesByDistance, needsWakeLock, localCue, localText, reassureDue } from "../v2/lib/nav.mjs";
 
 // a 2 km "L": 1 km north, then 1 km east (~ 0.009 deg lat = 1 km)
 const T = [];
@@ -126,14 +126,24 @@ test("nav: Radio Local talks between turns, never near one, at most once per km"
   assert.equal(localCue(st2, 5.01, { i: 1 }, 350, 10, 300), null, "5 km mark within 400 m of a turn: skipped");
   assert.deepEqual(localCue({ m: 1, k5: 0 }, 5.01, { i: 1 }, 900, 10, 300), { k: "left", km: 10, gain: 300 });
   assert.equal(localCue({ m: 1, k5: 1 }, 9.5, { i: 1 }, 900, 1.5, 0), null, "nothing left to announce near the end");
-  assert.deepEqual(localCue({ m: 1, k5: 0, said: 0.5 }, 3.6, { i: 1 }, 4000, 10, 0), { k: "ok" }, "long road, 3 km of silence");
-  assert.equal(localCue({ m: 1, k5: 0, said: 1 }, 3.6, { i: 1 }, 4000, 10, 0), null, "not yet 3 km of silence");
+  assert.equal(localCue({ m: 1, k5: 0, said: 0.5 }, 3.6, { i: 1 }, 4000, 10, 0), null, "the 'right route' line is time-based now (reassureDue)");
 });
 
 test("nav: Radio Local sentences in it/en/es, words not symbols", () => {
-  assert.equal(localText({ k: "turn", km: 2.5 }), "Ora segui la strada per 2,5 chilometri");
+  assert.equal(localText({ k: "turn", km: 2.5 }), "Ora prosegui per 2,5 chilometri", "no 'strada': also on trails");
   assert.equal(localText({ k: "left", km: 12, gain: 543 }), "Mancano 12 chilometri e 540 metri di salita");
   assert.equal(localText({ k: "left", km: 12, gain: 5 }), "Mancano 12 chilometri", "no climbing worth saying");
   assert.equal(localText({ k: "left", km: 12, gain: 540 }, "en"), "12 kilometres to go, 540 metres of climbing");
   assert.equal(localText({ k: "ok" }, "es"), "Vas por buen camino");
+});
+
+test("nav: 'sei sul percorso giusto' after 5 min of silence (Radio Corsa) or 3 min (Radio Local), never near a turn", () => {
+  const MIN = 60e3, t0 = 1e9;
+  assert.equal(reassureDue(t0 + 4.9 * MIN, t0, "corsa", 2000), false);
+  assert.equal(reassureDue(t0 + 5 * MIN, t0, "corsa", 2000), true);
+  assert.equal(reassureDue(t0 + 3 * MIN, t0, "local", 2000), true);
+  assert.equal(reassureDue(t0 + 2.9 * MIN, t0, "local", 2000), false);
+  assert.equal(reassureDue(t0 + 9 * MIN, t0, "local", 350), false, "a turn is coming: it will speak");
+  assert.equal(localText({ k: "ok" }), "Sei sul percorso giusto", "'percorso', not 'strada': fine on a trail");
+  assert.equal(localText({ k: "ok" }, "en"), "You're on the right route");
 });

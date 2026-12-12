@@ -1,7 +1,7 @@
 /* Turn-by-turn navigation along the Giro (Rick 11/11/2026: "come Google Maps, ma per bici").
    BRouter gives the turns with &timode=2: voicehints = [[track index, command, roundabout exit, distance, angle], ...].
    Pure helpers, tested in test/v2-nav.test.mjs; the screen, the GPS and the camera live in app.mjs. */
-import { havKm } from "./climb.mjs?v=81";
+import { havKm } from "./climb.mjs?v=82";
 
 /* BRouter VoiceHint commands */
 const CMD = {
@@ -152,9 +152,8 @@ export function needsWakeLock(on, hidden, lock) { return !!on && !hidden && (!lo
 
 /* Radio Local (Rick 12/12/2026): more voice than "Radio Corsa" (turns only), to ride without looking at the
    phone. Between turns, never within 400 m of the next one, at most one line per km:
-   - "turn" : just past a turn, the next one is > 1.5 km away -> "follow the road for X km"
-   - "left" : every 5 km ridden, > 2 km left -> "X km left and Y m of climbing"
-   - "ok"   : > 3 km to the next turn and 3 km of silence -> "you're on the right road"
+   - "turn" : just past a turn, the next one is > 1.5 km away -> "carry on for X km"
+   - "left" : every 5 km, > 2 km left -> "X km left and Y m of climbing"
    st = { m, k5, said } kept by the caller (km values); -> { k, km, gain } | null */
 export function localCue(st, along, next, distM, leftKm, gainM) {
   if (!next && distM == null) return null;
@@ -164,13 +163,19 @@ export function localCue(st, along, next, distM, leftKm, gainM) {
   const k5 = Math.floor(along / 5);
   if (st.k5 === undefined) st.k5 = k5;
   if (k5 > st.k5) { st.k5 = k5; if (!quiet && leftKm > 2) return say({ k: "left", km: leftKm, gain: gainM }); }
-  if (!quiet && distM > 3000 && along - (st.said ?? 0) >= 3) return say({ k: "ok" });
   return null;
 }
+/* "you're on the right route" (Rick 12/12/2026, both radios, bike and foot): after a silence of 5 min (Radio
+   Corsa) or 3 min (Radio Local), time-based so it suits walking too; never within 400 m of a turn (the turn
+   speaks soon) - the caller also checks the rider is on the track */
+export const REASSURE_MS = { corsa: 5 * 60e3, local: 3 * 60e3 };
+export function reassureDue(now, lastSpoke, radio, distM) {
+  return distM > 400 && now - lastSpoke >= (REASSURE_MS[radio] || REASSURE_MS.corsa);
+}
 const LOCAL = {
-  it: { turn: (d) => `Ora segui la strada per ${d}`, left: (d, g) => `Mancano ${d}` + (g ? ` e ${g} metri di salita` : ""), ok: "Sei sulla strada giusta" },
-  en: { turn: (d) => `Now follow the road for ${d}`, left: (d, g) => `${d} to go` + (g ? `, ${g} metres of climbing` : ""), ok: "You're on the right road" },
-  es: { turn: (d) => `Ahora sigue la carretera durante ${d}`, left: (d, g) => `Faltan ${d}` + (g ? ` y ${g} metros de subida` : ""), ok: "Vas por buen camino" }
+  it: { turn: (d) => `Ora prosegui per ${d}`, left: (d, g) => `Mancano ${d}` + (g ? ` e ${g} metri di salita` : ""), ok: "Sei sul percorso giusto" },
+  en: { turn: (d) => `Now carry on for ${d}`, left: (d, g) => `${d} to go` + (g ? `, ${g} metres of climbing` : ""), ok: "You're on the right route" },
+  es: { turn: (d) => `Ahora sigue durante ${d}`, left: (d, g) => `Faltan ${d}` + (g ? ` y ${g} metros de subida` : ""), ok: "Vas por buen camino" }
 };
 export function localText(c, lang = "it") {
   const L = LOCAL[lang] || LOCAL.it;
