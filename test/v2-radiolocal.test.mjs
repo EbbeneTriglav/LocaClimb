@@ -20,9 +20,9 @@ test("radiolocal: the point after a turn lies on the new road", () => {
 test("radiolocal: one Overpass request for all turns, capped", () => {
   const q = streetsQuery([{ lat: 46.0090012, lon: 10.0004 }, { lat: 46.1, lon: 10.2 }]);
   assert.match(q, /^\[out:json\]/);
-  assert.equal((q.match(/way\(around:15,/g) || []).length, 2);
+  assert.equal((q.match(/way\(around:15,/g) || []).length, 4, "2 clauses per point: named roads + paths (for CAI routes)");
   assert.ok(q.includes("46.00900,10.00040"), "5 decimals");
-  assert.equal((streetsQuery(Array(200).fill({ lat: 46, lon: 10 })).match(/way\(/g) || []).length, 80);
+  assert.equal((streetsQuery(Array(200).fill({ lat: 46, lon: 10 })).match(/way\(/g) || []).length, 160, "80 points at most");
 });
 
 test("radiolocal: road = nearest named way (or numbered trail) within 15 m, else nothing", () => {
@@ -54,12 +54,12 @@ test("radiolocal: Overpass mirrors - a busy one, an HTML page with status 200, t
   const calls = [];
   const fake = (answers) => async (url) => { calls.push(url); const a = answers.shift(); if (a instanceof Error) throw a; return { ok: a.status === 200, text: async () => a.body }; };
   const els = [{ type: "way", tags: { name: "Via Roma" }, geometry: [] }];
-  const got = await fetchRoads([{ lat: 46, lon: 10 }], { fetchFn: fake([{ status: 502, body: "# 502 at capacity" }, { status: 200, body: "<?xml version=\"1.0\"?><html>" }, { status: 200, body: JSON.stringify({ elements: els }) }]), urls: ["a", "b", "c"] });
+  const got = await fetchRoads([{ lat: 46, lon: 10 }], { fetchFn: fake([{ status: 502, body: "# 502 at capacity" }, { status: 200, body: "<?xml version=\"1.0\"?><html>" }, { status: 200, body: JSON.stringify({ elements: els }) }]), urls: ["a", "b", "c"], proxy: null });
   assert.deepEqual(got, els);
   assert.deepEqual(calls, ["a", "b", "c"], "kept trying until real JSON");
-  assert.equal(await fetchRoads([{ lat: 46, lon: 10 }], { fetchFn: fake([new Error("offline"), { status: 504, body: "" }]), urls: ["a", "b"] }), null, "all down: null (the app tells the rider)");
+  assert.equal(await fetchRoads([{ lat: 46, lon: 10 }], { fetchFn: fake([new Error("offline"), { status: 504, body: "" }]), urls: ["a", "b"], proxy: null }), null, "all down: null (the app tells the rider)");
   const slow = (url, o) => new Promise((res, rej) => o.signal.addEventListener("abort", () => rej(new Error("aborted"))));
-  assert.equal(await fetchRoads([{ lat: 46, lon: 10 }], { fetchFn: slow, urls: ["a"], timeoutMs: 30 }), null, "a mirror that never answers is dropped after the timeout");
+  assert.equal(await fetchRoads([{ lat: 46, lon: 10 }], { fetchFn: slow, urls: ["a"], timeoutMs: 30, proxy: null }), null, "a mirror that never answers is dropped after the timeout");
 });
 
 test("radiolocal: landmark = a fountain before a named bar, within 40 m; unnamed bars never", () => {
@@ -91,4 +91,29 @@ test("radiolocal: a road is named once, not at every bend", () => {
   const p = (lat) => ({ lat, lon: 10.005 });
   assert.deepEqual(roadNames([p(46), p(46), p(46.005), p(46.01), p(46)], ways), [{ name: "Via Valassina" }, null, null, { name: "Via Colombo" }, { name: "Via Valassina" }],
     "repeat dropped; an unnamed spot does not reset it; a new road is said");
+});
+
+test("radiolocal: our Worker first; if it fails, the mirrors", async () => {
+  const calls = [];
+  const els = [{ type: "way", tags: { name: "Via Roma" }, geometry: [] }];
+  const ok = async (url, o) => { calls.push([url, o.body]); return { ok: true, text: async () => JSON.stringify({ elements: els }) }; };
+  assert.deepEqual(await fetchRoads([{ lat: 46.0000049, lon: 10 }], { fetchFn: ok, urls: ["m"] }), els);
+  assert.deepEqual(calls.map((c) => c[0]), ["/api/roads"]);
+  assert.deepEqual(JSON.parse(calls[0][1]), { points: [[46, 10]] }, "only rounded coordinates leave the phone");
+  calls.length = 0;
+  const workerDown = async (url) => { calls.push([url]); return url === "/api/roads" ? { ok: false, text: async () => "" } : { ok: true, text: async () => JSON.stringify({ elements: els }) }; };
+  assert.deepEqual(await fetchRoads([{ lat: 46, lon: 10 }], { fetchFn: workerDown, urls: ["m"] }), els);
+  assert.deepEqual(calls.map((c) => c[0]), ["/api/roads", "m"]);
+});
+
+test("radiolocal: a path without its own number takes the CAI number of its hiking route", () => {
+  const path = { type: "way", id: 7, tags: { highway: "path" }, geometry: [{ lat: 46.009, lon: 10 }, { lat: 46.009, lon: 10.01 }] };
+  const route = { type: "relation", id: 1, tags: { route: "hiking", ref: "101" }, members: [{ type: "way", ref: 7, role: "" }] };
+  const p = { lat: 46.00905, lon: 10.005 };
+  assert.deepEqual(roadAt(p, [path, route]), { trail: "101" });
+  assert.equal(roadAt(p, [path]), null, "no route, no number: silence");
+  assert.deepEqual(roadAt(p, [{ ...path, tags: { highway: "path", ref: "7a" } }, route]), { trail: "7a" }, "the path's own number first");
+  assert.equal(roadAt(p, [{ ...path, tags: { highway: "residential" } }, route]), null, "only paths and tracks get a trail number");
+  assert.deepEqual(roadNames([p, p], [path, route]), [{ trail: "101" }, null]);
+  assert.match(streetsQuery([p]), /rel\(bw\)\["route"~"\^\(hiking\|foot\)\$"\]\["ref"\];out body;$/);
 });
