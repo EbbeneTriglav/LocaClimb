@@ -4,6 +4,8 @@
  *   salite/<slug>/index.html   one page per climb
  *   salite/index.html          the hub (hardest climbs + A-Z)
  *   salite/indice/<l>/index.html  one page per initial
+ *   giri/<id>/index.html     one page per recommended ride the app shows (scripts/lib/seo-giri.mjs)
+ *   giri/index.html          the rides hub
  *   sitemap.xml, robots.txt
  * The climbs are the app's own (v2/lib/data.mjs: the same merge of curated passes, index and
  * region files), so a page never shows numbers the app does not. Which climbs get a page:
@@ -21,6 +23,7 @@ import { fileURLToPath } from "node:url";
 import { mergeIndex, displayName, assignCountries, isGravel, setNameFixes, fixSides, COUNTRIES } from "../v2/lib/data.mjs";
 import { passDifficulty } from "../v2/lib/difficulty.mjs";
 import { sameOrigin, newSidesFor } from "../v2/lib/climb.mjs";
+import { pageGiri, giroPage, giriHub } from "./lib/seo-giri.mjs";
 import { SITE, CSS, assignSlugs, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest } from "./lib/seo.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -114,9 +117,18 @@ function writeAll(entries) {
   for (const l of letters) put(`salite/indice/${l}/index.html`, letterPage(l, byLetter.get(l)));
   const urls = [{ loc: `${SITE}/` }, { loc: `${SITE}/salite/` }, ...letters.map((l) => ({ loc: `${SITE}/salite/indice/${l}/` })),
     ...entries.map((e) => ({ loc: `${SITE}/salite/${e.slug}/`, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(e.c.updatedAt || "") ? e.c.updatedAt : null }))];
+  // the recommended rides (data/giri): the ones the app shows, with the profile of our own track
+  const giri = pageGiri(readJson("giri/giri.json", { giri: [] }));
+  fs.rmSync(path.join(ROOT, "giri"), { recursive: true, force: true });
+  for (const g of giri) {
+    let t = [];
+    try { t = JSON.parse(fs.readFileSync(path.join(D, "giri", "tracce", `${g.id}.json`), "utf8")).t || []; } catch { /* no track file: page without profile */ }
+    put(`giri/${g.id}/index.html`, giroPage(g, t, giri));
+  }
+  if (giri.length) { put("giri/index.html", giriHub(giri)); urls.push({ loc: `${SITE}/giri/` }, ...giri.map((g) => ({ loc: `${SITE}/giri/${g.id}/` }))); }
   put("sitemap.xml", sitemapXml(urls));
   put("robots.txt", robotsTxt());
-  return { pages: entries.length, letters: letters.length, urls: urls.length };
+  return { pages: entries.length, letters: letters.length, giri: giri.length, urls: urls.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
