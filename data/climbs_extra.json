@@ -1,5 +1,5 @@
 [
- { "id": "sanluca", "name": "San Luca (Bologna)", "lat": 44.4787, "lon": 11.2992, "region": "Emilia-Romagna" },
+ { "id": "sanluca", "name": "San Luca (Bologna)", "lat": 44.479314, "lon": 11.295872, "region": "Emilia-Romagna", "from": [[[44.490133, 11.310863], [44.487434, 11.304708], [44.481633, 11.301708], [44.479674, 11.297468], "Arco del Meloncello"]], "gpm": ["Giro 1956 t13 (crono)", "Giro 1984", "Giro 2009 t14", "Giro 2019 t1 (crono)", "Tour 2024 t2 (3)"], "src": "osm: Via di San Luca dall'Arco del Meloncello al piazzale della Basilica (way 1458378425, 217845955, 27045969; a mano, 13/12/2026). Arrivo del Giro dell'Emilia; Tour 2024 1,9 km al 10,6%" },
  { "id": "puianello", "name": "Puianello (Modena)", "lat": 44.4262, "lon": 10.9293, "region": "Emilia-Romagna" },
  { "id": "albinea-casina", "name": "Albinea - Casina", "lat": 44.5092, "lon": 10.4977, "region": "Emilia-Romagna" },
  { "id": "alpe-dhuez", "name": "Alpe d'Huez", "lat": 45.0924, "lon": 6.0699, "region": "Auvergne-Rhône-Alpes", "from": ["Le Bourg-d'Oisans"] },
