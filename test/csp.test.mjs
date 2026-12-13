@@ -23,11 +23,12 @@ const PAGES = ["/", "/index.html", "/v2/*", "/privacy.html", "/privacy"];   // C
 const csp = H["/"]["Content-Security-Policy"];
 const dir = (name) => (csp.split(";").map((d) => d.trim().split(/\s+/)).find((d) => d[0] === name) || []).slice(1);
 
-test("the policy is enforced, identical on every page of the main app, report-only only on /classica/", () => {
+test("the policy is enforced, identical on every page of the main app; /classica/ (retired) runs nothing", () => {
   assert.ok(csp, "enforced CSP on /");
   for (const p of PAGES) assert.equal(H[p]["Content-Security-Policy"], csp, p);
-  assert.ok(!H["/*"]["Content-Security-Policy"] && !H["/*"]["Content-Security-Policy-Report-Only"], "no CSP on every file: the classic app would get two policies");
-  assert.ok(H["/classica/*"]["Content-Security-Policy-Report-Only"]);
+  assert.ok(!H["/*"]["Content-Security-Policy"] && !H["/*"]["Content-Security-Policy-Report-Only"], "no CSP on every file: a page would get two policies");
+  assert.match(H["/classica/*"]["Content-Security-Policy"], /^default-src 'none';/, "the retired app's page: no script, no style, nothing");
+  for (const p of Object.keys(H)) assert.ok(!H[p]["Content-Security-Policy-Report-Only"], p + ": no report-only policy left");
 });
 test("scripts: no 'unsafe-inline', no 'unsafe-eval', no blanket https:", () => {
   const s = dir("script-src");

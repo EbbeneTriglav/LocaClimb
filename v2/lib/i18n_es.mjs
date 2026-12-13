@@ -288,7 +288,7 @@ export const RULES_ES = [
   [/^Da rivedere \((\d+)\)$/, "Por revisar ($1)"],
   [/^Tracciato troppo corto: servono almeno (.+) km e (.+) m di dislivello\.$/, "Trazado demasiado corto: hacen falta al menos $1 km y $2 m de desnivel."],
   [/^(\d+) (giri salvati|giro salvato)$/, (m, n) => n + (n === "1" ? " ruta guardada" : " rutas guardadas")],
-  [/^(.+) · lo ritrovi nel Diario, anche nell'app classica\.$/, "$1 · lo tienes en el Diario, también en la app clásica."],
+  [/^(.+) · lo ritrovi nel Diario\.$/, "$1 · lo tienes en el Diario."],
   [/^Non salvato: (.*)$/, "No guardado: $1"],
   [/^([12]) · (Scarica il GPX)$/, (m, n) => n + " · Descarga el GPX"],
   [/^2 · Apri (.+)$/, (m, x) => "2 · Abre " + x.replace(/^la dashboard$/, "el panel")],

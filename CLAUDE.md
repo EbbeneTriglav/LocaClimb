@@ -13,8 +13,9 @@ Single maintainer: Rick. He approves every change. You propose, he decides.
 
 ## Layout (details: docs/architecture.md)
 - `index.html` — the main page = v2 (MapLibre, ES modules in `v2/`; see "v2 frontend" below).
-- `classica/index.html` + `js/*.js` — the classic app (Leaflet), kept at `/classica/` for a few
-  weeks after the switch (31/10/2026). Plain ES5-style classic scripts sharing ~200 globals, loaded
+- `js/*.js` — the classic app's code (Leaflet). The app itself was retired on 13/12/2026
+  (`classica/index.html` is now a no-script page that sends to `/`); the code stays because the data
+  scripts and the tests load it. Plain ES5-style classic scripts sharing ~200 globals, loaded
   in the order listed in `test/helpers/js-files.mjs`. No import/export in `js/`. Its paths are
   `../` relative; `LR_BASE` (set inline in the page) prefixes `DATA_DIR` and the service worker.
 - `data/` — the data layer. `passes_data.js` (curated core), `curated_overrides.json`,
