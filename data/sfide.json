@@ -1,0 +1,16 @@
+{
+ "_info": "Weekly challenge of the LocaRide Strava club (three levels, reaching the top counts, not the time). One entry per week, added with the weekly social plan. Shown in Oggi from 'da' to 'a' (inclusive, local dates).",
+ "club": "https://www.strava.com/clubs/LocaRide",
+ "sfide": [
+  {
+   "da": "2026-12-14",
+   "a": "2026-12-20",
+   "zona": "Biellese",
+   "livelli": [
+    { "livello": 1, "nome": "Turista del pedale", "id": "osm-1123902076", "salita": "Passo dell'Oca da Mongrando", "km": 6.2, "pend": 3.8, "cima": 606 },
+    { "livello": 2, "nome": "Cane Sciolto", "id": "osm-5302274740", "salita": "Roc dal Dej da Cossila San Grato", "km": 4.8, "pend": 5.7, "cima": 698 },
+    { "livello": 3, "nome": "Local Rider", "id": "x-oropa", "salita": "Santuario di Oropa da Chiavazza", "km": 12.8, "pend": 6.3, "cima": 1193 }
+   ]
+  }
+ ]
+}
