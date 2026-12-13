@@ -23,11 +23,11 @@ test("missing file -> nothing hidden; broken file -> the build fails", async () 
   await assert.rejects(loadNotClimbs(bad));
 });
 
-test("data/not_climbs.json: OSM ids, each with a name and a reason; Schnalser Schartl is out", async () => {
+test("data/not_climbs.json: OSM ids (and approved proposals usr-<doc>, 13/12/2026), each with a name and a reason; Schnalser Schartl is out", async () => {
   const o = JSON.parse(await readFile(new URL("../data/not_climbs.json", import.meta.url), "utf8"));
   for (const [k, v] of Object.entries(o)) {
     if (k.startsWith("_")) continue;
-    assert.match(k, /^osm-\d+$/, k);
+    assert.match(k, /^(osm-\d+|usr-[A-Za-z0-9]{20})$/, k);
     assert.ok(v && v.name && v.why && v.why.length > 20, k + ": needs name and a real reason");
   }
   assert.ok((await loadNotClimbs()).has("osm-94950235"));
