@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=83";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=84";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -279,7 +279,7 @@ export const RULES = [
   [/^Da rivedere \((\d+)\)$/, "To review ($1)"],
   [/^Tracciato troppo corto: servono almeno (.+) km e (.+) m di dislivello\.$/, "Track too short: at least $1 km and $2 m of gain."],
   [/^(\d+) (giri salvati|giro salvato)$/, (m, n) => n + (n === "1" ? " saved ride" : " saved rides")],
-  [/^(.+) · lo ritrovi nel Diario, anche nell'app classica\.$/, "$1 · you'll find it in the Diary, in the classic app too."],
+  [/^(.+) · lo ritrovi nel Diario\.$/, "$1 · you'll find it in the Diary."],
   [/^Non salvato: (.*)$/, "Not saved: $1"],
   [/^([12]) · (Scarica il GPX)$/, (m, n) => n + " · Download the GPX"],
   [/^2 · Apri (.+)$/, (m, x) => "2 · Open " + x.replace(/^la dashboard$/, "the dashboard")],

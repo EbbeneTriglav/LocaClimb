@@ -3,12 +3,6 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* Old links of the classic app (shared ride ?g=, ?discover=, the #admin editor) keep working:
-   they open /classica/. Runs before anything else loads. */
-(function () { var s = location.search, h = location.hash;
-  if (/[?&](g|discover)=/.test(s) || /admin/.test(s + h)) location.replace("classica/" + s + h); })();
-</script>
-<script>
 /* The browser offers the install dialog once, possibly before the modules load: keep it for the
    "Installa" button (v2/app.mjs, lib/install.mjs). */
 window.LR_INSTALL = { prompt: null, installed: false };
@@ -37,7 +31,7 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="fonts/barlow/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="v2/vendor/maplibre-gl-6.17.0/maplibre-gl.css">
-<link rel="stylesheet" href="v2/app.css?v=83">
+<link rel="stylesheet" href="v2/app.css?v=84">
 </head>
 <body>
 <div id="map" aria-label="Mappa delle salite"></div>
@@ -104,6 +98,6 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
 <script src="js/gpxclimbs.js?v=1793290000" defer></script>
 <script src="js/myclimbs.js?v=1793290000" defer></script>
 <script src="js/rideimport.js?v=1793290000" defer></script>
-<script type="module" src="v2/app.mjs?v=83"></script>
+<script type="module" src="v2/app.mjs?v=84"></script>
 </body>
 </html>

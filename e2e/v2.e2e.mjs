@@ -38,10 +38,10 @@ if (!chromium) {
   }
 }
 
-/* Old addresses after the switch: /v2/ links (bookmarks, shared climbs) land on the main page with
-   their hash; the classic app's shared-ride and discover links open /classica/. */
+/* Old addresses: /v2/ links (bookmarks, shared climbs) land on the main page with their hash; the classic app
+   was retired on 13/12/2026, so /classica/ sends to the main page and its old ?g= / ?discover= links stay there. */
 if (chromium) {
-  test("old links: /v2/#/s/... and ?g= / ?discover= land in the right app", { timeout: 60000 }, async () => {
+  test("old links: /v2/#/s/..., /classica/ and ?g= / ?discover= land in the app", { timeout: 60000 }, async () => {
     const browser = await chromium.launch();
     try {
       const ctx = await browser.newContext();
@@ -50,10 +50,13 @@ if (chromium) {
       await page.goto(BASE_URL + "v2/#/s/stelvio");
       await page.waitForURL((u) => !u.pathname.includes("/v2/"), { timeout: 15000 });
       assert.equal(new URL(page.url()).hash, "#/s/stelvio");
-      await page.goto(BASE_URL + "?g=abc123");
-      await page.waitForURL(/\/classica\/\?g=abc123/, { timeout: 15000 });
-      await page.goto(BASE_URL + "?discover=lombardia");
-      await page.waitForURL(/\/classica\/\?discover=lombardia/, { timeout: 15000 });
+      await page.goto(BASE_URL + "classica/");
+      await page.waitForURL((u) => !u.pathname.includes("/classica"), { timeout: 15000 });
+      for (const q of ["?g=abc123", "?discover=lombardia"]) {
+        await page.goto(BASE_URL + q);
+        await page.waitForSelector("#map", { timeout: 15000 });
+        assert.ok(!page.url().includes("/classica"), q + " stays in the app");
+      }
     } finally { await browser.close(); }
   });
 }

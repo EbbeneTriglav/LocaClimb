@@ -25,14 +25,14 @@ test("expectedHeaders: every matching rule applies, splat matches any text, exac
   assert.deepEqual(expectedHeaders(parseHeaders("/a.b\n  X: 1\n"), "/aXb"), {}, "a dot is a dot");
 });
 
-test("the real _headers: enforced CSP on the app pages, strict one on /salite/, report-only on /classica/", () => {
+test("the real _headers: enforced CSP on the app pages, strict one on /salite/, nothing allowed on /classica/", () => {
   const app = expectedHeaders(RULES, "/")["content-security-policy"];
   assert.ok(app && /script-src 'self'/.test(app));
   assert.equal(expectedHeaders(RULES, "/privacy")["content-security-policy"], app);
   assert.equal(expectedHeaders(RULES, "/v2/")["content-security-policy"], app);
   assert.match(expectedHeaders(RULES, "/salite/")["content-security-policy"], /script-src https:\/\/static\.cloudflareinsights\.com;/);
   const cl = expectedHeaders(RULES, "/classica/");
-  assert.ok(cl["content-security-policy-report-only"] && !cl["content-security-policy"]);
+  assert.ok(/^default-src 'none';/.test(cl["content-security-policy"] || "") && !cl["content-security-policy-report-only"]);
   for (const p of PAGES) assert.match(expectedHeaders(RULES, p)["strict-transport-security"] || "", /max-age=\d{7,}/, p);
 });
 
