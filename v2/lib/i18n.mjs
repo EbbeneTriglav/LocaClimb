@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=87";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=88";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -236,6 +236,9 @@ export const DICT = {
   "Il club LocaRide su Strava": "The LocaRide club on Strava",
   "Ogni lunedì una sfida su tre livelli: conta arrivare in cima, non il tempo.": "A new three-level challenge every Monday: reaching the top counts, not the time.",
   "Entra nel club su Strava": "Join the club on Strava",
+  "Giri con questa salita": "Rides with this climb",
+  "fuori stagione": "out of season",
+  "Si aprono nel Giro, con road book, acqua e meteo.": "They open in Ride, with road book, water and weather.",
   "Non sei in zona? Scegli una salita dello stesso livello vicino a te, qui in Oggi.": "Not in the area? Pick a climb of the same level near you, here in Today.",
   "Fatto un giro? Postalo nel": "Done a ride? Post it in the",
   "club LocaRide su Strava": "LocaRide club on Strava",
@@ -244,6 +247,7 @@ export const DICT = {
 
 /* dynamic labels: [pattern, replacement] - checked in order, on the whole (trimmed) text */
 export const RULES = [
+  [/^Mostra tutti i (\d+) giri$/, "Show all $1 rides"],
   [/^(?:(.+): )?tre salite, tre livelli\. Scegli la tua e arriva in cima entro (\S+) (\d\d\/\d\d): conta salire, non il tempo\. Posta l'uscita nel club con una foto dalla cima\.$/, "$1: three climbs, three levels. Pick yours and reach the top by $3: getting up there counts, not the time. Post the ride in the club with a photo from the top."],
   [/^Svuotare il giro\? Togli tutte le (\d+) tappe\.$/, "Clear the ride? This removes all $1 stops."],
   [/^Tappa (\d+) spostata sulla strada più vicina \((\d+) m\): il punto era in una zona pedonale o privata\.$/, "Stop $1 moved to the nearest road ($2 m): the point was in a pedestrian or private area."],

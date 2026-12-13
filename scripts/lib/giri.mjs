@@ -146,3 +146,26 @@ export function validateCatalog(doc) {
   }
   return errs;
 }
+
+/* climbs a giro rides over (Rick 13/12/2026: in a climb's card, the giri that take it). A climb counts when our
+   track passes within `r` m of its top at about its height (dz m): the road over the top, not a valley below it.
+   climbs: [{ id, lat, lon, ele }]; track: [[lat, lon, ele], ...]. Grid of 0.01 deg cells: no scan of all climbs. */
+export function climbGrid(climbs) {
+  const g = new Map(), key = (la, lo) => `${Math.floor(la * 100)}|${Math.floor(lo * 100)}`;
+  for (const c of climbs) { if (!Number.isFinite(c.lat) || !Number.isFinite(c.lon)) continue; const k = key(c.lat, c.lon); if (!g.has(k)) g.set(k, []); g.get(k).push(c); }
+  return { g, key };
+}
+export function climbsOnTrack(track, grid, r = 150, dz = 80) {
+  const hit = new Set();
+  for (const [la, lo, e] of track || []) {
+    const cy = Math.floor(la * 100), cx = Math.floor(lo * 100);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      for (const c of grid.g.get(`${cy + dy}|${cx + dx}`) || []) {
+        if (hit.has(c.id) || havKm([la, lo], [c.lat, c.lon]) * 1000 > r) continue;
+        if (Number.isFinite(e) && Number.isFinite(c.ele) && Math.abs(e - c.ele) > dz) continue;
+        hit.add(c.id);
+      }
+    }
+  }
+  return [...hit];
+}

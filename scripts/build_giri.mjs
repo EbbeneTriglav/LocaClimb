@@ -18,6 +18,7 @@
  *   node scripts/build_giri.mjs --limit 40      at most 40 new giri this run (Actions time budget)
  *   node scripts/build_giri.mjs --check         validate the catalog only, no network
  */
+import { buildGiriSalite } from "./build_giri_salite.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -183,5 +184,6 @@ for (const g of catalog.giri) {
 writeJson(D("cache/geocode.json"), geoCache, true);
 writeJson(D("cache/clima.json"), climCache);
 writeJson(D("giri.json"), { _info: "Generato da scripts/build_giri.mjs: non modificare a mano (la fonte e' data/giri/catalogo.json).", giri: out });
+console.log("salite con giri:", buildGiriSalite());   // data/giri/salite.json, from the tracks on disk
 const ok = out.filter((g) => g.calcolo?.esito === "ok");
 console.log(`fatti in questo run: ${built}; tracciati in tutto: ${ok.length}; da verificare (km diversi dalla fonte): ${ok.filter((g) => g.calcolo.controllo_km === "da_verificare").length}`);
