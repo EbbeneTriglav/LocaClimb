@@ -703,5 +703,10 @@
   "bbox": null,
   "target": "venezuela",
   "builtAt": "2026-12-13"
+ },
+ "osm_passes_us_ga.json": {
+  "bbox": null,
+  "target": "usa-georgia",
+  "builtAt": "2026-12-13"
  }
 }
