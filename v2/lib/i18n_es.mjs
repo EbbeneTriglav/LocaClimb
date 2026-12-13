@@ -240,11 +240,20 @@ export const DICT_ES = {
   "Scarica GPX": "Descargar GPX",
   "Road book da stampare": "Road book para imprimir",
   "Proponi una salita": "Proponer una subida",
-  "Svuota il giro": "Vaciar la ruta"
+  "Svuota il giro": "Vaciar la ruta",
+  "Sfida della settimana": "Reto de la semana",
+  "Il club LocaRide su Strava": "El club LocaRide en Strava",
+  "Ogni lunedì una sfida su tre livelli: conta arrivare in cima, non il tempo.": "Cada lunes, un reto con tres niveles: cuenta llegar arriba, no el tiempo.",
+  "Entra nel club su Strava": "Únete al club en Strava",
+  "Non sei in zona? Scegli una salita dello stesso livello vicino a te, qui in Oggi.": "¿No estás por la zona? Elige una subida del mismo nivel cerca de ti, aquí en Hoy.",
+  "Fatto un giro? Postalo nel": "¿Has hecho una ruta? Compártela en el",
+  "club LocaRide su Strava": "club LocaRide en Strava",
+  ": ogni lunedì c'è una sfida nuova.": ": cada lunes, un reto nuevo."
 };
 
 /* dynamic labels, same patterns and order as RULES in i18n.mjs */
 export const RULES_ES = [
+  [/^(?:(.+): )?tre salite, tre livelli\. Scegli la tua e arriva in cima entro (\S+) (\d\d\/\d\d): conta salire, non il tempo\. Posta l'uscita nel club con una foto dalla cima\.$/, "$1: tres subidas, tres niveles. Elige la tuya y llega arriba antes del $3: cuenta subir, no el tiempo. Comparte la salida en el club con una foto desde arriba."],
   [/^Svuotare il giro\? Togli tutte le (\d+) tappe\.$/, "¿Vaciar la ruta? Se quitan las $1 etapas."],
   [/^Tappa (\d+) spostata sulla strada più vicina \((\d+) m\): il punto era in una zona pedonale o privata\.$/, "Etapa $1 movida a la carretera más cercana ($2 m): el punto estaba en una zona peatonal o privada."],
   [/^Tappe (.+) e (\d+) spostate sulla strada più vicina \((\d+) m\): i punti erano in una zona pedonale o privata\.$/, "Etapas $1 y $2 movidas a la carretera más cercana ($3 m): los puntos estaban en una zona peatonal o privada."],
