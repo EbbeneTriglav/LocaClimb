@@ -157,6 +157,6 @@ test("the pages refresh themselves after every data build (.github/workflows/seo
   for (const p of ["data/passes_data.js", "data/curated_overrides.json", "data/name_fixes.json", "scripts/lib/seo.mjs", "v2/lib/data.mjs"]) assert.ok(wf.includes(`"${p}"`), p);
   assert.match(wf, /node scripts\/build_seo_pages\.mjs/);
   assert.match(wf, /node --test test\/seo-pages\.test\.mjs \|\| \{/, "pages are tested before they are published");
-  assert.match(wf, /git add -A salite sitemap\.xml robots\.txt/, "it commits only its own output");
+  assert.match(wf, /git add -A salite giri sitemap\.xml robots\.txt/, "it commits only its own output (climb and ride pages)");
   assert.match(wf, /for attempt in 1 2 3 4 5; do\n\s+git fetch origin main\n\s+git reset --hard origin\/main/, "conflict-proof commit loop");
 });
