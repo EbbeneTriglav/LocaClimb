@@ -4,7 +4,7 @@
  * A giro opens in the route builder (#/giro?p=...) with its stops: the road book, gears for the rider's W/kg,
  * water, bars and weather come from there, nothing is duplicated here.
  */
-import { encodeStops } from "./route.mjs?v=87";
+import { encodeStops } from "./route.mjs?v=88";
 
 export const STAGIONI = [["inverno", "Inverno"], ["primavera", "Primavera"], ["estate", "Estate"], ["autunno", "Autunno"]];
 export const LIVELLI = [["tutti", "Tutti"], ["facile", "Facile"], ["medio", "Medio"], ["impegnativo", "Impegnativo"], ["epico", "Epico"]];
@@ -60,6 +60,19 @@ export function monthRuns(mesi) {
 const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 export function goodMonthsText(mesi, names = MESI) {
   return monthRuns(mesi).map(([a, b]) => (a === b ? names[a] : names[a] + "–" + names[b])).join(", ");
+}
+
+/* data/giri/salite.json: climb id -> ids of the giri that ride over its top (scripts/build_giri_salite.mjs) */
+export async function loadGiriSalite() {
+  const r = await fetch(new URL("../../data/giri/salite.json", import.meta.url));
+  if (!r.ok) throw new Error("giri salite " + r.status);
+  return r.json();
+}
+/* the giri the app shows that take this climb: good in this season first, then shorter */
+export function giriForClimb(ids, ready, stagione) {
+  const set = new Set(ids || []);
+  return ready.filter((g) => set.has(g.id))
+    .sort((a, b) => (b.calcolo.stagioni[stagione] ? 1 : 0) - (a.calcolo.stagioni[stagione] ? 1 : 0) || a.calcolo.km - b.calcolo.km);
 }
 
 export async function loadGiri() {

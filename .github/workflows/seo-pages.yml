@@ -64,7 +64,7 @@ jobs:
             git reset --hard origin/main
             node scripts/build_seo_pages.mjs
             node --test test/seo-pages.test.mjs || { echo "pagine non valide, non pubblico"; exit 1; }
-            git add -A salite sitemap.xml robots.txt
+            git add -A salite giri sitemap.xml robots.txt
             if git diff --staged --quiet; then echo "Pagine gia' aggiornate."; ok=1; break; fi
             git diff --staged --stat | tail -1
             git commit -q -m "seo: pagine delle salite rigenerate $(date -u +%Y-%m-%d)"

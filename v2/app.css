@@ -536,7 +536,7 @@ body.ingiro .wp.maplibregl-marker { display: grid; }
 .lvareas { font-size: 12px; margin: 2px 0 10px; }
 @media (max-width: 420px) { .lvls { grid-template-columns: 1fr; } }
 /* climb actions with "Crea post" (04/11/2026): on a phone the main button takes the first row */
-@media (max-width: 520px) {
+@media (max-width: 520px), (min-width: 900px) {   /* also the 440 px side panel on desktop: 5 in a row cut GPX off */
   .actions.acts4 { flex-wrap: wrap; }
   .actions.acts4 .btn { flex: 1 1 calc(50% - 4px); min-width: 0; white-space: nowrap; }   /* 2 x 2 under the main one: 4 in a row overlapped at 390 px */
   .actions.acts4 .btn.pri { flex-basis: 100%; }
@@ -688,3 +688,10 @@ body.ingiro .dayend.maplibregl-marker { display: block; }
 .club .lvls li:nth-child(1) .lv { background: var(--g1); } .club .lvls li:nth-child(2) .lv { background: var(--g2); } .club .lvls li:nth-child(3) .lv { background: var(--g3); }
 .club .ln { display: grid; min-width: 0; } .club .ln small { color: var(--mu); font-size: 13px; }
 .club .clubgo { display: inline-flex; align-items: center; justify-content: center; margin-top: 6px; text-decoration: none; }
+
+/* climb card: the recommended giri over this climb */
+.glist { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.glist a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); color: var(--tx); text-decoration: none; }
+.glist a:hover, .glist a:focus-visible { border-color: var(--acc); }
+.glist .gn { display: grid; min-width: 0; flex: 1; } .glist .gn b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.glist small { color: var(--mu); font-size: 13px; } .glist .go { color: var(--mu); flex: none; }

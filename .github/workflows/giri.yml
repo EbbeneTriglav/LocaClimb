@@ -52,7 +52,7 @@ jobs:
             mkdir -p data/giri/tracce data/giri/cache
             cp -r /tmp/giri/tracce/. data/giri/tracce/ 2>/dev/null || true
             cp -r /tmp/giri/cache/. data/giri/cache/
-            git add -A data/giri/giri.json data/giri/tracce data/giri/cache
+            git add -A data/giri/giri.json data/giri/tracce data/giri/cache data/giri/salite.json
             if git diff --staged --quiet; then echo "Niente di nuovo."; ok=1; break; fi
             git diff --staged --stat | tail -1
             git commit -q -m "giri: tracciati e stagioni aggiornati $(date -u +%Y-%m-%d)"

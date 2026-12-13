@@ -68,3 +68,11 @@ test("good months as short ranges, across the new year too", () => {
   assert.equal(goodMonthsText([0, 0, "freddo", 1, 0, 0, 0, 0, 0, 0, 0, 0]), "apr");
   assert.equal(goodMonthsText(null), "");
 });
+
+test("giriForClimb: only the giri shown, this season's first, then shorter", async () => {
+  const { giriForClimb } = await import("../v2/lib/giri.mjs");
+  const g = (id, km, inv) => ({ id, calcolo: { km, stagioni: inv ? { inverno: "buona" } : { estate: "ideale" } } });
+  const ready = [g("a", 90, false), g("b", 40, true), g("c", 120, true), g("x", 10, true)];
+  assert.deepEqual(giriForClimb(["a", "b", "c", "zzz"], ready, "inverno").map((r) => r.id), ["b", "c", "a"]);
+  assert.deepEqual(giriForClimb(undefined, ready, "inverno"), []);
+});

@@ -121,3 +121,12 @@ test("an Alpine summer with many wet days is still a summer ride (ERA5 drizzle, 
   assert.deepEqual(good.map((g) => g.ok), [false, false, false, false, false, true, true, true, true, true, false, false]);
   assert.equal(seasons(good).estate, "ideale");
 });
+
+test("climbsOnTrack: the road over the top counts, a valley road below it does not", async () => {
+  const { climbGrid, climbsOnTrack } = await import("../scripts/lib/giri.mjs");
+  const grid = climbGrid([{ id: "pass", lat: 46.1732, lon: 11.4416, ele: 2042 }, { id: "far", lat: 46.30, lon: 11.60, ele: 900 }]);
+  assert.deepEqual(climbsOnTrack([[46.17, 11.44, 1990], [46.1733, 11.4417, 2040]], grid), ["pass"]);
+  assert.deepEqual(climbsOnTrack([[46.1733, 11.4417, 1700]], grid), []);       // 340 m below: a tunnel or the valley
+  assert.deepEqual(climbsOnTrack([[46.1760, 11.4416, 2030]], grid), []);       // 300 m away
+  assert.deepEqual(climbsOnTrack(null, grid), []);
+});
