@@ -1,7 +1,7 @@
 // Bike navigator on the Giro (v2/lib/nav.mjs, Rick 11/11/2026)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { maneuvers, cumKm, gainLeft, locate, upcoming, fmtDistNav, routeBearing, offRoute, voiceCue, voiceText, spokenDist, fingerMoved, REROUTE, rerouteDue, rerouteDone, sayReroute, sidesByDistance, needsWakeLock, localCue, localText, reassureDue } from "../v2/lib/nav.mjs";
+import { maneuvers, cumKm, gainLeft, locate, upcoming, fmtDistNav, routeBearing, offRoute, voiceCue, voiceText, spokenDist, fingerMoved, REROUTE, rerouteDue, rerouteDone, sayReroute, sidesByDistance, needsWakeLock, localCue, localText, reassureDue, reassureEvery, turnsPerKm } from "../v2/lib/nav.mjs";
 
 // a 2 km "L": 1 km north, then 1 km east (~ 0.009 deg lat = 1 km)
 const T = [];
@@ -137,13 +137,32 @@ test("nav: Radio Local sentences in it/en/es, words not symbols", () => {
   assert.equal(localText({ k: "ok" }, "es"), "Vas por buen camino");
 });
 
-test("nav: 'sei sul percorso giusto' after 5 min of silence (Radio Corsa) or 3 min (Radio Local), never near a turn", () => {
-  const MIN = 60e3, t0 = 1e9;
-  assert.equal(reassureDue(t0 + 4.9 * MIN, t0, "corsa", 2000), false);
-  assert.equal(reassureDue(t0 + 5 * MIN, t0, "corsa", 2000), true);
-  assert.equal(reassureDue(t0 + 3 * MIN, t0, "local", 2000), true);
-  assert.equal(reassureDue(t0 + 2.9 * MIN, t0, "local", 2000), false);
-  assert.equal(reassureDue(t0 + 9 * MIN, t0, "local", 350), false, "a turn is coming: it will speak");
+test("nav: 'sei sul percorso giusto' - the rider's choice, or auto from the route", () => {
+  const MIN = 60e3;
+  assert.equal(reassureEvery("5", "corsa", 2), 5 * MIN, "a chosen interval is kept as is");
+  assert.equal(reassureEvery("off", "local", 0), Infinity);
+  assert.equal(reassureEvery("auto", "corsa", 1.5), 8 * MIN, "many important turns: they speak already");
+  assert.equal(reassureEvery("auto", "corsa", 0.5), 6 * MIN);
+  assert.equal(reassureEvery("auto", "corsa", 0.1), 4 * MIN, "long road, few turns: more company");
+  assert.equal(reassureEvery("auto", "local", 0.1), 3 * MIN, "Radio Local a quarter more often");
+  assert.equal(reassureEvery(undefined, "corsa", 0.1), 4 * MIN, "nothing chosen = auto");
+  const ms = [{ k: "left" }, { k: "slight-right" }, { k: "keep-left" }, { k: "roundabout" }, { k: "straight" }];
+  assert.equal(turnsPerKm(ms, 4), 0.5, "slight bends, keep left/right and straight do not count");
+  assert.equal(turnsPerKm(ms, 0), 0);
+});
+
+test("nav: 'sei sul percorso giusto' never near a turn, never on a short stretch, and no annoying repeats", () => {
+  const MIN = 60e3, t0 = 1e9, base = { last: t0, every: 4 * MIN, distM: 2000, movedKm: 2 };
+  assert.equal(reassureDue({ ...base, now: t0 + 3.9 * MIN }), false);
+  assert.equal(reassureDue({ ...base, now: t0 + 4 * MIN }), true);
+  assert.equal(reassureDue({ ...base, now: t0 + 9 * MIN, distM: 350 }), false, "a turn is coming: it will speak");
+  assert.equal(reassureDue({ ...base, now: t0 + 9 * MIN, movedKm: 0.6 }), false, "a slow climb: not every few hundred metres");
+  assert.equal(reassureDue({ ...base, now: t0 + 9 * MIN, movedKm: 0.6, foot: true }), true, "on foot 300 m are enough");
+  assert.equal(reassureDue({ ...base, now: t0 + 6 * MIN, streak: 1 }), false, "said once already without a turn: wait twice as long");
+  assert.equal(reassureDue({ ...base, now: t0 + 8 * MIN, streak: 1 }), true);
+  assert.equal(reassureDue({ ...base, now: t0 + 31 * MIN, streak: 9 }), false, "backoff capped at x8 (32 min)");
+  assert.equal(reassureDue({ ...base, now: t0 + 32 * MIN, streak: 9 }), true);
+  assert.equal(reassureDue({ ...base, now: t0 + 99 * MIN, every: Infinity }), false, "'Mai'");
   assert.equal(localText({ k: "ok" }), "Sei sul percorso giusto", "'percorso', not 'strada': fine on a trail");
   assert.equal(localText({ k: "ok" }, "en"), "You're on the right route");
 });

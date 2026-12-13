@@ -474,6 +474,7 @@ body.ingiro .wp.maplibregl-marker { display: grid; }
 .setrow label, .setrow > span { font-size: 15px; }
 .setrow small { display: block; color: var(--mu); font-size: 12px; }
 .setrow input { width: 84px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--tx); padding: 0 10px; text-align: center; }
+.setrow select { max-width: 60%; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--tx); padding: 0 10px; font: inherit; }   /* "Sei sul percorso giusto": how often (Radio Corsa/Local) */
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
 .seg button { border: 0; background: none; padding: 8px 14px; font-size: 14px; }
 .seg button[aria-pressed="true"] { background: var(--acc); color: var(--acc-tx); font-weight: 600; }
