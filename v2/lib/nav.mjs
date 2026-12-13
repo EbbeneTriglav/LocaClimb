@@ -1,7 +1,7 @@
 /* Turn-by-turn navigation along the Giro (Rick 11/11/2026: "come Google Maps, ma per bici").
    BRouter gives the turns with &timode=2: voicehints = [[track index, command, roundabout exit, distance, angle], ...].
    Pure helpers, tested in test/v2-nav.test.mjs; the screen, the GPS and the camera live in app.mjs. */
-import { havKm } from "./climb.mjs?v=84";
+import { havKm } from "./climb.mjs?v=85";
 
 /* BRouter VoiceHint commands */
 const CMD = {
@@ -165,12 +165,28 @@ export function localCue(st, along, next, distM, leftKm, gainM) {
   if (k5 > st.k5) { st.k5 = k5; if (!quiet && leftKm > 2) return say({ k: "left", km: leftKm, gain: gainM }); }
   return null;
 }
-/* "you're on the right route" (Rick 12/12/2026, both radios, bike and foot): after a silence of 5 min (Radio
-   Corsa) or 3 min (Radio Local), time-based so it suits walking too; never within 400 m of a turn (the turn
-   speaks soon) - the caller also checks the rider is on the track */
-export const REASSURE_MS = { corsa: 5 * 60e3, local: 3 * 60e3 };
-export function reassureDue(now, lastSpoke, radio, distM) {
-  return distM > 400 && now - lastSpoke >= (REASSURE_MS[radio] || REASSURE_MS.corsa);
+/* "Sei sul percorso giusto" (Rick 12-13/12/2026, both radios, bike and foot).
+   How often: the rider picks it (OK_CHOICES, minutes) or leaves "auto", which reads the route: many important
+   turns -> they already speak, so the line is rare (8 min); long roads with few turns -> more often (4 min);
+   Radio Local a quarter more often than Radio Corsa. No annoying repeats: each line said again without a turn
+   in between waits twice as long (streak, reset by a turn), and it needs ground covered since the last line
+   (1 km by bike, 300 m on foot), so a slow climb does not hear it every few hundred metres. Never within 400 m
+   of a turn (the turn speaks soon); the caller also checks the rider is on the track. */
+export const OK_CHOICES = ["auto", "3", "5", "10", "off"];
+const SMALL_TURN = /^(straight|slight-|keep-)/;
+/* important turns per km of route (slight bends and "keep left/right" do not count) */
+export function turnsPerKm(ms, totalKm) {
+  return totalKm > 0 ? (ms || []).filter((m) => !SMALL_TURN.test(m.k)).length / totalKm : 0;
+}
+export function reassureEvery(choice, radio, tpk) {
+  if (choice === "off") return Infinity;
+  if (choice && choice !== "auto" && +choice > 0) return +choice * 60e3;
+  const min = tpk >= 1 ? 8 : tpk >= 0.3 ? 6 : 4;
+  return (radio === "local" ? min * 0.75 : min) * 60e3;
+}
+export function reassureDue({ now, last, every, distM, movedKm, foot = false, streak = 0 }) {
+  if (!Number.isFinite(every) || !(distM > 400)) return false;
+  return now - last >= every * 2 ** Math.min(streak, 3) && movedKm >= (foot ? 0.3 : 1);
 }
 const LOCAL = {
   it: { turn: (d) => `Ora prosegui per ${d}`, left: (d, g) => `Mancano ${d}` + (g ? ` e ${g} metri di salita` : ""), ok: "Sei sul percorso giusto" },
