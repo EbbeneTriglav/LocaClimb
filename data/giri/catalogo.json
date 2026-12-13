@@ -10453,439 +10453,1859 @@
    "stato": "da_tracciare"
   },
   {
-   "id": "mallorca-andratx",
-   "nome": "Mallorca: Andratx",
+   "id": "maiorca-banyalbufar",
+   "nome": "Maiorca: Banyalbufar",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
-   "partenza": "Palma",
-   "passaggi": [
-    "Andratx"
-   ],
-   "km_fonte": 123,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "guida",
-    "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
-   },
-   "stato": "da_tracciare"
-  },
-  {
-   "id": "mallorca-calvia",
-   "nome": "Mallorca: Calvià",
-   "paese": "ES",
-   "regione": "Baleari",
-   "tipo": "strada",
-   "forma": "anello",
-   "partenza": "Palma",
-   "passaggi": [
-    "Calvià"
-   ],
-   "km_fonte": 68,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "guida",
-    "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
-   },
-   "stato": "da_tracciare"
-  },
-  {
-   "id": "mallorca-na-burguesa",
-   "nome": "Mallorca: Na Burguesa",
-   "paese": "ES",
-   "regione": "Baleari",
-   "tipo": "strada",
-   "forma": "anello",
-   "partenza": "Palma",
-   "passaggi": [
-    "Coll de sa Creu"
-   ],
-   "km_fonte": 71,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "guida",
-    "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
-   },
-   "stato": "da_tracciare"
-  },
-  {
-   "id": "mallorca-valldemossa",
-   "nome": "Mallorca: Valldemossa",
-   "paese": "ES",
-   "regione": "Baleari",
-   "tipo": "strada",
-   "forma": "anello",
-   "partenza": "Palma",
-   "passaggi": [
-    "Valldemossa",
-    "Deià",
-    "Sóller"
-   ],
-   "km_fonte": 138,
-   "disl_fonte": null,
-   "fonte": {
-    "tipo": "guida",
-    "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
-   },
-   "stato": "da_tracciare"
-  },
-  {
-   "id": "mallorca-banyalbufar",
-   "nome": "Mallorca: Banyalbufar",
-   "paese": "ES",
-   "regione": "Baleari",
-   "tipo": "strada",
-   "forma": "anello",
-   "partenza": "Palma",
-   "passaggi": [
-    "Banyalbufar"
+   "partenza": null,
+   "passaggi": [],
+   "punti": [
+    [
+     39.6631,
+     2.5815
+    ],
+    [
+     39.6793,
+     2.567
+    ],
+    [
+     39.7002,
+     2.5786
+    ],
+    [
+     39.7011,
+     2.5681
+    ],
+    [
+     39.6923,
+     2.5621
+    ],
+    [
+     39.699,
+     2.5496
+    ],
+    [
+     39.69,
+     2.5221
+    ],
+    [
+     39.6849,
+     2.5445
+    ],
+    [
+     39.6707,
+     2.5698
+    ],
+    [
+     39.6631,
+     2.5815
+    ]
    ],
    "km_fonte": 34.4,
-   "disl_fonte": null,
+   "disl_fonte": 1051,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41243617"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41243617); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-porreres",
-   "nome": "Mallorca: Porreres",
+   "id": "maiorca-porreres",
+   "nome": "Maiorca: Porreres",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Porreres"
+   "passaggi": [],
+   "punti": [
+    [
+     39.6014,
+     2.6566
+    ],
+    [
+     39.5729,
+     2.6547
+    ],
+    [
+     39.5563,
+     2.6807
+    ],
+    [
+     39.5367,
+     2.7093
+    ],
+    [
+     39.5183,
+     2.7426
+    ],
+    [
+     39.4898,
+     2.7481
+    ],
+    [
+     39.4575,
+     2.7522
+    ],
+    [
+     39.4336,
+     2.7759
+    ],
+    [
+     39.4457,
+     2.8156
+    ],
+    [
+     39.4687,
+     2.8481
+    ],
+    [
+     39.487,
+     2.883
+    ],
+    [
+     39.4871,
+     2.9269
+    ],
+    [
+     39.5033,
+     2.9658
+    ],
+    [
+     39.5131,
+     3.0083
+    ],
+    [
+     39.5326,
+     3.0064
+    ],
+    [
+     39.5516,
+     2.9672
+    ],
+    [
+     39.5668,
+     2.9265
+    ],
+    [
+     39.5683,
+     2.8818
+    ],
+    [
+     39.5699,
+     2.8412
+    ],
+    [
+     39.5709,
+     2.8007
+    ],
+    [
+     39.569,
+     2.7553
+    ],
+    [
+     39.5681,
+     2.7125
+    ],
+    [
+     39.5744,
+     2.6719
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 92.4,
    "disl_fonte": 672,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41069811"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41069811); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-llucmajor",
-   "nome": "Mallorca: Llucmajor",
+   "id": "maiorca-llucmajor",
+   "nome": "Maiorca: Llucmajor",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Llucmajor"
+   "passaggi": [],
+   "punti": [
+    [
+     39.6013,
+     2.6567
+    ],
+    [
+     39.5737,
+     2.6647
+    ],
+    [
+     39.5517,
+     2.6906
+    ],
+    [
+     39.5352,
+     2.7194
+    ],
+    [
+     39.5414,
+     2.7531
+    ],
+    [
+     39.528,
+     2.7645
+    ],
+    [
+     39.4977,
+     2.7548
+    ],
+    [
+     39.4652,
+     2.7487
+    ],
+    [
+     39.4301,
+     2.7572
+    ],
+    [
+     39.3968,
+     2.7586
+    ],
+    [
+     39.3696,
+     2.7873
+    ],
+    [
+     39.3905,
+     2.8247
+    ],
+    [
+     39.396,
+     2.8574
+    ],
+    [
+     39.3978,
+     2.9053
+    ],
+    [
+     39.4303,
+     2.8994
+    ],
+    [
+     39.4642,
+     2.9024
+    ],
+    [
+     39.4941,
+     2.8861
+    ],
+    [
+     39.527,
+     2.872
+    ],
+    [
+     39.561,
+     2.8792
+    ],
+    [
+     39.5681,
+     2.8356
+    ],
+    [
+     39.57,
+     2.7917
+    ],
+    [
+     39.5709,
+     2.7444
+    ],
+    [
+     39.5886,
+     2.7132
+    ],
+    [
+     39.5976,
+     2.6925
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 100.9,
-   "disl_fonte": 680,
+   "disl_fonte": 679,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41069867"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41069867); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-muro",
-   "nome": "Mallorca: Muro",
+   "id": "maiorca-muro",
+   "nome": "Maiorca: Muro",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Muro"
+   "passaggi": [],
+   "punti": [
+    [
+     39.6012,
+     2.6568
+    ],
+    [
+     39.5761,
+     2.6852
+    ],
+    [
+     39.5713,
+     2.7221
+    ],
+    [
+     39.5684,
+     2.7694
+    ],
+    [
+     39.5711,
+     2.8159
+    ],
+    [
+     39.5695,
+     2.8558
+    ],
+    [
+     39.5671,
+     2.904
+    ],
+    [
+     39.5842,
+     2.9464
+    ],
+    [
+     39.6043,
+     2.9775
+    ],
+    [
+     39.6307,
+     3.0033
+    ],
+    [
+     39.6549,
+     3.0344
+    ],
+    [
+     39.6739,
+     3.0748
+    ],
+    [
+     39.698,
+     3.1007
+    ],
+    [
+     39.7188,
+     3.0672
+    ],
+    [
+     39.7338,
+     3.0385
+    ],
+    [
+     39.7229,
+     2.9923
+    ],
+    [
+     39.7028,
+     2.9527
+    ],
+    [
+     39.6846,
+     2.9131
+    ],
+    [
+     39.6653,
+     2.8718
+    ],
+    [
+     39.6562,
+     2.825
+    ],
+    [
+     39.6497,
+     2.7795
+    ],
+    [
+     39.6375,
+     2.7411
+    ],
+    [
+     39.6099,
+     2.7098
+    ],
+    [
+     39.5977,
+     2.6926
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 101.2,
    "disl_fonte": 648,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41069874"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41069874); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-valldemossa-binissalem",
-   "nome": "Mallorca: Valldemossa - Binissalem",
+   "id": "maiorca-valldemossa-binisalem",
+   "nome": "Maiorca: Valldemossa-Binisalem",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Valldemossa",
-    "Bunyola",
-    "Binissalem"
+   "passaggi": [],
+   "punti": [
+    [
+     39.6016,
+     2.6566
+    ],
+    [
+     39.6261,
+     2.648
+    ],
+    [
+     39.6559,
+     2.6372
+    ],
+    [
+     39.6589,
+     2.5923
+    ],
+    [
+     39.6745,
+     2.5736
+    ],
+    [
+     39.6907,
+     2.5749
+    ],
+    [
+     39.7099,
+     2.6061
+    ],
+    [
+     39.6981,
+     2.629
+    ],
+    [
+     39.6653,
+     2.6411
+    ],
+    [
+     39.668,
+     2.6771
+    ],
+    [
+     39.6624,
+     2.7208
+    ],
+    [
+     39.652,
+     2.7639
+    ],
+    [
+     39.6646,
+     2.8041
+    ],
+    [
+     39.6831,
+     2.8443
+    ],
+    [
+     39.6803,
+     2.8702
+    ],
+    [
+     39.6625,
+     2.8967
+    ],
+    [
+     39.6402,
+     2.864
+    ],
+    [
+     39.6379,
+     2.8185
+    ],
+    [
+     39.6391,
+     2.7759
+    ],
+    [
+     39.6286,
+     2.7346
+    ],
+    [
+     39.6038,
+     2.7018
+    ],
+    [
+     39.6131,
+     2.6759
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 88.9,
    "disl_fonte": 813,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41069878"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41069878); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-campos",
-   "nome": "Mallorca: Campos",
+   "id": "maiorca-campos",
+   "nome": "Maiorca: Campos",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Campos"
+   "passaggi": [],
+   "punti": [
+    [
+     39.6013,
+     2.6563
+    ],
+    [
+     39.5709,
+     2.6654
+    ],
+    [
+     39.5479,
+     2.6936
+    ],
+    [
+     39.5317,
+     2.7263
+    ],
+    [
+     39.5008,
+     2.7543
+    ],
+    [
+     39.4901,
+     2.8033
+    ],
+    [
+     39.479,
+     2.8516
+    ],
+    [
+     39.4899,
+     2.8935
+    ],
+    [
+     39.4896,
+     2.9434
+    ],
+    [
+     39.5103,
+     2.987
+    ],
+    [
+     39.5119,
+     3.0279
+    ],
+    [
+     39.4734,
+     3.0218
+    ],
+    [
+     39.4335,
+     3.019
+    ],
+    [
+     39.4015,
+     2.9883
+    ],
+    [
+     39.3944,
+     2.9413
+    ],
+    [
+     39.3985,
+     2.8914
+    ],
+    [
+     39.3976,
+     2.8397
+    ],
+    [
+     39.4215,
+     2.8083
+    ],
+    [
+     39.4336,
+     2.7755
+    ],
+    [
+     39.4621,
+     2.7499
+    ],
+    [
+     39.496,
+     2.7558
+    ],
+    [
+     39.5295,
+     2.7298
+    ],
+    [
+     39.5479,
+     2.6933
+    ],
+    [
+     39.5712,
+     2.6654
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 110,
    "disl_fonte": 730,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41069893"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41069893); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-valldemossa-corto",
-   "nome": "Mallorca: Valldemossa corto",
+   "id": "maiorca-valldemossa",
+   "nome": "Maiorca: Valldemossa",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Valldemossa"
+   "passaggi": [],
+   "punti": [
+    [
+     39.6013,
+     2.6566
+    ],
+    [
+     39.6268,
+     2.6484
+    ],
+    [
+     39.6595,
+     2.6415
+    ],
+    [
+     39.6943,
+     2.6324
+    ],
+    [
+     39.7096,
+     2.6051
+    ],
+    [
+     39.6896,
+     2.5743
+    ],
+    [
+     39.6765,
+     2.5585
+    ],
+    [
+     39.6595,
+     2.5876
+    ],
+    [
+     39.6349,
+     2.6163
+    ],
+    [
+     39.6018,
+     2.6366
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 41,
    "disl_fonte": 615,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41069945"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41069945); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-coll-d-honor-e-orient",
-   "nome": "Mallorca: Coll d'Honor e Orient",
+   "id": "maiorca-coll-de-sa-creu",
+   "nome": "Maiorca: Coll de sa Creu",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Bunyola",
-    "Orient",
-    "Coll d'Honor",
-    "Alaró"
+   "passaggi": [],
+   "punti": [
+    [
+     39.6009,
+     2.6563
+    ],
+    [
+     39.576,
+     2.6639
+    ],
+    [
+     39.5689,
+     2.6374
+    ],
+    [
+     39.5517,
+     2.6116
+    ],
+    [
+     39.5393,
+     2.5791
+    ],
+    [
+     39.5282,
+     2.5421
+    ],
+    [
+     39.5042,
+     2.5183
+    ],
+    [
+     39.4759,
+     2.5142
+    ],
+    [
+     39.4768,
+     2.5098
+    ],
+    [
+     39.4852,
+     2.4827
+    ],
+    [
+     39.5063,
+     2.4657
+    ],
+    [
+     39.5274,
+     2.499
+    ],
+    [
+     39.555,
+     2.497
+    ],
+    [
+     39.5686,
+     2.5313
+    ],
+    [
+     39.5873,
+     2.5543
+    ],
+    [
+     39.5803,
+     2.5727
+    ],
+    [
+     39.5762,
+     2.5996
+    ],
+    [
+     39.5794,
+     2.6382
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
+   ],
+   "km_fonte": 71.6,
+   "disl_fonte": 1108,
+   "fonte": {
+    "tipo": "guida",
+    "nome": "Trek Great Rides - Palma",
+    "url": "https://ridewithgps.com/routes/41069990"
+   },
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41069990); 7 anelli cittadini sotto i 25 km esclusi"
+  },
+  {
+   "id": "maiorca-coll-dhonor-e-orient",
+   "nome": "Maiorca: Coll d'Honor e Orient",
+   "paese": "ES",
+   "regione": "Baleari",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Palma",
+   "passaggi": [],
+   "punti": [
+    [
+     39.6011,
+     2.6572
+    ],
+    [
+     39.6152,
+     2.6816
+    ],
+    [
+     39.6337,
+     2.7084
+    ],
+    [
+     39.6531,
+     2.7194
+    ],
+    [
+     39.6851,
+     2.703
+    ],
+    [
+     39.7123,
+     2.7095
+    ],
+    [
+     39.7271,
+     2.7345
+    ],
+    [
+     39.733,
+     2.7611
+    ],
+    [
+     39.7432,
+     2.7976
+    ],
+    [
+     39.7134,
+     2.7999
+    ],
+    [
+     39.6872,
+     2.7883
+    ],
+    [
+     39.66,
+     2.7703
+    ],
+    [
+     39.6315,
+     2.783
+    ],
+    [
+     39.5989,
+     2.7793
+    ],
+    [
+     39.5875,
+     2.7489
+    ],
+    [
+     39.5786,
+     2.708
+    ],
+    [
+     39.5802,
+     2.6764
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 66.7,
    "disl_fonte": 852,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41070014"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41070014); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-maricel-galilea",
-   "nome": "Mallorca: Maricel - Galilea",
+   "id": "maiorca-maricel-e-galilea",
+   "nome": "Maiorca: Maricel e Galilea",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Galilea",
-    "Puigpunyent"
+   "passaggi": [],
+   "punti": [
+    [
+     39.601,
+     2.6563
+    ],
+    [
+     39.5909,
+     2.6288
+    ],
+    [
+     39.5668,
+     2.6024
+    ],
+    [
+     39.543,
+     2.5892
+    ],
+    [
+     39.53,
+     2.5538
+    ],
+    [
+     39.5375,
+     2.5213
+    ],
+    [
+     39.5658,
+     2.5003
+    ],
+    [
+     39.5844,
+     2.4768
+    ],
+    [
+     39.5993,
+     2.4944
+    ],
+    [
+     39.6094,
+     2.5172
+    ],
+    [
+     39.6189,
+     2.5428
+    ],
+    [
+     39.6124,
+     2.5835
+    ],
+    [
+     39.5941,
+     2.5596
+    ],
+    [
+     39.5802,
+     2.5723
+    ],
+    [
+     39.5761,
+     2.5987
+    ],
+    [
+     39.5534,
+     2.5981
+    ],
+    [
+     39.5503,
+     2.6217
+    ],
+    [
+     39.5755,
+     2.6439
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 70.9,
-   "disl_fonte": 1197,
+   "disl_fonte": 1196,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41070038"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41070038); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-es-capdella",
-   "nome": "Mallorca: Es Capdellà",
+   "id": "maiorca-es-capdella",
+   "nome": "Maiorca: Es Capdellà",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Es Capdellà"
+   "passaggi": [],
+   "punti": [
+    [
+     39.6013,
+     2.6566
+    ],
+    [
+     39.6093,
+     2.6325
+    ],
+    [
+     39.6413,
+     2.6127
+    ],
+    [
+     39.6639,
+     2.5808
+    ],
+    [
+     39.6647,
+     2.5494
+    ],
+    [
+     39.6434,
+     2.5323
+    ],
+    [
+     39.623,
+     2.5264
+    ],
+    [
+     39.6083,
+     2.5061
+    ],
+    [
+     39.5978,
+     2.4885
+    ],
+    [
+     39.5747,
+     2.478
+    ],
+    [
+     39.5662,
+     2.5207
+    ],
+    [
+     39.5858,
+     2.5479
+    ],
+    [
+     39.5814,
+     2.5659
+    ],
+    [
+     39.576,
+     2.5941
+    ],
+    [
+     39.5898,
+     2.6264
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 61.2,
    "disl_fonte": 1142,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41070067"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41070067); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-maricel-es-capdella-port-adriano",
-   "nome": "Mallorca: Maricel - Es Capdellà - Port Adriano",
+   "id": "maiorca-calvia",
+   "nome": "Maiorca: Calvià",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Es Capdellà",
-    "Port Adriano"
+   "passaggi": [],
+   "punti": [
+    [
+     39.6012,
+     2.6568
+    ],
+    [
+     39.576,
+     2.6498
+    ],
+    [
+     39.5543,
+     2.6239
+    ],
+    [
+     39.5474,
+     2.5959
+    ],
+    [
+     39.5335,
+     2.5663
+    ],
+    [
+     39.5349,
+     2.532
+    ],
+    [
+     39.555,
+     2.5116
+    ],
+    [
+     39.5693,
+     2.5355
+    ],
+    [
+     39.5895,
+     2.5526
+    ],
+    [
+     39.5812,
+     2.5747
+    ],
+    [
+     39.5762,
+     2.6002
+    ],
+    [
+     39.5834,
+     2.631
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
+   ],
+   "km_fonte": 46.2,
+   "disl_fonte": 763,
+   "fonte": {
+    "tipo": "guida",
+    "nome": "Trek Great Rides - Palma",
+    "url": "https://ridewithgps.com/routes/41070111"
+   },
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41070111); 7 anelli cittadini sotto i 25 km esclusi"
+  },
+  {
+   "id": "maiorca-maricel-es-capdella-e-port-adriano",
+   "nome": "Maiorca: Maricel, Es Capdellà e Port Adriano",
+   "paese": "ES",
+   "regione": "Baleari",
+   "tipo": "strada",
+   "forma": "anello",
+   "partenza": "Palma",
+   "passaggi": [],
+   "punti": [
+    [
+     39.6012,
+     2.657
+    ],
+    [
+     39.5761,
+     2.6487
+    ],
+    [
+     39.553,
+     2.6236
+    ],
+    [
+     39.5462,
+     2.5952
+    ],
+    [
+     39.5334,
+     2.5623
+    ],
+    [
+     39.5194,
+     2.5227
+    ],
+    [
+     39.5428,
+     2.4975
+    ],
+    [
+     39.5676,
+     2.4841
+    ],
+    [
+     39.5661,
+     2.4617
+    ],
+    [
+     39.5367,
+     2.455
+    ],
+    [
+     39.5217,
+     2.4881
+    ],
+    [
+     39.4999,
+     2.4625
+    ],
+    [
+     39.492,
+     2.4966
+    ],
+    [
+     39.5134,
+     2.5192
+    ],
+    [
+     39.53,
+     2.5538
+    ],
+    [
+     39.543,
+     2.5871
+    ],
+    [
+     39.5503,
+     2.6217
+    ],
+    [
+     39.5755,
+     2.6439
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 70.6,
    "disl_fonte": 833,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41070131"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41070131); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-galilea",
-   "nome": "Mallorca: Galilea",
+   "id": "maiorca-galilea",
+   "nome": "Maiorca: Galilea",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Galilea"
+   "passaggi": [],
+   "punti": [
+    [
+     39.6015,
+     2.6566
+    ],
+    [
+     39.5759,
+     2.6479
+    ],
+    [
+     39.5743,
+     2.6084
+    ],
+    [
+     39.58,
+     2.5758
+    ],
+    [
+     39.5899,
+     2.5559
+    ],
+    [
+     39.5693,
+     2.5355
+    ],
+    [
+     39.5667,
+     2.4947
+    ],
+    [
+     39.5885,
+     2.4787
+    ],
+    [
+     39.6015,
+     2.4985
+    ],
+    [
+     39.6133,
+     2.5179
+    ],
+    [
+     39.6145,
+     2.5532
+    ],
+    [
+     39.6181,
+     2.5951
+    ],
+    [
+     39.6094,
+     2.6324
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 53.2,
    "disl_fonte": 858,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41070146"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41070146); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-orient",
-   "nome": "Mallorca: Orient",
+   "id": "maiorca-orient",
+   "nome": "Maiorca: Orient",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
    "partenza": "Palma",
-   "passaggi": [
-    "Bunyola",
-    "Orient"
+   "passaggi": [],
+   "punti": [
+    [
+     39.6014,
+     2.6566
+    ],
+    [
+     39.6355,
+     2.6565
+    ],
+    [
+     39.6642,
+     2.6751
+    ],
+    [
+     39.6693,
+     2.7116
+    ],
+    [
+     39.7012,
+     2.7047
+    ],
+    [
+     39.7254,
+     2.7244
+    ],
+    [
+     39.7344,
+     2.7486
+    ],
+    [
+     39.7433,
+     2.7874
+    ],
+    [
+     39.7208,
+     2.8031
+    ],
+    [
+     39.6931,
+     2.7807
+    ],
+    [
+     39.6634,
+     2.7609
+    ],
+    [
+     39.633,
+     2.7384
+    ],
+    [
+     39.632,
+     2.7094
+    ],
+    [
+     39.6121,
+     2.681
+    ],
+    [
+     39.6015,
+     2.6566
+    ]
    ],
    "km_fonte": 57.5,
    "disl_fonte": 718,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41070169"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41070169); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-sa-calobra",
-   "nome": "Mallorca: Sa Calobra",
+   "id": "maiorca-sa-calobra",
+   "nome": "Maiorca: Sa Calobra",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
-   "partenza": "Palma",
-   "passaggi": [
-    "Sóller",
-    "Coll dels Reis",
-    "Sa Calobra"
+   "partenza": null,
+   "passaggi": [],
+   "punti": [
+    [
+     39.6974,
+     2.6983
+    ],
+    [
+     39.6621,
+     2.7219
+    ],
+    [
+     39.6508,
+     2.7725
+    ],
+    [
+     39.6718,
+     2.82
+    ],
+    [
+     39.6932,
+     2.8669
+    ],
+    [
+     39.7238,
+     2.8702
+    ],
+    [
+     39.7543,
+     2.8767
+    ],
+    [
+     39.7782,
+     2.8982
+    ],
+    [
+     39.8042,
+     2.8993
+    ],
+    [
+     39.8217,
+     2.8676
+    ],
+    [
+     39.8216,
+     2.8282
+    ],
+    [
+     39.8319,
+     2.8158
+    ],
+    [
+     39.8345,
+     2.8068
+    ],
+    [
+     39.8506,
+     2.7991
+    ],
+    [
+     39.8346,
+     2.8045
+    ],
+    [
+     39.8309,
+     2.8166
+    ],
+    [
+     39.8068,
+     2.8189
+    ],
+    [
+     39.7943,
+     2.7904
+    ],
+    [
+     39.7957,
+     2.7677
+    ],
+    [
+     39.7901,
+     2.7258
+    ],
+    [
+     39.7829,
+     2.7162
+    ],
+    [
+     39.7553,
+     2.7077
+    ],
+    [
+     39.7366,
+     2.6914
+    ],
+    [
+     39.724,
+     2.6867
+    ],
+    [
+     39.6974,
+     2.6982
+    ]
    ],
    "km_fonte": 112.8,
    "disl_fonte": 2350,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41354577"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41354577); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-formentor",
-   "nome": "Mallorca: Formentor",
+   "id": "maiorca-cap-de-formentor",
+   "nome": "Maiorca: Cap de Formentor",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
-   "forma": "anello",
-   "partenza": "Port de Pollença",
-   "passaggi": [
-    "Port de Pollença",
-    "Cap de Formentor"
+   "forma": "andata-ritorno",
+   "partenza": null,
+   "passaggi": [],
+   "punti": [
+    [
+     39.8764,
+     3.0222
+    ],
+    [
+     39.898,
+     3.0538
+    ],
+    [
+     39.9138,
+     3.0944
+    ],
+    [
+     39.9292,
+     3.1125
+    ],
+    [
+     39.935,
+     3.1403
+    ],
+    [
+     39.9498,
+     3.1798
+    ],
+    [
+     39.9577,
+     3.2076
+    ],
+    [
+     39.9537,
+     3.2058
+    ],
+    [
+     39.9487,
+     3.1721
+    ],
+    [
+     39.9315,
+     3.1347
+    ],
+    [
+     39.9256,
+     3.1088
+    ],
+    [
+     39.9133,
+     3.0861
+    ],
+    [
+     39.897,
+     3.0501
+    ],
+    [
+     39.8764,
+     3.0222
+    ]
    ],
    "km_fonte": 53,
    "disl_fonte": 907,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/41362234"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 41362234); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-randa",
-   "nome": "Mallorca: Randa",
+   "id": "maiorca-randa",
+   "nome": "Maiorca: Randa",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
-   "partenza": "Palma",
-   "passaggi": [
-    "Llucmajor",
-    "Puig de Randa"
+   "partenza": null,
+   "passaggi": [],
+   "punti": [
+    [
+     39.7736,
+     2.9628
+    ],
+    [
+     39.7514,
+     2.9381
+    ],
+    [
+     39.7221,
+     2.9187
+    ],
+    [
+     39.7019,
+     2.9411
+    ],
+    [
+     39.6786,
+     2.9166
+    ],
+    [
+     39.6479,
+     2.8988
+    ],
+    [
+     39.6182,
+     2.8893
+    ],
+    [
+     39.5887,
+     2.8908
+    ],
+    [
+     39.558,
+     2.8997
+    ],
+    [
+     39.5458,
+     2.9269
+    ],
+    [
+     39.5228,
+     2.921
+    ],
+    [
+     39.5273,
+     2.9266
+    ],
+    [
+     39.5224,
+     2.9218
+    ],
+    [
+     39.5409,
+     2.9443
+    ],
+    [
+     39.5628,
+     2.9726
+    ],
+    [
+     39.5934,
+     2.9842
+    ],
+    [
+     39.6246,
+     2.9909
+    ],
+    [
+     39.6471,
+     3.0165
+    ],
+    [
+     39.6805,
+     3.0064
+    ],
+    [
+     39.7024,
+     3.0076
+    ],
+    [
+     39.7328,
+     3.0224
+    ],
+    [
+     39.7634,
+     3.0222
+    ],
+    [
+     39.7822,
+     2.9911
+    ],
+    [
+     39.7745,
+     2.964
+    ]
    ],
    "km_fonte": 91.6,
    "disl_fonte": 1014,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/40791386"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 40791386); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
-   "id": "mallorca-arta-betlem",
-   "nome": "Mallorca: Artà - Betlem",
+   "id": "maiorca-arta-e-betlem",
+   "nome": "Maiorca: Artà e Betlem",
    "paese": "ES",
    "regione": "Baleari",
    "tipo": "strada",
    "forma": "anello",
-   "partenza": "Palma",
-   "passaggi": [
-    "Artà",
-    "Ermita de Betlem"
+   "partenza": null,
+   "passaggi": [],
+   "punti": [
+    [
+     39.7745,
+     2.964
+    ],
+    [
+     39.7426,
+     2.9918
+    ],
+    [
+     39.7273,
+     3.02
+    ],
+    [
+     39.6942,
+     3.0019
+    ],
+    [
+     39.6531,
+     3.0116
+    ],
+    [
+     39.6278,
+     3.0479
+    ],
+    [
+     39.6142,
+     3.0972
+    ],
+    [
+     39.6285,
+     3.1469
+    ],
+    [
+     39.6652,
+     3.1798
+    ],
+    [
+     39.7006,
+     3.2104
+    ],
+    [
+     39.7011,
+     3.2612
+    ],
+    [
+     39.6931,
+     3.3163
+    ],
+    [
+     39.7081,
+     3.3491
+    ],
+    [
+     39.7327,
+     3.3233
+    ],
+    [
+     39.733,
+     3.3255
+    ],
+    [
+     39.7059,
+     3.3504
+    ],
+    [
+     39.6932,
+     3.3183
+    ],
+    [
+     39.7011,
+     3.2631
+    ],
+    [
+     39.7146,
+     3.2172
+    ],
+    [
+     39.7225,
+     3.1743
+    ],
+    [
+     39.7165,
+     3.122
+    ],
+    [
+     39.734,
+     3.0758
+    ],
+    [
+     39.7582,
+     3.0343
+    ],
+    [
+     39.7782,
+     3.0004
+    ],
+    [
+     39.7745,
+     2.964
+    ]
    ],
    "km_fonte": 119.8,
    "disl_fonte": 1374,
    "fonte": {
     "tipo": "guida",
     "nome": "Trek Great Rides - Palma",
-    "url": "https://www.trekbikes.com/es/es_ES/greatrides/palma/"
+    "url": "https://ridewithgps.com/routes/40791373"
    },
-   "stato": "da_tracciare"
+   "stato": "da_tracciare",
+   "note": "percorso letto dalla traccia pubblicata da Trek (Ride with GPS 40791373); 7 anelli cittadini sotto i 25 km esclusi"
   },
   {
    "id": "ruta-per-la-plana-de-l-emporda",
