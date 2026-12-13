@@ -48,7 +48,7 @@ function profileSvg(p, km) {
 }
 
 function sourceLine(g) {
-  if (g.fonte.tipo === "giro_di_rick") return "Un giro di chi fa LocaRide, rifatto con il nostro router partendo dal centro del paese.";
+  if (g.fonte.tipo === "giro_di_rick") return "Un giro dei Local Rider di LocaRide, rifatto con il nostro router partendo dal centro del paese.";
   const who = g.fonte.url ? `<a href="${esc(g.fonte.url)}" rel="nofollow noopener">${esc(g.fonte.nome)}</a>` : esc(g.fonte.nome);
   return g.fonte.tipo === "classico"
     ? `Le strade di ${who}. Traccia calcolata da LocaRide sulle strade di OpenStreetMap.`
