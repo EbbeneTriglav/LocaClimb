@@ -708,5 +708,10 @@
   "bbox": null,
   "target": "usa-georgia",
   "builtAt": "2026-12-13"
+ },
+ "osm_passes_bo.json": {
+  "bbox": null,
+  "target": "bolivia",
+  "builtAt": "2026-12-14"
  }
 }
