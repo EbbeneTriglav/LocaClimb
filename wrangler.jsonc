@@ -14,10 +14,9 @@
     "binding": "ASSETS",
     "not_found_handling": "none",
     "run_worker_first": ["/__/*", "/api/*"]
-  }
-  // Anonymous usage counts (cf/stats.js): a D1 database bound as STATS_DB, plus the secret STATS_TOKEN
-  // for GET /api/stats. Until the binding below is filled in, /api/ev stores nothing (answers 204).
-  // To enable: create the D1 database "locaride-stats" (dashboard: Storage & Databases -> D1), then
-  // uncomment and paste its id (an id, not a secret):
-  // ,"d1_databases": [{ "binding": "STATS_DB", "database_name": "locaride-stats", "database_id": "<id>" }]
+  },
+  // Anonymous usage counts (cf/stats.js): the D1 database "locaride-stats" bound as STATS_DB (the table
+  // is created on first use) plus the secret STATS_TOKEN for GET /api/stats, set in the dashboard and
+  // never in this file. The database_id is an id, not a secret.
+  "d1_databases": [{ "binding": "STATS_DB", "database_name": "locaride-stats", "database_id": "cbbc7e96-acc0-455a-8f05-6386da9a6b59" }]
 }
