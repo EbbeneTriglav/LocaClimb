@@ -86,11 +86,22 @@ export function mergeClimbs(list) {
   return out;
 }
 
-/* approved documents [{ id, ...data }] -> climbs; a broken document is skipped, never the whole list */
-export function approvedClimbs(docs) {
+/* approved documents [{ id, ...data }] -> climbs; a broken document is skipped, never the whole list.
+   hide: ids ("usr-<doc>") listed in data/not_climbs.json - an approved proposal that an admin cannot
+   withdraw any more (San Luca, 13/12/2026: replaced by the forced climb x-sanluca) */
+export function approvedClimbs(docs, hide = new Set()) {
   const raw = [];
   for (const d of docs || []) {
+    if (hide.has("usr-" + d.id)) continue;
     try { const c = toClimb(d, d.id); if (isFinite(c.lat) && isFinite(c.lon) && c.versanti[0].track.length > 1) raw.push(c); } catch { /* skip */ }
   }
   return mergeClimbs(raw);
+}
+
+/* ids of data/not_climbs.json (keys not starting with "_"); an unreadable file hides nothing */
+export async function loadHidden() {
+  try {
+    const o = await fetch(new URL("../../data/not_climbs.json", import.meta.url).href, { cache: "no-cache" }).then((r) => r.json());
+    return new Set(Object.keys(o || {}).filter((k) => !k.startsWith("_")));
+  } catch { return new Set(); }
 }

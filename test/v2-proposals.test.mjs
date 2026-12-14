@@ -49,5 +49,14 @@ test("evenProfile and maxGradientOf handle short tracks", () => {
 
 test("the app draws them: approvedProposals -> approvedClimbs -> addLive", async () => {
   const app = await readFile(new URL("../v2/app.mjs", import.meta.url), "utf8");
-  assert.match(app, /approvedProposals\(\)\.then\(\(docs\) => \{\s*if \(!addLive\(approvedClimbs\(docs\)\)\) return;/);
+  assert.match(app, /Promise\.all\(\[approvedProposals\(\), loadHidden\(\)\]\)\.then\(\(\[docs, hide\]\) => \{\s*if \(!addLive\(approvedClimbs\(docs, hide\)\)\) return;/);
+});
+
+test("approvedClimbs leaves out the proposals listed in not_climbs.json (San Luca, 13/12/2026)", async () => {
+  const list = approvedClimbs([doc({})], new Set(["usr-1C9JidYdW5ptUuOQuXbS"]));
+  assert.equal(list.length, 0);
+  assert.equal(approvedClimbs([doc({})]).length, 1, "nothing hidden by default");
+  const { readFile } = await import("node:fs/promises");
+  const nc = JSON.parse(await readFile(new URL("../data/not_climbs.json", import.meta.url), "utf8"));
+  assert.ok(nc["usr-tA8B4vI8412GhRBAqMR4"], "Rick's San Luca proposal is hidden (x-sanluca replaces it)");
 });
