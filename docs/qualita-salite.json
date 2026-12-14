@@ -1,14 +1,12 @@
 {
- "date": "2026-12-07",
- "regions": 154,
- "searched": 151,
+ "date": "2026-12-14",
+ "regions": 177,
+ "searched": 176,
  "never": [
-  "colombia",
-  "peru",
-  "usa-south-dakota"
+  "brazil-nordeste"
  ],
- "totSides": 123836,
- "totFlagged": 6851,
+ "totSides": 139379,
+ "totFlagged": 8300,
  "known": 394,
  "missing": [
   {
@@ -1483,6 +1481,74 @@
    ]
   },
   {
+   "region": "colombia-sud",
+   "climbs": 1214,
+   "sides": 1608,
+   "flagged": 203,
+   "rate": 0.126,
+   "flags": {
+    "ripida": 19,
+    "picco": 77,
+    "piatta": 19,
+    "salto": 141,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt116241x-7758130",
+     "name": "Cima senza nome",
+     "side": "Versante Nord-Ovest",
+     "flags": [
+      "picco"
+     ],
+     "km": 10.2,
+     "avg": 8.6
+    },
+    {
+     "id": "osm-rt73197x-7759237",
+     "name": "Cima senza nome",
+     "side": "Versante Sud-Est",
+     "flags": [
+      "picco"
+     ],
+     "km": 14,
+     "avg": 4.9
+    },
+    {
+     "id": "osm-rt104056x-7731835",
+     "name": "Cima senza nome",
+     "side": "Versante Nord-Est",
+     "flags": [
+      "salto"
+     ],
+     "km": 4.8,
+     "avg": 9.5
+    },
+    {
+     "id": "osm-rt334785x-7609709",
+     "name": "Los Caleños",
+     "side": "Versante Nord-Ovest",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 9.7,
+     "avg": 6.6
+    },
+    {
+     "id": "osm-rt204672x-7668275",
+     "name": "Salita presso Guachicono",
+     "side": "Da Guachicono",
+     "flags": [
+      "ripida",
+      "salto"
+     ],
+     "km": 2.5,
+     "avg": 16.7
+    }
+   ]
+  },
+  {
    "region": "iceland",
    "climbs": 62,
    "sides": 84,
@@ -1688,6 +1754,73 @@
    ]
   },
   {
+   "region": "colombia-nord",
+   "climbs": 1157,
+   "sides": 1543,
+   "flagged": 177,
+   "rate": 0.115,
+   "flags": {
+    "ripida": 15,
+    "picco": 59,
+    "piatta": 19,
+    "salto": 131,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt698744x-7268103",
+     "name": "Vía Chitagá - Cerrito",
+     "side": "Da Chitagá",
+     "flags": [
+      "picco"
+     ],
+     "km": 28.9,
+     "avg": 4.9
+    },
+    {
+     "id": "osm-rt679857x-7274154",
+     "name": "Cima senza nome",
+     "side": "Versante Est",
+     "flags": [
+      "ripida",
+      "salto"
+     ],
+     "km": 3.7,
+     "avg": 15.5
+    },
+    {
+     "id": "osm-rt687737x-7271107",
+     "name": "Cima senza nome",
+     "side": "Da Concepción",
+     "flags": [
+      "picco"
+     ],
+     "km": 13.7,
+     "avg": 7.2
+    },
+    {
+     "id": "osm-rt670923x-7277148",
+     "name": "Cima senza nome",
+     "side": "Da Enciso",
+     "flags": [
+      "picco"
+     ],
+     "km": 23.4,
+     "avg": 8
+    },
+    {
+     "id": "osm-rt666519x-7276428",
+     "name": "Vía Curos - Málaga",
+     "side": "Versante Sud-Est",
+     "flags": [
+      "picco"
+     ],
+     "km": 28.2,
+     "avg": 6.8
+    }
+   ]
+  },
+  {
    "region": "georgia",
    "climbs": 608,
    "sides": 726,
@@ -1823,200 +1956,69 @@
    ]
   },
   {
-   "region": "venezuela",
-   "climbs": 853,
-   "sides": 1149,
-   "flagged": 123,
-   "rate": 0.107,
+   "region": "honduras",
+   "climbs": 1135,
+   "sides": 1531,
+   "flagged": 165,
+   "rate": 0.108,
    "flags": {
-    "ripida": 17,
-    "picco": 42,
-    "piatta": 13,
-    "salto": 83,
+    "ripida": 14,
+    "picco": 31,
+    "piatta": 11,
+    "salto": 143,
     "incoerente": 0
    },
    "examples": [
     {
-     "id": "osm-rt911814x-7049296",
+     "id": "osm-rt1419188x-8783588",
      "name": "Cima senza nome",
-     "side": "Da Tostós",
-     "flags": [
-      "picco"
-     ],
-     "km": 23.3,
-     "avg": 11.4
-    },
-    {
-     "id": "osm-rt911814x-7049296",
-     "name": "Cima senza nome",
-     "side": "Da Las Mesitas",
-     "flags": [
-      "picco"
-     ],
-     "km": 16.1,
-     "avg": 11.3
-    },
-    {
-     "id": "osm-rt850858x-7107280",
-     "name": "Cima senza nome",
-     "side": "Versante Sud-Ovest",
-     "flags": [
-      "salto"
-     ],
-     "km": 14,
-     "avg": 8.9
-    },
-    {
-     "id": "osm-rt904055x-7081237",
-     "name": "Carretera Piñango - Timotes",
-     "side": "Da Mucuyupú",
-     "flags": [
-      "salto"
-     ],
-     "km": 8.3,
-     "avg": 10.9
-    },
-    {
-     "id": "osm-rt824844x-7188149",
-     "name": "Salita presso Pueblo Encima",
-     "side": "Da Buroquia",
-     "flags": [
-      "picco"
-     ],
-     "km": 16.9,
-     "avg": 11.8
-    }
-   ]
-  },
-  {
-   "region": "malaysia",
-   "climbs": 82,
-   "sides": 107,
-   "flagged": 11,
-   "rate": 0.103,
-   "flags": {
-    "ripida": 0,
-    "picco": 1,
-    "piatta": 4,
-    "salto": 6,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt342180x10179259",
-     "name": "Genting Highlands",
-     "side": "Versante Ovest",
-     "flags": [
-      "picco"
-     ],
-     "km": 21.2,
-     "avg": 7.9
-    },
-    {
-     "id": "osm-rt458227x10140187",
-     "name": "Jalan Simpang Pulai Blue Valley",
-     "side": "Versante Ovest",
+     "side": "Da Opatoro",
      "flags": [
       "piatta"
      ],
-     "km": 29.2,
+     "km": 28.2,
+     "avg": 3.1
+    },
+    {
+     "id": "osm-rt1441203x-8784080",
+     "name": "Palo Colorado",
+     "side": "Da San Miguel de Selguapa",
+     "flags": [
+      "salto"
+     ],
+     "km": 5,
+     "avg": 8.3
+    },
+    {
+     "id": "osm-rt1438957x-8779185",
+     "name": "Salita presso San Antonio del Playón",
+     "side": "Da Quelepa",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 6.3,
+     "avg": 13.1
+    },
+    {
+     "id": "osm-rt1433020x-8825921",
+     "name": "Cima senza nome",
+     "side": "Versante Nord",
+     "flags": [
+      "piatta"
+     ],
+     "km": 28,
+     "avg": 2.6
+    },
+    {
+     "id": "osm-rt1412254x-8783078",
+     "name": "Guajiquiro",
+     "side": "Da San Pedro de Tutule",
+     "flags": [
+      "piatta"
+     ],
+     "km": 29.8,
      "avg": 2.8
-    },
-    {
-     "id": "osm-rt444261x10135114",
-     "name": "Cima senza nome",
-     "side": "Versante Est",
-     "flags": [
-      "piatta"
-     ],
-     "km": 25.3,
-     "avg": 2.8
-    },
-    {
-     "id": "osm-rt443410x10137083",
-     "name": "Salita presso Habu",
-     "side": "Versante Est",
-     "flags": [
-      "piatta"
-     ],
-     "km": 29.9,
-     "avg": 2.9
-    },
-    {
-     "id": "osm-rt443413x10140190",
-     "name": "Salita presso Habu",
-     "side": "Versante Est",
-     "flags": [
-      "piatta"
-     ],
-     "km": 29.1,
-     "avg": 3.3
-    }
-   ]
-  },
-  {
-   "region": "spain-canarie",
-   "climbs": 117,
-   "sides": 171,
-   "flagged": 15,
-   "rate": 0.088,
-   "flags": {
-    "ripida": 0,
-    "picco": 6,
-    "piatta": 0,
-    "salto": 11,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt2865438x-1781940",
-     "name": "Salita presso San Pedro de Breña Alta",
-     "side": "Da San Pedro de Breña Alta",
-     "flags": [
-      "salto"
-     ],
-     "km": 3.6,
-     "avg": 6.5
-    },
-    {
-     "id": "osm-rt2821175x-1649977",
-     "name": "Cima senza nome",
-     "side": "Da Villa de Arico",
-     "flags": [
-      "salto"
-     ],
-     "km": 4.7,
-     "avg": 13.3
-    },
-    {
-     "id": "osm-rt2833897x-1673240",
-     "name": "Las Abiertas",
-     "side": "Da Las Canales",
-     "flags": [
-      "salto"
-     ],
-     "km": 5.2,
-     "avg": 12
-    },
-    {
-     "id": "osm-rt2870412x-1793391",
-     "name": "Salita presso Tijarafe",
-     "side": "Da Tijarafe",
-     "flags": [
-      "picco"
-     ],
-     "km": 9.8,
-     "avg": 9.2
-    },
-    {
-     "id": "osm-rt2842082x-1644340",
-     "name": "Camino Lomo Viejo",
-     "side": "Da El Sauzal",
-     "flags": [
-      "salto"
-     ],
-     "km": 9.8,
-     "avg": 9.2
     }
    ]
   }
@@ -2067,7 +2069,7 @@
   {
    "region": "marche-umbria",
    "climbs": 423,
-   "sides": 555,
+   "sides": 554,
    "flagged": 12,
    "rate": 0.022,
    "flags": {
@@ -2094,8 +2096,8 @@
   },
   {
    "region": "piemonte-sud",
-   "climbs": 172,
-   "sides": 180,
+   "climbs": 171,
+   "sides": 179,
    "flagged": 12,
    "rate": 0.067,
    "flags": {
@@ -2137,14 +2139,14 @@
   {
    "region": "trentino-aa",
    "climbs": 520,
-   "sides": 597,
-   "flagged": 37,
-   "rate": 0.062,
+   "sides": 596,
+   "flagged": 38,
+   "rate": 0.064,
    "flags": {
     "ripida": 0,
     "picco": 11,
     "piatta": 4,
-    "salto": 29,
+    "salto": 30,
     "incoerente": 0
    }
   },
@@ -2152,13 +2154,13 @@
    "region": "veneto-fvg",
    "climbs": 125,
    "sides": 141,
-   "flagged": 11,
-   "rate": 0.078,
+   "flagged": 12,
+   "rate": 0.085,
    "flags": {
     "ripida": 0,
     "picco": 1,
     "piatta": 0,
-    "salto": 11,
+    "salto": 12,
     "incoerente": 0
    }
   },
@@ -2402,8 +2404,8 @@
   },
   {
    "region": "spain-canarie",
-   "climbs": 117,
-   "sides": 171,
+   "climbs": 118,
+   "sides": 170,
    "flagged": 15,
    "rate": 0.088,
    "flags": {
@@ -2458,8 +2460,8 @@
   },
   {
    "region": "germany-ovest",
-   "climbs": 268,
-   "sides": 432,
+   "climbs": 265,
+   "sides": 427,
    "flagged": 5,
    "rate": 0.012,
    "flags": {
@@ -2528,8 +2530,8 @@
   },
   {
    "region": "romania",
-   "climbs": 782,
-   "sides": 1008,
+   "climbs": 784,
+   "sides": 1010,
    "flagged": 17,
    "rate": 0.017,
    "flags": {
@@ -2542,13 +2544,13 @@
   },
   {
    "region": "bosnia",
-   "climbs": 1076,
-   "sides": 1329,
+   "climbs": 1077,
+   "sides": 1330,
    "flagged": 71,
    "rate": 0.053,
    "flags": {
     "ripida": 0,
-    "picco": 10,
+    "picco": 11,
     "piatta": 3,
     "salto": 67,
     "incoerente": 0
@@ -2570,22 +2572,22 @@
   },
   {
    "region": "serbia",
-   "climbs": 1207,
-   "sides": 1560,
-   "flagged": 61,
-   "rate": 0.039,
+   "climbs": 1174,
+   "sides": 1521,
+   "flagged": 57,
+   "rate": 0.037,
    "flags": {
     "ripida": 1,
-    "picco": 5,
+    "picco": 4,
     "piatta": 2,
-    "salto": 58,
+    "salto": 54,
     "incoerente": 0
    }
   },
   {
    "region": "bulgaria",
-   "climbs": 768,
-   "sides": 917,
+   "climbs": 767,
+   "sides": 915,
    "flagged": 19,
    "rate": 0.021,
    "flags": {
@@ -2612,8 +2614,8 @@
   },
   {
    "region": "czech-republic",
-   "climbs": 425,
-   "sides": 582,
+   "climbs": 422,
+   "sides": 577,
    "flagged": 3,
    "rate": 0.005,
    "flags": {
@@ -2626,8 +2628,8 @@
   },
   {
    "region": "poland",
-   "climbs": 392,
-   "sides": 482,
+   "climbs": 385,
+   "sides": 471,
    "flagged": 7,
    "rate": 0.015,
    "flags": {
@@ -2640,8 +2642,8 @@
   },
   {
    "region": "hungary",
-   "climbs": 80,
-   "sides": 88,
+   "climbs": 76,
+   "sides": 83,
    "flagged": 0,
    "rate": 0,
    "flags": {
@@ -2654,8 +2656,8 @@
   },
   {
    "region": "greece",
-   "climbs": 1692,
-   "sides": 2416,
+   "climbs": 1691,
+   "sides": 2411,
    "flagged": 59,
    "rate": 0.024,
    "flags": {
@@ -2682,15 +2684,15 @@
   },
   {
    "region": "wales",
-   "climbs": 258,
-   "sides": 360,
-   "flagged": 4,
-   "rate": 0.011,
+   "climbs": 256,
+   "sides": 357,
+   "flagged": 5,
+   "rate": 0.014,
    "flags": {
     "ripida": 0,
     "picco": 0,
     "piatta": 0,
-    "salto": 4,
+    "salto": 5,
     "incoerente": 0
    }
   },
@@ -3997,6 +3999,20 @@
    }
   },
   {
+   "region": "usa-south-dakota",
+   "climbs": 54,
+   "sides": 64,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
    "region": "australia-queensland",
    "climbs": 152,
    "sides": 192,
@@ -4081,6 +4097,258 @@
    }
   },
   {
+   "region": "usa-texas",
+   "climbs": 80,
+   "sides": 92,
+   "flagged": 6,
+   "rate": 0.065,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 6,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-missouri",
+   "climbs": 18,
+   "sides": 19,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-ohio",
+   "climbs": 27,
+   "sides": 33,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-wisconsin",
+   "climbs": 30,
+   "sides": 36,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-oklahoma",
+   "climbs": 55,
+   "sides": 65,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-new-jersey",
+   "climbs": 26,
+   "sides": 32,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-connecticut",
+   "climbs": 35,
+   "sides": 45,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "usa-puerto-rico",
+   "climbs": 152,
+   "sides": 226,
+   "flagged": 16,
+   "rate": 0.071,
+   "flags": {
+    "ripida": 0,
+    "picco": 3,
+    "piatta": 0,
+    "salto": 14,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "canada-new-brunswick",
+   "climbs": 44,
+   "sides": 56,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "honduras",
+   "climbs": 1135,
+   "sides": 1531,
+   "flagged": 165,
+   "rate": 0.108,
+   "flags": {
+    "ripida": 14,
+    "picco": 31,
+    "piatta": 11,
+    "salto": 143,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "nicaragua",
+   "climbs": 139,
+   "sides": 174,
+   "flagged": 17,
+   "rate": 0.098,
+   "flags": {
+    "ripida": 2,
+    "picco": 3,
+    "piatta": 0,
+    "salto": 15,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "el-salvador",
+   "climbs": 331,
+   "sides": 463,
+   "flagged": 22,
+   "rate": 0.048,
+   "flags": {
+    "ripida": 0,
+    "picco": 2,
+    "piatta": 4,
+    "salto": 16,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "panama",
+   "climbs": 195,
+   "sides": 265,
+   "flagged": 24,
+   "rate": 0.091,
+   "flags": {
+    "ripida": 1,
+    "picco": 5,
+    "piatta": 0,
+    "salto": 22,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "belize",
+   "climbs": 2,
+   "sides": 3,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "cuba",
+   "climbs": 66,
+   "sides": 88,
+   "flagged": 5,
+   "rate": 0.057,
+   "flags": {
+    "ripida": 1,
+    "picco": 1,
+    "piatta": 0,
+    "salto": 5,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "jamaica",
+   "climbs": 120,
+   "sides": 174,
+   "flagged": 11,
+   "rate": 0.063,
+   "flags": {
+    "ripida": 0,
+    "picco": 2,
+    "piatta": 0,
+    "salto": 11,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "brazil-centro-oeste",
+   "climbs": 513,
+   "sides": 630,
+   "flagged": 7,
+   "rate": 0.011,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 7,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "uruguay",
+   "climbs": 8,
+   "sides": 9,
+   "flagged": 0,
+   "rate": 0,
+   "flags": {
+    "ripida": 0,
+    "picco": 0,
+    "piatta": 0,
+    "salto": 0,
+    "incoerente": 0
+   }
+  },
+  {
    "region": "turkey-centro",
    "climbs": 3467,
    "sides": 4646,
@@ -4105,6 +4373,90 @@
     "picco": 47,
     "piatta": 16,
     "salto": 116,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "colombia-sud",
+   "climbs": 1214,
+   "sides": 1608,
+   "flagged": 203,
+   "rate": 0.126,
+   "flags": {
+    "ripida": 19,
+    "picco": 77,
+    "piatta": 19,
+    "salto": 141,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "colombia-centro",
+   "climbs": 1631,
+   "sides": 2284,
+   "flagged": 240,
+   "rate": 0.105,
+   "flags": {
+    "ripida": 10,
+    "picco": 103,
+    "piatta": 42,
+    "salto": 132,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "colombia-nord",
+   "climbs": 1157,
+   "sides": 1543,
+   "flagged": 177,
+   "rate": 0.115,
+   "flags": {
+    "ripida": 15,
+    "picco": 59,
+    "piatta": 19,
+    "salto": 131,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "peru-nord",
+   "climbs": 701,
+   "sides": 984,
+   "flagged": 74,
+   "rate": 0.075,
+   "flags": {
+    "ripida": 4,
+    "picco": 19,
+    "piatta": 25,
+    "salto": 37,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "peru-centro",
+   "climbs": 2310,
+   "sides": 3071,
+   "flagged": 318,
+   "rate": 0.104,
+   "flags": {
+    "ripida": 13,
+    "picco": 151,
+    "piatta": 50,
+    "salto": 193,
+    "incoerente": 0
+   }
+  },
+  {
+   "region": "peru-sud",
+   "climbs": 1555,
+   "sides": 2124,
+   "flagged": 165,
+   "rate": 0.078,
+   "flags": {
+    "ripida": 7,
+    "picco": 49,
+    "piatta": 57,
+    "salto": 76,
     "incoerente": 0
    }
   },

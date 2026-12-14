@@ -1,9 +1,9 @@
-# Qualita' della ricerca salite (2026-12-07)
+# Qualita' della ricerca salite (2026-12-14)
 
 Generato da `scripts/discover_quality.mjs` (ogni lunedi', discover-quality.yml). Un segnale = "vai a guardare", non "sbagliato".
 
-- Regioni cercate: 151 su 154; mai cercate: 3
-- Versanti trovati: 123836; con almeno un segnale: 6851 (5.5%)
+- Regioni cercate: 176 su 177; mai cercate: 1
+- Versanti trovati: 139379; con almeno un segnale: 8300 (6.0%)
 - Salite note senza salita pubblicata entro 1 km: 110 su 394
 
 ## Regioni con piu' segnali (prime 15)
@@ -17,14 +17,14 @@ Generato da `scripts/discover_quality.mjs` (ogni lunedi', discover-quality.yml).
 | oman-emirati | 53 | 62 | 10 | 16.1 | 0 | 3 | 0 | 10 | 0 |
 | guatemala | 1496 | 2120 | 340 | 16.0 | 33 | 146 | 51 | 203 | 0 |
 | costa-rica | 530 | 746 | 113 | 15.1 | 10 | 39 | 10 | 80 | 0 |
+| colombia-sud | 1214 | 1608 | 203 | 12.6 | 19 | 77 | 19 | 141 | 0 |
 | iceland | 62 | 84 | 10 | 11.9 | 0 | 6 | 0 | 9 | 0 |
 | usa-kentucky | 308 | 374 | 44 | 11.8 | 1 | 13 | 0 | 43 | 0 |
 | india-himalaya | 1680 | 2045 | 235 | 11.5 | 17 | 146 | 26 | 138 | 0 |
+| colombia-nord | 1157 | 1543 | 177 | 11.5 | 15 | 59 | 19 | 131 | 0 |
 | georgia | 608 | 726 | 80 | 11.0 | 1 | 30 | 4 | 65 | 0 |
 | ukraine-carpazi | 302 | 336 | 37 | 11.0 | 2 | 3 | 0 | 36 | 0 |
-| venezuela | 853 | 1149 | 123 | 10.7 | 17 | 42 | 13 | 83 | 0 |
-| malaysia | 82 | 107 | 11 | 10.3 | 0 | 1 | 4 | 6 | 0 |
-| spain-canarie | 117 | 171 | 15 | 8.8 | 0 | 6 | 0 | 11 | 0 |
+| honduras | 1135 | 1531 | 165 | 10.8 | 14 | 31 | 11 | 143 | 0 |
 
 Segnali:
 - **ripida**: pendenza media sopra il 15% per almeno 1,5 km (DEM, galleria o ponte)
@@ -133,23 +133,23 @@ Segnali:
 - guatemala: Salita presso El Rancho - Da Chuxcaj (29.6 km al 5.7%): picco - https://locaride.app/#/s/osm-rt1546889x-9156815
 - costa-rica: Calle Macho Mora Oeste - Versante Sud (5.6 km al 8.4%): picco - https://locaride.app/#/s/osm-rt953033x-8371517
 - costa-rica: Calle La Esperanza - Versante Ovest (1.6 km al 11.7%): salto - https://locaride.app/#/s/osm-rt968528x-8387599
+- colombia-sud: Cima senza nome - Versante Nord-Ovest (10.2 km al 8.6%): picco - https://locaride.app/#/s/osm-rt116241x-7758130
+- colombia-sud: Cima senza nome - Versante Sud-Est (14 km al 4.9%): picco - https://locaride.app/#/s/osm-rt73197x-7759237
 - iceland: Fjarðarheiði - Da Seyðisfjörður (13.4 km al 5%): picco - https://locaride.app/#/s/osm-rt6525925x-1422382
 - iceland: Veiðivötn - Versante Sud-Ovest (2 km al 6.2%): picco, salto - https://locaride.app/#/s/osm-rt6413598x-1880309
 - usa-kentucky: Cima senza nome - Versante Sud (3.6 km al 9.3%): salto - https://locaride.app/#/s/osm-rt3688102x-8297995
 - usa-kentucky: Potato Knob - Versante Nord (2.9 km al 15.9%): ripida, picco, salto - https://locaride.app/#/s/osm-rt3677141x-8336046
 - india-himalaya: Cima senza nome - Versante Sud-Est (9.6 km al 8.4%): salto - https://locaride.app/#/s/osm-rt3350310x7866801
 - india-himalaya: Kaksang La - Versante Nord-Est (26.4 km al 3.4%): piatta - https://locaride.app/#/s/osm-rt3343674x7855630
+- colombia-nord: Vía Chitagá - Cerrito - Da Chitagá (28.9 km al 4.9%): picco - https://locaride.app/#/s/osm-rt698744x-7268103
+- colombia-nord: Cima senza nome - Versante Est (3.7 km al 15.5%): ripida, salto - https://locaride.app/#/s/osm-rt679857x-7274154
 - georgia: Сохс - Da Дæллаг Рукъ (12.8 km al 12.3%): picco, salto - https://locaride.app/#/s/osm-rt4261354x4410314
 - georgia: ჯვრის უღელტეხილი - Da გუდაური (5 km al 6%): picco, salto - https://locaride.app/#/s/osm-rt4250446x4445373
 - ukraine-carpazi: Зворець - Da Верхня Рожанка (3.1 km al 15.3%): ripida - https://locaride.app/#/s/osm-rt4878551x2347984
 - ukraine-carpazi: Salita presso Голови - Da Яблуниця (7.7 km al 7.8%): salto - https://locaride.app/#/s/osm-rt4803933x2485810
-- venezuela: Cima senza nome - Da Tostós (23.3 km al 11.4%): picco - https://locaride.app/#/s/osm-rt911814x-7049296
-- venezuela: Cima senza nome - Da Las Mesitas (16.1 km al 11.3%): picco - https://locaride.app/#/s/osm-rt911814x-7049296
-- malaysia: Genting Highlands - Versante Ovest (21.2 km al 7.9%): picco - https://locaride.app/#/s/osm-rt342180x10179259
-- malaysia: Jalan Simpang Pulai Blue Valley - Versante Ovest (29.2 km al 2.8%): piatta - https://locaride.app/#/s/osm-rt458227x10140187
-- spain-canarie: Salita presso San Pedro de Breña Alta - Da San Pedro de Breña Alta (3.6 km al 6.5%): salto - https://locaride.app/#/s/osm-rt2865438x-1781940
-- spain-canarie: Cima senza nome - Da Villa de Arico (4.7 km al 13.3%): salto - https://locaride.app/#/s/osm-rt2821175x-1649977
+- honduras: Cima senza nome - Da Opatoro (28.2 km al 3.1%): piatta - https://locaride.app/#/s/osm-rt1419188x-8783588
+- honduras: Palo Colorado - Da San Miguel de Selguapa (5 km al 8.3%): salto - https://locaride.app/#/s/osm-rt1441203x-8784080
 
 ## Regioni mai cercate
 
-colombia, peru, usa-south-dakota
+brazil-nordeste
