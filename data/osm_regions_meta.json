@@ -713,5 +713,10 @@
   "bbox": null,
   "target": "bolivia",
   "builtAt": "2026-12-14"
+ },
+ "osm_passes_gt.json": {
+  "bbox": null,
+  "target": "guatemala",
+  "builtAt": "2026-12-16"
  }
 }
