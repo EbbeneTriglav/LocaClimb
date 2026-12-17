@@ -1,6 +1,6 @@
 {
  "_doc": "Chiusure invernali dei passi (LocaRide). closes/opens = intervallo tipico MM-DD in cui il passo chiude/riapre (null = non noto: allora vale almeno 1 dicembre - 31 marzo). now = stato attuale verificato (closed, since, reopens, checked, source): lo aggiorna l'agente o una action quando un sito ufficiale annuncia chiusura o riapertura. lat/lon = cima del passo: valgono per ogni salita che arriva entro 1 km.",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "passes": [
   {
    "id": "umbrail",
@@ -165,7 +165,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.alpen-paesse.ch/en/alpenpaesse/gotthardpass"
    }
   },
@@ -213,7 +213,7 @@
    "now": {
     "closed": true,
     "since": "2026-11-17",
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.alpen-paesse.ch/en/alpenpaesse/oberalppass"
    }
   },
@@ -334,7 +334,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.meteomontagnavaltellina.it/passi_alpini_info.html"
    }
   },
@@ -360,7 +360,7 @@
    "now": {
     "closed": true,
     "since": "2026-10-23",
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.meteomontagnavaltellina.it/passi_alpini_info.html"
    }
   },
@@ -381,7 +381,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.meteomontagnavaltellina.it/passi_alpini_info.html"
    }
   },
@@ -402,7 +402,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.meteomontagnavaltellina.it/passi_alpini_info.html"
    }
   },
@@ -422,7 +422,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.meteomontagnavaltellina.it/passi_alpini_info.html"
    }
   },
@@ -439,7 +439,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.meteomontagnavaltellina.it/passi_alpini_info.html"
    }
   },
@@ -550,7 +550,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -590,7 +590,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -615,7 +615,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -640,7 +640,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -665,7 +665,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -690,7 +690,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -715,7 +715,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -740,7 +740,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -765,7 +765,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -790,7 +790,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -815,7 +815,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -840,7 +840,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -865,7 +865,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -890,7 +890,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -912,7 +912,7 @@
    ],
    "now": {
     "closed": true,
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
@@ -938,7 +938,7 @@
    "now": {
     "closed": true,
     "since": "2026-11-19",
-    "checked": "2026-12-16",
+    "checked": "2026-12-17",
     "source": "https://www.cols-cyclisme.com/ouverture-cols.htm"
    }
   },
