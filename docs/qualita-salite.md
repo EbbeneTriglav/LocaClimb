@@ -1,9 +1,9 @@
-# Qualita' della ricerca salite (2026-12-14)
+# Qualita' della ricerca salite (2026-12-21)
 
 Generato da `scripts/discover_quality.mjs` (ogni lunedi', discover-quality.yml). Un segnale = "vai a guardare", non "sbagliato".
 
 - Regioni cercate: 176 su 177; mai cercate: 1
-- Versanti trovati: 139379; con almeno un segnale: 8300 (6.0%)
+- Versanti trovati: 138160; con almeno un segnale: 8239 (6.0%)
 - Salite note senza salita pubblicata entro 1 km: 110 su 394
 
 ## Regioni con piu' segnali (prime 15)
@@ -15,15 +15,15 @@ Generato da `scripts/discover_quality.mjs` (ogni lunedi', discover-quality.yml).
 | vietnam-nord | 2050 | 2606 | 486 | 18.6 | 45 | 139 | 10 | 420 | 0 |
 | filippine-luzon | 429 | 598 | 96 | 16.1 | 8 | 26 | 2 | 76 | 0 |
 | oman-emirati | 53 | 62 | 10 | 16.1 | 0 | 3 | 0 | 10 | 0 |
-| guatemala | 1496 | 2120 | 340 | 16.0 | 33 | 146 | 51 | 203 | 0 |
-| costa-rica | 530 | 746 | 113 | 15.1 | 10 | 39 | 10 | 80 | 0 |
+| guatemala | 1470 | 2077 | 329 | 15.8 | 29 | 141 | 49 | 195 | 0 |
+| costa-rica | 530 | 745 | 113 | 15.2 | 10 | 39 | 10 | 80 | 0 |
 | colombia-sud | 1214 | 1608 | 203 | 12.6 | 19 | 77 | 19 | 141 | 0 |
 | iceland | 62 | 84 | 10 | 11.9 | 0 | 6 | 0 | 9 | 0 |
 | usa-kentucky | 308 | 374 | 44 | 11.8 | 1 | 13 | 0 | 43 | 0 |
 | india-himalaya | 1680 | 2045 | 235 | 11.5 | 17 | 146 | 26 | 138 | 0 |
 | colombia-nord | 1157 | 1543 | 177 | 11.5 | 15 | 59 | 19 | 131 | 0 |
+| ukraine-carpazi | 303 | 338 | 38 | 11.2 | 2 | 3 | 0 | 37 | 0 |
 | georgia | 608 | 726 | 80 | 11.0 | 1 | 30 | 4 | 65 | 0 |
-| ukraine-carpazi | 302 | 336 | 37 | 11.0 | 2 | 3 | 0 | 36 | 0 |
 | honduras | 1135 | 1531 | 165 | 10.8 | 14 | 31 | 11 | 143 | 0 |
 
 Segnali:
@@ -130,7 +130,7 @@ Segnali:
 - oman-emirati: Cima senza nome - Da Amq (7.2 km al 12.2%): picco, salto - https://locaride.app/#/s/osm-rt2330357x5737912
 - oman-emirati: Cima senza nome - Versante Est (5.1 km al 11.6%): picco, salto - https://locaride.app/#/s/osm-rt2330357x5737912
 - guatemala: Cima senza nome - Da Chimbán (25 km al 5.7%): picco - https://locaride.app/#/s/osm-rt1554290x-9157042
-- guatemala: Salita presso El Rancho - Da Chuxcaj (29.6 km al 5.7%): picco - https://locaride.app/#/s/osm-rt1546889x-9156815
+- guatemala: Salita presso El Rancho - Da Chiantla (28.9 km al 5.7%): picco - https://locaride.app/#/s/osm-rt1546889x-9156815
 - costa-rica: Calle Macho Mora Oeste - Versante Sud (5.6 km al 8.4%): picco - https://locaride.app/#/s/osm-rt953033x-8371517
 - costa-rica: Calle La Esperanza - Versante Ovest (1.6 km al 11.7%): salto - https://locaride.app/#/s/osm-rt968528x-8387599
 - colombia-sud: Cima senza nome - Versante Nord-Ovest (10.2 km al 8.6%): picco - https://locaride.app/#/s/osm-rt116241x-7758130
@@ -143,10 +143,10 @@ Segnali:
 - india-himalaya: Kaksang La - Versante Nord-Est (26.4 km al 3.4%): piatta - https://locaride.app/#/s/osm-rt3343674x7855630
 - colombia-nord: Vía Chitagá - Cerrito - Da Chitagá (28.9 km al 4.9%): picco - https://locaride.app/#/s/osm-rt698744x-7268103
 - colombia-nord: Cima senza nome - Versante Est (3.7 km al 15.5%): ripida, salto - https://locaride.app/#/s/osm-rt679857x-7274154
+- ukraine-carpazi: Zvorets - Da Verkhnia Rozhanka (3.1 km al 15.3%): ripida - https://locaride.app/#/s/osm-rt4878551x2347984
+- ukraine-carpazi: Salita presso Holovy - Da Yablunytsia (7.7 km al 7.8%): salto - https://locaride.app/#/s/osm-rt4803933x2485810
 - georgia: Сохс - Da Дæллаг Рукъ (12.8 km al 12.3%): picco, salto - https://locaride.app/#/s/osm-rt4261354x4410314
 - georgia: ჯვრის უღელტეხილი - Da გუდაური (5 km al 6%): picco, salto - https://locaride.app/#/s/osm-rt4250446x4445373
-- ukraine-carpazi: Зворець - Da Верхня Рожанка (3.1 km al 15.3%): ripida - https://locaride.app/#/s/osm-rt4878551x2347984
-- ukraine-carpazi: Salita presso Голови - Da Яблуниця (7.7 km al 7.8%): salto - https://locaride.app/#/s/osm-rt4803933x2485810
 - honduras: Cima senza nome - Da Opatoro (28.2 km al 3.1%): piatta - https://locaride.app/#/s/osm-rt1419188x-8783588
 - honduras: Palo Colorado - Da San Miguel de Selguapa (5 km al 8.3%): salto - https://locaride.app/#/s/osm-rt1441203x-8784080
 
