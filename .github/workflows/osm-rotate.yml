@@ -128,8 +128,10 @@ jobs:
           fi
 
           # 2) la zona: coda di priorita', poi mai costruite, poi la piu' vecchia (scripts/osm_priority.mjs)
+          #    22/12/2026: le zone fallite 2+ volte in 48 ore ($FAILREP) si saltano, tranne uno scatto su 4 (riprova):
+          #    dal 17/12 brazil-sudeste (out of memory) prendeva tutti gli scatti e nessun'altra zona si ricostruiva
           IDX=$(( $(date +%s) / 3600 ))
-          T=$(TARGETS="${TARGETS[*]}" IDX=$IDX FAILED="$FAILED" node scripts/osm_priority.mjs --next)
+          T=$(TARGETS="${TARGETS[*]}" IDX=$IDX FAILED="$FAILED" STUCK="$FAILREP" node scripts/osm_priority.mjs --next)
           if [ -z "$T" ]; then echo "Nessuna zona scelta"; exit 1; fi
           echo "Zona scelta: $T   (scatto $IDX, zone nel menu $N; in coda di priorita': $(TARGETS="${TARGETS[*]}" node scripts/osm_priority.mjs | wc -w))"
 
