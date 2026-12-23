@@ -31,6 +31,7 @@ test("the real _headers: enforced CSP on the app pages, strict one on /salite/, 
   assert.equal(expectedHeaders(RULES, "/privacy")["content-security-policy"], app);
   assert.equal(expectedHeaders(RULES, "/v2/")["content-security-policy"], app);
   assert.match(expectedHeaders(RULES, "/salite/")["content-security-policy"], /script-src https:\/\/static\.cloudflareinsights\.com;/);
+  assert.equal(expectedHeaders(RULES, "/giri/")["content-security-policy"], expectedHeaders(RULES, "/salite/")["content-security-policy"], "/giri/ = /salite/");
   const cl = expectedHeaders(RULES, "/classica/");
   assert.ok(/^default-src 'none';/.test(cl["content-security-policy"] || "") && !cl["content-security-policy-report-only"]);
   for (const p of PAGES) assert.match(expectedHeaders(RULES, p)["strict-transport-security"] || "", /max-age=\d{7,}/, p);
