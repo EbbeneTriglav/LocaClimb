@@ -67,6 +67,34 @@ export function dayVerdict(hourly, day = 0) {
   return { cells, window: null, label, tone, score: len * 10 - count("storm") * 5 };
 }
 
+/* Highest and lowest temperature of a calendar day (0 = today), rounded; null when most of the day is missing
+   (MET Norway, our fallback, starts from the current hour: half a day would give a wrong maximum or minimum). */
+export function dayTemps(hourly, day = 0) {
+  const times = (hourly && hourly.time) || [];
+  if (!times.length) return null;
+  const date = new Date(Date.parse(times[0].slice(0, 10) + "T00:00:00Z") + day * 864e5).toISOString().slice(0, 10);
+  const t = times.map((k, i) => (k.startsWith(date) ? hourly.temperature_2m?.[i] : null)).filter((x) => Number.isFinite(x));
+  return t.length >= 20 ? { max: Math.round(Math.max(...t)), min: Math.round(Math.min(...t)) } : null;
+}
+/* the day a rider is thinking about: from 18 on, tomorrow (a climb "for today" at nine in the evening helps nobody) */
+export function rideDay(hour) { return hour >= 18 ? 1 : 0; }
+
+/* The climb page's one-look answer. shut: the pass is closed for the winter; maybe: in its closing/reopening window.
+   -> { tone, head, sub, more? }: Italian labels known to lib/i18n.mjs (one sentence each: it matches whole labels) */
+export function verdictText(v, { day = 0, shut = false, maybe = false } = {}) {
+  const w = day ? "Domani" : "Oggi";
+  if (shut) return { tone: "na", head: "Che tempo fa lassù", sub: "Per ora da qui non si passa." };
+  const a = advice(v);
+  if (!a) return null;
+  if (!v.window) return { tone: v.tone, head: a.head, sub: a.sub };
+  const { from, to } = v.window, storm = v.cells.find((c) => c.h >= to && c.state === "storm");
+  const first = v.cells[0].h, last = v.cells[v.cells.length - 1].h + 1;
+  const good = from <= first && to >= last ? "In cima il tempo è buono tutto il giorno." : to >= last ? `In cima il tempo è buono dalle ${from} in poi.`
+    : from <= first ? `In cima il tempo è buono fino alle ${to}.` : `In cima il tempo è buono dalle ${from} alle ${to}.`;
+  return { tone: maybe ? "warn" : "good", head: maybe ? "Tempo buono, strada da verificare" : `${w} si sale`,
+    sub: good, ...(storm ? { more: `Dalle ${storm.h} sale il rischio temporali.` } : {}) };
+}
+
 /* Wind chill (Environment Canada / NWS formula, °C, km/h) of the descent: the air speed is the
    descent speed plus the wind (worst case, head wind). Used up to 20 °C (officially it stops at
    10 °C, but a sweaty rider at 40 km/h feels it well above that); above, a degree or two. */

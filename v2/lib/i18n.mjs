@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=91";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=92";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -40,6 +40,8 @@ export const DICT = {
   // climb page
   "Carico la salita…": "Loading the climb…", "Salita non trovata.": "Climb not found.", "Torna alla mappa": "Back to the map",
   "Di questa salita non abbiamo ancora i versanti.": "We don't have the sides of this climb yet.", "Condividi": "Share",
+  // the climb as a page (24/12/2026)
+  "Distanza": "Distance", "Dislivello": "Elevation gain", "Media": "Average", "Indietro": "Back", "Torna alla salita": "Back to the climb", "Apri la mappa 3D": "Open the 3D map", "La strada": "The road", "Acqua e bar lungo la strada": "Water and bars along the road", "Pendenza chilometro per chilometro": "Gradient km by km", "Che rapporto ti serve": "Which gear you need", "Quanto ci metti": "How long it takes", "Che tempo fa lassù, 7 giorni": "Weather up there, 7 days", "I giri che passano di qui": "Rides over this climb", "Strada, traffico e altro": "Road, traffic and more", "Voti e commenti": "Ratings and comments", "Manda a Garmin, Wahoo o Karoo": "Send to Garmin, Wahoo or Karoo", "Crea un post con questa salita": "Make a post with this climb", "Al giro": "To the ride", "pendenza km per km, in %": "gradient km by km, in %", "Quota": "Altitude", "Guardo che tempo fa lassù…": "Checking the weather up there…", "A che ora arrivi in cima?": "When will you reach the top?", "min": "min", "Massima e minima in cima": "High and low at the top", "Domani si sale": "Good to climb tomorrow", "Che tempo fa lassù": "Weather up there", "Tempo buono, strada da verificare": "Good weather, check the road", "Per ora da qui non si passa.": "The road is closed for now.", "In cima il tempo è buono tutto il giorno.": "Good weather at the top all day.",
   "Salita": "Climb", "stagionale": "seasonal", "Versante": "Side", "km": "km", "media": "avg", "metri": "metres", "max": "max",
   "IL VERDETTO DI OGGI": "TODAY'S VERDICT", "IL VERDETTO DI OGGI · IN CIMA": "TODAY'S VERDICT · AT THE TOP",
   "Carico il meteo in quota…": "Loading mountain weather…", "Meteo non disponibile in questo momento.": "Weather not available right now.",
@@ -262,6 +264,13 @@ export const RULES = [
   [/^(\d+) kg di bici e bagagli · circa (.+) ore in sella al giorno, soste escluse\.$/, "$1 kg of bike and luggage · about $2 hours riding a day, stops excluded."],
   [/^([\d.,]+) salite qui$/, "$1 climbs here"],
   [/^Difficoltà (\d+)\/10$/, "Difficulty $1/10"],
+  [/^(-?[\d.,]+)% al km ([\d.,]+)$/, "$1% at km $2"],
+  [/^difficoltà (\d+) su 10$/, "difficulty $1 out of 10"],
+  [/^In cima il tempo è buono dalle (\d+) in poi\.$/, "Good weather at the top from $1:00 on."],
+  [/^In cima il tempo è buono fino alle (\d+)\.$/, "Good weather at the top until $1:00."],
+  [/^In cima il tempo è buono dalle (\d+) alle (\d+)\.$/, "Good weather at the top from $1:00 to $2:00."],
+  [/^vento (-?\d+) km\/h$/, "wind $1 km/h"],
+  [/^pioggia (\d+|–)%$/, "rain $1%"],
   [/^difficoltà (\d+|–)\/10$/, "difficulty $1/10"],
   [/^(Entro 60 km da te|Intorno al centro della mappa), ordinate per meteo in cima\.$/, (m, w) => (w === "Entro 60 km da te" ? "Within 60 km of you" : "Around the map centre") + ", sorted by weather at the top."],
   [/^cat\. (.+)$/, "cat. $1"],

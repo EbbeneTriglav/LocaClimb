@@ -186,3 +186,44 @@ if (chromium) {
     });
   }
 }
+
+/* The climb as a full page on phones (Rick 24/12/2026): the page covers the tabs, the live map sits in its box,
+   "Apri la mappa 3D" gives it the whole screen with the profile, the way back keeps the reading position; the back
+   arrow returns to the page the rider came from. On desktop the map stays next to the page. */
+if (chromium) {
+  test("climb page on a phone: full page, map in a box, map view and back", { timeout: 90000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });
+      await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org/, (r) => r.abort());
+      const page = await ctx.newPage(), errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(BASE_URL + "#/eventi");
+      await page.waitForSelector(".evp", { timeout: 45000 });
+      await page.evaluate(() => { location.hash = "#/s/stelvio?da=Da%20Prato%20allo%20Stelvio"; });
+      await page.waitForSelector("#mapBox #map", { timeout: 45000 });
+      assert.equal(await page.locator("[data-side][aria-pressed=true]").innerText(), "Da Prato allo Stelvio");
+      const full = await page.evaluate(() => { const r = document.querySelector("#panel").getBoundingClientRect(); return r.top === 0 && r.bottom === innerHeight && !!document.elementFromPoint(195, 830).closest(".clbar"); });
+      assert.ok(full, "the page covers the whole screen, its own buttons at the bottom");
+      await page.locator("#mapBox a").scrollIntoViewIfNeeded();
+      const y = await page.evaluate(() => document.querySelector("#panel").scrollTop);
+      assert.ok(y > 0);
+      await page.locator("#mapBox a").click();
+      await page.waitForSelector("#mapCard #mapProf");
+      assert.deepEqual(await page.evaluate(() => [document.querySelector("#map").parentElement.tagName, Math.round(document.querySelector("#map").getBoundingClientRect().height)]), ["BODY", 844]);
+      await page.click("#toPage");
+      await page.waitForSelector("#mapBox #map");
+      assert.equal(await page.evaluate(() => document.querySelector("#panel").scrollTop), y, "the page is where it was left");
+      await page.evaluate(() => { document.querySelector("#panel").scrollTop = 0; });
+      await page.click("#clBack");
+      await page.waitForFunction(() => location.hash === "#/eventi", null, { timeout: 5000 });
+      assert.equal(await page.evaluate(() => document.querySelector("#map").parentElement.tagName), "BODY", "the map is back behind the app");
+      // opened from outside (Google): nothing of ours behind, the arrow goes to the start and does not leave the site
+      const p2 = await ctx.newPage();
+      await p2.goto(BASE_URL + "#/s/stelvio"); await p2.waitForSelector("#clBack", { timeout: 45000 }); await p2.click("#clBack");
+      await p2.waitForFunction(() => location.hash === "#/", null, { timeout: 5000 });
+      assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  });
+}

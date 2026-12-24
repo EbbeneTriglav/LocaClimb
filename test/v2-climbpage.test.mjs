@@ -1,0 +1,57 @@
+// The climb as a page (Rick 24/12/2026): its address, the profile km by km, the day at the top in one look.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { parseClimbHash, climbHash, kmShapes, kmTable, gradeColor } from "../v2/lib/climb.mjs";
+import { dayTemps, rideDay, verdictText, dayVerdict } from "../v2/lib/weather.mjs";
+
+test("climb address: id, side of the static pages, whole-screen map", () => {
+  assert.deepEqual(parseClimbHash("#/s/stelvio"), { id: "stelvio", da: "", map: false });
+  assert.deepEqual(parseClimbHash("#/s/stelvio?da=Da%20Bormio"), { id: "stelvio", da: "Da Bormio", map: false });
+  assert.deepEqual(parseClimbHash(climbHash("usr-a/b", { map: true })), { id: "usr-a/b", da: "", map: true });
+  assert.equal(parseClimbHash("#/oggi"), null);
+  assert.equal(parseClimbHash("#/s/"), null);
+  assert.equal(parseClimbHash("#/s/100%").id, "100%", "a broken escape does not throw");
+});
+
+// 2.5 km: 5%, 10%, then 500 m at 2%
+const V = { distance_km: 2.5, elevationProfile: [500, 525, 550, 600, 650, 660] };
+test("profile km by km: one area per road book row, same number and colour, edge to edge", () => {
+  const s = kmShapes(V, 250, 100, 10), rows = kmTable(V);
+  assert.equal(s.length, 3);
+  assert.deepEqual(s.map((x) => x.g), rows.map((r) => r.g));
+  assert.deepEqual(s.map((x) => x.color), rows.map((r) => gradeColor(r.g)));
+  assert.deepEqual(s.map((x) => x.w), [100, 100, 50]);
+  assert.equal(s[0].mid, 50);
+  assert.match(s[0].d, /^M0 100 L0 90 /); assert.match(s[2].d, /L250 10 L250 100 Z$/);
+  assert.deepEqual(kmShapes({ distance_km: 1, elevationProfile: [] }, 100, 50), []);
+});
+
+const hours = (days, f) => { const time = [], temperature_2m = []; for (let d = 0; d < days; d++) for (let h = 0; h < 24; h++) { time.push(`2026-12-${24 + d}T${String(h).padStart(2, "0")}:00`); temperature_2m.push(f(d, h)); } return { time, temperature_2m, precipitation_probability: time.map(() => 0), wind_speed_10m: time.map(() => 5), cape: time.map(() => 0) }; };
+test("highest and lowest of the day: the whole day, not the ride hours; nothing when half the day is missing", () => {
+  const H = hours(2, (d, h) => (d ? 20 : 10) + (h === 4 ? -5.6 : 0) + (h === 15 ? 2.4 : 0));
+  assert.deepEqual(dayTemps(H, 0), { max: 12, min: 4 });
+  assert.deepEqual(dayTemps(H, 1), { max: 22, min: 14 });
+  assert.equal(dayTemps(H, 2), null);
+  const late = { time: H.time.slice(14), temperature_2m: H.temperature_2m.slice(14) };   // MET Norway starts from now
+  assert.equal(dayTemps(late, 0), null);
+  assert.equal(dayTemps({}, 0), null);
+});
+
+test("from 18 on the page speaks about tomorrow", () => {
+  assert.equal(rideDay(17), 0); assert.equal(rideDay(18), 1);
+});
+
+test("verdict: never 'si sale' on a closed or doubtful road", () => {
+  const good = dayVerdict(hours(1, () => 15), 0);
+  assert.equal(verdictText(good).head, "Oggi si sale");
+  assert.equal(verdictText(good, { day: 1 }).head, "Domani si sale");
+  assert.equal(verdictText(good).sub, "In cima il tempo è buono tutto il giorno.");
+  const shut = verdictText(good, { shut: true });
+  assert.equal(shut.tone, "na"); assert.doesNotMatch(shut.head, /si sale/);
+  const maybe = verdictText(good, { maybe: true });
+  assert.equal(maybe.tone, "warn"); assert.doesNotMatch(maybe.head, /si sale/);
+  const storm = hours(1, () => 15); for (let h = 15; h < 20; h++) { storm.cape[h] = 3000; storm.precipitation_probability[h] = 80; }
+  const s = verdictText(dayVerdict(storm, 0));
+  assert.match(s.sub, /fino alle 15/); assert.equal(s.more, "Dalle 15 sale il rischio temporali.");
+  assert.equal(verdictText({ cells: [] }), null);
+});
