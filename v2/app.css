@@ -821,6 +821,7 @@ body.navon .mapcard { display: none !important; }
 .hrow.ev { grid-template-columns: 44px minmax(0, 1fr); } .hrow .hd { display: grid; justify-items: center; } .hrow .hd b { font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 28px; line-height: .95; } .hrow .hd small { font-size: 13px; color: var(--mu); }
 .hsec > .hlist { border-bottom: 1px solid var(--line); } .hsec h2 + .hlist { margin-top: 12px; }
 .hmore { display: flex; align-items: center; min-height: 48px; font-weight: 600; font-size: 16px; } .hlist .hmore { border-top: 1px solid var(--line); }
+.hfoot { display: grid; margin: 26px 0 0; font-size: 15px; } .hfoot a { display: flex; align-items: center; min-height: 44px; }
 .hsec .mapbox { height: 220px; margin-top: 12px; }
 /* tips: one line where it is needed (app.mjs tip) */
 .tipb { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 6px 4px 6px 14px; border-radius: 12px; background: #DCE8FF; color: #10244A; font-size: 15px; line-height: 1.35; font-weight: 500; }

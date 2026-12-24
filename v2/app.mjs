@@ -809,6 +809,7 @@ function renderHome() {
     <section class="hsec" id="hFam"><h2>I passi famosi</h2><div class="hlist"></div></section>
     <section class="hsec" id="hGiri" hidden><h2>Giri di stagione</h2><div class="hlist"></div>${more("#/giri", "Tutti i giri")}</section>
     <section class="hsec" id="hEv" hidden><h2>Prossimi eventi</h2><div class="hlist"></div>${more("#/eventi", "Tutti gli eventi")}</section>
+    <p class="hfoot"><a href="/salite/">Tutte le salite dalla A alla Z</a><a href="/giri/">Tutti i giri consigliati</a></p>
   </div>`;
   const box = searchBox($("#hq"), $("#hres"), $(".hs"));
   panel.querySelectorAll("[data-ex]").forEach((b) => b.addEventListener("click", () => { const i = $("#hq"); i.value = b.dataset.ex; i.focus(); i.dispatchEvent(new Event("input")); box.paint(); }));

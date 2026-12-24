@@ -41,6 +41,7 @@ export const DICT = {
   "Carico la salita…": "Loading the climb…", "Salita non trovata.": "Climb not found.", "Torna alla mappa": "Back to the map",
   "Di questa salita non abbiamo ancora i versanti.": "We don't have the sides of this climb yet.", "Condividi": "Share",
   // the start page (24/12/2026)
+  "Tutte le salite dalla A alla Z": "All climbs from A to Z (in Italian)", "Tutti i giri consigliati": "All recommended rides (in Italian)",
   "Buone per oggi": "Good for today",
   "Buone per domani": "Good for tomorrow",
   "Vicino a te": "Near you",
