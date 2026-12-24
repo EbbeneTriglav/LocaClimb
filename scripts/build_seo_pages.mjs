@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
  * build_seo_pages.mjs - writes the pages Google can index (see scripts/lib/seo.mjs):
- *   salite/<slug>/index.html   one page per climb
+ *   salite/<slug>/index.html   one page per climb, with its profile as a picture (altimetria-*.svg)
  *   salite/index.html          the hub (hardest climbs + A-Z)
  *   salite/indice/<l>/index.html  one page per initial
  *   giri/<id>/index.html     one page per recommended ride the app shows (scripts/lib/seo-giri.mjs)
@@ -25,7 +25,7 @@ import { mergeIndex, displayName, assignCountries, isGravel, setNameFixes, fixSi
 import { passDifficulty } from "../v2/lib/difficulty.mjs";
 import { sameOrigin, newSidesFor } from "../v2/lib/climb.mjs";
 import { pageGiri, giroPage, giriHub } from "./lib/seo-giri.mjs";
-import { SITE, CSS, assignSlugs, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest, pageKey, movedPages, parseRedirects, redirectsTxt } from "./lib/seo.mjs";
+import { SITE, CSS, assignSlugs, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest, pageKey, movedPages, parseRedirects, redirectsTxt, sideImages, evenProfile } from "./lib/seo.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const D = path.join(ROOT, "data");
@@ -69,8 +69,8 @@ function sidesFromFiles(sel, regions) {
     try { arr = JSON.parse(fs.readFileSync(path.join(D, file), "utf8")); } catch { console.warn(`  ! ${file}: not readable, skipped`); continue; }
     for (const p of Array.isArray(arr) ? arr : arr.passes || []) {
       if (!ids.has(String(p.id))) continue;
-      // the track is not needed, only whether there is one (newSidesFor wants a real track): keep its ends
-      recs.set(`${f}|${p.id}`, (p.versanti || []).map((v) => ({ ...v, track: Array.isArray(v.track) && v.track.length > 1 ? [v.track[0], v.track.at(-1)] : [] })));
+      // the track is needed to space the profile, then only its ends (newSidesFor wants a real track)
+      recs.set(`${f}|${p.id}`, (p.versanti || []).map((v) => ({ ...v, elevationProfile: evenProfile(v), track: Array.isArray(v.track) && v.track.length > 1 ? [v.track[0], v.track.at(-1)] : [] })));
     }
   }
   const of = (p) => { const vs = []; for (const f of p.fs || []) for (const v of recs.get(`${f}|${p.id}`) || []) if (!vs.some((w) => sameOrigin(v, w))) vs.push(v); return vs; };
@@ -119,9 +119,13 @@ function writeAll(entries) {
   const moved = movedPages(publishedPages(out), past, entries);
   fs.rmSync(out, { recursive: true, force: true });
   const put = (rel, text) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
+  const famous = entries.filter((e) => e.curated);
   for (const e of entries) {
-    const c = { ...e.c, name: e.name, country: e.country };
-    put(`salite/${e.slug}/index.html`, climbPage(c, e.slug, e.rows, nearest(e, entries, 8, 40)));
+    const c = { ...e.c, name: e.name, country: e.country }, near = nearest(e, entries, 8, 40);
+    const top = nearest(e, famous, 4, 80).filter((x) => !near.some((n) => n.slug === x.slug));
+    put(`salite/${e.slug}/index.html`, climbPage(c, e.slug, e.rows, near, top));
+    e.images = sideImages(c, e.slug, e.rows).filter(Boolean);
+    for (const x of e.images) put(`salite/${e.slug}/${x.file}`, x.svg());
   }
   const byLetter = new Map();
   for (const e of entries) { const l = initialOf(e.name); if (!byLetter.has(l)) byLetter.set(l, []); byLetter.get(l).push(e); }
@@ -130,7 +134,7 @@ function writeAll(entries) {
   put("salite/index.html", hubPage(entries, letters));
   for (const l of letters) put(`salite/indice/${l}/index.html`, letterPage(l, byLetter.get(l)));
   const urls = [{ loc: `${SITE}/` }, { loc: `${SITE}/salite/` }, ...letters.map((l) => ({ loc: `${SITE}/salite/indice/${l}/` })),
-    ...entries.map((e) => ({ loc: `${SITE}/salite/${e.slug}/`, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(e.c.updatedAt || "") ? e.c.updatedAt : null }))];
+    ...entries.map((e) => ({ loc: `${SITE}/salite/${e.slug}/`, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(e.c.updatedAt || "") ? e.c.updatedAt : null, images: e.images.map((x) => SITE + x.url) }))];
   // the recommended rides (data/giri): the ones the app shows, with the profile of our own track
   const giri = pageGiri(readJson("giri/giri.json", { giri: [] }));
   fs.rmSync(path.join(ROOT, "giri"), { recursive: true, force: true });
@@ -143,7 +147,7 @@ function writeAll(entries) {
   put("sitemap.xml", sitemapXml(urls));
   put("robots.txt", robotsTxt());
   put("_redirects", redirectsTxt(moved));
-  return { pages: entries.length, letters: letters.length, giri: giri.length, urls: urls.length, redirects: moved.size };
+  return { pages: entries.length, letters: letters.length, giri: giri.length, urls: urls.length, redirects: moved.size, images: entries.reduce((n, e) => n + e.images.length, 0) };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

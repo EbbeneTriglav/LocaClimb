@@ -7,7 +7,7 @@
  * writes the files. Pages are plain HTML + one shared stylesheet (/salite/salite.css), no script
  * (only the JSON-LD data block): the app is one tap away.
  */
-import { implausible } from "../../v2/lib/climb.mjs";
+import { implausible, eleAt } from "../../v2/lib/climb.mjs";
 
 export const SITE = "https://locaride.app";
 
@@ -40,6 +40,17 @@ const it1 = (x) => (Math.round(x * 10) / 10).toFixed(1).replace(".", ",").replac
 const lowerDa = (s) => String(s).replace(/^(Da|Dal|Dalla|Dallo|Dai|Dagli|Dalle)\b/, (m) => m.toLowerCase());
 const intIt = (x) => Math.round(x).toLocaleString("it-IT");
 
+/* the side's profile evenly spaced over its km. The data samples follow the track points, which are
+   dense on hairpins: read as evenly spaced they moved the steep parts (Stelvio: 14% before Gomagoi).
+   Same rule as the app (v2/lib/climb.mjs profileDist), so it needs the whole track. */
+export function evenProfile(v, n = 60) {
+  const p = Array.isArray(v.elevationProfile) ? v.elevationProfile.filter((x) => Number.isFinite(+x)).map(Number) : [];
+  const km = +v.distance_km;
+  if (p.length < 5 || !(km > 0)) return p;
+  const w = { ...v, elevationProfile: p };
+  return Array.from({ length: n + 1 }, (_, i) => Math.round(eleAt(w, km * i / n)));
+}
+
 /* the side summaries a page shows: plausible numbers only (the sides the app marks "Dati da
    verificare" stay out), hardest (most gain) first */
 export function sideRows(versanti) {
@@ -49,7 +60,7 @@ export function sideRows(versanti) {
     if (!(km > 0.3) || !(b > a) || implausible(v)) continue;
     const avg = +v.avgGradient > 0 ? +v.avgGradient : (b - a) / (km * 10);
     rows.push({ side: String(v.side || "").trim() || "Versante", km, gain: b - a, start: a, top: b, avg,
-      max: +v.maxGradient > 0 ? +v.maxGradient : null, profile: Array.isArray(v.elevationProfile) ? v.elevationProfile.filter((x) => Number.isFinite(+x)).map(Number) : [] });
+      max: +v.maxGradient > 0 ? +v.maxGradient : null, profile: evenProfile(v) });
   }
   rows.sort((x, y) => y.gain - x.gain || y.km - x.km);
   const seen = new Set();   // two files can bring the same side twice under the same label
@@ -69,6 +80,51 @@ export function profileSvg(r) {
     + `<text x="34" y="${(Y(lo) + 4).toFixed(1)}" class="t" text-anchor="end">${intIt(lo)}</text><text x="34" y="${(Y(hi) + 4).toFixed(1)}" class="t" text-anchor="end">${intIt(hi)}</text></svg>`;
 }
 
+/* the same profile as a picture of its own (1200x630): Google Images lists files, not drawings inside
+   the page. Only presentation attributes and system fonts: an SVG used as an image loads nothing else. */
+const SLOPE = [[3, "#7BC47F"], [6, "#F2C14E"], [9, "#F28C38"], [12, "#E5484D"], [Infinity, "#A23FB5"]];
+export function profileImage(name, r) {
+  const p = r.profile, n = p.length - 1, L = 100, R = 1160, T = 190, B = 540;
+  const lo = Math.min(...p), hi = Math.max(...p), span = Math.max(hi - lo, 50);
+  const at = (km) => { const x = Math.min(km / r.km, 1) * n, i = Math.min(Math.floor(x), n - 1); return p[i] + (p[i + 1] - p[i]) * (x - i); };
+  const X = (km) => L + km / r.km * (R - L), Y = (e) => B - 50 - (e - lo) / span * (B - 50 - T), f1 = (v) => String(Math.round(v));
+  const step = r.km <= 5 ? 0.5 : r.km <= 16 ? 1 : r.km <= 32 ? 2 : 5, font = `font-family="Arial,Helvetica,sans-serif"`;
+  let bars = "";
+  for (let i = 0; i * step < r.km - 0.05; i++) {
+    const a = i * step, b = Math.min(a + step, r.km), g = (at(b) - at(a)) / ((b - a) * 10);
+    const top = Array.from({ length: 7 }, (_, j) => a + (b - a) * j / 6).map((d) => `${f1(X(d))},${f1(Y(at(d)))}`).join(" ");
+    bars += `<polygon points="${f1(X(a))},${B} ${top} ${f1(X(b))},${B}" fill="${SLOPE.find((s) => g < s[0])[1]}" stroke="#fff" stroke-width="2"/>`;
+    if (X(b) - X(a) > 36) bars += `<text x="${f1((X(a) + X(b)) / 2)}" y="${B - 16}" font-size="20" font-weight="700" fill="#10151B" text-anchor="middle">${it1(g)}</text>`;
+    bars += `<text x="${f1(X(a))}" y="${B + 28}" font-size="18" fill="#5B6672" text-anchor="middle">${it1(a)}</text>`;
+  }
+  const line = Array.from({ length: 91 }, (_, j) => r.km * j / 90).map((d) => `${f1(X(d))},${f1(Y(at(d)))}`).join(" ");
+  const fit = (s, max) => Math.min(max, Math.floor(1060 / (Math.max(s.length, 1) * 0.6)));
+  const sub = `${r.side} · ${it1(r.km)} km · +${intIt(r.gain)} m · media ${it1(r.avg)}%`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" ${font}><title>${esc(sideAlt(name, r))}</title>`
+    + `<rect width="1200" height="630" fill="#F4F6F1"/><rect width="1200" height="12" fill="#C6F135"/>`
+    + `<text x="60" y="84" font-size="${fit(name, 54)}" font-weight="700" fill="#10151B">${esc(name)}</text>`
+    + `<text x="60" y="128" font-size="${fit(sub, 28)}" fill="#3A444F">${esc(sub)}</text>`
+    + bars + `<polyline points="${line}" fill="none" stroke="#10151B" stroke-width="4" stroke-linejoin="round"/>`
+    + `<text x="${L - 12}" y="${f1(Y(p[0]) + 6)}" font-size="20" fill="#10151B" text-anchor="end">${intIt(p[0])} m</text>`
+    + `<text x="${R}" y="${f1(Y(p[n]) - 14)}" font-size="22" font-weight="700" fill="#10151B" text-anchor="end">${intIt(p[n])} m</text>`
+    + `<text x="60" y="608" font-size="18" fill="#5B6672">Pendenza media di ogni tratto, in %. Distanze in km. Strade © OpenStreetMap</text>`
+    + `<text x="1160" y="608" font-size="22" font-weight="700" fill="#10151B" text-anchor="end">locaride.app</text></svg>\n`;
+}
+const sideAlt = (name, r) => `Altimetria ${name} ${lowerDa(r.side)}: ${it1(r.km)} km, ${intIt(r.gain)} m di dislivello, pendenza media ${it1(r.avg)}%`;
+
+/* which sides get a picture: all of them on the famous (curated) climbs, the first one elsewhere
+   (Cloudflare publishes at most 20,000 files). One entry per row, null = drawn in the page as before */
+export function sideImages(c, slug, rows) {
+  const used = new Set();
+  return rows.map((r, i) => {
+    if (r.profile.length < 5 || (i > 0 && !c.curated)) return null;
+    let file = `altimetria-${slug}-${slugify(r.side)}`.slice(0, 120).replace(/-+$/, "");
+    if (used.has(file)) file += `-${i + 1}`;
+    used.add(file);
+    return { file: file + ".svg", url: `/salite/${slug}/${file}.svg`, alt: sideAlt(c.name, r), svg: () => profileImage(c.name, r) };
+  });
+}
+
 export const CSS = `@font-face{font-family:BC;src:url(/fonts/barlow/barlow-condensed-latin-800-italic.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
 @font-face{font-family:BC;src:url(/fonts/barlow/barlow-condensed-latin-ext-800-italic.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
 *{box-sizing:border-box}body{margin:0;background:#0d1014;color:#e8edf2;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -80,7 +136,7 @@ h1{font:800 italic 46px/1 BC,sans-serif;text-transform:uppercase;margin:8px 0 12
 h3{margin:20px 0 4px;font-size:18px}.lead{font-size:18px;color:#c9d2dc}
 .cta{display:block;text-align:center;background:#c6f135;color:#0d1014;font:800 italic 22px BC,sans-serif;text-transform:uppercase;text-decoration:none;padding:14px;border-radius:28px;margin:20px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #232a33}th{color:#8a9aad;font-weight:600}
-td.n{text-align:right;white-space:nowrap}svg{width:100%;height:auto;display:block;background:#11161c;border-radius:12px}.t{fill:#8a9aad;font-size:12px}
+td.n{text-align:right;white-space:nowrap}svg,main img{width:100%;height:auto;display:block;background:#11161c;border-radius:12px}.t{fill:#8a9aad;font-size:12px}
 ul.list{list-style:none;padding:0;columns:2;column-gap:24px}ul.list li{break-inside:avoid;padding:4px 0}small{color:#8a9aad}
 footer{color:#8a9aad;font-size:13px;padding-top:24px;padding-bottom:40px}@media(max-width:520px){h1{font-size:36px}ul.list{columns:1}}`;
 
@@ -117,8 +173,9 @@ ${body}
 
 /* one climb's page. c: the climb (name, id, lat, lon, elevation, difficulty, cat, country);
    rows: sideRows(); near: [{name, slug, km}] other pages close by */
-export function climbPage(c, slug, rows, near = []) {
+export function climbPage(c, slug, rows, near = [], famous = []) {
   const url = `${SITE}/salite/${slug}/`, main = rows[0];
+  const images = sideImages(c, slug, rows);
   const sidesTxt = rows.length === 1 ? "un versante" : `${rows.length} versanti`;
   const title = main ? `${c.name} in bici: ${lowerDa(main.side)} ${it1(main.km)} km al ${it1(main.avg)}% | LocaRide` : `${c.name} in bici | LocaRide`;
   const description = main
@@ -128,13 +185,14 @@ export function climbPage(c, slug, rows, near = []) {
   const lead = main
     ? `${esc(c.name)} ha ${sidesTxt}. Il più impegnativo parte ${esc(lowerDa(main.side))}: ${esc(it1(main.km))} km con ${esc(intIt(main.gain))} m di dislivello, pendenza media del ${esc(it1(main.avg))}%${main.max ? ` e tratti fino al ${esc(it1(main.max))}%` : ""}.`
     : "";
-  const table = rows.length ? `<h2>Versanti</h2>
+  const table = rows.length ? `<h2>Altimetria e versanti</h2>
 <table><thead><tr><th>Versante</th><th>Km</th><th>Dislivello</th><th>Media</th><th>Max</th></tr></thead><tbody>
 ${rows.map((r) => `<tr><td>${esc(r.side)}<br><small>${esc(intIt(r.start))} → ${esc(intIt(r.top))} m</small></td><td class="n">${esc(it1(r.km))}</td><td class="n">+${esc(intIt(r.gain))} m</td><td class="n">${esc(it1(r.avg))}%</td><td class="n">${r.max ? esc(it1(r.max)) + "%" : "–"}</td></tr>`).join("\n")}
 </tbody></table>
-${rows.map((r) => `<h3>${esc(r.side)}</h3>\n${profileSvg(r)}`).join("\n")}` : "";
-  const nearHtml = near.length ? `<h2>Salite vicine</h2>
-<ul class="list">${near.map((n) => `<li><a href="/salite/${esc(n.slug)}/">${esc(n.name)}</a> <small>${esc(it1(n.km))} km</small></li>`).join("")}</ul>` : "";
+${rows.map((r, i) => `<h3>${esc(r.side)}</h3>\n${images[i] ? `<img src="${esc(images[i].url)}" width="1200" height="630" alt="${esc(images[i].alt)}"${i ? ' loading="lazy"' : ""}>` : profileSvg(r)}`).join("\n")}` : "";
+  const links = (title, list) => list.length ? `<h2>${title}</h2>
+<ul class="list">${list.map((n) => `<li><a href="/salite/${esc(n.slug)}/">${esc(n.name)}</a> <small>${esc(it1(n.km))} km</small></li>`).join("")}</ul>` : "";
+  const nearHtml = [links("Salite vicine", near), links("Salite famose in zona", famous)].filter(Boolean).join("\n");
   const body = `<nav class="crumbs"><a href="/">LocaRide</a> › <a href="/salite/">Salite</a> › ${esc(c.name)}</nav>
 <p class="kick">${esc(kick)}</p>
 <h1>${esc(c.name)}</h1>
@@ -144,6 +202,7 @@ ${table}
 ${nearHtml}`;
   const jsonld = {
     "@context": "https://schema.org", "@type": "TouristAttraction", name: c.name, description, url,
+    ...(images.some(Boolean) ? { image: images.filter(Boolean).map((x) => SITE + x.url) } : {}),
     geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lon, ...(c.elevation ? { elevation: Math.round(c.elevation) } : {}) },
     touristType: "Ciclisti"
   };
@@ -159,13 +218,16 @@ export function initialOf(name) {
 /* /salite/: the hardest, then the A-Z pages */
 export function hubPage(entries, letters) {
   const top = entries.slice().sort((a, b) => (b.difficulty || 0) - (a.difficulty || 0) || (b.elevation || 0) - (a.elevation || 0)).slice(0, 60);
+  const famous = entries.filter((e) => e.curated && e.country === "Italia").sort((a, b) => a.name.localeCompare(b.name, "it"));
   const body = `<nav class="crumbs"><a href="/">LocaRide</a> › Salite</nav>
 <h1>Salite e passi in bici</h1>
 <p class="lead">${esc(intIt(entries.length))} salite su strada asfaltata, con i numeri di ogni versante: chilometri, dislivello, pendenza media e massima. Il meteo in cima, la mappa 3D, il GPX e il navigatore sono nell'app.</p>
 <a class="cta" href="/">Apri la mappa delle salite</a>
 <h2>Dalla A alla Z</h2>
 <p>${letters.map((l) => `<a href="/salite/indice/${esc(l)}/">${esc(l.toUpperCase())}</a>`).join(" · ")}</p>
-<h2>Le più dure</h2>
+${famous.length ? `<h2>Le più famose in Italia</h2>
+<ul class="list">${famous.map((e) => `<li><a href="/salite/${esc(e.slug)}/">${esc(e.name)}</a> <small>${e.elevation ? esc(intIt(e.elevation)) + " m" : ""}</small></li>`).join("")}</ul>
+` : ""}<h2>Le più dure</h2>
 <ul class="list">${top.map((e) => `<li><a href="/salite/${esc(e.slug)}/">${esc(e.name)}</a> <small>${e.difficulty ? esc(e.difficulty) + "/10" : ""}${e.country ? " · " + esc(e.country) : ""}</small></li>`).join("")}</ul>`;
   return shell({ title: "Salite e passi in bici: elenco completo | LocaRide", description: `Elenco di ${intIt(entries.length)} salite e passi in bici con chilometri, dislivello e pendenza di ogni versante.`, canonical: `${SITE}/salite/`, body });
 }
@@ -179,9 +241,10 @@ export function letterPage(letter, entries) {
 }
 
 export function sitemapXml(urls) {
+  const img = urls.some((u) => u.images?.length) ? ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `<url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${esc(u.lastmod)}</lastmod>` : ""}</url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${img}>
+${urls.map((u) => `<url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${esc(u.lastmod)}</lastmod>` : ""}${(u.images || []).map((x) => `<image:image><image:loc>${esc(x)}</image:loc></image:image>`).join("")}</url>`).join("\n")}
 </urlset>
 `;
 }
