@@ -30,6 +30,8 @@ export const DICT_ES = {
   // climb page
   "Carico la salita…": "Cargando la subida…", "Salita non trovata.": "Subida no encontrada.", "Torna alla mappa": "Volver al mapa",
   "Di questa salita non abbiamo ancora i versanti.": "Aún no tenemos las vertientes de esta subida.", "Condividi": "Compartir", "Salita": "Subida",
+  // one search for everything (24/12/2026)
+  "Salita, giro, evento o paese": "Subida, ruta, evento o pueblo", "Cerca una salita, un giro, un evento o un paese": "Busca una subida, una ruta, un evento o un pueblo", "Forse cercavi": "Quizá buscabas", "Giri": "Rutas",
   // the climb as a page (24/12/2026)
   "Distanza": "Distancia", "Dislivello": "Desnivel", "Media": "Media", "Indietro": "Atrás", "Torna alla salita": "Volver a la subida", "Apri la mappa 3D": "Abrir el mapa 3D", "La strada": "La carretera", "Acqua e bar lungo la strada": "Agua y bares en el camino", "Pendenza chilometro per chilometro": "Pendiente kilómetro a kilómetro", "Che rapporto ti serve": "Qué desarrollo necesitas", "Quanto ci metti": "Cuánto tardas", "Che tempo fa lassù, 7 giorni": "Qué tiempo hace arriba, 7 días", "I giri che passano di qui": "Rutas que pasan por aquí", "Strada, traffico e altro": "Carretera, tráfico y más", "Voti e commenti": "Votos y comentarios", "Manda a Garmin, Wahoo o Karoo": "Enviar a Garmin, Wahoo o Karoo", "Crea un post con questa salita": "Crear un post con esta subida", "Al giro": "A la ruta", "pendenza km per km, in %": "pendiente km a km, en %", "Quota": "Altitud", "Guardo che tempo fa lassù…": "Mirando qué tiempo hace arriba…", "A che ora arrivi in cima?": "¿A qué hora llegas arriba?", "min": "mín", "Massima e minima in cima": "Máxima y mínima arriba", "Domani si sale": "Mañana se sube", "Che tempo fa lassù": "Qué tiempo hace arriba", "Tempo buono, strada da verificare": "Buen tiempo, comprueba la carretera", "Per ora da qui non si passa.": "Por ahora no se puede pasar.", "In cima il tempo è buono tutto il giorno.": "Arriba hace buen tiempo todo el día.",
   "stagionale": "de temporada", "Versante": "Vertiente", "km": "km", "media": "media", "metri": "metros", "max": "máx",
@@ -274,6 +276,7 @@ export const RULES_ES = [
   [/^([\d.,]+) salite qui$/, "$1 subidas aquí"],
   [/^Difficoltà (\d+)\/10$/, "Dificultad $1/10"],
   [/^(-?[\d.,]+)% al km ([\d.,]+)$/, "$1% en el km $2"],
+  [/^Mostra tutti \((\d+)\)$/, "Mostrar todo ($1)"],
   [/^difficoltà (\d+) su 10$/, "dificultad $1 de 10"],
   [/^In cima il tempo è buono dalle (\d+) in poi\.$/, "Arriba hace buen tiempo a partir de las $1."],
   [/^In cima il tempo è buono fino alle (\d+)\.$/, "Arriba hace buen tiempo hasta las $1."],
