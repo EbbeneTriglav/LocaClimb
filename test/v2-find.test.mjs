@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { findAll, readQuery, closestWord, didYouMean, vocabulary, fold } from "../v2/lib/find.mjs";
+import { SEARCH_EXAMPLES } from "../v2/lib/home.mjs";
 import { readyGiri } from "../v2/lib/giri.mjs";
 import { normalizeEvents, upcoming } from "../v2/lib/events.mjs";
 
@@ -76,6 +77,7 @@ test("real data: Nove Colli, Sellaronda, Ghisallo", () => {
   assert.ok(f("nove colli").eventi.some((e) => /nove colli/i.test(e.name)));
   assert.ok(f("sellaronda").eventi.length);
   assert.match(f("ghisallo").salite[0].name, /ghisallo/i);
+  for (const q of Object.values(SEARCH_EXAMPLES).flat()) if (q !== "Stelvio") assert.ok(Object.keys(f(q)).length, "the example finds something: " + q);
   const t0 = performance.now(); for (let i = 0; i < 5; i++) findAll("monte san", R);
   assert.ok((performance.now() - t0) / 5 < 250, "fast enough to follow the typing");
   for (const g of G) assert.ok(fold(g.nome));

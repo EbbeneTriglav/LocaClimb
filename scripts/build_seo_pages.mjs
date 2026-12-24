@@ -17,6 +17,7 @@
  *   node scripts/build_seo_pages.mjs            write
  *   node scripts/build_seo_pages.mjs --check    count only, write nothing
  */
+import { cardRow } from "../v2/lib/home.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -131,6 +132,8 @@ function writeAll(entries) {
   for (const e of entries) { const l = initialOf(e.name); if (!byLetter.has(l)) byLetter.set(l, []); byLetter.get(l).push(e); }
   const letters = [...byLetter.keys()].sort();
   put("salite/salite.css", CSS + "\n");
+  // the climbs as short rows (numbers + little profile) for the app's start page (v2/lib/home.mjs), one per line
+  put("salite/schede.json", "[\n" + entries.map((e) => JSON.stringify(cardRow({ ...e.c, name: e.name }, e.rows[0]))).join(",\n") + "\n]\n");
   put("salite/index.html", hubPage(entries, letters));
   for (const l of letters) put(`salite/indice/${l}/index.html`, letterPage(l, byLetter.get(l)));
   const urls = [{ loc: `${SITE}/` }, { loc: `${SITE}/salite/` }, ...letters.map((l) => ({ loc: `${SITE}/salite/indice/${l}/` })),
