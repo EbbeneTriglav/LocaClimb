@@ -278,7 +278,7 @@ map.on("load", async () => {
   map.on("click", giroClick);
   lineDrag();
   applyFilter();
-  if (panel.dataset.mode === "home" && panel.querySelector("#hNear")) { const h = knownHere(); if (h) homeBox(h); }   // the page is there already: only the map moves
+  if (panel.dataset.mode === "home" && panel.querySelector("#hNear")) { const h = knownHere(); if (h) homeBox(h, (HOMEW && HOMEW.show) || []); }   // the page is there already: only the map moves
   else route();
 });
 function drawClimbs(st) {
@@ -830,8 +830,12 @@ function renderHome() {
 const homeUser = (u) => (u ? `<a class="hav" href="#/profilo" aria-label="Il tuo profilo">${avatarHtml(u, "tav")}</a>` : `<button type="button" class="hin" id="hIn" data-noi18n>${esc(HOME_T[1])}</button>`);
 function wireHomeUser() { const b = $("#hIn"); if (b) b.addEventListener("click", () => openAccount(async () => { S.user = await currentUser(); paintTabAvatar(S.user); paintHomeUser(); })); }
 function paintHomeUser() { const el = $("#hUser"); if (el) { el.innerHTML = homeUser(S.user); wireHomeUser(); } }
-/* the box shows the area around the rider, seen from above */
-function homeBox(h) { if (!DESKTOP()) map.jumpTo({ center: [h.lon, h.lat], zoom: 9.2, pitch: 0, bearing: 0 }); else map.easeTo({ center: [h.lon, h.lat], zoom: 9.2, padding: { left: 440, top: 0, right: 0, bottom: 0 }, duration: 0 }); }
+/* the map around the rider, flat, wide enough to hold the climbs suggested above it */
+function homeBox(h, list = []) {
+  if (S.three) set3d(false);
+  const pts = [h, ...list], la = pts.map((p) => p.lat), lo = pts.map((p) => p.lon), m = 0.12;
+  map.fitBounds([[Math.min(...lo) - m, Math.min(...la) - m], [Math.max(...lo) + m, Math.max(...la) + m]], { padding: DESKTOP() ? { left: 480, top: 40, right: 60, bottom: 40 } : 10, maxZoom: 10, pitch: 0, bearing: 0, duration: 0 });
+}
 async function homeLocate() {
   const b = $("#hLoc"), lab = b && b.querySelector("span"); if (!b || b.disabled) return;
   const was = lab.textContent; b.disabled = true; lab.textContent = tr("Cerco la tua posizione…");
@@ -862,6 +866,7 @@ async function homeWeather(here, day) {
     HOMEW = { key, t: hs ? Date.now() : 0, by: new Map(ask.map((c, i) => [c.id, hs && hs[i] ? { v: dayVerdict(hs[i], day), t: dayTemps(hs[i], day) } : null])) };
   }
   if (panel.dataset.mode !== "home") return;
+  HOMEW.here = here;
   paintHomeFamous(fam, HOMEW.by);
   if (here) paintHomeNear(near.map((c) => ({ c, maybe: maybeOn(c), ...(HOMEW.by.get(c.id) || { v: { tone: "na" } }) })), day);
 }
@@ -869,6 +874,7 @@ function paintHomeNear(rows, day) {
   const sec = $("#hNear"); if (!sec) return;
   const { list, good } = bestToday(rows), any = list.length ? list : rows.slice(0, 3);
   sec.hidden = false;
+  HOMEW.show = any.map((x) => x.c); if (HOMEW.here) homeBox(HOMEW.here, HOMEW.show);
   sec.querySelector("h2").textContent = tr(good || !list.length ? (day ? "Buone per domani" : "Buone per oggi") : "Vicino a te");
   sec.querySelector(".hsub").innerHTML = !any.length ? `<span>Entro 60 km non abbiamo ancora salite.</span>` : !list.length ? `<span>Meteo non disponibile ora.</span>`
     : good ? `<span>Vicino a te, con i gradi che trovi in cima.</span>` : `<span>${day ? "Domani" : "Oggi"} il tempo non aiuta: queste sono le migliori.</span>`;
