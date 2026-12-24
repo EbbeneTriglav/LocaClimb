@@ -24,7 +24,12 @@ test("European icons: Ventoux, Angliru, Simplon, Sa Calobra get their classic ba
   assert.deepEqual(hints[hintKeyFor("Mont Ventoux", hints)], ["Bédoin", "Malaucène", "Sault"]);
   assert.equal(hints[hintKeyFor("Angliru", hints)][0][2], "La Vega");
   assert.equal(hintKeyFor("Simplonpass", hints), "Simplon");
-  assert.deepEqual(hints[hintKeyFor("Coll dels Reis", hints)], ["Sa Calobra"]);
+  // 14/12/2026: the place node "Sa Calobra" is the hamlet at 137 m, so the side came out 7.1 km instead of the
+  // ~9.4 km from the port: the hint is now a waypoint chain that starts on the port road, down at sea level
+  const cal = hints[hintKeyFor("Coll dels Reis", hints)];
+  assert.equal(cal.length, 1);
+  assert.equal(cal[0].at(-1), "Sa Calobra (port)");
+  assert.ok(cal[0][0][0] > 39.849, "the chain starts at the port, not at the hamlet (39.845)");
 });
 test("base_hints.json has no duplicate keys (JSON.parse would silently keep only the last)", () => {
   const raw = readFileSync(new URL("../data/base_hints.json", import.meta.url), "utf8");
