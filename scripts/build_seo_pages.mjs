@@ -7,6 +7,7 @@
  *   giri/<id>/index.html     one page per recommended ride the app shows (scripts/lib/seo-giri.mjs)
  *   giri/index.html          the rides hub
  *   sitemap.xml, robots.txt
+ *   _redirects               301 from the old address of a renamed climb to its page of today
  * The climbs are the app's own (v2/lib/data.mjs: the same merge of curated passes, index and
  * region files), so a page never shows numbers the app does not. Which climbs get a page:
  * every curated pass; paved Italian climbs of difficulty >= 3; paved European climbs of
@@ -24,7 +25,7 @@ import { mergeIndex, displayName, assignCountries, isGravel, setNameFixes, fixSi
 import { passDifficulty } from "../v2/lib/difficulty.mjs";
 import { sameOrigin, newSidesFor } from "../v2/lib/climb.mjs";
 import { pageGiri, giroPage, giriHub } from "./lib/seo-giri.mjs";
-import { SITE, CSS, assignSlugs, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest } from "./lib/seo.mjs";
+import { SITE, CSS, assignSlugs, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest, pageKey, movedPages, parseRedirects, redirectsTxt } from "./lib/seo.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const D = path.join(ROOT, "data");
@@ -101,8 +102,21 @@ export function build() {
   return entries;
 }
 
+/* the climb pages now on disk, read before they are rewritten: slug -> { id, lat, lon } */
+function publishedPages(dir) {
+  const old = new Map();
+  for (const slug of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+    const f = path.join(dir, slug, "index.html");
+    const k = fs.existsSync(f) && pageKey(fs.readFileSync(f, "utf8"));
+    if (k) old.set(slug, k);
+  }
+  return old;
+}
+
 function writeAll(entries) {
-  const out = path.join(ROOT, "salite");
+  const out = path.join(ROOT, "salite"), redir = path.join(ROOT, "_redirects");
+  const past = fs.existsSync(redir) ? parseRedirects(fs.readFileSync(redir, "utf8")) : new Map();
+  const moved = movedPages(publishedPages(out), past, entries);
   fs.rmSync(out, { recursive: true, force: true });
   const put = (rel, text) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
   for (const e of entries) {
@@ -128,7 +142,8 @@ function writeAll(entries) {
   if (giri.length) { put("giri/index.html", giriHub(giri)); urls.push({ loc: `${SITE}/giri/` }, ...giri.map((g) => ({ loc: `${SITE}/giri/${g.id}/` }))); }
   put("sitemap.xml", sitemapXml(urls));
   put("robots.txt", robotsTxt());
-  return { pages: entries.length, letters: letters.length, giri: giri.length, urls: urls.length };
+  put("_redirects", redirectsTxt(moved));
+  return { pages: entries.length, letters: letters.length, giri: giri.length, urls: urls.length, redirects: moved.size };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
