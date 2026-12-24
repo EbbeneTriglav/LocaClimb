@@ -90,6 +90,21 @@ export function hardestKm(rows) {
   return best;
 }
 
+/* the steepest km as the pages show it, in %: from 2 km up, null on shorter climbs. It replaced the 300 m
+   maximum of the pipeline (maxGradient), too noisy on a terrain model to be shown: Falzarego 22,5% (24/12/2026) */
+export function hardKm(v) {
+  if (!((+v.distance_km || 0) >= 2)) return null;
+  const rows = kmTable(v), i = hardestKm(rows);
+  return i >= 0 && rows[i].g > 0 ? rows[i].g : null;
+}
+
+/* the side a link asks for (#/s/<id>?da=Da%20Bormio), by its name without accents or punctuation; -1 = not there */
+const sideKey = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+export function sideIndex(vs, name) {
+  const k = sideKey(name);
+  return k ? (vs || []).findIndex((v) => sideKey(v.side) === k) : -1;
+}
+
 /* profile as SVG pieces for a w x h box: filled segments coloured by gradient + the outline */
 export function profileShapes(v, w, h, pad = 8) {
   const p = v.elevationProfile || [], n = p.length;
