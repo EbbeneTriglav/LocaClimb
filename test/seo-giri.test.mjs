@@ -50,3 +50,11 @@ test("nearby giri by start, nearest first, not itself, within the radius", () =>
   const a = giro("a"), b = giro("b", { ll: [46.21, 11.09] }), c = giro("c", { ll: [46.3, 11.09] }), far = giro("far", { ll: [47.5, 11.09] });
   assert.deepEqual(nearGiri(a, [a, b, c, far]).map((x) => x.o.id), ["b", "c"]);
 });
+
+test("_headers: the ride pages have the same strict policy as the climb pages", async () => {
+  const { readFileSync } = await import("node:fs");
+  const h = readFileSync(new URL("../_headers", import.meta.url), "utf8");
+  const csp = (p) => { const i = h.indexOf(`\n${p}\n`); assert.ok(i > 0, `a ${p} block`); return h.slice(i).split("\n")[2].replace(/^\s*Content-Security-Policy:\s*/, ""); };
+  assert.equal(csp("/giri/*"), csp("/salite/*"));
+  assert.match(csp("/giri/*"), /script-src https:\/\/static\.cloudflareinsights\.com;/);
+});
