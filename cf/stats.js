@@ -4,11 +4,14 @@
  * POST /api/ev   one batch from the app (v2/lib/stats.mjs): +1 to daily totals in D1 (binding STATS_DB).
  *                Stored: day, kind, key, count. Never the IP, the user agent, a cookie or any id.
  *                The country comes from Cloudflare (request.cf.country) and is kept only as a total.
+ *                Automatic browsers (user agent read, not stored) are not counted.
+ * GET  /api/px?p=salite/<slug>   the 1x1 image of the static pages (scripts/lib/seo.mjs): they run no script, so this
+ *                is how their views are counted. Same rules, and Do Not Track / GPC are read from the headers.
  * GET  /api/stats?days=7   the totals, for Rick and the weekly report. Needs "Authorization: Bearer <STATS_TOKEN>"
  *                (a Worker secret); without the secret the endpoint does not exist (404).
  * No STATS_DB binding yet -> /api/ev answers 204 and stores nothing, so deploying before the database exists is safe.
  */
-import { countsOf, KINDS, MAX_BODY } from "../v2/lib/stats.mjs";
+import { countsOf, isBot, pageKey, KINDS, MAX_BODY } from "../v2/lib/stats.mjs";
 
 const ORIGINS = ["https://locaride.app"];
 const SCHEMA = "CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind, key))";
@@ -29,12 +32,19 @@ export async function handleEvent(request, env, ctx) {
   const none = new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
   if (!ORIGINS.includes(request.headers.get("Origin") || "")) return new Response("Forbidden", { status: 403 });
+  if (isBot(request.headers.get("User-Agent"))) return none;
   const text = await request.text();
   if (text.length > MAX_BODY) return new Response("Too large", { status: 413 });
   let batch; try { batch = JSON.parse(text); } catch { return none; }
   const pairs = countsOf(batch, request.cf && request.cf.country);
+  await addAll(pairs, env, ctx);
+  return none;
+}
+
+/* +1 to each [kind, key] of today, after the answer has left when possible */
+async function addAll(pairs, env, ctx) {
   const db = env.STATS_DB;
-  if (!db || !pairs.length) return none;
+  if (!db || !pairs.length) return;
   const day = today();
   const work = (async () => {
     try {
@@ -43,7 +53,16 @@ export async function handleEvent(request, env, ctx) {
     } catch { /* a lost count is fine; never break the app */ }
   })();
   if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
-  return none;
+}
+
+const GIF = Uint8Array.from(atob("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"), (ch) => ch.charCodeAt(0));
+export async function handlePixel(request, env, ctx) {
+  const h = request.headers, page = pageKey(new URL(request.url).searchParams.get("p"));
+  const site = h.get("Sec-Fetch-Site"), ours = site ? site === "same-origin" : ORIGINS.some((o) => (h.get("Referer") || "").startsWith(o + "/"));
+  if (request.method === "GET" && page && ours && h.get("DNT") !== "1" && h.get("Sec-GPC") !== "1" && !isBot(h.get("User-Agent"))) {
+    await addAll([["page", page.split("/")[0]], ["pageof", page]], env, ctx);
+  }
+  return new Response(GIF, { headers: { "Content-Type": "image/gif", "Cache-Control": "no-store" } });
 }
 
 /* constant-time string compare (the token) */
