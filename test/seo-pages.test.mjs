@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { slugify, assignSlugs, esc, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest, profileSvg, SITE } from "../scripts/lib/seo.mjs";
+import { slugify, assignSlugs, esc, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest, profileSvg, SITE, pageKey, movedPages, parseRedirects, redirectsTxt, sideImages, evenProfile } from "../scripts/lib/seo.mjs";
 import { wanted, STREET, build } from "../scripts/build_seo_pages.mjs";
 
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
@@ -101,6 +101,55 @@ test("sitemap, robots and nearest", () => {
   assert.ok(Math.abs(n[0].km - 11.06) < 0.1);
 });
 
+test("a renamed climb: the old address goes to today's page, never through a chain", () => {
+  const c = { id: "osm-1", name: "Valico Campolieto", lat: 41.63, lon: 14.76, elevation: 900 };
+  assert.deepEqual(pageKey(climbPage(c, "x", sideRows([SIDE]))), { id: "osm-1", lat: 41.63, lon: 14.76 });
+  const entries = [{ ...c, slug: "valico-campolieto" }, { id: "osm-9", name: "B", slug: "b", lat: 45, lon: 9 }];
+  const old = new Map([["valico-di-campolieto", { id: "osm-1", lat: 41.63, lon: 14.76 }], ["b-old", { id: "osm-2", lat: 45.0005, lon: 9 }],
+    ["gone", { id: "osm-3", lat: 40, lon: 9 }], ["b", { id: "osm-9", lat: 45, lon: 9 }]]);
+  const past = new Map([["older", "valico-di-campolieto"], ["b", "b-old"], ["lost", "gone"], ["kept", "b"]]);
+  const m = movedPages(old, past, entries);
+  assert.deepEqual(Object.fromEntries(m), { "valico-di-campolieto": "valico-campolieto", "b-old": "b", older: "valico-campolieto", kept: "b" });
+  assert.deepEqual(parseRedirects(redirectsTxt(m)), m);
+});
+
+test("profile: samples sit at their distance along the track, not evenly (hairpins have more points)", () => {
+  // 10 km: a straight of 9 km drawn with 2 points, then 1 km of hairpins with 8
+  const track = [[45, 10], [45.0809, 10], ...Array.from({ length: 8 }, (_, i) => [45.0809 + (i + 1) * 0.00112, 10])];
+  const v = { distance_km: 10, elevationProfile: [500, 590, 600, 610, 620, 630, 640, 650, 660, 670], track };
+  const p = evenProfile(v, 10);
+  assert.equal(p[0], 500); assert.equal(p.at(-1), 670);
+  assert.ok(Math.abs(p[9] - 590) <= 1, `km 9: ${p[9]} m`);
+  assert.deepEqual(evenProfile({ distance_km: 10, elevationProfile: p, track: [track[0], track.at(-1)] }, 10), p, "already even: unchanged");
+});
+
+test("profile pictures: a file of its own, with alt text, in the page, the JSON-LD and the sitemap", () => {
+  const c = { id: "stelvio", name: 'Passo "X" & <b>', lat: 46.5, lon: 10.4, curated: true };
+  const rows = sideRows([SIDE, { ...SIDE, side: "Da Bormio", distance_km: 21.5 }, { ...SIDE, side: "Corto", distance_km: 9, elevationProfile: [] }]);
+  const im = sideImages(c, "passo-x", rows), html = climbPage(c, "passo-x", rows);
+  assert.deepEqual(im.map((x) => x && x.url), ["/salite/passo-x/altimetria-passo-x-da-prato-allo-stelvio.svg", "/salite/passo-x/altimetria-passo-x-da-bormio.svg", null]);
+  assert.equal(sideImages({ ...c, curated: false }, "passo-x", rows).filter(Boolean).length, 1, "one picture for the other climbs");
+  assert.ok(html.includes(`<img src="${im[0].url}" width="1200" height="630" alt="Altimetria Passo &quot;X&quot; &amp; &lt;b&gt; da Prato allo Stelvio: 24,4 km`));
+  assert.equal((html.match(/<svg /g) || []).length, 1, "no profile data: drawn in the page as before");
+  assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]).image.length, 2);
+  const svg = im[0].svg();
+  assert.ok(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"') && svg.includes("+1842 m"));
+  assert.ok(!/NaN|undefined|<b>|style=|<script|href=/.test(svg));
+  assert.match(sitemapXml([{ loc: "a", images: ["b.svg"] }]), /xmlns:image=.*<image:image><image:loc>b\.svg<\/image:loc><\/image:image><\/url>/s);
+});
+
+test("published files stay under Cloudflare's 20,000 per deploy", { skip: !existsSync(new URL("../salite/index.html", import.meta.url)) }, () => {
+  let n = 0;
+  for (const d of readdirSync(new URL("../salite/", import.meta.url), { withFileTypes: true })) n += d.isDirectory() ? readdirSync(new URL(`../salite/${d.name}/`, import.meta.url)).length : 1;
+  assert.ok(n < 16500, `${n} files in salite/: keep room for the app and its data`);
+});
+
+test("_redirects: every target is a page, no source is one, within Cloudflare's limit", { skip: !existsSync(new URL("../_redirects", import.meta.url)) }, () => {
+  const m = parseRedirects(read("_redirects")), page = (s) => existsSync(new URL(`../salite/${s}/index.html`, import.meta.url));
+  assert.ok(m.size <= 2000, `${m.size} lines`);
+  for (const [a, b] of m) assert.ok(!page(a) && page(b), `${a} -> ${b}`);
+});
+
 test("which climbs get a page: curated always; no gravel, flagged or street names; difficulty floors", () => {
   assert.equal(wanted({ curated: true, difficulty: 1 }), true);
   assert.equal(wanted({ cc: "IT", difficulty: 3, name: "Colle di Superga" }), true);
@@ -157,6 +206,6 @@ test("the pages refresh themselves after every data build (.github/workflows/seo
   for (const p of ["data/passes_data.js", "data/curated_overrides.json", "data/name_fixes.json", "scripts/lib/seo.mjs", "v2/lib/data.mjs"]) assert.ok(wf.includes(`"${p}"`), p);
   assert.match(wf, /node scripts\/build_seo_pages\.mjs/);
   assert.match(wf, /node --test test\/seo-pages\.test\.mjs \|\| \{/, "pages are tested before they are published");
-  assert.match(wf, /git add -A salite giri sitemap\.xml robots\.txt/, "it commits only its own output (climb and ride pages)");
+  assert.match(wf, /git add -A salite giri sitemap\.xml robots\.txt _redirects/, "it commits only its own output (climb and ride pages)");
   assert.match(wf, /for attempt in 1 2 3 4 5; do\n\s+git fetch origin main\n\s+git reset --hard origin\/main/, "conflict-proof commit loop");
 });
