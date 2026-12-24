@@ -1,7 +1,15 @@
 // scripts/discover_next.mjs: the rotation picks never-run regions first, then the oldest.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pickNext, failedRecently, busyRegions } from "../scripts/discover_next.mjs";
+import { pickNext, failedRecently, busyRegions, inFocus } from "../scripts/discover_next.mjs";
+import { DISCOVER_REGIONS } from "../scripts/lib/discover.mjs";
+
+test("only Europe is searched while the far zones are paused (Rick 24/12/2026)", () => {
+  const on = Object.keys(DISCOVER_REGIONS).filter((id) => inFocus(id, DISCOVER_REGIONS[id]));
+  for (const id of ["er", "lombardia", "italy-sud", "france-paca", "spain-nord", "spain-canarie", "austria", "belgium"]) assert.ok(on.includes(id), id);
+  for (const id of ["canada-yukon", "oman-emirati", "usa-colorado", "japan-chubu", "reunion", "antille-francesi", "morocco"]) assert.ok(!on.includes(id), id);
+  assert.ok(on.length > 40, `${on.length} zones`);
+});
 
 test("never-run regions first (catalogue order), then the oldest", () => {
   const regions = ["er", "liguria", "austria", "slovenia", "norway"];

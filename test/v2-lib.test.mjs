@@ -445,3 +445,16 @@ test("oggi: the difficulty band is made safe, never inverted, and a thumb pushes
   assert.equal(rangeText({ min: 5, max: 10 }), "5–10/10");
   assert.equal(rangeText({ min: 8, max: 8 }), "8/10");
 });
+
+test("hardKm: the steepest km from 2 km up; the 300 m maximum of the data is not shown", async () => {
+  const { hardKm, sideIndex } = await import("../v2/lib/climb.mjs");
+  const v = { distance_km: 4, maxGradient: 22.5, elevationProfile: [0, 50, 130, 190, 230] };
+  assert.equal(hardKm(v), 8);
+  assert.equal(hardKm({ ...v, distance_km: 1.5 }), null);
+  assert.equal(hardKm({ distance_km: 5, elevationProfile: [] }), null);
+  const vs = [{ side: "Da Bormio" }, { side: "Da Sant'Agata di Còrdoba" }];
+  assert.equal(sideIndex(vs, "da sant agata di cordoba"), 1);
+  assert.equal(sideIndex(vs, "Da Bormio"), 0);
+  assert.equal(sideIndex(vs, "Da Prato"), -1);
+  assert.equal(sideIndex(vs, ""), -1);
+});

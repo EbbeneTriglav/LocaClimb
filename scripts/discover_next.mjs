@@ -25,6 +25,17 @@ export function pickNext(regions, lastRun, n, failed = new Set(), busy = new Set
     .map((x) => x.r);
 }
 
+/* Rick 24/12/2026: no new climbs from far away while the famous ones at home still need work. Only Europe
+   (Geofabrik's /europe/, Canary Islands) is searched; what was found elsewhere stays in the app.
+   To search the world again: FAR_PAUSED = false. */
+export const FAR_PAUSED = true;
+const FAR_IN_EUROPE = new Set(["reunion", "antille-francesi"]);         // overseas, but in Geofabrik's Europe folder
+export function inFocus(id, region) {
+  if (!FAR_PAUSED || id === "spain-canarie") return true;
+  const pbf = region && region.pbf && region.pbf[0];
+  return !FAR_IN_EUROPE.has(id) && (!pbf || /\/europe\//.test(pbf));
+}
+
 export const FAIL_WINDOW_MS = 3 * 86400e3;
 
 /* pure: jobs of recent osm-discover runs ({ name: "discover (x)", conclusion, completed_at }) -> the
@@ -68,7 +79,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const i = process.argv.indexOf("--n"), n = i > 0 ? +process.argv[i + 1] : 2;
   const repo = process.env.GITHUB_REPOSITORY, token = process.env.GH_TOKEN;
   if (!repo || !token) { console.error("GITHUB_REPOSITORY e GH_TOKEN servono"); process.exit(1); }
-  const regions = Object.keys(DISCOVER_REGIONS), last = {};
+  const regions = Object.keys(DISCOVER_REGIONS).filter((id) => inFocus(id, DISCOVER_REGIONS[id])), last = {};
   for (const r of regions) last[r] = await lastCommit(repo, token, r);
   const runs = (await gh(token, `repos/${repo}/actions/workflows/osm-discover.yml/runs?per_page=30`)).workflow_runs || [];
   const now = Date.now(), jobs = [];

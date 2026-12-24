@@ -7,7 +7,7 @@
  * writes the files. Pages are plain HTML + one shared stylesheet (/salite/salite.css), no script
  * (only the JSON-LD data block): the app is one tap away.
  */
-import { implausible, eleAt } from "../../v2/lib/climb.mjs";
+import { implausible, eleAt, hardKm } from "../../v2/lib/climb.mjs";
 
 export const SITE = "https://locaride.app";
 
@@ -38,6 +38,8 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&
 const it1 = (x) => (Math.round(x * 10) / 10).toFixed(1).replace(".", ",").replace(/,0$/, "");
 /* "Da Bormio" -> "da Bormio" inside a sentence; the place name keeps its capital */
 const lowerDa = (s) => String(s).replace(/^(Da|Dal|Dalla|Dallo|Dai|Dagli|Dalle)\b/, (m) => m.toLowerCase());
+/* "al 7,6%" but "all'8,2%" and "all'11%" */
+const alPct = (x) => (/^(8|11)(,|$)/.test(it1(x)) ? "all'" : "al ") + it1(x) + "%";
 const intIt = (x) => Math.round(x).toLocaleString("it-IT");
 
 /* the side's profile evenly spaced over its km. The data samples follow the track points, which are
@@ -60,7 +62,8 @@ export function sideRows(versanti) {
     if (!(km > 0.3) || !(b > a) || implausible(v)) continue;
     const avg = +v.avgGradient > 0 ? +v.avgGradient : (b - a) / (km * 10);
     rows.push({ side: String(v.side || "").trim() || "Versante", km, gain: b - a, start: a, top: b, avg,
-      max: +v.maxGradient > 0 ? +v.maxGradient : null, profile: evenProfile(v) });
+      hard: null, profile: evenProfile(v) });
+    const r = rows.at(-1); r.hard = hardKm({ distance_km: km, elevationProfile: r.profile });
   }
   rows.sort((x, y) => y.gain - x.gain || y.km - x.km);
   const seen = new Set();   // two files can bring the same side twice under the same label
@@ -177,25 +180,28 @@ ${body}
 `;
 }
 
+/* the climb in the app, on the side the page talks about */
+const appLink = (c, r) => `/#/s/${encodeURIComponent(c.id)}${r && r.side !== "Versante" ? `?da=${encodeURIComponent(r.side)}` : ""}`;
+
 /* one climb's page. c: the climb (name, id, lat, lon, elevation, difficulty, cat, country);
    rows: sideRows(); near: [{name, slug, km}] other pages close by */
 export function climbPage(c, slug, rows, near = [], famous = []) {
   const url = `${SITE}/salite/${slug}/`, main = rows[0];
   const images = sideImages(c, slug, rows);
   const sidesTxt = rows.length === 1 ? "un versante" : `${rows.length} versanti`;
-  const title = main ? `${c.name} in bici: ${lowerDa(main.side)} ${it1(main.km)} km al ${it1(main.avg)}% | LocaRide` : `${c.name} in bici | LocaRide`;
+  const title = main ? `${c.name} in bici: ${lowerDa(main.side)} ${it1(main.km)} km ${alPct(main.avg)} | LocaRide` : `${c.name} in bici | LocaRide`;
   const description = main
     ? `${c.name}${c.elevation ? ` (${intIt(c.elevation)} m)` : ""} in bici: ${sidesTxt}. ${main.side} ${it1(main.km)} km, +${intIt(main.gain)} m, ${it1(main.avg)}% di media. Profilo, meteo in cima e GPX su LocaRide.`
     : `${c.name} in bici: profilo, meteo in cima e GPX su LocaRide.`;
   const kick = [c.difficulty ? `Difficoltà ${c.difficulty}/10` : "", c.cat ? `cat. ${c.cat}` : "", c.country || "", c.elevation ? `${intIt(c.elevation)} m` : ""].filter(Boolean).join(" · ");
   const lead = main
-    ? `${esc(c.name)} ha ${sidesTxt}. Il più impegnativo parte ${esc(lowerDa(main.side))}: ${esc(it1(main.km))} km con ${esc(intIt(main.gain))} m di dislivello, pendenza media del ${esc(it1(main.avg))}%${main.max ? ` e tratti fino al ${esc(it1(main.max))}%` : ""}.`
+    ? `${esc(c.name)} ha ${sidesTxt}. Il più impegnativo parte ${esc(lowerDa(main.side))}: ${esc(it1(main.km))} km con ${esc(intIt(main.gain))} m di dislivello, pendenza media del ${esc(it1(main.avg))}%${main.hard ? `, con il chilometro più duro ${esc(alPct(main.hard))}` : ""}.`
     : "";
   const table = rows.length ? `<h2>Altimetria e versanti</h2>
-<table><thead><tr><th>Versante</th><th>Km</th><th>Dislivello</th><th>Media</th><th>Max</th></tr></thead><tbody>
-${rows.map((r) => `<tr><td>${esc(r.side)}<br><small>${esc(intIt(r.start))} → ${esc(intIt(r.top))} m</small></td><td class="n">${esc(it1(r.km))}</td><td class="n">+${esc(intIt(r.gain))} m</td><td class="n">${esc(it1(r.avg))}%</td><td class="n">${r.max ? esc(it1(r.max)) + "%" : "–"}</td></tr>`).join("\n")}
+<table><thead><tr><th>Versante</th><th>Km</th><th>Dislivello</th><th>Media</th><th>Km più duro</th></tr></thead><tbody>
+${rows.map((r) => `<tr><td>${esc(r.side)}<br><small>${esc(intIt(r.start))} → ${esc(intIt(r.top))} m</small></td><td class="n">${esc(it1(r.km))}</td><td class="n">+${esc(intIt(r.gain))} m</td><td class="n">${esc(it1(r.avg))}%</td><td class="n">${r.hard ? esc(it1(r.hard)) + "%" : "–"}</td></tr>`).join("\n")}
 </tbody></table>
-${rows.map((r, i) => `<h3>${esc(r.side)}</h3>\n${images[i] ? `<img src="${esc(images[i].url)}" width="1200" height="630" alt="${esc(images[i].alt)}"${i ? ' loading="lazy"' : ""}>` : profileSvg(r)}`).join("\n")}` : "";
+${rows.map((r, i) => `<h3>${esc(r.side)}</h3>\n${images[i] ? `<a href="${esc(appLink(c, r))}"><img src="${esc(images[i].url)}" width="1200" height="630" alt="${esc(images[i].alt)}"${i ? ' loading="lazy"' : ""}></a>` : profileSvg(r)}`).join("\n")}` : "";
   const links = (title, list) => list.length ? `<h2>${title}</h2>
 <ul class="list">${list.map((n) => `<li><a href="/salite/${esc(n.slug)}/">${esc(n.name)}</a> <small>${esc(it1(n.km))} km</small></li>`).join("")}</ul>` : "";
   const nearHtml = [links("Salite vicine", near), links("Salite famose in zona", famous)].filter(Boolean).join("\n");
@@ -203,7 +209,7 @@ ${rows.map((r, i) => `<h3>${esc(r.side)}</h3>\n${images[i] ? `<img src="${esc(im
 <p class="kick">${esc(kick)}</p>
 <h1>${esc(c.name)}</h1>
 ${lead ? `<p class="lead">${lead}</p>` : ""}
-<a class="cta" href="/#/s/${esc(encodeURIComponent(c.id))}">Apri in LocaRide: meteo in cima, mappa 3D, GPX e navigatore</a>
+<a class="cta" href="${esc(appLink(c, main))}">Apri in LocaRide: meteo in cima, mappa 3D, GPX e navigatore</a>
 ${table}
 ${nearHtml}`;
   const jsonld = {
@@ -257,7 +263,7 @@ ${urls.map((u) => `<url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${esc(u.
 
 /* what a published climb page says about itself: the app id (its button) and the summit (its JSON-LD) */
 export function pageKey(html) {
-  const id = html.match(/href="\/#\/s\/([^"]+)"/), g = html.match(/"latitude":(-?[\d.]+),"longitude":(-?[\d.]+)/);
+  const id = html.match(/href="\/#\/s\/([^"?]+)["?]/), g = html.match(/"latitude":(-?[\d.]+),"longitude":(-?[\d.]+)/);
   return id ? { id: decodeURIComponent(id[1]), lat: g ? +g[1] : null, lon: g ? +g[2] : null } : null;
 }
 

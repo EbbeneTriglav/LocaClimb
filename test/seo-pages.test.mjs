@@ -43,7 +43,7 @@ test("sideRows: only plausible sides, hardest first, no duplicate label", () => 
   assert.deepEqual(rows.map((r) => r.side), ["Da Prato allo Stelvio", "Da Bormio"]);
   assert.equal(rows[0].gain, 1842);
   assert.ok(Math.abs(rows[1].avg - 1532 / 215) < 1e-9, "average computed when the side has none");
-  assert.equal(rows[1].max, null);
+  assert.equal(rows[1].hard, null);
 });
 
 test("climb page: title, description, canonical, JSON-LD, link into the app", () => {
@@ -53,9 +53,9 @@ test("climb page: title, description, canonical, JSON-LD, link into the app", ()
   assert.match(html, /<link rel="canonical" href="https:\/\/locaride\.app\/salite\/passo-dello-stelvio\/">/);
   assert.match(html, /<meta name="description" content="[^"]{60,300}">/);
   assert.match(html, /<html lang="it">/);
-  assert.ok(html.includes('href="/#/s/stelvio"'), "the button opens the climb in the app");
+  assert.ok(html.includes('href="/#/s/stelvio?da=Da%20Prato%20allo%20Stelvio"'), "the button opens the climb in the app, on the side of the page");
   assert.ok(html.includes('href="/salite/passo-gavia/"'), "nearby climbs are linked");
-  assert.ok(html.includes("+1842 m") && html.includes("12%"));
+  assert.ok(html.includes("+1842 m") && html.includes("il chilometro più duro all&#39;8,2%") && !html.includes("12%"));
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert.equal(ld["@type"], "TouristAttraction");
   assert.equal(ld.geo.elevation, 2757);
@@ -71,7 +71,7 @@ test("climb page: names and sides from the data are escaped (also inside JSON-LD
   assert.ok(!html.includes("<img src=x"));
   assert.ok(!html.includes("<script>alert(2)"));
   assert.equal((html.match(/<script/g) || []).length, 1);
-  assert.ok(html.includes('href="/#/s/osm-%3Cx%3E"'));
+  assert.ok(html.includes('href="/#/s/osm-%3Cx%3E?da=%3C%2Fscript%3E%3Cscript%3Ealert(2)%3C%2Fscript%3E"'));
   assert.equal(esc(`<a href="x">'&`), "&lt;a href=&quot;x&quot;&gt;&#39;&amp;");
   assert.match(profileSvg(sideRows([SIDE])[0]), /^<svg viewBox="0 0 640 160"/);
 });
