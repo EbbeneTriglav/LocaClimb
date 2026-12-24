@@ -44,3 +44,14 @@ test("a zone whose last build failed goes to the end of its group (mexico OOM, 1
   const all = { ...m, "a.json": { target: "mexico-nord", builtAt: "2026-11-01" }, "b.json": { target: "iceland", builtAt: "2026-11-10" }, "c.json": { target: "taiwan", builtAt: "2026-11-12" } };
   assert.equal(nextTarget(T, null, all, 0, ["slovenia"]), "mexico-nord", "and the stalest builds");
 });
+
+test("a zone that keeps failing is skipped except one tick in 4 (brazil-sudeste, 17-22/12/2026: 25 ticks, nothing else built)", () => {
+  const T = ["slovenia", "iceland", "brazil-sudeste"];
+  const m = { "a.json": { target: "slovenia", builtAt: "2026-12-01" }, "b.json": { target: "iceland", builtAt: "2026-11-20" } };
+  const q = { since: "2026-11-03", targets: ["slovenia", "brazil-sudeste"] };
+  assert.equal(nextTarget(T, q, m, 0, ["brazil-sudeste"]), "brazil-sudeste", "without the stuck list: the last zone of the queue takes every tick");
+  assert.equal(nextTarget(T, q, m, 0, ["brazil-sudeste"], ["brazil-sudeste"]), "iceland", "stuck: the round goes on with the stalest build");
+  assert.equal(nextTarget(T, q, m, 4, ["brazil-sudeste"], ["brazil-sudeste"]), "iceland");
+  assert.equal(nextTarget(T, q, m, 3, ["brazil-sudeste"], ["brazil-sudeste"]), "brazil-sudeste", "one tick in 4 retries it");
+  assert.equal(nextTarget(["brazil-sudeste"], q, m, 0, ["brazil-sudeste"], ["brazil-sudeste"]), "brazil-sudeste", "every zone stuck: nothing is left out");
+});
