@@ -379,7 +379,7 @@ function rotHint() {
   }[LANG] || null;
   if (!H) return;
   const d = document.createElement("div"); d.textContent = H[touch ? 1 : 0];   // longer and wider than toast(): a tip to read
-  d.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;background:#E8EDF2;color:#0B0F14;padding:10px 16px;border-radius:18px;font-weight:600;max-width:min(92vw,520px);text-align:center;line-height:1.35";
+  d.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;background:#E8EDF2;color:#0B0F14;padding:10px 16px;border-radius:18px;font-weight:600;width:max-content;max-width:min(92vw,520px);text-align:center;line-height:1.35";
   d.addEventListener("click", () => d.remove()); document.body.appendChild(d); setTimeout(() => d.remove(), 7000);
 }
 /* ---- my position: a blue dot, live (Rick, 11/11/2026; lib/locate.mjs). One DOM marker moved on every fix,
@@ -1345,12 +1345,12 @@ function flyToClimb(c, v) {
   setChosenLine(v);
   const t = v.track || [];
   if (t.length > 1) {
-    const pts = all.flatMap((x) => x.track), lons = pts.map((x) => x[1]), lats = pts.map((x) => x[0]);
     const boxed = mapEl.classList.contains("boxed"), card = $("#mapCard");
-    const pad = DESKTOP() ? { top: 80, bottom: 60, left: 480, right: 60 } : boxed ? { top: 44, bottom: 50, left: 24, right: 24 }
+    const pts = boxed ? t : all.flatMap((x) => x.track), lons = pts.map((x) => x[1]), lats = pts.map((x) => x[0]);
+    const pad = DESKTOP() ? { top: 80, bottom: 60, left: 480, right: 60 } : boxed ? { top: 30, bottom: 30, left: 20, right: 20 }
       : { top: 90, bottom: (card ? card.getBoundingClientRect().height : 0) + 20, left: 30, right: 76 };
     if (!S.three) set3d(true, undefined, boxed); else if (card) rotHint();   // how to turn it: only when the fingers can
-    map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: pad, pitch: 58, bearing: bearingOf(t), duration: boxed ? 0 : 1400, maxZoom: 14 });
+    map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: pad, pitch: boxed ? 40 : 58, bearing: bearingOf(t), duration: boxed ? 0 : 1400, maxZoom: 14 });
   } else map.flyTo({ center: [c.lon, c.lat], zoom: 12 });
 }
 /* look up the climb: camera from the start towards the summit */
