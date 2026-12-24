@@ -1156,7 +1156,7 @@ function flyToClimb(c, v) {
   if (t.length > 1) {
     const boxed = mapEl.classList.contains("boxed"), card = $("#mapCard");
     const pts = boxed ? t : all.flatMap((x) => x.track), lons = pts.map((x) => x[1]), lats = pts.map((x) => x[0]);
-    const pad = DESKTOP() ? { top: 80, bottom: 60, left: 480, right: 60 } : boxed ? { top: 30, bottom: 30, left: 20, right: 20 }
+    const pad = DESKTOP() ? { top: 80, bottom: 60, left: 480, right: 60 } : boxed ? { top: 26, bottom: 66, left: 20, right: 20 }
       : { top: 90, bottom: (card ? card.getBoundingClientRect().height : 0) + 20, left: 30, right: 76 };
     if (!S.three) set3d(true, undefined, boxed); else if (card) rotHint();   // how to turn it: only when the fingers can
     map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: pad, pitch: boxed ? 40 : 58, bearing: bearingOf(t), duration: boxed ? 0 : 1400, maxZoom: 14 });
