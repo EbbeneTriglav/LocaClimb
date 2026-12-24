@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normQuery, durBucket, allowed, createSession, addClimb, addSearch, shown, hidden, takeBatch, countsOf, MAX_CLIMBS, MAX_SEARCHES } from "../v2/lib/stats.mjs";
-import { handleEvent, handleStats, sameToken, daysParam, summarize } from "../cf/stats.js";
+import { normQuery, durBucket, allowed, createSession, addClimb, addSearch, shown, hidden, takeBatch, countsOf, addAct, fromOf, isBot, pageKey, MAX_CLIMBS, MAX_SEARCHES } from "../v2/lib/stats.mjs";
+import { handleEvent, handlePixel, handleStats, sameToken, daysParam, summarize } from "../cf/stats.js";
 
 test("searches are stored without accents, personal bits or extra length", () => {
   assert.equal(normQuery("  Passo dello STELVIO "), "passo dello stelvio");
@@ -37,7 +37,7 @@ test("a session: first batch counts the visit, later ones only what is new", () 
   addSearch(s, "stel", true); addSearch(s, "Stelvio", false); addSearch(s, "zzz", true);
   hidden(s, 45000);
   const b1 = takeBatch(s, "en");
-  assert.deepEqual(b1, { v: 1, first: true, lang: "en", dur: "30s-2m", climbs: ["osm-123"], searches: [{ q: "stelvio", zero: false }, { q: "zzz", zero: true }] });
+  assert.deepEqual(b1, { v: 1, first: true, lang: "en", dur: "30s-2m", climbs: ["osm-123"], searches: [{ q: "stelvio", zero: false }, { q: "zzz", zero: true }], acts: [], from: "diretto" });
   shown(s, 50000); hidden(s, 52000);
   assert.equal(takeBatch(s, "en"), null, "2 s in the foreground and nothing done: no request");
   shown(s, 60000); addClimb(s, "stelvio"); hidden(s, 61000);
@@ -45,6 +45,39 @@ test("a session: first batch counts the visit, later ones only what is new", () 
   assert.equal(b2.first, false);
   assert.equal(b2.lang, "it");
   assert.deepEqual(b2.climbs, ["stelvio"]);
+});
+
+test("automatic browsers are not counted: our own checks, crawlers, link previews", () => {
+  const ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
+  assert.equal(allowed({ userAgent: ua }), true);
+  assert.equal(allowed({ userAgent: ua, webdriver: true }), false, "Playwright");
+  assert.equal(allowed({ userAgent: ua.replace("Chrome/", "HeadlessChrome/") }), false);
+  for (const b of ["Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "WhatsApp/2.2", "curl/8.0", "facebookexternalhit/1.1"]) assert.equal(isBot(b), true, b);
+  for (const h of [ua, "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Instagram 350.0", "Mozilla/5.0 (Linux; Android 15; CUBOT X70) Chrome/140.0 Mobile"]) assert.equal(isBot(h), false, h);
+});
+
+test("where a visit comes from is one word, never the address", () => {
+  assert.equal(fromOf(""), "diretto");
+  assert.equal(fromOf("https://www.google.com/"), "ricerca");
+  assert.equal(fromOf("https://www.google.it/search?q=stelvio"), "ricerca");
+  assert.equal(fromOf("https://l.instagram.com/?u=x"), "instagram");
+  assert.equal(fromOf("https://www.strava.com/clubs/1"), "strava");
+  assert.equal(fromOf("https://locaride.app/salite/passo-gavia/"), "pagina-salita");
+  assert.equal(fromOf("https://locaride.app/giri/sellaronda/"), "pagina-giro");
+  assert.equal(fromOf("https://notstrava.com/"), "altro");
+  assert.equal(fromOf("junk"), "altro");
+});
+
+test("GPX, ride and navigation count once per visit, and only the first batch says where from", () => {
+  const s = createSession(0, "ricerca");
+  addAct(s, "gpx"); addAct(s, "gpx"); addAct(s, "nonsense"); hidden(s, 1000);
+  const b = takeBatch(s, "it");
+  assert.deepEqual(b.acts, ["gpx"]); assert.equal(b.from, "ricerca");
+  assert.ok(countsOf(b, "IT").some(([k, v]) => k === "act" && v === "gpx") && countsOf(b, "IT").some(([k, v]) => k === "from" && v === "ricerca"));
+  shown(s, 2000); addAct(s, "gpx"); addAct(s, "giro"); hidden(s, 3000);
+  const b2 = takeBatch(s, "it");
+  assert.deepEqual(b2.acts, ["giro"]); assert.equal(b2.from, undefined);
+  assert.deepEqual(countsOf({ v: 1, acts: ["<x>", "giro", "giro"], from: "https://evil" }, "IT"), [["act", "giro"]]);
 });
 
 test("a session never grows past its caps", () => {
@@ -98,6 +131,18 @@ test("/api/ev: adds 1 per pair, refuses other sites, stores nothing without a da
   assert.equal((await handleEvent(post("not json"), env)).status, 204);
   assert.equal((await handleEvent(post(body), {})).status, 204);
   assert.equal((await handleEvent(new Request("https://locaride.app/api/ev"), env)).status, 405);
+});
+
+test("/api/px: counts a static page once per view, not for bots, other sites, Do Not Track or made-up pages", async () => {
+  const db = fakeDb(), env = { STATS_DB: db }, day = new Date().toISOString().slice(0, 10);
+  const px = (p, h = {}) => new Request("https://locaride.app/api/px?p=" + p, { headers: { "Sec-Fetch-Site": "same-origin", "User-Agent": "Mozilla/5.0 Chrome/140.0", ...h } });
+  const r = await handlePixel(px("salite/passo-gavia"), env);
+  assert.equal(r.status, 200); assert.equal(r.headers.get("Content-Type"), "image/gif"); assert.equal(r.headers.get("Cache-Control"), "no-store");
+  assert.equal(db.rows.get(`${day}|page|salite`), 1); assert.equal(db.rows.get(`${day}|pageof|salite/passo-gavia`), 1);
+  for (const q of [px("salite/passo-gavia", { "Sec-Fetch-Site": "cross-site" }), px("salite/passo-gavia", { DNT: "1" }), px("salite/passo-gavia", { "Sec-GPC": "1" }),
+    px("salite/passo-gavia", { "User-Agent": "Googlebot/2.1" }), px("../etc"), px("salite/%3Cscript%3E"), new Request("https://locaride.app/api/px?p=salite/passo-gavia")]) assert.equal((await handlePixel(q, env)).status, 200);
+  assert.equal(db.rows.get(`${day}|page|salite`), 1, "nothing else was counted");
+  assert.equal(pageKey("giri/sellaronda"), "giri/sellaronda"); assert.equal(pageKey("salite/A b"), "");
 });
 
 test("/api/stats: hidden without the secret, needs the token, returns totals", async () => {

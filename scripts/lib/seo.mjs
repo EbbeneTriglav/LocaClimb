@@ -137,8 +137,14 @@ h3{margin:20px 0 4px;font-size:18px}.lead{font-size:18px;color:#c9d2dc}
 .cta{display:block;text-align:center;background:#c6f135;color:#0d1014;font:800 italic 22px BC,sans-serif;text-transform:uppercase;text-decoration:none;padding:14px;border-radius:28px;margin:20px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #232a33}th{color:#8a9aad;font-weight:600}
 td.n{text-align:right;white-space:nowrap}svg,main img{width:100%;height:auto;display:block;background:#11161c;border-radius:12px}.t{fill:#8a9aad;font-size:12px}
-ul.list{list-style:none;padding:0;columns:2;column-gap:24px}ul.list li{break-inside:avoid;padding:4px 0}small{color:#8a9aad}
+main~footer .px{width:1px;height:1px;opacity:0}ul.list{list-style:none;padding:0;columns:2;column-gap:24px}ul.list li{break-inside:avoid;padding:4px 0}small{color:#8a9aad}
 footer{color:#8a9aad;font-size:13px;padding-top:24px;padding-bottom:40px}@media(max-width:520px){h1{font-size:36px}ul.list{columns:1}}`;
+
+/* these pages run no script: a 1x1 image counts their views (cf/stats.js handlePixel) */
+function pixel(canonical) {
+  const p = (canonical.match(/\/((?:salite|giri)\/[a-z0-9-]+)\/$/) || [])[1];
+  return p ? `<img class="px" src="/api/px?p=${p}" width="1" height="1" alt="">` : "";
+}
 
 export function shell({ title, description, canonical, body, jsonld }) {
   return `<!doctype html>
@@ -165,7 +171,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 <main>
 ${body}
 </main>
-<footer>Dati delle strade © <a href="https://www.openstreetmap.org/copyright">contributori di OpenStreetMap</a> (ODbL). Quote da modelli del terreno, numeri calcolati da LocaRide: possono differire dai cartelli. <a href="/privacy">Privacy</a></footer>
+<footer>Dati delle strade © <a href="https://www.openstreetmap.org/copyright">contributori di OpenStreetMap</a> (ODbL). Quote da modelli del terreno, numeri calcolati da LocaRide: possono differire dai cartelli. <a href="/privacy">Privacy</a>${pixel(canonical)}</footer>
 </body>
 </html>
 `;

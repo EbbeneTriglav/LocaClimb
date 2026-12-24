@@ -60,6 +60,7 @@ test("climb page: title, description, canonical, JSON-LD, link into the app", ()
   assert.equal(ld["@type"], "TouristAttraction");
   assert.equal(ld.geo.elevation, 2757);
   assert.equal((html.match(/<script/g) || []).length, 1, "no script but the JSON-LD data block");
+  assert.ok(html.includes('<img class="px" src="/api/px?p=salite/passo-dello-stelvio" width="1" height="1" alt="">'), "the view is counted without a script");
   assert.ok(!/ on\w+=/.test(html), "no inline handlers");
   assert.ok(html.includes("OpenStreetMap") && html.includes("ODbL"), "ODbL attribution");
 });
