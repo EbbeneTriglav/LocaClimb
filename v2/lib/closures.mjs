@@ -4,12 +4,12 @@
            now?: { closed: bool, since?: yyyy-mm-dd, reopens?: yyyy-mm-dd, checked: yyyy-mm-dd, source } }
    closes/opens = the usual window in which the road closes / reopens (the season varies with the snow).
    State on a day:
-     "closed" - now says closed (since that day, until reopens if known)
+     "closed" - now says closed (since that day, until reopens if known, else for 14 days after the check)
      "likely" - between the latest usual closing and the earliest usual reopening ("chiuso d'inverno, di solito")
      "maybe"  - inside one of the two windows: it may already be closed / still be closed
      null     - open season, or a recent check says it is open
    With an unknown bound the safe core is 1 December - 31 March: every pass of the file is shut then. */
-import { havKm } from "./climb.mjs?v=92";
+import { havKm } from "./climb.mjs?v=93";
 
 const MD = /^\d{2}-\d{2}$/, ISO = /^\d{4}-\d{2}-\d{2}$/;
 export const MATCH_KM = 1.0;
@@ -40,7 +40,10 @@ export function closureFor(list, lat, lon) {
 export function closureState(p, day) {
   if (!p || !ISO.test(day || "")) return null;
   const n = p.now;
-  if (n && n.closed === true && (!ISO.test(n.since || "") || day >= n.since) && (!ISO.test(n.reopens || "") || day < n.reopens)) return "closed";
+  // "closed now" is about these days, not about next summer: without a reopening date it holds for two weeks after the
+  // check, then the usual windows decide (Stelvio Bike Day of 28 August was tagged "Chiusa" in December, 24/12/2026)
+  const holds = ISO.test((n && n.reopens) || "") ? day < n.reopens : !ISO.test((n && n.checked) || "") || daysBetween(n.checked, day) <= 14;
+  if (n && n.closed === true && (!ISO.test(n.since || "") || day >= n.since) && holds) return "closed";
   if (n && n.closed === false && ISO.test(n.checked || "") && day >= n.checked && daysBetween(n.checked, day) <= 7) return null;
   if (n && n.closed === true && ISO.test(n.reopens || "") && day >= n.reopens && daysBetween(n.reopens, day) <= 60) return null;
   const d = md(day);

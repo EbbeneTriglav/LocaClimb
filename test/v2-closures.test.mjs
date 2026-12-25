@@ -45,6 +45,15 @@ test("closures: the checked state wins over the usual window", () => {
   assert.equal(closureState(open, "2026-11-30"), "likely", "an old 'open' check expires after a week");
 });
 
+test("closures: 'closed now' does not reach next summer (events of the season ahead)", () => {
+  const now = { ...STELVIO, now: { closed: true, checked: "2026-12-24", source: "https://c" } };
+  assert.equal(closureState(now, "2026-12-24"), "closed"); assert.equal(closureState(now, "2027-01-07"), "closed");
+  assert.equal(closureState(now, "2027-03-01"), "likely"); assert.equal(closureState(now, "2027-06-06"), "maybe", "inside the reopening window");
+  assert.equal(closureState(now, "2027-08-28"), null, "Stelvio Bike Day");
+  const late = { ...STELVIO, now: { closed: true, checked: "2027-06-15", source: "https://c" } };
+  assert.equal(closureState(late, "2027-06-16"), "closed", "a late snow year: the check wins over the window");
+});
+
 test("closures: a climb matches the pass whose top is within 1 km (curated, OSM and x- twins)", () => {
   const list = normalizeClosures({ passes: [STELVIO, GAVIA, { name: "bad" }] });
   assert.equal(list.length, 2, "an entry without coordinates is dropped");

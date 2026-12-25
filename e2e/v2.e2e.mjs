@@ -227,3 +227,33 @@ if (chromium) {
     } finally { await browser.close(); }
   });
 }
+
+/* One search for everything (Rick 24/12/2026): climbs, rides and events under their own titles; a typo gets the right
+   word; an event opens the calendar on its own card; the results stay while the map finishes loading. */
+if (chromium) {
+  test("search: climbs, rides and events, typo, event card", { timeout: 90000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });
+      await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org/, (r) => r.abort());
+      const page = await ctx.newPage(), errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(BASE_URL + "#/giri");
+      await page.waitForSelector(".gk", { timeout: 45000 });
+      await page.fill("#q", "stelvio");
+      await page.waitForSelector("a[data-hit=giri]", { timeout: 20000 });
+      assert.deepEqual(await page.locator("#results .rh").allInnerTexts(), ["Salite", "Giri", "Eventi"]);
+      assert.match(await page.locator("a[data-hit=salite]").first().innerText(), /Stelvio/);
+      await page.fill("#q", "strelvio");
+      await page.click("[data-fix]");
+      await page.click("a[data-hit=eventi]");
+      await page.waitForSelector(".evk.hit", { timeout: 10000 });
+      assert.match(await page.locator(".evk.hit h3").innerText(), /stelvio/i);
+      assert.equal(await page.locator("#results").isHidden(), true);
+      await page.fill("#q", "ghisallo"); await page.keyboard.press("Enter");
+      await page.waitForFunction(() => /ghisallo/i.test(document.querySelector("#panel h1")?.textContent || ""), null, { timeout: 20000 });
+      assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  });
+}
