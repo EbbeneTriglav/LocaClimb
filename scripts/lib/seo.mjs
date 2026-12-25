@@ -194,17 +194,24 @@ export function kmGrades(r) {
   for (let k = 0; r.km - k > 0.15; k++) { const b = Math.min(k + 1, r.km); out.push({ to: b, pct: (at(b) - at(k)) / ((b - k) * 10) }); }
   return out;
 }
-/* km by km, one column per side */
+/* the table heads of a climb with many sides: "Da Mazzo di Valtellina" -> "Mazzo", unless two would read the same */
+export function shortSides(sides) {
+  const short = sides.map((x) => x.replace(/^Da(l|lla|llo|ll'|i|gli|lle)? ?/, "").split(" ")[0]);
+  return new Set(short).size === sides.length && short.every((x) => x.length > 2) ? short : sides;
+}
+/* km by km, one column per side; from three sides on, short heads and the last piece on its own line, to fit a phone */
 function kmTableHtml(rows) {
   const cols = rows.map(kmGrades), n = Math.max(0, ...cols.map((x) => x.length));
   if (!n) return "";
-  const cell = (x) => (x ? `${esc(it1(x.pct))}%${x.to % 1 > 0.01 ? ` <small>(fino al km ${esc(it1(x.to))})</small>` : ""}` : "");
+  const tight = rows.length > 2, heads = tight ? shortSides(rows.map((r) => r.side)) : rows.map((r) => r.side);
+  const cell = (x) => (x ? `${esc(it1(x.pct))}%${x.to % 1 > 0.01 ? (tight ? `<br><small>fino a ${esc(it1(x.to))}</small>` : ` <small>(fino al km ${esc(it1(x.to))})</small>`) : ""}` : "");
   return `<h2>Pendenza km per km</h2>
-<table><thead><tr><th>Km</th>${rows.map((r) => `<th>${esc(r.side)}</th>`).join("")}</tr></thead><tbody>
+<table><thead><tr><th>Km</th>${heads.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>
 ${Array.from({ length: n }, (_, i) => `<tr><td>${i + 1}</td>${cols.map((x) => `<td class="n">${cell(x[i])}</td>`).join("")}</tr>`).join("\n")}
 </tbody></table>`;
 }
-/* the written part of a famous climb (data/climb_stories.json, checked by hand): advice, the Giro, sources */
+/* the written part of a famous climb (data/climb_stories.json, checked by hand): advice, the Giro, sources.
+   giro.first: the race passes over the top, so the table names the first rider up there, not the stage winner */
 function storyHtml(st, winter) {
   const p = (list) => (list || []).map((x) => `<p>${esc(x)}</p>`).join("\n");
   const sec = (x) => `<h2>${esc(x.h)}</h2>\n${p(x.p)}${x.list ? `<ul class="say">${x.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${x.small ? `<p><small>${esc(x.small)}</small></p>` : ""}`;
@@ -212,7 +219,7 @@ function storyHtml(st, winter) {
   return [(st.sections || []).map(sec).join("\n"),
     winter ? `<h2>Chiusura invernale</h2>\n<p>${esc(winter)}</p>\n<p><small>Le date cambiano con la neve: controlla prima di partire.</small></p>` : "",
     g ? `<h2>Al Giro d'Italia</h2>\n${p(g.p)}
-<table class="txt"><thead><tr><th>Anno</th><th>Tappa</th><th>Versante</th><th>Vincitore</th></tr></thead><tbody>
+<table class="txt"><thead><tr><th>Anno</th><th>Tappa</th><th>Versante</th><th>${g.first ? "Primo in cima" : "Vincitore"}</th></tr></thead><tbody>
 ${g.wins.map(([y, t, side, who]) => `<tr><td>${esc(y)}</td><td>${esc(t)}</td><td>${esc(side)}</td><td>${esc(who)}</td></tr>`).join("\n")}
 </tbody></table>` : "",
     st.sources ? `<p><small>Fonti: ${st.sources.map(([n, u]) => `<a href="${esc(u)}" rel="nofollow">${esc(n)}</a>`).join(", ")}. Verificato il ${esc(st.checked.split("-").reverse().map(Number).join("/"))}.</small></p>` : ""].filter(Boolean).join("\n");
