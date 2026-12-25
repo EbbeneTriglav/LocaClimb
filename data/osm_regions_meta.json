@@ -733,5 +733,10 @@
   ],
   "target": "antille-francesi",
   "builtAt": "2026-12-25"
+ },
+ "osm_passes_gb_en_so.json": {
+  "bbox": null,
+  "target": "england-sud-ovest",
+  "builtAt": "2026-12-25"
  }
 }
