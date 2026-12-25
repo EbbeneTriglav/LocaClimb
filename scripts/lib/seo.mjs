@@ -141,9 +141,9 @@ header{display:flex;justify-content:space-between;align-items:center;padding-top
 h1{font:800 italic 46px/1 BC,sans-serif;text-transform:uppercase;margin:8px 0 12px}h2{font:800 italic 28px BC,sans-serif;text-transform:uppercase;margin:32px 0 8px}
 h3{margin:20px 0 4px;font-size:18px}.lead{font-size:18px;color:#c9d2dc}
 .cta{display:block;text-align:center;background:#c6f135;color:#0d1014;font:800 italic 22px BC,sans-serif;text-transform:uppercase;text-decoration:none;padding:14px;border-radius:28px;margin:20px 0}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #232a33}th{color:#8a9aad;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #232a33}th{color:#8a9aad;font-weight:600}th+th{text-align:right}.txt th{text-align:left}
 td.n{text-align:right;white-space:nowrap}svg,main img{width:100%;height:auto;display:block;background:#11161c;border-radius:12px}.t{fill:#8a9aad;font-size:12px}
-main~footer .px{width:1px;height:1px;opacity:0}ul.list{list-style:none;padding:0;columns:2;column-gap:24px}ul.list li{break-inside:avoid;padding:4px 0}small{color:#8a9aad}
+main~footer .px{width:1px;height:1px;opacity:0}ul.list{list-style:none;padding:0;columns:2;column-gap:24px}ul.list li{break-inside:avoid;padding:4px 0}ul.say{padding-left:20px}ul.say li{margin:6px 0}small{color:#8a9aad}
 footer{color:#8a9aad;font-size:13px;padding-top:24px;padding-bottom:40px}@media(max-width:520px){h1{font-size:36px}ul.list{columns:1}}`;
 
 /* these pages run no script: a 1x1 image counts their views (cf/stats.js handlePixel) */
@@ -186,15 +186,48 @@ ${body}
 /* the climb in the app, on the side the page talks about */
 const appLink = (c, r) => `/#/s/${encodeURIComponent(c.id)}${r && r.side !== "Versante" ? `?da=${encodeURIComponent(r.side)}` : ""}`;
 
+/* the average gradient of each km, from the same evenly spaced profile as the picture; last = the piece left over */
+export function kmGrades(r) {
+  const n = r.profile.length - 1; if (n < 4) return [];
+  const at = (km) => { const x = Math.min(n, km / r.km * n), i = Math.floor(x), j = Math.min(n, i + 1); return r.profile[i] + (r.profile[j] - r.profile[i]) * (x - i); };
+  const out = [];
+  for (let k = 0; r.km - k > 0.15; k++) { const b = Math.min(k + 1, r.km); out.push({ to: b, pct: (at(b) - at(k)) / ((b - k) * 10) }); }
+  return out;
+}
+/* km by km, one column per side */
+function kmTableHtml(rows) {
+  const cols = rows.map(kmGrades), n = Math.max(0, ...cols.map((x) => x.length));
+  if (!n) return "";
+  const cell = (x) => (x ? `${esc(it1(x.pct))}%${x.to % 1 > 0.01 ? ` <small>(fino al km ${esc(it1(x.to))})</small>` : ""}` : "");
+  return `<h2>Pendenza km per km</h2>
+<table><thead><tr><th>Km</th>${rows.map((r) => `<th>${esc(r.side)}</th>`).join("")}</tr></thead><tbody>
+${Array.from({ length: n }, (_, i) => `<tr><td>${i + 1}</td>${cols.map((x) => `<td class="n">${cell(x[i])}</td>`).join("")}</tr>`).join("\n")}
+</tbody></table>`;
+}
+/* the written part of a famous climb (data/climb_stories.json, checked by hand): advice, the Giro, sources */
+function storyHtml(st, winter) {
+  const p = (list) => (list || []).map((x) => `<p>${esc(x)}</p>`).join("\n");
+  const sec = (x) => `<h2>${esc(x.h)}</h2>\n${p(x.p)}${x.list ? `<ul class="say">${x.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${x.small ? `<p><small>${esc(x.small)}</small></p>` : ""}`;
+  const g = st.giro;
+  return [(st.sections || []).map(sec).join("\n"),
+    winter ? `<h2>Chiusura invernale</h2>\n<p>${esc(winter)}</p>\n<p><small>Le date cambiano con la neve: controlla prima di partire.</small></p>` : "",
+    g ? `<h2>Al Giro d'Italia</h2>\n${p(g.p)}
+<table class="txt"><thead><tr><th>Anno</th><th>Tappa</th><th>Versante</th><th>Vincitore</th></tr></thead><tbody>
+${g.wins.map(([y, t, side, who]) => `<tr><td>${esc(y)}</td><td>${esc(t)}</td><td>${esc(side)}</td><td>${esc(who)}</td></tr>`).join("\n")}
+</tbody></table>` : "",
+    st.sources ? `<p><small>Fonti: ${st.sources.map(([n, u]) => `<a href="${esc(u)}" rel="nofollow">${esc(n)}</a>`).join(", ")}. Verificato il ${esc(st.checked.split("-").reverse().map(Number).join("/"))}.</small></p>` : ""].filter(Boolean).join("\n");
+}
+
 /* one climb's page. c: the climb (name, id, lat, lon, elevation, difficulty, cat, country);
-   rows: sideRows(); near: [{name, slug, km}] other pages close by */
-export function climbPage(c, slug, rows, near = [], famous = []) {
+   rows: sideRows(); near: [{name, slug, km}] other pages close by; story: its entry in climb_stories.json, winter: the closure note */
+export function climbPage(c, slug, rows, near = [], famous = [], story = null, winter = "") {
   const url = `${SITE}/salite/${slug}/`, main = rows[0];
   const images = sideImages(c, slug, rows);
   const sidesTxt = rows.length === 1 ? "un versante" : `${rows.length} versanti`;
-  const title = main ? `${c.name} in bici: ${lowerDa(main.side)} ${it1(main.km)} km ${alPct(main.avg)} | LocaRide` : `${c.name} in bici | LocaRide`;
-  const description = main
-    ? `${c.name}${c.elevation ? ` (${intIt(c.elevation)} m)` : ""} in bici: ${sidesTxt}. ${main.side} ${it1(main.km)} km, +${intIt(main.gain)} m, ${it1(main.avg)}% di media. Profilo, meteo in cima e GPX su LocaRide.`
+  const title = main && story ? `${c.name} in bici: ${story.title} | LocaRide` : main ? `${c.name} in bici: ${lowerDa(main.side)} ${it1(main.km)} km ${alPct(main.avg)} | LocaRide` : `${c.name} in bici | LocaRide`;
+  const description = main && story
+    ? `${c.name} in bici: ${rows.slice(0, 2).map((r) => `${lowerDa(r.side)} ${it1(r.km)} km ${alPct(r.avg)}`).join(", ")}. ${story.promise}`
+    : main ? `${c.name}${c.elevation ? ` (${intIt(c.elevation)} m)` : ""} in bici: ${sidesTxt}. ${main.side} ${it1(main.km)} km, +${intIt(main.gain)} m, ${it1(main.avg)}% di media. Profilo, meteo in cima e GPX su LocaRide.`
     : `${c.name} in bici: profilo, meteo in cima e GPX su LocaRide.`;
   const kick = [c.difficulty ? `Difficoltà ${c.difficulty}/10` : "", c.cat ? `cat. ${c.cat}` : "", c.country || "", c.elevation ? `${intIt(c.elevation)} m` : ""].filter(Boolean).join(" · ");
   const lead = main
@@ -204,7 +237,7 @@ export function climbPage(c, slug, rows, near = [], famous = []) {
 <table><thead><tr><th>Versante</th><th>Km</th><th>Dislivello</th><th>Media</th><th>Km più duro</th></tr></thead><tbody>
 ${rows.map((r) => `<tr><td>${esc(r.side)}<br><small>${esc(intIt(r.start))} → ${esc(intIt(r.top))} m</small></td><td class="n">${esc(it1(r.km))}</td><td class="n">+${esc(intIt(r.gain))} m</td><td class="n">${esc(it1(r.avg))}%</td><td class="n">${r.hard ? esc(it1(r.hard)) + "%" : "–"}</td></tr>`).join("\n")}
 </tbody></table>
-${rows.map((r, i) => `<h3>${esc(r.side)}</h3>\n${images[i] ? `<a href="${esc(appLink(c, r))}"><img src="${esc(images[i].url)}" width="1200" height="630" alt="${esc(images[i].alt)}"${i ? ' loading="lazy"' : ""}></a>` : profileSvg(r)}`).join("\n")}` : "";
+${rows.map((r, i) => `<h3>${esc(r.side)}</h3>\n${images[i] ? `<a href="${esc(appLink(c, r))}"><img src="${esc(images[i].url)}" width="1200" height="630" alt="${esc(images[i].alt)}"${i ? ' loading="lazy"' : ""}></a>` : profileSvg(r)}${story && story.sides && story.sides[r.side] ? `\n<p>${esc(story.sides[r.side])}</p>` : ""}`).join("\n")}` : "";
   const links = (title, list) => list.length ? `<h2>${title}</h2>
 <ul class="list">${list.map((n) => `<li><a href="/salite/${esc(n.slug)}/">${esc(n.name)}</a> <small>${esc(it1(n.km))} km</small></li>`).join("")}</ul>` : "";
   const nearHtml = [links("Salite vicine", near), links("Salite famose in zona", famous)].filter(Boolean).join("\n");
@@ -213,7 +246,7 @@ ${rows.map((r, i) => `<h3>${esc(r.side)}</h3>\n${images[i] ? `<a href="${esc(app
 <h1>${esc(c.name)}</h1>
 ${lead ? `<p class="lead">${lead}</p>` : ""}
 <a class="cta" href="${esc(appLink(c, main))}">Apri in LocaRide: meteo in cima, mappa 3D, GPX e navigatore</a>
-${table}
+${table}${story ? "\n" + kmTableHtml(rows) + "\n" + storyHtml(story, winter) : ""}
 ${nearHtml}`;
   const jsonld = {
     "@context": "https://schema.org", "@type": "TouristAttraction", name: c.name, description, url,
