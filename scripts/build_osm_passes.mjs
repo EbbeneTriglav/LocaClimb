@@ -1452,7 +1452,7 @@ async function main() {
           const top = await buildVersanti(slat, slon, useH ? 38 : 32, true, nameTokens(p.name), useH ? ctgs : null);
           if (!top.length) { console.log("    - " + p.name + ": no climb"); continue; }
           overrides[p.id] = { lat: slat, lon: slon, versanti: top, difficulty: Math.max(...top.map((v) => estDiff(v.distance_km, v.endElevation - v.startElevation, v.endElevation))), cat: top.map((v) => v.cat).filter(Boolean).sort((a, b) => catRank(b) - catRank(a))[0] || null, algo: ALGO_VERSION, updatedAt: BUILD_DATE };
-          console.log("    + " + p.name + ": " + top.length + " versanti" + (useH ? " (hint)" : "") + ", cat " + (overrides[p.id].cat || "-") + " [" + top.map((v) => v.side + " " + v.distance_km + " km " + v.avgGradient + "%").join("; ") + "]");
+          console.log("    + " + p.name + ": " + top.length + " versanti" + (useH ? " (hint)" : "") + ", cat " + (overrides[p.id].cat || "-"));
         } catch (e) { console.log("    - " + p.name + ": " + e.message); }
       }
       await writeFile(dataPath("curated_overrides.json"), JSON.stringify(overrides, J5) + "\n", "utf8");
