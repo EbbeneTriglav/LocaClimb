@@ -238,7 +238,7 @@ export function climbPage(c, slug, rows, near = [], famous = [], story = null, w
     : `${c.name} in bici: profilo, meteo in cima e GPX su LocaRide.`;
   const kick = [c.difficulty ? `Difficoltà ${c.difficulty}/10` : "", c.cat ? `cat. ${c.cat}` : "", c.country || "", c.elevation ? `${intIt(c.elevation)} m` : ""].filter(Boolean).join(" · ");
   const lead = main
-    ? `${esc(c.name)} ha ${rows.length === 1 ? "un solo versante," : `${sidesTxt}. Il più impegnativo parte`} ${esc(lowerDa(main.side))}: ${esc(it1(main.km))} km con ${esc(intIt(main.gain))} m di dislivello, pendenza media del ${esc(it1(main.avg))}%${main.hard ? `, con il chilometro più duro ${esc(alPct(main.hard))}` : ""}.`
+    ? `${esc(c.name)} ha ${rows.length === 1 ? `un solo versante${/^da /i.test(main.side) ? `, ${esc(lowerDa(main.side))}` : ""}` : `${sidesTxt}. Il più impegnativo parte ${esc(lowerDa(main.side))}`}: ${esc(it1(main.km))} km con ${esc(intIt(main.gain))} m di dislivello, pendenza media del ${esc(it1(main.avg))}%${main.hard ? `, con il chilometro più duro ${esc(alPct(main.hard))}` : ""}.`
     : "";
   const table = rows.length ? `<h2>Altimetria e versanti</h2>
 <table><thead><tr><th>Versante</th><th>Km</th><th>Dislivello</th><th>Media</th><th>Km più duro</th></tr></thead><tbody>
