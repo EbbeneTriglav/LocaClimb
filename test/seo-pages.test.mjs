@@ -46,6 +46,14 @@ test("sideRows: only plausible sides, hardest first, no duplicate label", () => 
   assert.equal(rows[1].hard, null);
 });
 
+test("the hardest side is the hardest to ride, not the one with more metres (Zoncolan, Gavia)", () => {
+  const side = (name, km, a, b) => ({ side: name, distance_km: km, startElevation: a, endElevation: b });
+  const first = (vs) => sideRows(vs)[0].side;
+  assert.equal(first([side("Da Sutrio", 13.2, 532, 1729), side("Da Ovaro", 9.3, 560, 1729)]), "Da Ovaro");
+  assert.equal(first([side("Da Bormio", 24.4, 1225, 2610), side("Da Ponte di Legno", 20.6, 1252, 2610)]), "Da Ponte di Legno");
+  assert.equal(first([side("Corto e ripido", 1, 100, 200), side("Lungo", 10, 100, 800)]), "Lungo", "a short ramp does not beat a real climb");
+});
+
 test("climb page: title, description, canonical, JSON-LD, link into the app", () => {
   const c = { id: "stelvio", name: "Passo dello Stelvio", lat: 46.5287, lon: 10.4531, elevation: 2757, difficulty: 10, cat: "HC", country: "Italia" };
   const html = climbPage(c, "passo-dello-stelvio", sideRows([SIDE]), [{ name: "Passo Gavia", slug: "passo-gavia", km: 25.2 }]);
@@ -126,7 +134,7 @@ test("profile: samples sit at their distance along the track, not evenly (hairpi
 
 test("profile pictures: a file of its own, with alt text, in the page, the JSON-LD and the sitemap", () => {
   const c = { id: "stelvio", name: 'Passo "X" & <b>', lat: 46.5, lon: 10.4, curated: true };
-  const rows = sideRows([SIDE, { ...SIDE, side: "Da Bormio", distance_km: 21.5 }, { ...SIDE, side: "Corto", distance_km: 9, elevationProfile: [] }]);
+  const rows = sideRows([SIDE, { ...SIDE, side: "Da Bormio", distance_km: 21.5, startElevation: 1225 }, { ...SIDE, side: "Corto", distance_km: 9, startElevation: 2300, elevationProfile: [] }]);
   const im = sideImages(c, "passo-x", rows), html = climbPage(c, "passo-x", rows);
   assert.deepEqual(im.map((x) => x && x.url), ["/salite/passo-x/altimetria-passo-x-da-prato-allo-stelvio.svg", "/salite/passo-x/altimetria-passo-x-da-bormio.svg", null]);
   assert.equal(sideImages({ ...c, curated: false }, "passo-x", rows).filter(Boolean).length, 1, "one picture for the other climbs");
