@@ -6,8 +6,8 @@
  *   data/curated_overrides.json  their sides rebuilt by the pipeline
  * Region files (1-14 MB, with tracks) are fetched only when a climb of that file is opened.
  */
-import { sameOrigin, newSidesFor } from "./climb.mjs?v=94";
-import { passDifficulty } from "./difficulty.mjs?v=94";
+import { sameOrigin, newSidesFor } from "./climb.mjs?v=95";
+import { passDifficulty } from "./difficulty.mjs?v=95";
 
 const DATA = new URL("../../data/", import.meta.url).href;   // from this file, not the page: the page moved from /v2/ to /
 const cache = new Map();          // region file -> Promise<Map(id -> record)>
@@ -237,7 +237,15 @@ export function placeHit(h) {
   const sub = parts.filter((x) => x !== name && !/^\d{4,6}$/.test(x)).slice(0, 2).join(", ");
   const b = (h.boundingbox || []).map(Number);
   const bb = b.length === 4 && b.every(isFinite) ? [[b[2], b[0]], [b[3], b[1]]] : null;
-  return { name, sub, lat, lon, bb };
+  return { name, sub, lat, lon, bb, area: AREA.has(h.addresstype) };
+}
+/* "Reggio Emilia" is both a town and its province, with the same name and the same line under it: the rider means the
+   town (Rick 25/12/2026). Two real places that read the same both stay. */
+const AREA = new Set(["county", "province", "state_district", "state", "region"]);
+export function placeHits(json, limit = 5) {
+  const all = (Array.isArray(json) ? json : []).map(placeHit).filter(Boolean), key = (p) => p.name + "|" + p.sub;
+  const towns = new Set(all.filter((p) => !p.area).map(key));
+  return all.filter((p) => !p.area || !towns.has(key(p))).slice(0, limit);
 }
 
 /* ---------------------------------------------------------------- country of a climb

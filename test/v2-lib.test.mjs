@@ -256,7 +256,7 @@ test("auth errors in Italian", async () => {
   assert.equal(authError({ message: "boom" }), "boom");
 });
 
-import { displayName, isGravel, placeHit } from "../v2/lib/data.mjs";
+import { displayName, isGravel, placeHit, placeHits } from "../v2/lib/data.mjs";
 test("displayName: generic OSM names get the height; fixed ids; real names untouched", () => {
   assert.equal(displayName({ id: "a", name: "Passo", elevation: 2959 }), "Passo a 2959 m");
   assert.equal(displayName({ id: "a", name: "colle", elevation: 900 }), "Colle a 900 m");
@@ -279,6 +279,15 @@ test("placeHit: Nominatim jsonv2 -> name, context, bounds as [[w,s],[e,n]]", () 
   assert.equal(p.sub, "Comunità montana Alta Valtellina, Sondrio");
   assert.deepEqual(p.bb, [[10.3, 46.43], [10.45, 46.52]]);
   assert.equal(placeHit({ lat: "x", lon: "1" }), null);
+});
+test("placeHits: a town and its province with the same name are one line, the town (real answers, 25/12/2026)", () => {
+  const hit = (name, addresstype, lat, lon, display_name) => ({ name, addresstype, lat, lon, display_name });
+  const re = [hit("Reggio Emilia", "county", "44.6086674", "10.5940667", "Reggio Emilia, Emilia-Romagna, Italia"), hit("Reggio Emilia", "city", "44.6978389", "10.6304971", "Reggio Emilia, Emilia-Romagna, Italia")];
+  assert.deepEqual(placeHits(re).map((p) => p.lat), [44.6978389]);
+  assert.equal(placeHits([re[0]]).length, 1, "a province alone stays");
+  const sm = [hit("San Martino", "hamlet", "44.83", "7.35", "San Martino, Garzigliana, Torino, Italia"), hit("San Martino", "hamlet", "45.95", "12.34", "San Martino, Colle Umberto, Treviso, Italia")];
+  assert.equal(placeHits(sm).length, 2, "two places with the same name");
+  assert.equal(placeHits(sm, 1).length, 1); assert.deepEqual(placeHits(null), []);
 });
 
 import { countryOfFile, assignCountries, fewTrucks } from "../v2/lib/data.mjs";
