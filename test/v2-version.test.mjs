@@ -16,3 +16,10 @@ test("every v2 module import carries the release version of index.html", () => {
     }
   }
 });
+
+test("the logo is one file, shown in the bar, on the start page and on the public pages", () => {
+  const at = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
+  assert.match(at("logo.svg"), /^<svg [^>]*viewBox="0 0 512 512"/);
+  assert.equal((at("v2/app.css").match(/url\("\.\.\/logo\.svg"\)/g) || []).length, 2);
+  assert.ok(at("salite/salite.css").includes("url(/logo.svg)"));
+});
