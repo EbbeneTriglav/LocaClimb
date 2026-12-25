@@ -12,6 +12,10 @@ and an R drawn as a hairpin road: two bends and the leg coming down.
 | Android home (installed app) | `icon-512-maskable.png` (inside the 80% safe circle) |
 | Desktop installed app, link previews | `icon-192.png`, `icon-512.png` |
 
+The addresses in `manifest.json` and `index.html` end with `?l=6c`: Chrome updates the icon of an installed app only when its
+address changes. New drawing = new suffix (guarded by `test/v2-icons.test.mjs`). iPhones never update it: remove the app from the
+home and add it again. `shortcut-*.png` are the icons of the long-press menu.
+
 Masters: `logo-lr-lime.svg`, `logo-lr-notte.svg`, `logo-lr-quadrato.svg` (no round corners, for profile pictures),
 `logo-lr-maskable.svg`, `logo-lr-segno.svg` (the mark alone). Colours: lime `#C8F560`, night `#0B0F14`.
 PNGs: `node brand/render_icons.cjs`.

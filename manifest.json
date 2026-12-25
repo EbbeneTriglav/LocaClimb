@@ -22,19 +22,19 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icon-192.png?l=6c",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-512.png?l=6c",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512-maskable.png",
+      "src": "icon-512-maskable.png?l=6c",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -77,7 +77,7 @@
       "url": "./#/oggi",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "shortcut-oggi.png?l=6c",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -89,7 +89,7 @@
       "url": "./#/giro",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "shortcut-giro.png?l=6c",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -101,7 +101,7 @@
       "url": "./#/profilo",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "shortcut-profilo.png?l=6c",
           "sizes": "192x192",
           "type": "image/png"
         }

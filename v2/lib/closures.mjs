@@ -9,7 +9,7 @@
      "maybe"  - inside one of the two windows: it may already be closed / still be closed
      null     - open season, or a recent check says it is open
    With an unknown bound the safe core is 1 December - 31 March: every pass of the file is shut then. */
-import { havKm } from "./climb.mjs?v=99";
+import { havKm } from "./climb.mjs?v=100";
 
 const MD = /^\d{2}-\d{2}$/, ISO = /^\d{4}-\d{2}-\d{2}$/;
 export const MATCH_KM = 1.0;
@@ -58,14 +58,16 @@ function daysBetween(a, b) { return Math.round((Date.parse(b + "T12:00:00Z") - D
 export function dm(s) { const [m, d] = String(s).slice(-5).split("-"); return +d + "/" + +m; }
 /* the dates line in the page language (the labels go through i18n, this line is built here) */
 const W = {
-  it: { between: "tra %a e %b", about: "verso il %a", since: "dal %a", reopensOn: "riapre il %a", usually: "di solito riapre %s", closes: "chiude %s", opens: "riapre %s" },
+  it: { between: "tra il %a e il %b", about: "verso il %a", since: "dal %a", reopensOn: "riapre il %a", usually: "di solito riapre %s", closes: "chiude %s", opens: "riapre %s" },
   en: { between: "between %a and %b", about: "around %a", since: "since %a", reopensOn: "reopens on %a", usually: "usually reopens %s", closes: "closes %s", opens: "reopens %s" },
   es: { between: "entre el %a y el %b", about: "hacia el %a", since: "desde el %a", reopensOn: "reabre el %a", usually: "suele reabrir %s", closes: "cierra %s", opens: "reabre %s" }
 };
-/* "tra 20/5 e 10/6" or "verso il 15/5" (both bounds equal) */
+/* Italian elision: "l'8/5", "dall'11/11" */
+const elide = (s, lang) => (lang === "it" ? s.replace(/\b(d?)([ai]l|l) (?=(?:8|11)\/)/g, (m, d) => (d ? "dall'" : "l'")) : s);
+/* "tra il 20/5 e il 10/6" or "verso il 15/5" (both bounds equal) */
 export function span(w, lang = "it") {
   const t = W[lang] || W.it;
-  return !w ? "" : w[0] === w[1] ? t.about.replace("%a", dm(w[0])) : t.between.replace("%a", dm(w[0])).replace("%b", dm(w[1]));
+  return !w ? "" : elide(w[0] === w[1] ? t.about.replace("%a", dm(w[0])) : t.between.replace("%a", dm(w[0])).replace("%b", dm(w[1])), lang);
 }
 
 /* what the climb page, Oggi and the Giro say; label = a fixed Italian string (translated by i18n), when = dates line */
@@ -76,7 +78,7 @@ export function closureInfo(p, day, lang = "it") {
   const when = st === "closed"
     ? [ISO.test(n.since || "") ? t.since.replace("%a", dm(n.since)) : "", ISO.test(n.reopens || "") ? t.reopensOn.replace("%a", dm(n.reopens)) : p.opens ? t.usually.replace("%s", span(p.opens, lang)) : ""].filter(Boolean).join(" · ")
     : [p.closes ? t.closes.replace("%s", span(p.closes, lang)) : "", p.opens ? t.opens.replace("%s", span(p.opens, lang)) : ""].filter(Boolean).join(" · ");
-  return { state: st, label, when, tone: st === "closed" || st === "likely" ? "bad" : st === "maybe" ? "warn" : "mu", note: p.note || "", source: n.source || (p.sources || [])[0] || "", checked: n.checked || "" };
+  return { state: st, label, when: elide(when, lang), tone: st === "closed" || st === "likely" ? "bad" : st === "maybe" ? "warn" : "mu", note: p.note || "", source: n.source || (p.sources || [])[0] || "", checked: n.checked || "" };
 }
 
 /* the tag every list shows next to a pass on that day (Rick 12/11/2026): "Chiuso" (il passo, 25/12/2026) in red when closed or almost

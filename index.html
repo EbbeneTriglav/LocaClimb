@@ -21,9 +21,9 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
 <meta property="og:description" content="Oltre 4.800 salite e passi in bici in Italia e in Europa: profilo di ogni versante, meteo in cima, chiusure invernali, GPX e navigatore. Gratis, dal browser.">
 <meta property="og:url" content="https://locaride.app/">
 <meta property="og:image" content="https://locaride.app/icon-512.png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?l=6c" sizes="any">
+<link rel="icon" href="favicon.svg?l=6c" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?l=6c">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LocaRide">
@@ -31,7 +31,7 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="fonts/barlow/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="v2/vendor/maplibre-gl-6.17.0/maplibre-gl.css">
-<link rel="stylesheet" href="v2/app.css?v=99">
+<link rel="stylesheet" href="v2/app.css?v=100">
 </head>
 <body class="home">
 <div id="map" aria-label="Mappa delle salite"></div>
@@ -62,8 +62,8 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
 </div>
 
 <div class="mapbtns">
-  <button type="button" id="bzin" class="zoom" aria-label="Avvicina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button type="button" id="bzout" class="zoom" aria-label="Allontana"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  <button type="button" id="bzin" class="zoom" aria-label="Avvicina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" id="bzout" class="zoom" aria-label="Allontana"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
   <button type="button" id="bnorth" aria-label="Nord in alto"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 9h-8z" fill="#E5484D"/><path d="M12 21l-4-9h8z" fill="#A9B4C0"/></svg></button>
   <button type="button" id="bmaps" aria-label="Mappe" title="Mappe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
   <button type="button" id="bpoi" aria-pressed="false" aria-label="Acqua e bar sulla mappa" title="Acqua e bar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></button>
@@ -88,7 +88,7 @@ if (!/^(#\/?)?$/.test(location.hash)) { document.body.className = ""; var lrp = 
 
 <nav class="tabs" aria-label="Sezioni">
   <a href="#/" class="tlogo"><i></i>LocaRide</a>
-  <a href="#/" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 20L9 8l4 6 3-4 6 10z"/></svg>Home</a>
+  <a href="#/" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
   <a href="#/mappa" data-tab="map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mappa</a>
   <a href="#/eventi" data-tab="eventi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></svg>Eventi</a>
   <a href="#/giro" data-tab="giro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Giro</a>
@@ -108,6 +108,6 @@ if (!/^(#\/?)?$/.test(location.hash)) { document.body.className = ""; var lrp = 
 <script src="js/gpxclimbs.js?v=1793290000" defer></script>
 <script src="js/myclimbs.js?v=1793290000" defer></script>
 <script src="js/rideimport.js?v=1793290000" defer></script>
-<script type="module" src="v2/app.mjs?v=99"></script>
+<script type="module" src="v2/app.mjs?v=100"></script>
 </body>
 </html>
