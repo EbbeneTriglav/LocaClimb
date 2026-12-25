@@ -53,7 +53,7 @@
   "title": "altimetria, pendenze e Giro",
   "promise": "Quattro versanti km per km, rapporti, acqua, chiusura e i passaggi del Giro.",
   "sides": {
-   "Da Tovo di Sant'Agata": "Parte un po' più in basso di Mazzo e dopo meno di 1 km si unisce alla strada classica. Da lì la salita è la stessa: se vieni da Tirano, è la scelta più comoda.",
+   "Da Tovo di Sant'Agata": "La strada del Giro 2012 parte da Tovo e sale per conto suo: 12,6 km, stretta e irregolare, con un tratto in cemento oltre il 20% prima di unirsi alla strada di Mazzo, poco sotto il passo. Attenzione: altimetria e numeri di questo versante sono ancora quelli di un'altra strada, che da Tovo raggiunge subito quella di Mazzo. Li correggiamo all'inizio di gennaio 2027.",
    "Da Mazzo di Valtellina": "È il Mortirolo di Pantani. Il primo chilometro inganna, perché è quasi piano. Poi non si respira più: dal km 3 al km 9 ogni chilometro resta sopra il 10,5%, e il km 5 e il km 6 superano il 14%. Al km 8 c'è il monumento a Marco Pantani, con un punto acqua lì vicino. Dopo il km 9 si torna sotto il 10%, che a quel punto sembra poco.",
    "Da Grosio": "È il versante più lungo e più regolare. I primi 4 km servono per scaldarsi, il km 7 concede una pausa, poi dal km 9 alla cima si resta attorno al 9%. Faticoso, ma si trova un ritmo.",
    "Da Monno": "È la salita dalla Val Camonica, la più corta. Il km 3 sfiora già il 10%, il km 8 è quasi un falsopiano e il km 9 è il più duro, al 10,9%. L'ultimo tratto è facile."
@@ -65,14 +65,88 @@
   ],
   "giro": {
    "first": true,
-   "p": ["Martedì 25 maggio 2027 il Giro d'Italia sale al Mortirolo due volte nello stesso giorno, da Mazzo, con il Passo Gavia in mezzo: è la tappa 16, da Sondrio ad Aprica, 192 km e 5.700 metri di dislivello.", "Fino a oggi ci è passato 17 volte. La prima nel 1990, da Monno; l'anno dopo toccò a Mazzo. Il 5 giugno 1994 Marco Pantani attaccò qui e arrivò da solo ad Aprica. Il record da Mazzo è di Ivan Gotti: 42 minuti e 40 secondi, nel 1996.", "Nella tabella ci sono i passaggi dal 1990 al 2022."],
-   "wins": [[1990, "Moena–Aprica", "Monno", "Leonardo Sierra"], [1991, "Morbegno–Aprica", "Mazzo di Valtellina", "Franco Chioccioli"], [1994, "Merano–Aprica", "Mazzo di Valtellina", "Marco Pantani"], [1996, "Cavalese–Aprica", "Mazzo di Valtellina", "Ivan Gotti"], [1997, "Malé–Edolo", "Mazzo di Valtellina", "Wladimir Belli"], [1999, "Madonna di Campiglio–Aprica", "Mazzo di Valtellina", "Ivan Gotti"], [2004, "Bormio–Presolana", "Mazzo di Valtellina", "Raffaele Illiano"], [2006, "Trento–Aprica", "Mazzo di Valtellina", "Ivan Basso"], [2008, "Rovetta–Tirano", "Mazzo di Valtellina", "Antonio Colom"], [2010, "Brescia–Aprica", "Mazzo di Valtellina", "Ivan Basso"], [2012, "Caldes–Stelvio", "Tovo di Sant'Agata", "Oliver Zaugg"], [2015, "Pinzolo–Aprica", "Mazzo di Valtellina", "Steven Kruijswijk"], [2017, "Rovetta–Bormio", "Monno", "Luis León Sánchez"], [2019, "Lovere–Ponte di Legno", "Mazzo di Valtellina", "Giulio Ciccone"], [2022, "Salò–Aprica", "Monno", "Koen Bouwman"]]
+   "p": ["Martedì 25 maggio 2027 il Giro d'Italia sale al Mortirolo due volte nello stesso giorno, da Mazzo, con il Passo Gavia in mezzo: è la tappa 16, da Sondrio ad Aprica, 192 km e 5.700 metri di dislivello.", "Dal 1990 a oggi ci è passato 17 volte. La prima nel 1990, da Monno; l'anno dopo toccò a Mazzo. Il 5 giugno 1994 Marco Pantani attaccò qui e arrivò da solo ad Aprica. Il record da Mazzo è di Ivan Gotti: 42 minuti e 40 secondi, nel 1996."],
+   "wins": [[1990, "Moena–Aprica", "Monno", "Leonardo Sierra"], [1991, "Morbegno–Aprica", "Mazzo di Valtellina", "Franco Chioccioli"], [1994, "Merano–Aprica", "Mazzo di Valtellina", "Marco Pantani"], [1996, "Cavalese–Aprica", "Mazzo di Valtellina", "Ivan Gotti"], [1997, "Malé–Edolo", "Mazzo di Valtellina", "Wladimir Belli"], [1999, "Madonna di Campiglio–Aprica", "Mazzo di Valtellina", "Ivan Gotti"], [2004, "Bormio–Presolana", "Mazzo di Valtellina", "Raffaele Illiano"], [2006, "Trento–Aprica", "Mazzo di Valtellina", "Ivan Basso"], [2008, "Rovetta–Tirano", "Mazzo di Valtellina", "Antonio Colom"], [2010, "Brescia–Aprica", "Mazzo di Valtellina", "Ivan Basso"], [2012, "Caldes–Stelvio", "Tovo di Sant'Agata", "Oliver Zaugg"], [2015, "Pinzolo–Aprica", "Mazzo di Valtellina", "Steven Kruijswijk"], [2017, "Rovetta–Bormio", "Monno", "Luis León Sánchez"], [2019, "Lovere–Ponte di Legno", "Mazzo di Valtellina", "Giulio Ciccone"], [2022, "Salò–Aprica", "Monno", "Koen Bouwman"], [2024, "Manerba del Garda–Livigno", "Monno", "Christian Scaroni"], [2025, "San Michele all'Adige–Bormio", "Monno", "Afonso Eulálio"]]
   },
   "sources": [
    ["Giro d'Italia", "https://www.giroditalia.it/en/mortirolo/"],
    ["VAL news", "https://www.valnews.it/2026/11/04/giro-ditalia-2027-sondrio-aprica-da-leggenda-doppio-mortirolo-e-passo-gavia/"],
    ["Wikipedia", "https://it.wikipedia.org/wiki/Passo_del_Mortirolo"],
-   ["Gazzetta delle Valli", "https://www.gazzettadellevalli.it/valle-camonica/l-anas-riapre-la-strada-del-mortirolo-507763"]
+   ["Gazzetta delle Valli", "https://www.gazzettadellevalli.it/valle-camonica/l-anas-riapre-la-strada-del-mortirolo-507763"],
+   ["Cycling Cols", "https://www.cyclingcols.com/col/mortirolo"],
+   ["Tirano e Media Valtellina", "https://tirano-mediavaltellina.it/cosa-fare-a-tirano-media-valtellina/al-passo-mortirolo-da-tovo-s-agata/"]
+  ]
+ },
+ "osm-853678264": {
+  "checked": "2026-12-25",
+  "title": "altimetria, pendenze e Lombardia",
+  "promise": "Pendenza km per km, tempi, acqua, museo del ciclismo e Il Lombardia.",
+  "sides": {
+   "Da Bellagio": "È la salita del Lombardia. Si parte dal lago e il primo chilometro è quasi piano. Poi arrivano quattro chilometri attorno al 9%, con il km 5 al 10,2%: la salita vera è qui. Dal km 6 al km 8 si rifiata, con un tratto anche in discesa. Non rilassarti troppo, perché l'ultimo chilometro torna all'8,4% e in cima ti aspetta la chiesetta.",
+   "Da Asso": "È il versante tranquillo. Dopo un primo chilometro al 6,1% si pedala facile fino al km 6. L'unico tratto impegnativo è tra il km 7 e il km 8, tra il 6 e il 7,6%. Va bene per scaldarsi o per tornare a casa senza forzare."
+  },
+  "sections": [
+   {"h": "Quale versante scegliere", "p": ["Il Ghisallo che conta è quello da Bellagio. Da Asso è una salita per tutti, buona anche a inizio stagione."]},
+   {"h": "Tempi e acqua", "list": ["Con 3 W/kg servono circa 52 minuti da Bellagio e 35 da Asso. Con 4 W/kg, 39 e 26.", "Da Bellagio troviamo acqua al km 2,1, al km 3,6 e al km 8.", "Da Asso c'è acqua al km 1,7, al km 2,3, al km 3,3 e al km 6,2.", "In cima c'è acqua vicino al santuario."], "small": "I tempi sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."},
+   {"h": "Il santuario e il museo", "p": ["La Madonna del Ghisallo è la patrona dei ciclisti dal 13 ottobre 1949, per volere di papa Pio XII. Nella chiesetta ci sono bici e maglie lasciate dai campioni.", "Accanto c'è il Museo del Ciclismo, voluto da Fiorenzo Magni e aperto nel 2006. D'inverno è chiuso: riapre nel primo fine settimana di marzo 2027, con orario dalle 9.30 alle 17.30."]},
+   {"h": "Il Lombardia e il Giro", "p": ["Nel 2026 Il Lombardia è salito da Bellagio e ha scollinato a circa 60 km dall'arrivo di Como. Ha vinto Paul Seixas, a 20 anni: il più giovane di sempre.", "Sabato 22 maggio 2027 sul Ghisallo passa anche il Giro d'Italia, nella tappa 14 con arrivo in salita ai Piani di Bobbio."]}
+  ],
+  "sources": [
+   ["Il Lombardia", "https://www.ilombardia.it/en/news/paul-seixas-wins-il-lombardia-2026/"],
+   ["Rouleur", "https://www.rouleur.cc/it/racing/races/il-lombardia/2026"],
+   ["EspansioneTv", "https://www.espansionetv.it/2026/10/31/ghisallo-ultimo-weekend-per-salutare-il-museo-poi-chiusura-invernale/"],
+   ["Wikipedia", "https://it.wikipedia.org/wiki/Colle_del_Ghisallo"]
+  ]
+ },
+ "giau": {
+  "checked": "2026-12-25",
+  "title": "altimetria, pendenze e Giro",
+  "promise": "Pendenza km per km, tempi, acqua, inverno e tutti i passaggi del Giro.",
+  "sides": {
+   "Da Selva di Cadore": "Ventinove tornanti e nessuno sconto. Dopo il primo chilometro, facile, la strada resta sempre sopra l'8% fino in cima. I due chilometri più duri sono il secondo, al 10,8%, e il sesto, al 10,7%. Non è lunga, ma non c'è un punto per recuperare: parti piano.",
+   "Da Cortina d'Ampezzo": "È più lunga e si divide in due. Si sale fino a Pocol, poi il km 6 e il km 7 sono quasi piani, con un tratto in discesa. La seconda parte è quella seria: dal km 9 alla cima si sta quasi sempre tra il 7 e il 9%."
+  },
+  "sections": [
+   {"h": "Quale versante scegliere", "p": ["Il Giau famoso è quello da Selva di Cadore. Da Cortina è più adatto a chi vuole salire con calma, e a metà si può respirare."]},
+   {"h": "Tempi e acqua", "list": ["Con 3 W/kg servono circa 1 ora e 4 minuti da Selva di Cadore e 1 ora e 23 da Cortina. Con 4 W/kg, 48 minuti e 1 ora e 2.", "Da Selva di Cadore troviamo acqua verso il km 6 e al km 7,1.", "Da Cortina non troviamo punti acqua lungo la strada: riempi le borracce in paese."], "small": "I tempi sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."},
+   {"h": "D'inverno", "p": ["Di solito la strada resta aperta, ma può chiudere anche per giorni per neve o pericolo valanghe. Controlla sempre la viabilità di Veneto Strade prima di partire."]},
+   {"h": "Con le strade chiuse", "p": ["Domenica 4 luglio 2027 il Giau è nel percorso lungo della Maratona dles Dolomites, con il passo chiuso al traffico la mattina della gara."]}
+  ],
+  "giro": {
+   "first": true,
+   "p": ["Il Giro d'Italia ci è passato 11 volte dal 1973. In quattro edizioni è stato la Cima Coppi, il punto più alto della corsa: 1973, 2011, 2021 e 2026. Nel 2013 era nel percorso, ma il maltempo lo ha fatto saltare.", "L'ultimo passaggio è del 2026, nella Feltre–Alleghe: primo in cima Giulio Ciccone."],
+   "wins": [[1973, "Andalo–Auronzo di Cadore", "", "José Manuel Fuente"], [1989, "Misurina–Corvara", "", "Henry Cárdenas"], [1992, "Bassano del Grappa–Corvara", "", "Bruno Cornillet"], [2007, "Trento–Tre Cime di Lavaredo", "", "Leonardo Piepoli"], [2008, "Arabba–Passo Fedaia", "", "Emanuele Sella"], [2011, "Conegliano–Gardeccia", "", "Stefano Garzelli"], [2012, "Falzes–Cortina d'Ampezzo", "", "Domenico Pozzovivo"], [2016, "Alpago–Corvara", "", "Darwin Atapuma"], [2021, "Sacile–Cortina d'Ampezzo", "", "Egan Bernal"], [2023, "Longarone–Tre Cime di Lavaredo", "", "Derek Gee"], [2026, "Feltre–Alleghe", "", "Giulio Ciccone"]]
+  },
+  "sources": [
+   ["Wikipedia", "https://en.wikipedia.org/wiki/Giau_Pass"],
+   ["Cycling Cols", "https://www.cyclingcols.com/col/giau"],
+   ["OA Sport", "https://www.oasport.it/2026/05/giulio-ciccone-conquista-la-cima-coppi-al-giro-ditalia-primo-sul-passo-giau-e-il-miglior-scalatore-superato-vingegaard/"],
+   ["Best Mountain", "https://bestmountain.eu/en/giau-pass/"]
+  ]
+ },
+ "pordoi": {
+  "checked": "2026-12-25",
+  "title": "altimetria, pendenze e Giro",
+  "promise": "Pendenza km per km, tempi, acqua, giornate senza auto e gli arrivi del Giro.",
+  "sides": {
+   "Da Canazei": "Ventotto tornanti e una pendenza che non cambia quasi mai: ogni chilometro sta tra il 5 e il 7,5%. È la salita ideale per trovare il proprio passo e tenerlo fino in cima, con il Sella davanti.",
+   "Da Arabba": "Più corta e un po' più ripida, con 33 tornanti uno dietro l'altro. Nessun chilometro scende sotto il 6% e l'ultimo è il più duro, all'8,3%: tieni qualcosa per il finale."
+  },
+  "sections": [
+   {"h": "Quale versante scegliere", "p": ["Sono tutti e due regolari, senza strappi. Da Arabba si fa prima, da Canazei si sale più dolce. Con Sella, Gardena e Campolongo forma il giro dei quattro passi, il Sellaronda."]},
+   {"h": "Tempi e acqua", "list": ["Con 3 W/kg servono circa 58 minuti da Canazei e 48 da Arabba. Con 4 W/kg, 44 e 36.", "Fontane ne troviamo solo in paese, a Canazei e ad Arabba: riempi le borracce prima di partire.", "Da Canazei ci sono un bar al km 7 e un ristorante al km 9,7. In cima trovi bar e ristoranti."], "small": "I tempi sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."},
+   {"h": "Quando salire senza auto", "p": ["Il Sellaronda Bike Day chiude alle auto i quattro passi: nel 2027 sabato 5 giugno, dalle 9 alle 16, e sabato 11 settembre."]},
+   {"h": "D'inverno", "p": ["Di solito la strada resta aperta tutto l'anno, perché collega le piste da sci. Dopo una grossa nevicata può chiudere: controlla la viabilità prima di partire."]}
+  ],
+  "giro": {
+   "p": ["Il Pordoi è una delle salite più frequentate dal Giro d'Italia: più di 40 passaggi dal 1940, quando arrivò primo in cima Gino Bartali. Per 14 volte è stato la Cima Coppi, l'ultima nel 2022.", "È anche la montagna di Fausto Coppi, che qui passò primo cinque volte, tra il 1947 e il 1954. In cima c'è il suo monumento.", "Quattro volte il Giro ha messo l'arrivo proprio al passo."],
+   "wins": [[1990, "Dobbiaco–Passo Pordoi", "", "Charly Mottet"], [1991, "Selva di Val Gardena–Passo Pordoi", "", "Franco Chioccioli"], [1996, "Marostica–Passo Pordoi", "", "Enrico Zaina"], [2001, "Montebelluna–Passo Pordoi", "", "Julio Alberto Pérez Cuapio"]]
+  },
+  "sources": [
+   ["Giro d'Italia", "https://www.giroditalia.it/en/pordoi/"],
+   ["Wikipedia", "https://it.wikipedia.org/wiki/Passo_Pordoi"],
+   ["tuttoBICI", "https://www.tuttobiciweb.it/article/2021/05/24/1621776524/giro-italia-2021-percorso-altimetria-16-tappa"],
+   ["Le Dolomiti", "https://www.ledolomiti.it/it/guida-pratica/passi-dolomitici/passo-pordoi"]
   ]
  }
 }

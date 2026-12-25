@@ -215,12 +215,12 @@ ${Array.from({ length: n }, (_, i) => `<tr><td>${i + 1}</td>${cols.map((x) => `<
 function storyHtml(st, winter) {
   const p = (list) => (list || []).map((x) => `<p>${esc(x)}</p>`).join("\n");
   const sec = (x) => `<h2>${esc(x.h)}</h2>\n${p(x.p)}${x.list ? `<ul class="say">${x.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${x.small ? `<p><small>${esc(x.small)}</small></p>` : ""}`;
-  const g = st.giro;
+  const g = st.giro, side = g && g.wins.every((w) => w[2]);   // the side column only when every row has one
   return [(st.sections || []).map(sec).join("\n"),
     winter ? `<h2>Chiusura invernale</h2>\n<p>${esc(winter)}</p>\n<p><small>Le date cambiano con la neve: controlla prima di partire.</small></p>` : "",
     g ? `<h2>Al Giro d'Italia</h2>\n${p(g.p)}
-<table class="txt"><thead><tr><th>Anno</th><th>Tappa</th><th>Versante</th><th>${g.first ? "Primo in cima" : "Vincitore"}</th></tr></thead><tbody>
-${g.wins.map(([y, t, side, who]) => `<tr><td>${esc(y)}</td><td>${esc(t)}</td><td>${esc(side)}</td><td>${esc(who)}</td></tr>`).join("\n")}
+<table class="txt"><thead><tr><th>Anno</th><th>Tappa</th>${side ? "<th>Versante</th>" : ""}<th>${g.first ? "Primo in cima" : "Vincitore"}</th></tr></thead><tbody>
+${g.wins.map(([y, t, from, who]) => `<tr><td>${esc(y)}</td><td>${esc(t)}</td>${side ? `<td>${esc(from)}</td>` : ""}<td>${esc(who)}</td></tr>`).join("\n")}
 </tbody></table>` : "",
     st.sources ? `<p><small>Fonti: ${st.sources.map(([n, u]) => `<a href="${esc(u)}" rel="nofollow">${esc(n)}</a>`).join(", ")}. Verificato il ${esc(st.checked.split("-").reverse().map(Number).join("/"))}.</small></p>` : ""].filter(Boolean).join("\n");
 }

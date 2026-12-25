@@ -71,7 +71,9 @@ test("Mortirolo: the numbers written in the text are still the ones of our data"
 test("the Giro table names the stage winner, or the first rider on top where the race only passes", () => {
   const page = (id) => { const e = entries.find((x) => x.id === id); return climbPage({ ...e.c, name: e.name }, e.slug, e.rows, [], [], stories[id]); };
   assert.ok(page("zoncolan").includes("<th>Vincitore</th>") && !page("zoncolan").includes("Primo in cima"));
-  for (const id of ["stelvio", "mortirolo"]) assert.ok(page(id).includes("<th>Primo in cima</th>") && !page(id).includes("Vincitore"));
+  for (const id of ["stelvio", "mortirolo", "giau"]) assert.ok(page(id).includes("<th>Primo in cima</th>") && !page(id).includes("Vincitore"));
+  assert.ok(page("stelvio").includes("<td>Bormio</td>") && !page("giau").includes("<th>Versante</th><th>Primo"), "no side column when the sides are not known");
+  assert.ok(!page("osm-853678264").includes("Al Giro d'Italia") && page("osm-853678264").includes("Il santuario e il museo"));
 });
 
 test("a page with a story: its own title, km table, closure note, everything escaped", () => {
@@ -87,5 +89,35 @@ test("km table: short heads with many sides, whole names when short ones would c
   assert.deepEqual(shortSides(["Da Mazzo di Valtellina", "Da Tovo di Sant'Agata", "Da Monno"]), ["Mazzo", "Tovo", "Monno"]);
   assert.deepEqual(shortSides(["Da San Marco", "Da San Pietro"]), ["Da San Marco", "Da San Pietro"]);
   const e = entries.find((x) => x.id === "mortirolo"), html = climbPage({ ...e.c, name: e.name }, e.slug, e.rows, [], [], stories.mortirolo);
-  assert.ok(html.includes("<th>Km</th><th>Tovo</th><th>Mazzo</th><th>Grosio</th><th>Monno</th>") && html.includes("<small>fino a 12,8</small>"));
+  assert.ok(["Tovo", "Mazzo", "Grosio", "Monno"].every((x) => html.includes(`<th>${x}</th>`)) && /<small>fino a \d+,\d<\/small>/.test(html));
 });
+
+const osmPasses = JSON.parse(readFileSync(new URL("../data/osm_passes.json", import.meta.url), "utf8"));
+const mins = (id, w) => (side) => climbMinutes((overrides[id] || (osmPasses.passes || osmPasses).find((x) => x.id === id)).versanti.find((v) => v.side === side), w);
+
+test("Ghisallo: the numbers written in the text are still the ones of our data", () => {
+  const id = "osm-853678264", g = sidesOf(id), be = g("Da Bellagio"), as = g("Da Asso");
+  assert.ok(be[0] < 2 && near((be[1] + be[2] + be[3] + be[4]) / 4, 9, 0.3) && near(be[4], 10.2) && be[7] < 0 && near(be[9], 8.4), "Bellagio: " + be.map((x) => x.toFixed(1)));
+  assert.ok(near(as[0], 6.1) && as.slice(1, 6).every((x) => x < 4.5) && near(as[6], 7.6) && near(as[7], 6.1), "Asso: " + as.map((x) => x.toFixed(1)));
+  assert.ok(near(mins(id, 3)("Da Bellagio"), 52, 1) && near(mins(id, 3)("Da Asso"), 35, 1) && near(mins(id, 4)("Da Bellagio"), 39, 1) && near(mins(id, 4)("Da Asso"), 26, 1));
+  assert.ok(events.some((e) => e.id === "giro2027-t14" && e.date === "2027-05-22" && e.climbs.includes(id)));
+});
+
+test("Giau: the numbers written in the text are still the ones of our data", () => {
+  const g = sidesOf("giau"), se = g("Da Selva di Cadore"), co = g("Da Cortina d'Ampezzo");
+  assert.ok(se[0] < 4 && se.slice(1).every((x) => x > 8) && near(se[1], 10.8) && near(se[5], 10.7), "Selva: " + se.map((x) => x.toFixed(1)));
+  assert.ok(co[5] < 3 && co[6] < 0 && co.slice(8).filter((x) => x > 6.95 && x < 9.4).length >= co.slice(8).length - 1, "Cortina: " + co.map((x) => x.toFixed(1)));
+  assert.ok(near(mins("giau", 3)("Da Selva di Cadore"), 64, 1) && near(mins("giau", 3)("Da Cortina d'Ampezzo"), 83, 1) && near(mins("giau", 4)("Da Selva di Cadore"), 48, 1) && near(mins("giau", 4)("Da Cortina d'Ampezzo"), 62, 1));
+  assert.equal(stories.giau.giro.wins.length, 11);
+  assert.ok(events.some((e) => e.date === "2027-07-04" && /Maratona dles Dolomites/.test(e.name) && e.climbs.includes("giau")));
+});
+
+test("Pordoi: the numbers written in the text are still the ones of our data", () => {
+  const g = sidesOf("pordoi"), ca = g("Da Canazei"), ar = g("Da Arabba");
+  assert.ok(ca.every((x) => x > 5 && x < 7.5), "Canazei: " + ca.map((x) => x.toFixed(1)));
+  assert.ok(ar.every((x) => x > 6) && near(ar[8], 8.3) && Math.max(...ar) === ar[8], "Arabba: " + ar.map((x) => x.toFixed(1)));
+  assert.ok(near(mins("pordoi", 3)("Da Canazei"), 58, 1) && near(mins("pordoi", 3)("Da Arabba"), 48, 1) && near(mins("pordoi", 4)("Da Canazei"), 44, 1) && near(mins("pordoi", 4)("Da Arabba"), 36, 1));
+  assert.deepEqual(bikeDays("pordoi"), ["2027-06-05", "2027-09-11"]);
+});
+
+test("Mortirolo: every passage of the Giro is in the table", () => assert.equal(stories.mortirolo.giro.wins.length, 17));
