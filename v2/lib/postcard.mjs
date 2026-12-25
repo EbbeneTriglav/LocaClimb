@@ -5,8 +5,9 @@
  * profile and locaride.app at the bottom. Post 1080x1350 (4:5) or story 1080x1920 (9:16).
  * drawPost() only calls the 2D-canvas API it is given (tested with a recorder).
  */
-import { gradeColor, profileShapes } from "./climb.mjs?v=98";
-import { routeShape, sampleGrades } from "./rideout.mjs?v=98";
+import { gradeColor, profileShapes } from "./climb.mjs?v=99";
+import { drawLogo } from "./logo.mjs?v=99";
+import { routeShape, sampleGrades } from "./rideout.mjs?v=99";
 
 export const POST = { w: 1080, h: 1350 }, STORY = { w: 1080, h: 1920 };
 const TX = {
@@ -67,8 +68,8 @@ export function drawPost(ctx, c, v, opt = {}) {
   ctx.fillStyle = gb; ctx.fillRect(0, H * g0, W, H * (1 - g0));
   // logo
   ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-  ctx.fillStyle = ACC; ctx.fillRect(64, 62, 26, 26);
-  ctx.fillStyle = TXc; ctx.font = font(800, 40, cond, true); ctx.fillText("LOCARIDE", 104, 88);
+  drawLogo(ctx, 64, 50, 48);
+  ctx.fillStyle = TXc; ctx.font = font(800, 40, cond, true); ctx.fillText("LOCARIDE", 124, 88);
   // the motto, small, on two lines (Rick, 05/11: instead of "SALITA")
   ctx.fillStyle = ACC; ctx.textAlign = "right"; ctx.font = font(600, 23, cond); spaced(2);
   ctx.fillText(MOTTO[0], W - 64, 70); ctx.fillText(MOTTO[1], W - 64, 96); spaced(0);
