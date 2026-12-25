@@ -5,40 +5,40 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=96";
-import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=96";
-import { loadIndex, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=96";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, climbHash } from "./lib/climb.mjs?v=96";
-import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=96";
-import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=96";
-import { poisNear } from "./lib/poi.mjs?v=96";
-import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=96";
-import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=96";
-import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=96";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=96";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=96";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=96";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=96";
-import { watchBasemap } from "./lib/basewatch.mjs?v=96";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=96";
-import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=96";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=96";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=96";
-import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=96";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=96";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=96";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=96";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=96";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=96";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=96";
-import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=96";
-import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=96";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=96";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=96";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=96";
-import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=96";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=96";
-import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=96";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=97";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=97";
+import { loadIndex, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=97";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, climbHash } from "./lib/climb.mjs?v=97";
+import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=97";
+import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=97";
+import { poisNear } from "./lib/poi.mjs?v=97";
+import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=97";
+import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=97";
+import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=97";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=97";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=97";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=97";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=97";
+import { watchBasemap } from "./lib/basewatch.mjs?v=97";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=97";
+import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=97";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=97";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=97";
+import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=97";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=97";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=97";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=97";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=97";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=97";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=97";
+import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=97";
+import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=97";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=97";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=97";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=97";
+import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=97";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=97";
+import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=97";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -944,7 +944,7 @@ function card(c) {
     <span class="nm">${esc(c.name)}</span>
     <span class="mt">${c.elevation ? esc(c.elevation) + " m" : ""}${c.cat ? " · cat. " + esc(c.cat) : ""}</span>${shutTag(c)}</a>`;
 }
-/* "Chiusa" / "Forse chiusa" on every list that shows or suggests a climb (Rick 12/11/2026) */
+/* "Chiuso" / "Forse chiuso" on every list that shows or suggests a climb (Rick 12/11/2026) */
 function shutTag(c, day = isoDay(new Date())) {
   const t = closureTag(closureFor(WC, c.lat, c.lon), day);
   return t ? ` <span class="shut ${t.tone}">${esc(t.text)}</span>` : "";
@@ -1028,7 +1028,7 @@ function renderClimb() {
       ${trafficFacts(v, c)}
       ${hard >= 0 && hardKm(v) != null ? `<div><span>Km più duro</span><b>${num(rows[hard].g)}% al km ${num(rows[hard].k, rows[hard].k % 1 ? 1 : 0)}</b></div>` : ""}
     </div>
-    ${c.description || (c.tips && c.tips.length) ? `<section class="sec tip"><h3>Da sapere</h3>${c.description ? `<p class="note">${esc(c.description)}</p>` : ""}${c.tips && c.tips.length ? `<ul class="tips">${c.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</section>` : ""}
+    ${c.description || (c.tips && c.tips.length) ? `<section class="sec tip"><h3>Da sapere</h3>${c.description ? `<p class="note" lang="it" data-noi18n>${esc(c.description)}</p>` : ""}${c.tips && c.tips.length ? `<ul class="tips" lang="it" data-noi18n>${c.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</section>` : ""}
     ${stravaHtml(c)}`)}
       ${acc("aRate", "Voti e commenti", `<section class="sec" id="rating"><h3>Valutazioni della community</h3><p class="note">Carico…</p></section>`)}
       <button type="button" class="accb" id="sendBtn">Manda a Garmin, Wahoo o Karoo</button>
@@ -1045,7 +1045,7 @@ function renderClimb() {
   $("#navTop").addEventListener("click", () => navPickSide(c, vs, v));
   $("#sendBtn").addEventListener("click", () => { const f = climbGpx(c, v); sendToDevice(c.name + (v.side ? " · " + v.side : ""), f.name, f.text); });
   const wr = $("#warnRep"); if (wr) wr.addEventListener("click", () => openReport(c));
-  $("#giroAdd").addEventListener("click", () => { addStop({ lat: c.lat, lon: c.lon, id: String(c.id), name: c.name }); toast(`Aggiunta al giro · ${G.stops.length} ${G.stops.length === 1 ? "tappa" : "tappe"}`); });
+  $("#giroAdd").addEventListener("click", () => { addStop({ lat: c.lat, lon: c.lon, id: String(c.id), name: c.name }); toast(`Nel giro · ${G.stops.length} ${G.stops.length === 1 ? "tappa" : "tappe"}`); });
   if (S.verdict && S.verdict.id === c.id) paintVerdict(S.verdict);
   wireTimes(c, vs); wireGears();
   if (!WC.length) wcReady.then(() => { const vd = $("#verdict"), h = closureHtml(c); if (S.sel === c && vd && h && !panel.querySelector(".wc,.wcline")) { vd.insertAdjacentHTML("beforebegin", h); if (S.verdict && S.verdict.id === c.id) paintVerdict(S.verdict); } });
@@ -1217,7 +1217,7 @@ async function fillWater(c, v) {
   const atStart = foodAll.filter((x) => x.km < town).length, food = foodAll.filter((x) => x.km >= town);
   const li = (x) => `<li><b>km ${num(x.km)}</b> · ${esc(x.p.name || x.p.label)}${x.p.name ? ` <span class="mu">${esc(x.p.label)}</span>` : ""} <span class="mu">· ${esc(x.m)} m dalla strada</span></li>`;
   el.innerHTML = `<h3>Acqua e ristori sulla salita</h3>
-    <p class="note">${water.length ? `<b>${water.length}</b> punti acqua entro 100 m` : "Nessun punto acqua mappato entro 100 m: parti con le borracce piene."}${food.length ? ` · <b>${food.length}</b> bar o ristori lungo la salita` : " · nessun bar lungo la salita"}${atStart ? ` (più ${atStart} in partenza)` : ""}</p>
+    <p class="note">${water.length ? `<b>${water.length}</b> ${water.length === 1 ? "punto" : "punti"} acqua entro 100 m` : "Nessun punto acqua mappato entro 100 m: parti con le borracce piene."}${food.length ? ` · <b>${food.length}</b> ${food.length === 1 ? "bar o ristoro" : "bar o ristori"} lungo la salita` : " · nessun bar lungo la salita"}${atStart ? ` (più ${atStart} in partenza)` : ""}</p>
     ${water.length ? `<ul class="tips water">${water.slice(0, 12).map(li).join("")}</ul>` : ""}
     ${food.length ? `<ul class="tips food">${food.slice(0, 8).map(li).join("")}</ul>` : ""}`;
 }
@@ -1926,7 +1926,7 @@ async function renderOggi() {
   setMode("oggi");
   const days = ["Oggi", "Domani", "Dopodomani"];
   panel.innerHTML = `<div class="og"><div class="handle"></div><h1>${esc(ogTitle(S.day))}</h1>
-    <p class="note" id="ogWhere">Le salite più belle vicino a te, ordinate per meteo in cima: temporali, pioggia, vento e freddo.</p>
+    <p class="note" id="ogWhere">Le salite più belle vicino a te, ordinate in base al tempo che fa lassù: temporali, pioggia, vento e freddo.</p>
     <div class="seg ogw" role="group" aria-label="Dove cercare"><button type="button" data-w="me" aria-pressed="${S.ogW === "me"}">Vicino a me</button><button type="button" data-w="map" aria-pressed="${S.ogW === "map"}">Zona della mappa</button></div>
     <div class="days" role="group" aria-label="Giorno">${days.map((d, i) => `<button type="button" data-day="${i}" aria-pressed="${i === S.day}">${d}</button>`).join("")}</div>
     <div class="ogd"><span class="ogl">Difficoltà</span><b id="ogRV" data-noi18n>${esc(rangeText(S.ogR))}</b>
@@ -1942,7 +1942,7 @@ async function renderOggi() {
   paintClub("#ogClub");
   await loadIndex();
   const here = await ogHere();
-  { const ow = $("#ogWhere"); if (ow) ow.textContent = here.src === "gps" ? "Entro 60 km da te, ordinate per meteo in cima." : (here.nogps ? "Posizione non disponibile: intorno al centro della mappa" : "Intorno al centro della mappa") + ", ordinate per meteo in cima."; }
+  { const ow = $("#ogWhere"); if (ow) ow.textContent = here.src === "gps" ? "Entro 60 km da te, ordinate in base al tempo che fa lassù." : (here.nogps ? "Posizione non disponibile: intorno al centro della mappa" : "Intorno al centro della mappa") + ", ordinate in base al tempo che fa lassù."; }
   if (panel.dataset.mode !== "oggi") return;   // the rider moved on while we waited for the GPS
   await wcReady;
   const today = isoDay(new Date()), shut = [];
@@ -2097,7 +2097,7 @@ function paintOggi() {
     const maybe = !!(wc && wc.state);
     return { c, v, maybe, score: v.score - (maybe ? 150 : 0) };
   }).sort((a, b) => b.score - a.score || (b.c.difficulty || 0) - (a.c.difficulty || 0));
-  const w = $("#ogWhere"); if (w) w.textContent = (here.src === "gps" ? "Entro 60 km da te" : here.nogps ? "Posizione non disponibile: intorno al centro della mappa" : "Intorno al centro della mappa") + ", ordinate per meteo in cima.";
+  const w = $("#ogWhere"); if (w) w.textContent = (here.src === "gps" ? "Entro 60 km da te" : here.nogps ? "Posizione non disponibile: intorno al centro della mappa" : "Intorno al centro della mappa") + ", ordinate in base al tempo che fa lassù.";
   panel.querySelectorAll("[data-day]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.day === S.day)));
   const h1 = panel.querySelector("h1"); if (h1) h1.textContent = ogTitle(S.day);
   $("#ogList").className = "";
@@ -2991,7 +2991,7 @@ function paintGiroWater() {
   for (const x of w) { gap = Math.max(gap, x.km - prev); prev = x.km; }
   if (G.res) gap = Math.max(gap, G.res.km - prev);
   el.innerHTML = `<h3>Acqua lungo il giro</h3>${!w.length && !G.water.covered ? `<p class="note">Dati non ancora disponibili in questa zona.</p>` :
-    `<p class="note">${w.length ? `<b>${w.length}</b> punti acqua entro 100 m · tratto più lungo senza: <b>${num(gap, 0)} km</b>` : "Nessun punto acqua mappato entro 100 m: parti con le borracce piene."}</p>
+    `<p class="note">${w.length ? `<b>${w.length}</b> ${w.length === 1 ? "punto" : "punti"} acqua entro 100 m · tratto più lungo senza: <b>${num(gap, 0)} km</b>` : "Nessun punto acqua mappato entro 100 m: parti con le borracce piene."}</p>
     ${w.length ? `<ul class="tips water">${w.slice(0, 15).map((x) => `<li><b>km ${num(x.km, 0)}</b> · ${esc(x.p.name || x.p.label)}</li>`).join("")}</ul>` : ""}
     <p class="note small mu">Nel GPX con punti utili trovi questi punti e le cime delle salite.</p>`}`;
 }
