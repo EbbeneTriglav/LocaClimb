@@ -63,16 +63,17 @@ test("closures: a climb matches the pass whose top is within 1 km (curated, OSM 
 
 test("closures: what the pages say, in three languages", () => {
   assert.equal(dm("2026-10-23"), "23/10");
-  assert.equal(span(["05-20", "06-10"]), "tra 20/5 e 10/6");
+  assert.equal(span(["05-20", "06-10"]), "tra il 20/5 e il 10/6");
+  assert.equal(span(["05-08", "11-11"]), "tra l'8/5 e l'11/11", "Italian elision");
   assert.equal(span(["10-15", "10-15"]), "verso il 15/10");
   const g = closureInfo(GAVIA, "2026-11-11");
   assert.equal(g.state, "closed"); assert.equal(g.label, "Chiuso per l'inverno"); assert.equal(g.tone, "bad");
-  assert.equal(g.when, "dal 23/10 · di solito riapre tra 22/5 e 14/6");
+  assert.equal(g.when, "dal 23/10 · di solito riapre tra il 22/5 e il 14/6");
   assert.equal(g.source, "https://c");
   assert.equal(closureInfo(GAVIA, "2026-11-11", "en").when, "since 23/10 · usually reopens between 22/5 and 14/6");
   assert.equal(closureInfo(GAVIA, "2026-11-11", "es").when, "desde el 23/10 · suele reabrir entre el 22/5 y el 14/6");
   const s = closureInfo(STELVIO, "2027-07-01");
-  assert.equal(s.state, null); assert.equal(s.label, "Chiusura invernale"); assert.equal(s.when, "chiude tra 25/10 e 10/11 · riapre tra 20/5 e 10/6");
+  assert.equal(s.state, null); assert.equal(s.label, "Chiusura invernale"); assert.equal(s.when, "chiude tra il 25/10 e il 10/11 · riapre tra il 20/5 e il 10/6");
   assert.equal(closureInfo(null, "2027-07-01"), null);
 });
 

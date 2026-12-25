@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=99";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=100";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -23,7 +23,7 @@ export const DICT = {
   "Difficoltà": "Difficulty", "Legenda difficoltà": "Difficulty legend", "Avvicina": "Zoom in", "Allontana": "Zoom out",
   "Mostra e segui la mia posizione": "Show and follow my position", "Nascondi la mia posizione": "Hide my position", "Posizione non consentita: attivala nelle impostazioni del browser": "Location not allowed: turn it on in your browser settings", "Cerco il segnale GPS…": "Looking for GPS signal…", "Posizione non disponibile su questo dispositivo": "Location not available on this device", "Vicino a me": "Near me", "Vicino a me: acqua, bar, salite": "Near me: water, bars, climbs", "Bar e cibo": "Bars and food", "Salite": "Climbs", "Cosa cerchi": "What are you looking for", "Cerco intorno a te…": "Looking around you…", "Niente qui intorno.": "Nothing around here.", "Qui non abbiamo ancora acqua e bar: li aggiungiamo zona per zona.": "No water and bars here yet: we add them area by area.", "Guidami": "Guide me", "Percorso": "Route", "Distanze in linea d'aria. «Naviga» ti guida svolta per svolta sulla strada in bici; «Percorso» la mette nel Giro, pronta per il ciclocomputer.": "Straight-line distances. \"Navigate\" guides you turn by turn on the bike road; \"Route\" puts it in the Ride, ready for your bike computer.", "Chiudi la guida": "Close the guide", "Sei arrivato": "You're there", "Versione classica": "Classic version", "la vecchia app, ancora disponibile per qualche settimana": "the old app, still available for a few weeks",
   "Zona della mappa": "Map area", "Dove cercare": "Where to look", "Cerca in questa zona": "Search this area", "Posizione non disponibile: intorno al centro della mappa": "Location not available: around the map centre",
-  "In giornata?": "Day trip?", "Cerco il treno del ritorno…": "Looking for the train back…", "✓ In giornata": "✓ Day trip OK", "⚠ Rientro tardi": "⚠ Late home", "✗ Non in giornata": "✗ Not in a day", "Chiudi il giro alla stazione": "End the ride at the station", "Contati circa": "Counted about", "dall'ultima tappa alla stazione (stima).": "from the last stop to the station (estimate).", "Ritorno": "Back", "da": "from", "a casa alle": "home at", "Il primo treno utile parte alle": "The first train you can catch leaves at", "a casa dopo mezzanotte": "home after midnight", "Nessun treno con la bici dopo le": "No train with bikes after", "Parti prima, accorcia il giro o scegli un'altra stazione.": "Leave earlier, shorten the ride or pick another station.",
+  "In giornata?": "Day trip?", "Cerco il treno del ritorno…": "Looking for the train back…", "In giornata": "Day trip OK", "Rientro tardi": "Late home", "Non in giornata": "Not in a day", "Chiudi il giro alla stazione": "End the ride at the station", "Contati circa": "Counted about", "dall'ultima tappa alla stazione (stima).": "from the last stop to the station (estimate).", "Ritorno": "Back", "da": "from", "a casa alle": "home at", "Il primo treno utile parte alle": "The first train you can catch leaves at", "a casa dopo mezzanotte": "home after midnight", "Nessun treno con la bici dopo le": "No train with bikes after", "Parti prima, accorcia il giro o scegli un'altra stazione.": "Leave earlier, shorten the ride or pick another station.",
   "Nord in alto": "North up", "Rilievo 3D": "3D relief", "Centra sulla mia posizione": "Center on my position",
   "Acqua e bar": "Water and bars", "Acqua e bar sulla mappa": "Water and bars on the map", "Avvicinati per vedere acqua e bar": "Zoom in to see water and bars",
   "Località": "Places", "Sezioni": "Sections", "Mappa": "Map", "Oggi": "Today", "Giro": "Ride", "Diario": "Diary", "Classica": "Classic",
@@ -58,6 +58,7 @@ export const DICT = {
   "Prossimi eventi": "Next events",
   "Tutti gli eventi": "All events",
   "Tutte le salite di oggi, ora per ora": "All of today's climbs, hour by hour",
+  "Tutte le salite di domani, ora per ora": "All of tomorrow's climbs, hour by hour",
   "Chiuso d'inverno": "Closed in winter",
   "Entro 60 km non abbiamo ancora salite.": "We have no climbs within 60 km yet.",
   "Oggi il tempo non aiuta: queste sono le migliori.": "The weather doesn't help today: these are the best ones.",
@@ -70,7 +71,9 @@ export const DICT = {
   // one search for everything (24/12/2026)
   "Salita, giro, evento o paese": "Climb, ride, event or town", "Cerca una salita, un giro, un evento o un paese": "Search a climb, a ride, an event or a town", "Forse cercavi": "Did you mean", "Giri": "Rides",
   // the climb as a page (24/12/2026)
-  "Distanza": "Distance", "Dislivello": "Elevation gain", "Media": "Average", "Indietro": "Back", "Torna alla salita": "Back to the climb", "Apri la mappa 3D": "Open the 3D map", "La strada": "The road", "Acqua e bar lungo la strada": "Water and bars along the road", "Pendenza chilometro per chilometro": "Gradient km by km", "Che rapporto ti serve": "Which gear you need", "Quanto ci metti": "How long it takes", "Che tempo fa lassù, 7 giorni": "Weather up there, 7 days", "I giri che passano di qui": "Rides over this climb", "Strada, traffico e altro": "Road, traffic and more", "Voti e commenti": "Ratings and comments", "Manda a Garmin, Wahoo o Karoo": "Send to Garmin, Wahoo or Karoo", "Crea un post con questa salita": "Make a post with this climb", "Al giro": "To the ride", "pendenza km per km, in %": "gradient km by km, in %", "Quota": "Altitude", "Guardo che tempo fa lassù…": "Checking the weather up there…", "A che ora arrivi in cima?": "When will you reach the top?", "min": "min", "Massima e minima in cima": "High and low at the top", "Domani si sale": "Good to climb tomorrow", "Che tempo fa lassù": "Weather up there", "Tempo buono, strada da verificare": "Good weather, check the road", "Per ora da qui non si passa.": "The road is closed for now.", "In cima il tempo è buono tutto il giorno.": "Good weather at the top all day.",
+  "Distanza": "Distance", "Dislivello": "Elevation gain", "Media": "Average", "Indietro": "Back", "Torna alla salita": "Back to the climb", "Apri la mappa 3D": "Open the 3D map", "La strada": "The road", "Acqua e bar lungo la strada": "Water and bars along the road", "Pendenza chilometro per chilometro": "Gradient km by km", "Che rapporto ti serve": "Which gear you need", "Quanto ci metti": "How long it takes", "Che tempo fa lassù, 7 giorni": "Weather up there, 7 days", "I giri che passano di qui": "Rides over this climb", "Strada, traffico e altro": "Road, traffic and more", "Voti e commenti": "Ratings and comments", "Manda a Garmin, Wahoo o Karoo": "Send to Garmin, Wahoo or Karoo", "Crea un post con questa salita": "Make a post with this climb", "Al giro": "Ride",
+  "Non trovo niente con questo nome. Prova con il passo o con il paese più vicino.": "Nothing found with this name. Try the pass or the nearest town.",
+  "Non riesco a copiare il link: prendilo dalla barra degli indirizzi": "I can't copy the link: take it from the address bar", "pendenza km per km, in %": "gradient km by km, in %", "Quota": "Altitude", "Guardo che tempo fa lassù…": "Checking the weather up there…", "A che ora arrivi in cima?": "When will you reach the top?", "min": "min", "Massima e minima in cima": "High and low at the top", "Domani si sale": "Good to climb tomorrow", "Che tempo fa lassù": "Weather up there", "Tempo buono, strada da verificare": "Good weather, check the road", "Per ora da qui non si passa.": "The road is closed for now.", "In cima il tempo è buono tutto il giorno.": "Good weather at the top all day.",
   "Salita": "Climb", "stagionale": "seasonal", "Versante": "Side", "km": "km", "media": "avg", "metri": "metres", "max": "max",
   "IL VERDETTO DI OGGI": "TODAY'S VERDICT", "IL VERDETTO DI OGGI · IN CIMA": "TODAY'S VERDICT · AT THE TOP",
   "Carico il meteo in quota…": "Loading mountain weather…", "Meteo non disponibile in questo momento.": "Weather not available right now.",
@@ -158,7 +161,7 @@ export const DICT = {
   "passeggiate, ritmo lento": "walks, slow pace", "escursioni frequenti": "frequent hikes", "trail, lunghe giornate": "trail runs, long days",
   "Road book di tutti i giorni": "Road book for every day",
   "Aggiungi almeno un'altra tappa.": "Add at least one more stop.",
-  "Tocca la mappa per mettere la partenza, poi le tappe. Puoi toccare anche una salita, o usare «+ Giro» nella sua scheda.": "Tap the map to set the start, then the stops. You can also tap a climb, or use «+ Ride» on its page.",
+  "Tocca la mappa per mettere la partenza, poi le tappe. Puoi toccare anche una salita, o usare «Al giro» nella sua scheda.": "Tap the map to set the start, then the stops. You can also tap a climb, or use «+ Ride» on its page.",
   "in sella": "riding", "quota max": "top", "Profilo del giro": "Ride profile", "Salite sul percorso": "Climbs on the route",
   "Meteo lungo il giro": "Weather along the ride", "Giorno": "Day", "Ora": "Time", "Temp.": "Temp.", "fuori previsione": "beyond the forecast",
   "Punto più alto": "Highest point", "Acqua lungo il giro": "Water along the ride", "Cerco fontane vicino alla strada…": "Looking for fountains near the road…",
@@ -250,7 +253,8 @@ export const DICT = {
   "dislivello": "climbing",
   "Periodo migliore": "Best time",
   "tutto l'anno": "all year",
-  "solo in parte": "only partly",
+  "in inverno solo in parte": "winter only partly", "in primavera solo in parte": "spring only partly",
+  "in estate solo in parte": "summer only partly", "in autunno solo in parte": "autumn only partly",
   "Mostro solo la linea: una tappa non si raggiunge in bici, quindi niente dislivello né fondo. Spostala su una strada vicina.": "Showing the line only: one stop can't be reached by bike, so no climbing or surface. Move it onto a nearby road.",
   "Giri già tracciati e adatti alla stagione. Aprine uno nel Giro: trovi road book, rapporti, acqua e meteo.": "Rides already traced and right for the season. Open one in Ride for the road book, gears, water and weather.",
   "Dal più vicino a te.": "Nearest to you first.",

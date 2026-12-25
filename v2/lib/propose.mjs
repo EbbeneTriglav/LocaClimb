@@ -5,24 +5,24 @@
  * approves; scripts/import_proposals.mjs moves approved ones into data/osm_passes_user.json.
  * Pure and tested (test/v2-propose.test.mjs).
  */
-import { havKm } from "./climb.mjs?v=99";
+import { havKm } from "./climb.mjs?v=100";
 
 export const MAXPTS = 800, MINKM = 1.5, MINGAIN = 100;
 /* levels count ACCEPTED climbs (a second side of the same pass counts half), as the classic app */
 export const LEVELS = [
-  { min: 0, it: "Foresto", en: "Out-of-Towner", ic: "🧳" },
-  { min: 1, it: "Turista del pedale", en: "Pedal Tourist", ic: "📸" },
-  { min: 5, it: "Cane Sciolto", en: "Stray Dog", ic: "🐕" },
-  { min: 15, it: "Local Rider", en: "Local Rider", ic: "🏅" }
+  { min: 0, it: "Foresto", en: "Out-of-Towner", ic: "bag" },
+  { min: 1, it: "Turista del pedale", en: "Pedal Tourist", ic: "camera" },
+  { min: 5, it: "Cane Sciolto", en: "Stray Dog", ic: "dog" },
+  { min: 15, it: "Local Rider", en: "Local Rider", ic: "medal" }
 ];
 /* 03/11/2026 (Rick): two badges. The levels above are earned REGION BY REGION (Italian region, elsewhere
    the country): 15 accepted climbs in Emilia-Romagna = Local Rider there. The global badge counts every
    accepted climb, with higher thresholds. */
 export const GLOBAL_LEVELS = [
-  { min: 0, it: "Ciclista", en: "Rider", ic: "🚲" },
-  { min: 10, it: "Esploratore", en: "Explorer", ic: "🧭" },
-  { min: 30, it: "Cartografo", en: "Cartographer", ic: "🗺️" },
-  { min: 75, it: "Leggenda LocaRide", en: "LocaRide Legend", ic: "🌍" }
+  { min: 0, it: "Ciclista", en: "Rider", ic: "bike" },
+  { min: 10, it: "Esploratore", en: "Explorer", ic: "compass" },
+  { min: 30, it: "Cartografo", en: "Cartographer", ic: "map" },
+  { min: 75, it: "Leggenda LocaRide", en: "LocaRide Legend", ic: "globe" }
 ];
 export function levelOf(pts, list = LEVELS) { let lv = list[0]; for (const l of list) if (pts >= l.min) lv = l; return lv; }
 export function nextLevel(pts, list = LEVELS) { return list.find((l) => l.min > pts) || null; }

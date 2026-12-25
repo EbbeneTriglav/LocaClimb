@@ -759,7 +759,7 @@ body.ingiro .dayend.maplibregl-marker { display: block; }
 .accs { margin-top: 22px; border-bottom: 1px solid var(--line); }
 .acc { border-top: 1px solid var(--line); }
 .acc:has(> .sec[hidden]:only-of-type) { display: none; }
-.acc > summary, .accb { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 0; font-family: var(--body); font-size: 17px; font-weight: 600; text-align: left; cursor: pointer; list-style: none; }
+.acc > summary, .accb { display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 0; font-family: var(--body); font-size: 17px; font-weight: 600; text-align: left; cursor: pointer; list-style: none; }
 .acc > summary::-webkit-details-marker { display: none; }
 .acc > summary::after, .accb::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border-right: 2.4px solid var(--mu); border-bottom: 2.4px solid var(--mu); transform: rotate(45deg); transition: transform .15s; }
 .acc[open] > summary::after { transform: rotate(-135deg); }
@@ -769,7 +769,7 @@ body.ingiro .dayend.maplibregl-marker { display: block; }
 .cp .facts div, .cp .gbike { background: var(--bg); }
 .cp .note { font-size: 15px; } .cp .note.small, .cp .small { font-size: 14px; }
 .cp .tips { font-size: 15px; } .cp .vt { font-size: 15px; } .cp .vt th { font-size: 14px; }
-.actions.clbar { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; z-index: 4; margin: 24px -20px 0; padding: 12px 20px calc(12px + var(--safe-b)); background: #0B0F14; }
+.actions.clbar { display: grid; grid-template-columns: minmax(max-content, 1.4fr) minmax(max-content, 1fr) minmax(max-content, 1fr); gap: 8px; z-index: 4; margin: 24px -20px 0; padding: 12px 20px calc(12px + var(--safe-b)); background: #0B0F14; }
 .clbar .btn { height: 52px; padding: 0 8px; border-color: #4A5A6B; background: none; color: #E8EDF2; font-family: var(--body); font-weight: 600; font-size: 16px; text-transform: none; letter-spacing: 0; white-space: nowrap; }
 .clbar .btn.pri { background: var(--acc); border-color: var(--acc); color: var(--acc-tx); font-size: 17px; }
 .mapcard { display: none; }
@@ -875,3 +875,18 @@ body.home .top, body.home .chips, body.home .legend { display: none; }
   .cp { grid-template-columns: minmax(0, 1fr) 340px; column-gap: 36px; } .cp .strip b { font-size: 34px; }
   .clbar .btn, .clbar .btn.pri { font-size: 15px; } .hero, .hbody { column-gap: 40px; }
 }
+
+/* icons (lib/icons.mjs, v100): quiet next to a label, in the colour of the text inside buttons */
+.ico { flex: none; vertical-align: -.2em; }
+.acc > summary > .ico, .accb > .ico { width: 22px; height: 22px; color: var(--mu); }
+.acc[open] > summary > .ico { color: inherit; }
+.acc > summary > span, .accb > span { flex: 1 1 auto; min-width: 0; }
+.clbar .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.clbar .btn svg { flex: none; width: 18px; height: 18px; }
+.trday b { display: inline-flex; align-items: center; gap: 6px; }
+.lvl .lic .ico { color: var(--acc); vertical-align: middle; }
+.rb .summit .ico { vertical-align: -.25em; }
+.evc { min-height: 36px; box-sizing: border-box; }
+.wc > p[data-noi18n]::first-letter { text-transform: uppercase; }
+@media (max-width: 374px) { .clbar .btn:not(.pri) svg { display: none; } }
+.results .rno { padding: 12px 14px; color: var(--mu); font-size: 15px; line-height: 1.4; }
