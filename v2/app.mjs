@@ -5,40 +5,40 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=95";
-import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=95";
-import { loadIndex, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=95";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, climbHash } from "./lib/climb.mjs?v=95";
-import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=95";
-import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=95";
-import { poisNear } from "./lib/poi.mjs?v=95";
-import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=95";
-import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=95";
-import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=95";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=95";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=95";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=95";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=95";
-import { watchBasemap } from "./lib/basewatch.mjs?v=95";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=95";
-import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=95";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=95";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=95";
-import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=95";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=95";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=95";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=95";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=95";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=95";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=95";
-import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=95";
-import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=95";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=95";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=95";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=95";
-import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=95";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=95";
-import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=95";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=96";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=96";
+import { loadIndex, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=96";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, climbHash } from "./lib/climb.mjs?v=96";
+import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=96";
+import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=96";
+import { poisNear } from "./lib/poi.mjs?v=96";
+import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=96";
+import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=96";
+import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=96";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=96";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=96";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=96";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=96";
+import { watchBasemap } from "./lib/basewatch.mjs?v=96";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=96";
+import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=96";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=96";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=96";
+import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=96";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=96";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=96";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=96";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=96";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=96";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=96";
+import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=96";
+import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=96";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=96";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=96";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=96";
+import { maneuvers, cumKm as navCum, gainLeft, locate, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=96";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=96";
+import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=96";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -645,30 +645,30 @@ function setMode(m) {
   if (m !== "giro") { panel.style.height = ""; delete panel.dataset.sheet; sheetVar(); clearPad(); }
 }
 
-/* ------------------------------------------------------------------ phone: the climb is a full page (Rick 24/12/2026)
+/* ------------------------------------------------------------------ the climb is a full page (Rick 24/12/2026; on the
+   computer too since 25/12: "imitate Climbfinder", not a column next to the map)
    The page covers the screen; the box "La strada" holds the REAL map (the #map element is moved inside it: one
    WebGL context, no second map to load) and opens the map view: whole-screen map, "Torna alla salita" on top and a
-   low card with the profile, so a finger on it still moves the dot along the road. Desktop: side panel next to the
-   map, as before. */
+   low card with the profile, so a finger on it still moves the dot along the road. */
 const mapEl = $("#map"), mapNext = mapEl.nextElementSibling;
 const mapBox = () => panel.querySelector("#mapBox");
 function mapOut() { if (mapEl.parentElement !== document.body) { document.body.insertBefore(mapEl, mapNext); mapEl.classList.remove("boxed"); map.resize(); } }
 function mapToBox() {
   const box = mapBox();
-  if (!box || DESKTOP() || NAV.on) return mapOut();
+  if (!box || NAV.on) return mapOut();
   if (mapEl.parentElement !== box) { box.prepend(mapEl); mapEl.classList.add("boxed"); map.resize(); }
 }
 const climbSide = () => { const vs = ((S.sel && S.sel.versanti) || []).filter((v) => v.distance_km > 0); return vs[S.side] || vs[0] || null; };
 function closeMapCard() { document.body.classList.remove("clmap"); const o = $("#mapCard"); if (o) o.remove(); }
 function setClimbView(view) {
-  const on = view === "map" && !DESKTOP();
+  const on = view === "map";
   S.view = view; closeMapCard();
   document.body.classList.toggle("clmap", on);
   const c = S.sel, v = c && climbSide();
   if (panel.dataset.mode !== "climb" || !c || !panel.querySelector(".cl")) return;
   if (!on) {
     mapToBox();
-    if (v) { wireProfile($("#climbProf"), v, PROF_H, PROF_PAD, CW); tip("prof", $("#climbProf"), "Scorri il dito sul profilo: vedi quota e pendenza in ogni punto."); }
+    if (v) { wireProfile($("#climbProf"), v, ...profSize()); tip("prof", $("#climbProf"), DESKTOP() ? "Passa sul profilo col mouse: vedi quota e pendenza in ogni punto." : "Scorri il dito sul profilo: vedi quota e pendenza in ogni punto."); }
     flyToClimb(c, v);
     return;
   }
@@ -687,7 +687,7 @@ function setClimbView(view) {
   document.documentElement.style.setProperty("--card-h", Math.round(card.querySelector(".mcb").getBoundingClientRect().height + (v ? 130 : 24)) + "px");
   flyToClimb(c, v);
 }
-matchMedia("(min-width: 900px)").addEventListener("change", () => { if (panel.dataset.mode === "climb") setClimbView(S.view); else if (panel.dataset.mode === "home") mapToBox(); });
+matchMedia("(min-width: 900px)").addEventListener("change", () => { if (panel.dataset.mode === "climb" && panel.querySelector(".cl")) { mapOut(); renderClimb(); } else if (panel.dataset.mode === "home") mapToBox(); });
 
 /* ------------------------------------------------------------------ phone sheet: three heights
    On phones the ride builder opens LOW ("peek"), so the map stays the main thing; drag the handle (or the
@@ -795,21 +795,23 @@ function renderHome() {
     <header class="hero">
       <div class="htop"><span class="hlogo" data-noi18n><i></i>LocaRide</span>
         <div class="clr"><button type="button" class="hlang" id="hLang" data-noi18n aria-label="${esc($("#blang").getAttribute("aria-label"))}">${esc(NEXT_LANG.toUpperCase())}</button><span id="hUser">${homeUser(S.user)}</span></div></div>
-      <h1>${HOME_T[0]}</h1>
-      <p>Trova la salita o il giro per oggi, che tempo fa lassù e dove riempire la borraccia. Gratis, senza registrarti.</p>
-      <form class="search hs" role="search" autocomplete="off">
+      <div class="hsay"><h1>${HOME_T[0]}</h1>
+      <p>Trova la salita o il giro per oggi, che tempo fa lassù e dove riempire la borraccia. Gratis, senza registrarti.</p></div>
+      <div class="hfind"><form class="search hs" role="search" autocomplete="off">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="hq" type="search" enterkeyhint="search" placeholder="Salita, giro, evento o paese" aria-label="Cerca una salita, un giro, un evento o un paese"></form>
       <ul id="hres" class="results" hidden></ul>
       <div class="hex"><span>Prova con</span>${(SEARCH_EXAMPLES[LANG] || SEARCH_EXAMPLES.it).map((x) => `<button type="button" data-ex="${esc(x)}" data-noi18n>${esc(x)}</button>`).join("")}</div>
-      <button type="button" class="btn pri hnear" id="hLoc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Trova salite vicino a me</span></button>
+      <button type="button" class="btn pri hnear" id="hLoc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Trova salite vicino a me</span></button></div>
     </header>
+    <div class="hbody">
     <section class="hsec" id="hNear"${here ? "" : " hidden"}><h2>${day ? "Buone per domani" : "Buone per oggi"}</h2><p class="hsub">Guardo che tempo fa lassù…</p><div class="hlist"></div></section>
     <section class="hsec mapsec"><h2>Guardale sulla mappa</h2><div class="mapbox" id="mapBox"><a href="#/mappa" aria-label="Apri la mappa"><span class="btn pri">Apri la mappa</span></a></div></section>
     <section class="hsec" id="hFam"><h2>I passi famosi</h2><div class="hlist"></div></section>
     <section class="hsec" id="hGiri" hidden><h2>Giri di stagione</h2><div class="hlist"></div>${more("#/giri", "Tutti i giri")}</section>
     <section class="hsec" id="hEv" hidden><h2>Prossimi eventi</h2><div class="hlist"></div>${more("#/eventi", "Tutti gli eventi")}</section>
     <p class="hfoot"><a href="/salite/">Tutte le salite dalla A alla Z</a><a href="/giri/">Tutti i giri consigliati</a></p>
+    </div>
   </div>`;
   const box = searchBox($("#hq"), $("#hres"), $(".hs"));
   panel.querySelectorAll("[data-ex]").forEach((b) => b.addEventListener("click", () => { const i = $("#hq"); i.value = b.dataset.ex; i.focus(); i.dispatchEvent(new Event("input")); box.paint(); }));
@@ -835,7 +837,7 @@ function paintHomeUser() { const el = $("#hUser"); if (el) { el.innerHTML = home
 function homeBox(h, list = []) {
   if (S.three) set3d(false);
   const pts = [h, ...list], la = pts.map((p) => p.lat), lo = pts.map((p) => p.lon), m = 0.12;
-  map.fitBounds([[Math.min(...lo) - m, Math.min(...la) - m], [Math.max(...lo) + m, Math.max(...la) + m]], { padding: DESKTOP() ? { left: 480, top: 40, right: 60, bottom: 40 } : 10, maxZoom: 10, pitch: 0, bearing: 0, duration: 0 });
+  map.fitBounds([[Math.min(...lo) - m, Math.min(...la) - m], [Math.max(...lo) + m, Math.max(...la) + m]], { padding: 10, maxZoom: 10, pitch: 0, bearing: 0, duration: 0 });
 }
 async function homeLocate() {
   const b = $("#hLoc"), lab = b && b.querySelector("span"); if (!b || b.disabled) return;
@@ -979,13 +981,14 @@ function renderClimb() {
     wc && blocked(wc, isoDay(new Date())) ? `<span class="wck">chiuso d'inverno</span>` : c.status === "seasonal" ? "<span>stagionale</span>" : ""].filter(Boolean).join(" · ");
   const wireHead = () => { $("#clBack").addEventListener("click", () => goBack()); $("#share").addEventListener("click", () => share(c)); };
   if (!v) {
-    panel.innerHTML = `<div class="cl">${head(facts)}<p class="note">Di questa salita non abbiamo ancora i versanti.</p>${mapBoxHtml(c)}</div>`;
+    panel.innerHTML = `<div class="cl cp">${head(facts)}<p class="note">Di questa salita non abbiamo ancora i versanti.</p>${mapBoxHtml(c)}</div>`;
     wireHead(); setClimbView(S.view || "page"); return;
   }
   const st = sideStats(v), rows = kmTable(v), hard = hardestKm(rows);
   const maxG = Math.max(12, ...rows.map((r) => r.g));
   const acc = (id, title, body, open = false) => (body ? `<details class="acc" id="${id}"${open ? " open" : ""}><summary>${title}</summary>${body}</details>` : "");
-  panel.innerHTML = `<div class="cl">${head(facts)}
+  panel.innerHTML = `<div class="cl cp">${head(facts)}
+    <div class="cla">
     <div class="strip">
       <div><b>${num(st.km)}</b><span>km</span></div>
       <div><b>+${esc(st.gain)}</b><span>metri</span></div>
@@ -993,16 +996,19 @@ function renderClimb() {
       ${hardKm(v) != null ? `<div class="mx"><b>${num(hardKm(v))}%</b><span>km più duro</span></div>` : ""}
     </div>
     <figure class="prof" id="climbProf">
-      ${profSvg(v, PROF_H, PROF_PAD, "Profilo altimetrico " + c.name, [], null, CW, true)}
+      ${profSvg(v, ...profSize().slice(0, 2), "Profilo altimetrico " + c.name, [], null, profSize()[2], true)}
       <figcaption><span>0 km</span><span>pendenza km per km, in %</span><span>${num(st.km)} km</span></figcaption>
       <div class="gleg">${GRADE_STOPS.map((g) => `<span style="--c:${g.color}">${esc(g.label)}</span>`).join("")}</div>
     </figure>
     ${implausible(v) ? `<div class="warnbox"><b>Dati da verificare</b><p>Pendenze non credibili per una strada asfaltata (${v.maxGradient >= 30 ? "max " + num(v.maxGradient, 0) + "%" : "media " + num(v.avgGradient) + "% su " + num(v.distance_km) + " km"}): probabile errore del modello del terreno (galleria, ponte) o un tratto che non è una strada asfaltata. Per questo non compare tra le salite più dure.</p><button type="button" class="btn" id="warnRep">Segnala com'è davvero</button></div>` : ""}
+    </div>
+    <div class="clside">
     ${closureHtml(c)}
     <div class="verdict" id="verdict"><p>Guardo che tempo fa lassù…</p></div>
     ${eventsHtml(c)}
     <section class="sec" id="news" hidden></section>
     ${mapBoxHtml(c)}
+    </div>
     <div class="accs">
       ${acc("aWater", "Acqua e bar lungo la strada", `<section class="sec" id="water"><h3>Acqua e ristori sulla salita</h3><p class="note">Cerco fontane e bar lungo la strada…</p></section>`)}
       ${acc("aKm", "Pendenza chilometro per chilometro", `<table class="rb"><caption>Road book</caption>
@@ -1046,7 +1052,7 @@ function renderClimb() {
   fillWater(c, v); fillWeek(c); fillRating(c); fillNews(c); fillShade(c, v);
   setClimbView(S.view || "page");                    // the map in its box or on the whole screen, the profile's cursor, the camera
 }
-/* phone only (CSS): the live map in a box, a tap opens it on the whole screen */
+/* the live map in a box, a tap opens it on the whole screen */
 function mapBoxHtml(c) {
   return `<section class="sec mapsec"><h3>La strada</h3><div class="mapbox" id="mapBox"><a href="${esc(climbHash(c.id, { map: true }))}" aria-label="Apri la mappa 3D"><span class="btn pri">Apri la mappa 3D</span></a></div></section>`;
 }
@@ -1354,7 +1360,7 @@ function flyToClimb(c, v) {
   if (t.length > 1) {
     const boxed = mapEl.classList.contains("boxed"), card = $("#mapCard");
     const pts = boxed ? t : all.flatMap((x) => x.track), lons = pts.map((x) => x[1]), lats = pts.map((x) => x[0]);
-    const pad = DESKTOP() ? { top: 80, bottom: 60, left: 480, right: 60 } : boxed ? { top: 26, bottom: 66, left: 20, right: 20 }
+    const pad = boxed ? { top: 26, bottom: 66, left: 20, right: 20 } : DESKTOP() ? { top: 90, bottom: 60, left: 520, right: 110 }
       : { top: 90, bottom: (card ? card.getBoundingClientRect().height : 0) + 20, left: 30, right: 76 };
     if (!S.three) set3d(true, undefined, boxed); else if (card) rotHint();   // how to turn it: only when the fingers can
     map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: pad, pitch: boxed ? 40 : 58, bearing: bearingOf(t), duration: boxed ? 0 : 1400, maxZoom: 14 });
@@ -3010,7 +3016,8 @@ map.once("load", () => { syncMarkers(); });
 let PROF = null;   // { v, fig, h, pad, lo, hi } of the profile on screen
 /* W: the drawing width. The page shows it at about its real size: 680 for the wide figures, CW for the climb page
    (on a phone a 680-wide drawing is halved and its 12 px labels become 6 px) */
-const CW = 400, PROF_H = 216, PROF_PAD = 24;
+const CW = 400;
+const profSize = () => (DESKTOP() ? [300, 26, 680] : [216, 24, CW]);   // height, padding, width of the climb page's profile
 function profSvg(v, h, pad, label, bands = [], colorOf = null, W = 680, byKm = false) {
   const PW = W - AXIS_W, sh = profileShapes(v, PW, h, pad), kms = byKm ? kmShapes(v, PW, h, pad) : null, p = v.elevationProfile || [];
   const ticks = yTicks(p[0], p[p.length - 1], sh.lo, sh.hi, h, pad);

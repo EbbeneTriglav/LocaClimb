@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=95";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=96";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -41,6 +41,7 @@ export const DICT = {
   "Carico la salita…": "Loading the climb…", "Salita non trovata.": "Climb not found.", "Torna alla mappa": "Back to the map",
   "Di questa salita non abbiamo ancora i versanti.": "We don't have the sides of this climb yet.", "Condividi": "Share",
   // the start page (24/12/2026)
+  "Passa sul profilo col mouse: vedi quota e pendenza in ogni punto.": "Move the mouse over the profile: height and gradient at every point.",
   "Tutte le salite dalla A alla Z": "All climbs from A to Z (in Italian)", "Tutti i giri consigliati": "All recommended rides (in Italian)",
   "Buone per oggi": "Good for today",
   "Buone per domani": "Good for tomorrow",

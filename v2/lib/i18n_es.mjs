@@ -31,6 +31,7 @@ export const DICT_ES = {
   "Carico la salita…": "Cargando la subida…", "Salita non trovata.": "Subida no encontrada.", "Torna alla mappa": "Volver al mapa",
   "Di questa salita non abbiamo ancora i versanti.": "Aún no tenemos las vertientes de esta subida.", "Condividi": "Compartir", "Salita": "Subida",
   // the start page (24/12/2026)
+  "Passa sul profilo col mouse: vedi quota e pendenza in ogni punto.": "Pasa el ratón por el perfil: altitud y pendiente en cada punto.",
   "Tutte le salite dalla A alla Z": "Todas las subidas de la A a la Z (en italiano)", "Tutti i giri consigliati": "Todas las rutas recomendadas (en italiano)",
   "Buone per oggi": "Buenas para hoy",
   "Buone per domani": "Buenas para mañana",
