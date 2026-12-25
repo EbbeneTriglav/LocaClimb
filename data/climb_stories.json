@@ -1,0 +1,26 @@
+{
+ "_doc": "Testi curati per le pagine pubbliche delle salite famose (/salite/<nome>/), scritti da persone e verificati con le fonti elencate. Chiave = id della salita. Li legge scripts/build_seo_pages.mjs; i numeri (km, pendenze, tabella km per km) NON si scrivono qui come tabella: li calcola il generatore dai nostri dati. test/climb-stories.test.mjs controlla che i numeri citati nei testi siano ancora veri.",
+ "zoncolan": {
+  "checked": "2026-12-25",
+  "title": "altimetria, pendenze e Giro",
+  "promise": "Pendenza km per km, tratti chiave, rapporti, acqua e tutti gli arrivi del Giro.",
+  "sides": {
+   "Da Ovaro": "I primi 2 km portano a Liariis: si sale già forte, poi la strada spiana per un attimo. È l'ultimo respiro. Dal km 3 al km 7 ogni chilometro resta sopra il 13%, quasi sempre nel bosco e su una strada stretta. Dopo la Malga Pozof la pendenza cala e si passano tre gallerie: tieni una luce sulla bici. Fuori dalle gallerie manca poco, con un ultimo strappo prima dell'arrivo.",
+   "Da Sutrio": "La strada è più larga e la salita più regolare: per 8 km si resta tra il 7 e il 9,5%. Al km 10 si respira un po', poi arriva la parte che decide: dal km 11 al km 13 la pendenza sale fino al 13,7%."
+  },
+  "sections": [
+   { "h": "Quale versante scegliere", "p": ["Lo Zoncolan che ha fatto la storia del Giro è quello da Ovaro. Se è la tua prima volta, o se non hai rapporti molto agili, sali da Sutrio: è dura lo stesso, ma si può trovare un ritmo.", "Per scendere conviene il versante di Sutrio, perché la strada è più larga."] },
+   { "h": "Rapporti, tempi e acqua", "list": ["Da Ovaro, con 3 W/kg serve un rapporto più agile del 34×36. Con 3,5 W/kg basta un 34×34.", "Da Sutrio, con 3 W/kg basta un 34×36.", "Con 3 W/kg servono circa 1 ora e 12 minuti da Ovaro e 1 ora e 22 da Sutrio.", "Da Ovaro troviamo un solo punto acqua, al km 1,8. Da Sutrio nessuno, ma al km 9,7 ci sono due ristoranti: parti con le borracce piene."], "small": "Rapporti e tempi sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri." }
+  ],
+  "giro": {
+   "p": ["Il Giro d'Italia maschile è arrivato in cima sette volte: cinque da Ovaro e due da Sutrio. Nel 2027 ci torna da Ovaro, sabato 29 maggio, con la tappa 20 in partenza da Pordenone.", "Il primato da Ovaro è di Gilberto Simoni: 39 minuti e 3 secondi, nel 2007. Al Giro femminile qui hanno vinto Fabiana Luperini nel 1997 e Annemiek van Vleuten nel 2018."],
+   "wins": [[2003, 12, "Sutrio", "Gilberto Simoni"], [2007, 17, "Ovaro", "Gilberto Simoni"], [2010, 15, "Ovaro", "Ivan Basso"], [2011, 14, "Ovaro", "Igor Antón"], [2014, 20, "Ovaro", "Michael Rogers"], [2018, 14, "Ovaro", "Chris Froome"], [2021, 14, "Sutrio", "Lorenzo Fortunato"]]
+  },
+  "sources": [
+   ["Giro d'Italia", "https://giroditalia.it/en/monte-zoncolan"],
+   ["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/the-giro-d-italias-most-feared-climb-a-closer-look-at-the-mighty-monte-zoncolan-ahead-of-its-return-in-2027/"],
+   ["Turismo FVG", "https://www.turismofvg.it/it/bike/salita-del-giro-d-italia-ovaro-zoncolan"],
+   ["Gulliver", "https://mono.gulliver.it/?p=630180"]
+  ]
+ }
+}

@@ -17,6 +17,7 @@
  *   node scripts/build_seo_pages.mjs            write
  *   node scripts/build_seo_pages.mjs --check    count only, write nothing
  */
+import { closureFor, normalizeClosures } from "../v2/lib/closures.mjs";
 import { cardRow } from "../v2/lib/home.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -121,10 +122,12 @@ function writeAll(entries) {
   fs.rmSync(out, { recursive: true, force: true });
   const put = (rel, text) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
   const famous = entries.filter((e) => e.curated);
+  // written texts of the famous climbs, checked by hand; the winter note is the one the app shows
+  const stories = readJson("climb_stories.json", {}), winter = normalizeClosures(readJson("winter_closures.json", {}));
   for (const e of entries) {
     const c = { ...e.c, name: e.name, country: e.country }, near = nearest(e, entries, 8, 40);
     const top = nearest(e, famous, 4, 80).filter((x) => !near.some((n) => n.slug === x.slug));
-    put(`salite/${e.slug}/index.html`, climbPage(c, e.slug, e.rows, near, top));
+    put(`salite/${e.slug}/index.html`, climbPage(c, e.slug, e.rows, near, top, stories[e.id], stories[e.id] ? closureFor(winter, e.lat, e.lon)?.note : ""));
     e.images = sideImages(c, e.slug, e.rows).filter(Boolean);
     for (const x of e.images) put(`salite/${e.slug}/${x.file}`, x.svg());
   }
