@@ -7,6 +7,7 @@
  * writes the files. Pages are plain HTML + one shared stylesheet (/salite/salite.css), no script
  * (only the JSON-LD data block): the app is one tap away.
  */
+import { fiets } from "../../v2/lib/difficulty.mjs";
 import { implausible, eleAt, hardKm } from "../../v2/lib/climb.mjs";
 
 export const SITE = "https://locaride.app";
@@ -54,7 +55,8 @@ export function evenProfile(v, n = 60) {
 }
 
 /* the side summaries a page shows: plausible numbers only (the sides the app marks "Dati da
-   verificare" stay out), hardest (most gain) first */
+   verificare" stay out), hardest first: by the FIETS index, the scale behind every difficulty in the app. By plain
+   gain the long gentle side won (Zoncolan "da Sutrio", Gavia "da Bormio": 652 pages named the wrong one, 25/12/2026) */
 export function sideRows(versanti) {
   const rows = [];
   for (const v of versanti || []) {
@@ -65,7 +67,8 @@ export function sideRows(versanti) {
       hard: null, profile: evenProfile(v) });
     const r = rows.at(-1); r.hard = hardKm({ distance_km: km, elevationProfile: r.profile });
   }
-  rows.sort((x, y) => y.gain - x.gain || y.km - x.km);
+  const hardness = (r) => fiets(r.km, r.gain, r.top);
+  rows.sort((x, y) => hardness(y) - hardness(x) || y.gain - x.gain || y.km - x.km);
   const seen = new Set();   // two files can bring the same side twice under the same label
   return rows.filter((r) => { const k = r.side.toLowerCase() + "|" + Math.round(r.km); if (seen.has(k)) return false; seen.add(k); return true; });
 }
