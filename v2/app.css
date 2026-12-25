@@ -795,7 +795,7 @@ body.navon .mapcard { display: none !important; }
 .hero { position: relative; margin: 0 -20px; padding: calc(env(safe-area-inset-top, 0px) + 14px) 20px 26px; background: #0B0F14; color: #E8EDF2; }
 .htop { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
 .htop .clr { display: flex; align-items: center; gap: 8px; }
-.hlogo { display: inline-flex; align-items: center; gap: 8px; font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 25px; } .hlogo i { width: 14px; height: 14px; background: var(--acc); }
+.hlogo { display: inline-flex; align-items: center; gap: 8px; font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 25px; } .hlogo i { width: 30px; height: 30px; background: url("../logo.svg") center / contain no-repeat; }
 .hlang, .hin { height: 44px; padding: 0 16px; border: 1px solid #2B3D52; border-radius: 22px; background: none; color: #E8EDF2; font-weight: 600; font-size: 15px; } .hlang { padding: 0 12px; border-color: transparent; }
 .hin:hover, .hlang:hover { border-color: #4A5A6B; }
 .hav .tav { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--acc); object-fit: cover; font-size: 20px; } .hav { display: block; text-decoration: none; }
@@ -838,7 +838,7 @@ body.home .top, body.home .chips, body.home .legend { display: none; }
 @media (min-width: 900px) { .top + .tipb { left: 456px; right: auto; width: 380px; top: calc(var(--nav) + 100px); } }
 
 /* ---------- the start page and the climb on a computer: the whole width (Rick 25/12/2026) ---------- */
-.tlogo { display: none !important; } .tlogo i { width: 14px; height: 14px; background: var(--acc); }
+.tlogo { display: none !important; } .tlogo i { flex: none; width: 32px; height: 32px; background: url("../logo.svg") center / contain no-repeat; }
 @media (min-width: 900px) {
   .tabs a.tlogo { display: inline-flex !important; }
   .panel[data-mode="home"], .panel[data-mode="climb"] { --side: max(32px, calc((100vw - 1180px) / 2)); width: auto; right: 0; z-index: 7; border: 0; }
