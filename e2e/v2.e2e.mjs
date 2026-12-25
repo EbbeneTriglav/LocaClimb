@@ -25,12 +25,15 @@ if (!chromium) {
         await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org|brouter\.de/, (r) => r.abort());
         const page = await ctx.newPage(), errors = [];
         page.on("pageerror", (e) => errors.push(e.message));
-        await page.goto(BASE_URL);
-        await page.waitForSelector("#panel h2", { timeout: 45000 });
-        const h2 = await page.locator("#panel h2").innerText();
+        await page.goto(BASE_URL);                       // the start page (24/12/2026), then the map with the climbs in view
+        await page.waitForSelector("#panel #hq", { timeout: 45000 });
+        assert.match(await page.locator("#panel h1").innerText(), lang === "en" ? /like a local/i : /come un local/i);
+        await page.goto(BASE_URL + "#/mappa");
+        await page.waitForSelector("#panel .ph h2", { timeout: 45000 });
+        const h2 = await page.locator("#panel .ph h2").innerText();
         assert.match(h2, lang === "en" ? /climbs here|No climbs/i : /salite qui|Nessuna salita/i);
         await page.goto(BASE_URL + "#/s/stelvio");
-        await page.waitForSelector("#panel h1", { timeout: 30000 });
+        await page.waitForSelector("#panel .cl h1", { timeout: 30000 });
         assert.match(await page.locator("#panel h1").innerText(), /stelvio/i);
         assert.deepEqual(errors, []);
       } finally { await browser.close(); }
@@ -251,8 +254,50 @@ if (chromium) {
       await page.waitForSelector(".evk.hit", { timeout: 10000 });
       assert.match(await page.locator(".evk.hit h3").innerText(), /stelvio/i);
       assert.equal(await page.locator("#results").isHidden(), true);
-      await page.fill("#q", "ghisallo"); await page.keyboard.press("Enter");
+      await page.fill("#q", "ghisallo"); await page.waitForSelector("a[data-hit=salite]"); await page.keyboard.press("Enter");
       await page.waitForFunction(() => /ghisallo/i.test(document.querySelector("#panel h1")?.textContent || ""), null, { timeout: 20000 });
+      assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  });
+}
+
+/* The start page (Rick 24/12/2026): nothing is asked at opening; the button asks the position, shows the climbs with good
+   weather near it and their highest/lowest temperature; closed passes never sit in "Buone per oggi"; the search box and
+   "Accedi" are there; coming back from a climb the page is where it was. */
+if (chromium) {
+  test("start page on a phone: search, near me with weather, sign in, way back", { timeout: 90000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 46.47, longitude: 10.37 }, permissions: [] });
+      await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });
+      await ctx.route(/openfreemap\.org|amazonaws\.com|nominatim\.openstreetmap\.org/, (r) => r.abort());
+      const time = [], base = Date.parse(new Date().toISOString().slice(0, 10)); for (let d = 0; d < 2; d++) for (let h = 0; h < 24; h++) time.push(new Date(base + d * 864e5).toISOString().slice(0, 10) + "T" + String(h).padStart(2, "0") + ":00");
+      const hourly = { time, temperature_2m: time.map((_, i) => 10 + (i % 24 === 14 ? 8 : 0) - (i % 24 === 5 ? 6 : 0)), precipitation_probability: time.map(() => 0), wind_speed_10m: time.map(() => 5), cape: time.map(() => 0), snow_depth: time.map(() => 0), snowfall: time.map(() => 0) };
+      await ctx.route(/open-meteo\.com/, (r) => { const n = new URL(r.request().url()).searchParams.get("latitude").split(",").length; r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(n > 1 ? Array.from({ length: n }, () => ({ hourly })) : { hourly }) }); });
+      const page = await ctx.newPage(), errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(BASE_URL);
+      await page.waitForSelector("#hFam .hrow", { timeout: 45000 });
+      assert.equal(await page.locator("#hNear").isHidden(), true, "no place known: nothing pretends to be near");
+      assert.equal(await page.locator("#hIn").innerText(), "Accedi");
+      await page.click("#hIn"); await page.waitForSelector("#acct"); await page.click("#acct [data-close]");
+      await ctx.grantPermissions(["geolocation"]);
+      await page.click("#hLoc");
+      await page.waitForSelector("#hNear .hrow .mm", { timeout: 20000 });
+      assert.deepEqual((await page.locator("#hNear .hrow .mm").first().innerText()).match(/-?\d+/g), ["18", "4"], "highest and lowest of the day");
+      assert.equal(await page.locator("#hNear .hrow").count(), 3);
+      const shut = await page.evaluate(() => [...document.querySelectorAll("#hFam .hrow")].filter((r) => r.querySelector(".hshut")).map((r) => r.querySelector("b").textContent));
+      const near = await page.locator("#hNear .hrow .ht > b").allInnerTexts();
+      assert.ok(!near.some((n) => shut.some((x) => x.toLowerCase() === n.toLowerCase())), "a pass shown as closed is not among the good ones: " + near.join(", "));
+      await page.locator("#hFam .hrow").first().scrollIntoViewIfNeeded();
+      const y = await page.evaluate(() => document.querySelector("#panel").scrollTop);
+      await page.locator("#hFam .hrow").first().click();
+      await page.waitForSelector("#clBack", { timeout: 30000 }); await page.click("#clBack");
+      await page.waitForSelector("#hFam .hrow .mm");
+      assert.ok(Math.abs(await page.evaluate(() => document.querySelector("#panel").scrollTop) - y) < 5, "back where the rider was");
+      await page.evaluate(() => { document.querySelector("#panel").scrollTop = 0; });
+      await page.click("[data-ex='granfondo giugno']");
+      await page.waitForSelector("#hres a[data-hit=eventi]", { timeout: 20000 });
       assert.deepEqual(errors, []);
     } finally { await browser.close(); }
   });

@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=93";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=94";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -40,6 +40,32 @@ export const DICT = {
   // climb page
   "Carico la salita…": "Loading the climb…", "Salita non trovata.": "Climb not found.", "Torna alla mappa": "Back to the map",
   "Di questa salita non abbiamo ancora i versanti.": "We don't have the sides of this climb yet.", "Condividi": "Share",
+  // the start page (24/12/2026)
+  "Tutte le salite dalla A alla Z": "All climbs from A to Z (in Italian)", "Tutti i giri consigliati": "All recommended rides (in Italian)",
+  "Buone per oggi": "Good for today",
+  "Buone per domani": "Good for tomorrow",
+  "Vicino a te": "Near you",
+  "Vicino a te, con i gradi che trovi in cima.": "Near you, with the temperature at the top.",
+  "Trova la salita o il giro per oggi, che tempo fa lassù e dove riempire la borraccia. Gratis, senza registrarti.": "Find today's climb or ride, the weather up there and where to fill your bottle. Free, no sign-up.",
+  "Prova con": "Try",
+  "Trova salite vicino a me": "Find climbs near me",
+  "Guardale sulla mappa": "See them on the map",
+  "Apri la mappa": "Open the map",
+  "I passi famosi": "The famous passes",
+  "Giri di stagione": "Rides for this season",
+  "Tutti i giri": "All rides",
+  "Prossimi eventi": "Next events",
+  "Tutti gli eventi": "All events",
+  "Tutte le salite di oggi, ora per ora": "All of today's climbs, hour by hour",
+  "Chiuso d'inverno": "Closed in winter",
+  "Entro 60 km non abbiamo ancora salite.": "We have no climbs within 60 km yet.",
+  "Oggi il tempo non aiuta: queste sono le migliori.": "The weather doesn't help today: these are the best ones.",
+  "Domani il tempo non aiuta: queste sono le migliori.": "The weather won't help tomorrow: these are the best ones.",
+  "Posizione non disponibile: cerca un paese qui sopra": "Location not available: search a town above",
+  "Home": "Home",
+  "Chiudi il consiglio": "Close the tip",
+  "Tocca un puntino: è una salita. Il colore dice quanto è dura, dal blu al viola.": "Tap a dot: it's a climb. The colour says how hard it is, from blue to purple.",
+  "Scorri il dito sul profilo: vedi quota e pendenza in ogni punto.": "Slide your finger on the profile: height and gradient at every point.",
   // one search for everything (24/12/2026)
   "Salita, giro, evento o paese": "Climb, ride, event or town", "Cerca una salita, un giro, un evento o un paese": "Search a climb, a ride, an event or a town", "Forse cercavi": "Did you mean", "Giri": "Rides",
   // the climb as a page (24/12/2026)
@@ -268,6 +294,7 @@ export const RULES = [
   [/^Difficoltà (\d+)\/10$/, "Difficulty $1/10"],
   [/^(-?[\d.,]+)% al km ([\d.,]+)$/, "$1% at km $2"],
   [/^Mostra tutti \((\d+)\)$/, "Show all ($1)"],
+  [/^a (\d+) km$/, "$1 km away"],
   [/^difficoltà (\d+) su 10$/, "difficulty $1 out of 10"],
   [/^In cima il tempo è buono dalle (\d+) in poi\.$/, "Good weather at the top from $1:00 on."],
   [/^In cima il tempo è buono fino alle (\d+)\.$/, "Good weather at the top until $1:00."],
