@@ -9,6 +9,9 @@
   "main": "cf/worker.js",
   "compatibility_date": "2026-09-21",
   "preview_urls": false,
+  // Workers Builds runs `wrangler preview` on every branch and stops without this block. Empty on purpose: a branch
+  // build gets no database (cf/stats.js then stores nothing) and, with preview_urls off, no public address.
+  "previews": {},
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
