@@ -215,12 +215,12 @@ ${Array.from({ length: n }, (_, i) => `<tr><td>${i + 1}</td>${cols.map((x) => `<
 function storyHtml(st, winter) {
   const p = (list) => (list || []).map((x) => `<p>${esc(x)}</p>`).join("\n");
   const sec = (x) => `<h2>${esc(x.h)}</h2>\n${p(x.p)}${x.list ? `<ul class="say">${x.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${x.small ? `<p><small>${esc(x.small)}</small></p>` : ""}`;
-  const g = st.giro, side = g && g.wins.every((w) => w[2]);   // the side column only when every row has one
+  const g = st.giro, side = g && g.wins.every((w) => w[2]), stage = g && g.wins.every((w) => w[1]);   // a column only when every row has it
   return [(st.sections || []).map(sec).join("\n"),
     winter ? `<h2>Chiusura invernale</h2>\n<p>${esc(winter)}</p>\n<p><small>Le date cambiano con la neve: controlla prima di partire.</small></p>` : "",
-    g ? `<h2>Al Giro d'Italia</h2>\n${p(g.p)}
-<table class="txt"><thead><tr><th>Anno</th><th>Tappa</th>${side ? "<th>Versante</th>" : ""}<th>${g.first ? "Primo in cima" : "Vincitore"}</th></tr></thead><tbody>
-${g.wins.map(([y, t, from, who]) => `<tr><td>${esc(y)}</td><td>${esc(t)}</td>${side ? `<td>${esc(from)}</td>` : ""}<td>${esc(who)}</td></tr>`).join("\n")}
+    g ? `<h2>${esc(g.h || "Al Giro d'Italia")}</h2>\n${p(g.p)}
+<table class="txt"><thead><tr><th>Anno</th>${stage ? "<th>Tappa</th>" : ""}${side ? "<th>Versante</th>" : ""}<th>${g.first ? "Primo in cima" : "Vincitore"}</th></tr></thead><tbody>
+${g.wins.map(([y, t, from, who]) => `<tr><td>${esc(y)}</td>${stage ? `<td>${esc(t)}</td>` : ""}${side ? `<td>${esc(from)}</td>` : ""}<td>${esc(who)}</td></tr>`).join("\n")}
 </tbody></table>` : "",
     st.sources ? `<p><small>Fonti: ${st.sources.map(([n, u]) => `<a href="${esc(u)}" rel="nofollow">${esc(n)}</a>`).join(", ")}. Verificato il ${esc(st.checked.split("-").reverse().map(Number).join("/"))}.</small></p>` : ""].filter(Boolean).join("\n");
 }
@@ -238,7 +238,7 @@ export function climbPage(c, slug, rows, near = [], famous = [], story = null, w
     : `${c.name} in bici: profilo, meteo in cima e GPX su LocaRide.`;
   const kick = [c.difficulty ? `Difficoltà ${c.difficulty}/10` : "", c.cat ? `cat. ${c.cat}` : "", c.country || "", c.elevation ? `${intIt(c.elevation)} m` : ""].filter(Boolean).join(" · ");
   const lead = main
-    ? `${esc(c.name)} ha ${sidesTxt}. Il più impegnativo parte ${esc(lowerDa(main.side))}: ${esc(it1(main.km))} km con ${esc(intIt(main.gain))} m di dislivello, pendenza media del ${esc(it1(main.avg))}%${main.hard ? `, con il chilometro più duro ${esc(alPct(main.hard))}` : ""}.`
+    ? `${esc(c.name)} ha ${rows.length === 1 ? `un solo versante${/^da /i.test(main.side) ? `, ${esc(lowerDa(main.side))}` : ""}` : `${sidesTxt}. Il più impegnativo parte ${esc(lowerDa(main.side))}`}: ${esc(it1(main.km))} km con ${esc(intIt(main.gain))} m di dislivello, pendenza media del ${esc(it1(main.avg))}%${main.hard ? `, con il chilometro più duro ${esc(alPct(main.hard))}` : ""}.`
     : "";
   const table = rows.length ? `<h2>Altimetria e versanti</h2>
 <table><thead><tr><th>Versante</th><th>Km</th><th>Dislivello</th><th>Media</th><th>Km più duro</th></tr></thead><tbody>
