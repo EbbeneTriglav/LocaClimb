@@ -1,6 +1,6 @@
 {
  "_doc": "Chiusure invernali dei passi (LocaRide). closes/opens = intervallo tipico MM-DD in cui il passo chiude/riapre (null = non noto: allora vale almeno 1 dicembre - 31 marzo). now = stato attuale verificato (closed, since, reopens, checked, source): lo aggiorna l'agente o una action quando un sito ufficiale annuncia chiusura o riapertura. lat/lon = cima del passo: valgono per ogni salita che arriva entro 1 km.",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "passes": [
   {
    "id": "umbrail",
@@ -496,6 +496,27 @@
     "checked": "2026-11-11",
     "source": "https://www.oeamtc.at/news/wintersperren-in-oesterreich-18388156/print",
     "since": "2026-11-09"
+   }
+  },
+  {
+   "id": "zoncolan",
+   "name": "Monte Zoncolan",
+   "lat": 46.50183,
+   "lon": 12.92684,
+   "closes": null,
+   "opens": [
+    "04-01",
+    "05-20"
+   ],
+   "note": "D'inverno la strada da Ovaro è chiusa. Da Sutrio si arriva alle piste da sci; l'ultimo tratto verso la cima può restare sotto la neve fino a maggio, come nel 2021.",
+   "sources": [
+    "https://skiacademyzoncolan.it/",
+    "https://www.fvgstrade.it/it/21262/comune-di-sutrio-e-fvg-strade-impegnati-a-sgomberare-dalla-neve-la-strada-sul-monte-zoncolan"
+   ],
+   "now": {
+    "closed": true,
+    "checked": "2026-12-25",
+    "source": "https://skiacademyzoncolan.it/"
    }
   },
   {

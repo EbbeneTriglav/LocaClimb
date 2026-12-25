@@ -117,3 +117,13 @@ test("closureTag: the red/orange tag of the lists (Oggi, map cards, search, Vici
   const shut = { ...STELVIO, now: { closed: true, since: "2026-10-20", checked: "2026-10-21", source: "https://a" } };
   assert.deepEqual(closureTag(shut, "2026-10-22"), { text: "Chiusa", tone: "bad" }, "closed now, even before the usual window");
 });
+
+test("Zoncolan: shut in winter, doubtful until 20 May, open for the summer (Rick 25/12/2026)", () => {
+  const list = normalizeClosures(JSON.parse(readFileSync(new URL("../data/winter_closures.json", import.meta.url), "utf8")));
+  const z = closureFor(list, 46.50183, 12.92684);
+  assert.equal(z && z.id, "zoncolan");
+  const usual = { ...z, now: null };                       // whatever the last check said
+  assert.ok(blocked(usual, "2026-12-25")); assert.ok(blocked(usual, "2027-03-15"));
+  assert.equal(closureTag(usual, "2027-05-10").text, "Forse chiusa");
+  assert.equal(closureState(usual, "2027-05-29"), null, "Giro d'Italia time"); assert.equal(closureState(usual, "2027-08-10"), null);
+});
