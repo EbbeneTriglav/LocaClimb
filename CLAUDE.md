@@ -121,8 +121,8 @@ Production URL: https://locaride.app/ — hosting is GitHub Pages until the Clou
 - `v2/index.html` is only a redirect to `/` that keeps the hash (old `/v2/#/s/...` links). The root page
   sends the classic app's old links (`?g=` shared ride, `?discover=`, `#admin`) to `/classica/`.
 - Routes: `#/` start page (`renderHome`, `v2/lib/home.mjs`), `#/mappa` map + climbs in view, `#/s/<id>` climb (`?da=<side>`,
-  `?mappa` = whole-screen map on phones), `#/oggi`, `#/eventi` (`?e=<id>`), `#/giri`, `#/giro`, `#/profilo`. On phones the climb and
-  the start page cover the screen and the ONE map element is moved into their box (`mapToBox`/`mapOut`): take it out before replacing
+  `?mappa` = whole-screen map), `#/oggi`, `#/eventi` (`?e=<id>`), `#/giri`, `#/giro`, `#/profilo`. On phones and on computers the climb
+  (`.cp`) and the start page cover the screen and the ONE map element is moved into their box (`mapToBox`/`mapOut`): take it out before replacing
   the panel's HTML. Search over climbs, rides, events: `v2/lib/find.mjs`. `salite/schede.json` (climb cards) is written with the pages.
 - Data URLs in `v2/lib/*.mjs` are built from `import.meta.url`, never from the page address.
 

@@ -20,7 +20,7 @@
   --cond: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Barlow", system-ui, -apple-system, sans-serif;
   --ok: var(--acc); --lnk: var(--acc); --badtx: #FF8A8E; --ink: #E8EDF2;
-  --r: 14px; --tabs: 64px; --safe-b: env(safe-area-inset-bottom, 0px);
+  --r: 14px; --tabs: 64px; --nav: 0px; --safe-b: env(safe-area-inset-bottom, 0px);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tx); font-family: var(--body); font-size: 15px; -webkit-font-smoothing: antialiased; overflow: hidden; }
@@ -260,12 +260,17 @@ a { color: var(--lnk); }
 @media (min-width: 900px) {
   /* bottom: above the tab bar. It was 0 here, which beat ".panel { bottom: var(--tabs) }" below for these modes:
      the last row of the Giro buttons (Condividi, Svuota) sat behind the tabs (Rick 29/11/2026: "tasti nascosti") */
-  .panel, .panel[data-mode="list"], .panel[data-mode="climb"], .panel[data-mode="giro"] { top: 0; bottom: var(--tabs); left: 0; right: auto; width: 440px; max-height: none; border-radius: 0; border-top: 0; border-right: 1px solid var(--line2); overflow: auto; }
-  .tabs { left: 0; right: auto; width: 440px; }
-  .panel { bottom: var(--tabs); }
-  .top { left: 456px; width: 380px; right: auto; }
-  .chips { left: 852px; top: 18px; right: 12px; }
-  .legend { left: 456px; top: 70px; }
+  .panel, .panel[data-mode="list"], .panel[data-mode="climb"], .panel[data-mode="giro"] { top: var(--nav); bottom: 0; left: 0; right: auto; width: 440px; max-height: none; border-radius: 0; border-top: 0; border-right: 1px solid var(--line2); overflow: auto; }
+  /* sections on top, one bar for every page (Rick 25/12/2026: start page and climb use the whole width) */
+  :root { --nav: 64px; }
+  .tabs { top: 0; bottom: auto; height: var(--nav); padding: 0 24px; display: flex; align-items: center; gap: 4px; border-top: 0; border-bottom: 1px solid var(--line2); }
+  .tabs a { flex-direction: row; gap: 8px; height: 44px; padding: 0 16px; border-radius: 22px; font-size: 15px; font-weight: 600; } .tabs a:hover { background: var(--s2); }
+  .tabs a.tlogo { display: inline-flex; gap: 9px; margin-right: 20px; padding: 0; font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 26px; color: var(--tx); } .tabs a.tlogo:hover { background: none; }
+  .panel { bottom: 0; }
+  #map { top: var(--nav); } #map.boxed, body.navon #map { top: 0; }
+  .top { left: 456px; top: calc(var(--nav) + 12px); width: 380px; right: auto; }
+  .chips { left: 852px; top: calc(var(--nav) + 18px); right: 12px; }
+  .legend { left: 456px; top: calc(var(--nav) + 70px); }
   .mapbtns { bottom: 44px; }
   .mapbtns .zoom { display: grid; }
   .maplibregl-ctrl-bottom-right { bottom: 0; }
@@ -274,7 +279,7 @@ a { color: var(--lnk); }
   .handle { display: none; }
   .panel[data-mode="list"] .ph { padding-top: 18px; }
 }
-@media (min-width: 900px) and (max-width: 1240px) { .chips { left: 456px; top: 112px; } .legend { top: 160px; } }
+@media (min-width: 900px) and (max-width: 1240px) { .chips { left: 456px; top: calc(var(--nav) + 68px); } .legend { top: calc(var(--nav) + 116px); } }
 
 /* ---------- votes, comments, dialogs ---------- */
 .vote { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
@@ -455,7 +460,7 @@ body.ingiro .wp.maplibregl-marker { display: grid; }
 .instcard .btn.pri { flex: none; height: 44px; padding: 0 16px; font-size: 16px; }
 .instcard .ib { position: absolute; top: 2px; right: 2px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: none; color: var(--mu); display: grid; place-items: center; }
 .instcard .ib svg { width: 16px; height: 16px; }
-@media (min-width: 900px) { .instcard { left: 456px; right: auto; top: 70px; width: 416px; } }
+@media (min-width: 900px) { .instcard { left: 456px; right: auto; top: calc(var(--nav) + 70px); width: 416px; } }
 @media (prefers-reduced-motion: reduce) { .instcard { transition: none; } }
 .inst .steps { margin: 14px 0 6px; padding-left: 22px; display: grid; gap: 12px; font-size: 16px; }
 .inst .steps li::marker { color: var(--acc); font-family: var(--cond); font-weight: 800; }
@@ -642,7 +647,7 @@ body.navon .maplibregl-ctrl-bottom-right { bottom: calc(var(--safe-b, 0px) + 96p
 .updbar { position: fixed; left: 12px; right: 12px; top: calc(var(--safe-t, 0px) + 10px); z-index: 25; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--s1); border: 1px solid var(--acc); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
 .updbar span { flex: 1; font-weight: 600; }
 .updbar .btn { height: 38px; }
-@media (min-width: 900px) { .updbar { left: auto; width: 420px; } }
+@media (min-width: 900px) { .updbar { left: auto; top: calc(var(--nav) + 10px); width: 420px; } }
 
 /* ---------- Giro: "Treno + bici" (app.mjs trainHtml) ---------- */
 .trn .trs button { height: auto; min-height: 48px; padding: 6px 12px; border-radius: 12px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; }
@@ -701,6 +706,7 @@ body.ingiro .dayend.maplibregl-marker { display: block; }
 .glist .gn { display: grid; min-width: 0; flex: 1; } .glist .gn b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .glist small { color: var(--mu); font-size: 13px; } .glist .go { color: var(--mu); flex: none; }
 
+/* (.cp = climb page: the Giro uses .cl too and must not get these rules, 25/12/2026) */
 /* ---------- the climb as a page (Rick 24/12/2026): light "road book" paper under a dark header ----------
    The light scope only redefines the tokens, so every section of the page follows. On phones the page covers the
    whole screen and the map lives in the box "La strada" (app.mjs mapToBox); on desktop it is the side panel. */
@@ -709,42 +715,42 @@ body.ingiro .dayend.maplibregl-marker { display: block; }
   --ok: #3B7A1E; --lnk: #2F5E12; --badtx: #B42318; --ink: #10151B; --hl: #A35A00;
   color: var(--tx); font-size: 16px; }
 .panel[data-mode="climb"] .handle { display: none; }
-.cl { padding: 0 20px; }
+.cp { padding: 0 20px; }
 .chd { margin: 0 -20px; padding: calc(var(--safe-t, env(safe-area-inset-top, 0px)) + 6px) 20px 20px; background: #0B0F14; color: #E8EDF2; }
 .chd .cl-top { position: static; background: none; padding: 4px 0 10px; margin: 0 -8px; }
 .chd .clr { display: flex; gap: 8px; }
 .chd .ib { background: #1C2530; border-color: #2B3D52; color: #E8EDF2; } .chd .ib.navgo { background: var(--acc); color: var(--acc-tx); border-color: var(--acc); }
 .chd .ib[hidden] { display: none; }
-.cl .chd h1 { font-size: clamp(38px, 12vw, 52px); line-height: .95; margin: 0; overflow-wrap: break-word; word-break: normal; }
+.cp .chd h1 { font-size: clamp(38px, 12vw, 52px); line-height: .95; margin: 0; overflow-wrap: break-word; word-break: normal; }
 .chd .sub { margin: 8px 0 0; font-size: 16px; color: #C9D2DC; } .chd .wck { color: #FF8A8E; font-weight: 600; }
 .chd .sides { margin: 16px -20px 0; padding: 0 20px; gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .chd .sides::-webkit-scrollbar { display: none; }
 .chd .sides button { flex: none; height: 44px; padding: 0 18px; border-radius: 22px; border-color: #4A5A6B; background: none; color: #E8EDF2; font-size: 16px; }
 .chd .sides button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--acc-tx); }
-.cl .strip { margin-top: 20px; padding: 0; background: none; border: 0; border-radius: 0; gap: 8px; }
-.cl .strip b { font-size: clamp(26px, 8.4vw, 32px); }
-.cl .strip span { font-size: 14px; letter-spacing: 0; text-transform: none; }
-.cl .strip .mx b { color: var(--tx); }
-.cl .prof { margin-top: 20px; } .cl .prof figcaption, .cl .gleg { font-size: 13px; }
-.cl .pf .ax line { stroke: rgba(16, 21, 27, .16); }
+.cp .strip { margin-top: 20px; padding: 0; background: none; border: 0; border-radius: 0; gap: 8px; }
+.cp .strip b { font-size: clamp(26px, 8.4vw, 32px); }
+.cp .strip span { font-size: 14px; letter-spacing: 0; text-transform: none; }
+.cp .strip .mx b { color: var(--tx); }
+.cp .prof { margin-top: 20px; } .cp .prof figcaption, .cp .gleg { font-size: 13px; }
+.cp .pf .ax line { stroke: rgba(16, 21, 27, .16); }
 .pf .kmn text { font: 800 15px var(--cond); fill: #0B0F14; text-anchor: middle; }
-.cl .pill.warn { border-color: #A35A00; color: #8A4B00; } .cl .pill.bad { border-color: #B42318; color: #B42318; }
-.cl .verdict { margin-top: 20px; padding: 18px; border-radius: 16px; background: var(--s2); border: 0; }
-.cl .verdict.good { background: #C8F560; } .cl .verdict.warn { background: #F8E3A9; } .cl .verdict.bad { background: #F7D3D0; }
-.cl .verdict p, .cl .verdict .hleg, .cl .verdict .hlab { color: #10151B; } .cl .verdict > p { font-size: 16px; line-height: 1.45; margin: 0 0 14px; }
-.cl .verdict > p:last-child { margin: 0; }
+.cp .pill.warn { border-color: #A35A00; color: #8A4B00; } .cp .pill.bad { border-color: #B42318; color: #B42318; }
+.cp .verdict { margin-top: 20px; padding: 18px; border-radius: 16px; background: var(--s2); border: 0; }
+.cp .verdict.good { background: #C8F560; } .cp .verdict.warn { background: #F8E3A9; } .cp .verdict.bad { background: #F7D3D0; }
+.cp .verdict p, .cp .verdict .hleg, .cp .verdict .hlab { color: #10151B; } .cp .verdict > p { font-size: 16px; line-height: 1.45; margin: 0 0 14px; }
+.cp .verdict > p:last-child { margin: 0; }
 .vh { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 6px; }
-.cl .verdict .h { margin: 0; font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 28px; line-height: 1; text-transform: uppercase; color: #0B0F14; }
+.cp .verdict .h { margin: 0; font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 28px; line-height: 1; text-transform: uppercase; color: #0B0F14; }
 .mm { flex: none; display: flex; gap: 12px; } .mm span { display: flex; align-items: baseline; gap: 3px; }
 .mm b { font-family: var(--cond); font-weight: 800; font-size: 28px; line-height: 1; } .mm small { font-size: 14px; }
-.cl .hours i { background: rgba(16, 21, 27, .2); }
-.cl .hours i.good { background: var(--ok); } .cl .hours i.storm { background: var(--g4); } .cl .hours i.wet { background: #2F62C9; } .cl .hours i.wind { background: #D96A12; } .cl .hours i.cold { background: #7B8794; }
-.cl .hours i.at { outline: 2px solid #10151B; outline-offset: 1px; }
+.cp .hours i { background: rgba(16, 21, 27, .2); }
+.cp .hours i.good { background: var(--ok); } .cp .hours i.storm { background: var(--g4); } .cp .hours i.wet { background: #2F62C9; } .cp .hours i.wind { background: #D96A12; } .cp .hours i.cold { background: #7B8794; }
+.cp .hours i.at { outline: 2px solid #10151B; outline-offset: 1px; }
 .hpick { display: block; margin-top: 14px; font-weight: 600; } .hpick input { display: block; width: 100%; height: 44px; margin: 0; accent-color: #10151B; }
-.cl .verdict .hout { margin: 0 0 10px; font-size: 16px; } .hout b { font-family: var(--cond); font-weight: 800; font-size: 20px; }
-.cl .wear { border-color: rgba(16, 21, 27, .25); } .cl .wear p { font-size: 15px; line-height: 1.45; } .cl .wear .k { color: #10151B; }
-.cl .day .pp { color: #2450A8; } .cl .day { font-size: 13px; background: var(--bg); } .cl .day .wl { font-size: 11px; }
-.cl .shut.warn { color: #0B0F14; }
+.cp .verdict .hout { margin: 0 0 10px; font-size: 16px; } .hout b { font-family: var(--cond); font-weight: 800; font-size: 20px; }
+.cp .wear { border-color: rgba(16, 21, 27, .25); } .cp .wear p { font-size: 15px; line-height: 1.45; } .cp .wear .k { color: #10151B; }
+.cp .day .pp { color: #2450A8; } .cp .day { font-size: 13px; background: var(--bg); } .cp .day .wl { font-size: 11px; }
+.cp .shut.warn { color: #0B0F14; }
 .mapbox { position: relative; height: 300px; border-radius: 16px; overflow: hidden; background: #0B0F14; }
 .mapbox > a { position: absolute; inset: 0; z-index: 3; }
 .mapbox .btn { position: absolute; left: 12px; bottom: 12px; height: 46px; display: inline-flex; align-items: center; font-family: var(--body); font-weight: 600; font-size: 16px; text-transform: none; letter-spacing: 0; }
@@ -760,33 +766,28 @@ body.ingiro .dayend.maplibregl-marker { display: block; }
 .accb { border: 0; border-top: 1px solid var(--line); background: none; } .accb::after { transform: rotate(-45deg); }
 .acc > .sec { margin: 0 0 20px; } .acc > .sec:not(.tip) > h3:first-child, .acc .rb caption { display: none; }
 .acc > .rb, .acc > .facts { margin: 0 0 20px; }
-.cl .facts div, .cl .gbike { background: var(--bg); }
-.cl .note { font-size: 15px; } .cl .note.small, .cl .small { font-size: 14px; }
-.cl .tips { font-size: 15px; } .cl .vt { font-size: 15px; } .cl .vt th { font-size: 14px; }
+.cp .facts div, .cp .gbike { background: var(--bg); }
+.cp .note { font-size: 15px; } .cp .note.small, .cp .small { font-size: 14px; }
+.cp .tips { font-size: 15px; } .cp .vt { font-size: 15px; } .cp .vt th { font-size: 14px; }
 .actions.clbar { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; z-index: 4; margin: 24px -20px 0; padding: 12px 20px calc(12px + var(--safe-b)); background: #0B0F14; }
 .clbar .btn { height: 52px; padding: 0 8px; border-color: #4A5A6B; background: none; color: #E8EDF2; font-family: var(--body); font-weight: 600; font-size: 16px; text-transform: none; letter-spacing: 0; white-space: nowrap; }
 .clbar .btn.pri { background: var(--acc); border-color: var(--acc); color: var(--acc-tx); font-size: 17px; }
 .mapcard { display: none; }
 @media (max-width: 899px) {
   .panel[data-mode="climb"] { top: 0; bottom: 0; z-index: 8; max-height: none; border: 0; border-radius: 0; box-shadow: none; transition: none; }
-  /* the whole-screen map of the climb */
-  body.clmap .panel { visibility: hidden; }          /* not display:none: the page keeps its scroll */
-  body.clmap .top, body.clmap .chips, body.clmap .legend, body.clmap .tabs, body.clmap #blang { display: none; }
-  body.clmap .mapbtns { bottom: calc(var(--card-h, 200px) + var(--safe-b) + 14px); }
-  body.clmap .maplibregl-ctrl-bottom-right { bottom: calc(var(--card-h, 200px) + var(--safe-b)); }
-  .mapcard { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; padding: 16px 20px calc(12px + var(--safe-b)); background: var(--s1); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .35); }
-  .mapcard .mcb { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .mapcard .mct { display: grid; gap: 4px; min-width: 0; } .mapcard .mct b { font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; }
-  .mapcard .mct small { font-size: 15px; color: #C9D2DC; }
-  .mapcard .btn.pri { flex: none; height: 48px; padding: 0 22px; font-family: var(--body); font-weight: 600; font-size: 16px; text-transform: none; }
-  .mapcard .prof { margin-top: 14px; }
-  .tolist { position: fixed; left: 16px; top: calc(env(safe-area-inset-top, 0px) + 16px); height: 48px; padding: 0 20px 0 14px; border: 1px solid var(--line2); border-radius: 24px; background: var(--s1); color: var(--tx); font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
 }
-@media (min-width: 900px) {
-  .mapsec { display: none; }                          /* the map is right there, next to the page */
-  .cl .chd h1 { font-size: 46px; }
-  .panel[data-mode="climb"] { bottom: var(--tabs); }
-}
+/* the whole-screen map of the climb */
+body.clmap .panel { visibility: hidden; }          /* not display:none: the page keeps its scroll */
+body.clmap .top, body.clmap .chips, body.clmap .legend, body.clmap .tabs, body.clmap #blang { display: none; }
+body.clmap .mapbtns { bottom: calc(var(--card-h, 200px) + var(--safe-b) + 14px); }
+body.clmap .maplibregl-ctrl-bottom-right { bottom: calc(var(--card-h, 200px) + var(--safe-b)); }
+.mapcard { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; padding: 16px 20px calc(12px + var(--safe-b)); background: var(--s1); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .35); }
+.mapcard .mcb { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mapcard .mct { display: grid; gap: 4px; min-width: 0; } .mapcard .mct b { font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; }
+.mapcard .mct small { font-size: 15px; color: #C9D2DC; }
+.mapcard .btn.pri { flex: none; height: 48px; padding: 0 22px; font-family: var(--body); font-weight: 600; font-size: 16px; text-transform: none; }
+.mapcard .prof { margin-top: 14px; }
+.tolist { position: fixed; left: 16px; top: calc(env(safe-area-inset-top, 0px) + 16px); height: 48px; padding: 0 20px 0 14px; border: 1px solid var(--line2); border-radius: 24px; background: var(--s1); color: var(--tx); font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
 body.navon .mapcard { display: none !important; }
 
 /* ---------- start page (Rick 24/12/2026) ---------- */
@@ -834,4 +835,43 @@ body.home .top, body.home .chips, body.home .legend { display: none; }
   body.home .mapbtns { display: none; }
   body.home .instcard { top: auto; bottom: calc(var(--tabs) + var(--safe-b) + 12px); }
 }
-@media (min-width: 900px) { .top + .tipb { left: 456px; right: auto; width: 380px; top: 100px; } }
+@media (min-width: 900px) { .top + .tipb { left: 456px; right: auto; width: 380px; top: calc(var(--nav) + 100px); } }
+
+/* ---------- the start page and the climb on a computer: the whole width (Rick 25/12/2026) ---------- */
+.tlogo { display: none !important; } .tlogo i { width: 14px; height: 14px; background: var(--acc); }
+@media (min-width: 900px) {
+  .tabs a.tlogo { display: inline-flex !important; }
+  .panel[data-mode="home"], .panel[data-mode="climb"] { --side: max(32px, calc((100vw - 1180px) / 2)); width: auto; right: 0; z-index: 7; border: 0; }
+  .hm, .cp { padding: 0 var(--side) 48px; }
+  /* start page */
+  .hero { margin: 0 calc(-1 * var(--side)); padding: 56px var(--side); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .hero .htop { position: fixed; z-index: 8; top: 0; right: 24px; height: var(--nav); } .hero .hlogo, .hero .hav { display: none; }
+  .hero h1 { margin: 0 0 14px; font-size: clamp(64px, 7.4vw, 104px); } .hero p { margin: 0; font-size: 19px; max-width: 34em; }
+  .hero .hex { margin: 12px 0 0; padding: 0; overflow: visible; flex-wrap: wrap; column-gap: 14px; row-gap: 0; }
+  .hbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; column-gap: 64px; align-items: start; }
+  .hsec { margin-top: 40px; } .hsec h2 { font-size: 32px; }
+  #hNear, #hFam, #hEv { grid-column: 1; } .hbody .mapsec, #hGiri, .hfoot { grid-column: 2; }
+  .hsec.mapsec { align-self: stretch; display: flex; flex-direction: column; } .hsec .mapbox { flex: 1; height: auto; min-height: 340px; }
+  .hrow { grid-template-columns: minmax(0, 1fr) 96px 76px; } .hrow .mini { width: 96px; height: 48px; } .hrow .ht > b { font-size: 23px; }
+  /* climb */
+  .cp { display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-template-rows: auto 56px auto 1fr; column-gap: 56px; align-items: start; }
+  .chd { grid-column: 1 / -1; margin: 0 calc(-1 * var(--side)); padding: 14px var(--side) 30px; }
+  .chd .cl-top { margin: 0; } .cp .chd h1 { font-size: clamp(56px, 6vw, 84px); } .chd .sub { font-size: 18px; } .chd .sides { margin: 18px 0 0; padding: 0; flex-wrap: wrap; }
+  .cla { grid-column: 1; grid-row: 2 / span 2; padding-top: 28px; } .cp > .accs { grid-column: 1; grid-row: 4; margin-top: 28px; }
+  .cp .strip { margin-top: 0; } .cp .strip b { font-size: 44px; } .cp .strip span { font-size: 16px; } .cp .prof { margin-top: 28px; }
+  .actions.clbar { grid-column: 2; grid-row: 2; position: static; margin: 28px 0 0; padding: 0; background: none; }
+  .clbar .btn { color: #10151B; border-color: #8A958E; } .clbar .btn:hover { background: var(--s2); } .clbar .btn.pri:hover { background: var(--acc); }
+  .clside { grid-column: 2; grid-row: 3 / span 2; margin-top: 48px; display: flex; flex-direction: column; } .clside > * { width: 100%; }
+  .clside .mapsec { order: -1; margin: 0; } .clside .mapsec h3 { display: none; } .clside .mapbox { height: 420px; }
+  .cp > .note, .cp > .mapsec { grid-column: 1 / -1; }
+  .mapbox > a:hover .btn { filter: brightness(1.08); }
+  /* the climb's map on the whole screen: the card in the corner */
+  body.clmap .tabs { display: flex; }
+  body.clmap .mapbtns { bottom: 44px; } body.clmap .maplibregl-ctrl-bottom-right { bottom: 0; }
+  .mapcard { left: 24px; right: auto; bottom: 24px; width: 460px; padding: 18px 22px; border-radius: 20px; }
+  .tolist { left: 24px; top: calc(var(--nav) + 20px); }
+}
+@media (min-width: 900px) and (max-width: 1120px) {
+  .cp { grid-template-columns: minmax(0, 1fr) 340px; column-gap: 36px; } .cp .strip b { font-size: 34px; }
+  .clbar .btn, .clbar .btn.pri { font-size: 15px; } .hero, .hbody { column-gap: 40px; }
+}

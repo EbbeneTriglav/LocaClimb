@@ -3,9 +3,9 @@
  * The climb cards come from salite/schede.json, written with the static pages (scripts/build_seo_pages.mjs): the start
  * page can show a climb with its numbers and its profile without opening the region files (1-14 MB each).
  */
-import { gradeColor, eleAt } from "./climb.mjs?v=95";
+import { gradeColor, eleAt } from "./climb.mjs?v=96";
 
-/* the classics everybody asks about; two of them stay open in winter */
+/* the classics everybody asks about; in winter only some of them stay open */
 export const FAMOUS = ["stelvio", "osm-853678264", "mortirolo", "zoncolan", "gavia"];
 /* each one shows a different thing the box can find: a climb, an event, rides of a region, events of a month */
 export const SEARCH_EXAMPLES = { it: ["Stelvio", "Nove Colli", "giri Toscana", "granfondo giugno"], en: ["Stelvio", "Nove Colli", "Sellaronda", "gran fondo June"], es: ["Stelvio", "Nove Colli", "Sellaronda", "marcha junio"] };

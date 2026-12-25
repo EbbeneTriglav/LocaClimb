@@ -231,6 +231,45 @@ if (chromium) {
   });
 }
 
+/* On a computer too (Rick 25/12/2026): the start page and the climb take the whole width, the map is a box in the page;
+   the sections bar stays on top in every page and never covers it; the Giro keeps its own style next to the map. */
+if (chromium) {
+  test("computer: start page and climb over the whole width, map in a box, bar on top", { timeout: 90000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });
+      await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org/, (r) => r.abort());
+      const page = await ctx.newPage(), errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      const boxes = () => page.evaluate(() => { const r = (q) => { const b = document.querySelector(q).getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)]; }; return { bar: r(".tabs"), panel: r("#panel"), map: r("#map"), home: document.querySelector("#map").parentElement.tagName }; });
+      await page.goto(BASE_URL);
+      await page.waitForSelector(".hbody #map", { timeout: 45000 });
+      let b = await boxes();
+      assert.deepEqual([b.bar.slice(0, 3), b.panel], [[0, 0, 1280], [0, b.bar[3], 1280, 800 - b.bar[3]]], "the page under the bar, edge to edge");
+      await page.evaluate(() => { location.hash = "#/s/stelvio"; });
+      await page.waitForSelector("#mapBox #map", { timeout: 45000 });
+      b = await boxes();
+      assert.deepEqual(b.panel, [0, b.bar[3], 1280, 800 - b.bar[3]]);
+      const prof = await page.evaluate(() => { const r = document.querySelector(".cp .prof").getBoundingClientRect(); return [r.right, r.width]; });
+      assert.ok(prof[1] > 600 && prof[0] < b.map[0], "a wide profile, the map box at its right");
+      await page.locator("#mapBox > a").click();
+      await page.waitForSelector("#mapCard #mapProf");
+      b = await boxes();
+      assert.equal(b.home, "BODY"); assert.equal(b.map[2], 1280, "the map over the whole width");
+      assert.ok(await page.locator(".tabs").isVisible(), "the bar stays");
+      await page.click("#toPage");
+      await page.waitForSelector("#mapBox #map");
+      await page.evaluate(() => { location.hash = "#/giro"; });
+      await page.waitForSelector("#panel .giro", { timeout: 20000 });
+      b = await boxes();
+      assert.equal(b.home, "BODY"); assert.ok(b.panel[2] < 640 && b.panel[1] === b.bar[3], "the Giro is a column next to its map");
+      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#panel .giro")).display), "block", "without the climb page's columns");
+      assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  });
+}
+
 /* One search for everything (Rick 24/12/2026): climbs, rides and events under their own titles; a typo gets the right
    word; an event opens the calendar on its own card; the results stay while the map finishes loading. */
 if (chromium) {
