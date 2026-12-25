@@ -47,6 +47,8 @@ Cloudflare non ha funzionato per una settimana.
   - Root directory: `/`
   - Builds per i branch non di produzione / preview: **disattivale**. Le prove le fai sulla
     beta privata (Fase E), che è protetta; le anteprime sarebbero raggiungibili da chiunque abbia il link.
+    Se restano attive, ogni PR lancia `wrangler preview`: per questo `wrangler.jsonc` ha il blocco `previews` vuoto
+    (senza, il controllo "Workers Builds" è rosso). Con `preview_urls: false` non nasce nessun indirizzo pubblico.
 - [ ] **B4.** **Deploy.** Dopo circa 1 minuto ottieni un indirizzo tipo
   `https://locaride.<tuo-nome>.workers.dev`.
 - [ ] **B5. Login Google sul nuovo indirizzo:** Firebase Console → Authentication →
