@@ -11,8 +11,9 @@
  * }
  * The image does not use map tiles on purpose (as v1): no CORS-tainted canvas, nothing to download.
  */
-import { gradeColor, difficultyColor, profileShapes, profileDist, eleAt } from "./climb.mjs?v=98";
-import { rideColor, FLAT_COLOR, UP_STOPS, DOWN_STOPS } from "./route.mjs?v=98";
+import { gradeColor, difficultyColor, profileShapes, profileDist, eleAt } from "./climb.mjs?v=99";
+import { logoSvg, drawLogo } from "./logo.mjs?v=99";
+import { rideColor, FLAT_COLOR, UP_STOPS, DOWN_STOPS } from "./route.mjs?v=99";
 
 export const CARD_W = 1080, CARD_H = 1350;   // 4:5, the portrait size Instagram and WhatsApp show whole
 
@@ -167,7 +168,7 @@ export function roadbookBody(d) {
   const bands = risky.map((r) => `<rect class="rk" x="${+Math.min(1000, r.fromKm / L0 * 1000).toFixed(1)}" y="0" width="${+Math.max(3, (r.toKm - r.fromKm) / L0 * 1000).toFixed(1)}" height="190"/>`).join("");
   const riskBlock = risky.length ? `<div class="risk"><h2>⚠ ${T.risk}</h2><ul>${risky.map((r) => `<li><b>km ${n0(r.fromKm, 1, L)}–${n0(r.toKm, 1, L)}</b>${r.after ? ` · ${esc(r.after)} →` : ""} ${n0(r.km, 1, L)} km · ${n0(r.avg, 1, L)}% · ${T.riskAt} ${n0(r.max, 0, L)}%</li>`).join("")}</ul><p>${esc(T.riskTip)}</p><p class="mu">${esc(T.riskNote)}</p></div>` : "";
   const water = (d.water || []).length ? `${(d.water || []).length} · ${T.gap}: <b>${n0(waterGap(d), 0, L)} km</b> · <span class="wl">●</span> ${esc(T.onProf)}` : esc(T.noWater);
-  return (`<div class="top"><span class="brand"><i></i>LocaRide · Road book</span><span class="mu">${esc(d.date || "")}${d.eta ? ` · ${T.depart} ${esc(d.start)}` : ""}</span></div>
+  return (`<div class="top"><span class="brand">${logoSvg(20)}LocaRide · Road book</span><span class="mu">${esc(d.date || "")}${d.eta ? ` · ${T.depart} ${esc(d.start)}` : ""}</span></div>
 <h1>${esc(d.title || T.ride)}</h1>
 <div class="stats"><div><b>${n0(d.km, d.km < 100 ? 1 : 0, L)}</b><span>${T.km}</span></div><div><b>${d.gain != null ? "+" + n0(d.gain, 0, L) : "–"}</b><span>${T.m}</span></div><div><b>${hm(d.minutes)}</b><span>${T.time}</span></div><div><b>${sh.hi != null ? n0(sh.hi, 0, L) : "–"}</b><span>${T.top}</span></div></div>
 <div class="fig${okImg(d.mapImg) ? " wide" : ""}">${okImg(d.mapImg) ? `<img class="map" src="${esc(d.mapImg)}" alt="${esc(T.route)}">` : `<svg class="map" viewBox="0 0 300 300" role="img" aria-label="${esc(T.route)}">${route}${pts.length ? `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="7" fill="#fff" stroke="#0B0F14" stroke-width="3"/><circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="6" fill="#0B0F14"/>` : ""}</svg>`}
@@ -209,7 +210,7 @@ export function roadbookTourHtml(d, days, mapImgs = []) {
   const T = tx(d), L = langOf(d);
   const tot = days.reduce((a, x) => ({ km: a.km + x.km, up: a.up + x.up, min: a.min + x.min }), { km: 0, up: 0, min: 0 });
   const rows = days.map((x) => `<tr><td><b>${T.day} ${x.day}</b></td><td>${esc(x.from)} → ${esc(x.to)}</td><td class="n">${n0(x.km, 0, L)} km</td><td class="n">+${n0(x.up, 0, L)} m</td><td class="n">${hm(x.min)}</td></tr>`).join("");
-  const cover = `<div class="top"><span class="brand"><i></i>LocaRide · Road book</span><span class="mu">${esc(d.date || "")}</span></div>
+  const cover = `<div class="top"><span class="brand">${logoSvg(20)}LocaRide · Road book</span><span class="mu">${esc(d.date || "")}</span></div>
 <h1>${esc(d.title || T.tour)}</h1>
 <div class="stats"><div><b>${days.length}</b><span>${T.days}</span></div><div><b>${n0(tot.km, 0, L)}</b><span>${T.km}</span></div><div><b>+${n0(tot.up, 0, L)}</b><span>${T.m}</span></div><div><b>${hm(tot.min)}</b><span>${T.time}</span></div></div>
 ${d.setup ? `<p class="mu">${esc(d.setup)}</p>` : ""}
@@ -229,7 +230,7 @@ function rbPage(d, inner) {
 body { margin: 0 auto; max-width: 190mm; padding: 16px; font: 11pt/1.4 "Barlow", "Segoe UI", system-ui, sans-serif; color: #0B0F14; background: #fff; }
 .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #0B0F14; padding-bottom: 6px; }
 .brand { font: italic 800 15pt "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .02em; }
-.brand i { display: inline-block; width: 12px; height: 12px; background: #C8F560; border: 2px solid #0B0F14; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.brand .mark { margin-right: 7px; vertical-align: -4px; }
 h1 { font: italic 800 28pt/1 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; margin: 10px 0 2px; }
 h2 { font: 800 14pt "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; margin: 14px 0 6px; }
 .mu { color: #56616D; font-size: 9.5pt; }
@@ -300,8 +301,8 @@ export function drawCard(ctx, d, fonts = { cond: "'Barlow Condensed', 'Arial Nar
   }
   // header
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = ACC; ctx.fillRect(72, 58, 26, 26);
-  ctx.fillStyle = TXc; ctx.font = font(800, 40, fonts.cond, true); ctx.textAlign = "left"; ctx.fillText("LOCARIDE", 112, 84);
+  drawLogo(ctx, 72, 46, 48);
+  ctx.fillStyle = TXc; ctx.font = font(800, 40, fonts.cond, true); ctx.textAlign = "left"; ctx.fillText("LOCARIDE", 132, 84);
   ctx.fillStyle = MU; ctx.font = font(500, 30, fonts.body); ctx.textAlign = "right"; ctx.fillText(d.date || "", W - 72, 84);
   const title = String(d.title || T.ride).toUpperCase();
   ctx.save(); if (opt.bg) { ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 12; }

@@ -1,22 +1,19 @@
-# LocaRide icon - "il tornante"
+# LocaRide mark - "LR, the road"
 
-Approved by Rick on 30/10/2026 (drafts and rounds: the "Icona LocaRide" artifact).
-Three hairpins seen from above with the summit dot; the initials LR hidden underneath, tone on tone.
+Chosen by Rick on 25/12/2026 (version 6C of the "Logo LocaRide: alternative" canvas). An L with a slightly curved stem
+and an R drawn as a hairpin road: two bends and the leg coming down.
 
-| Where | File | Version |
-|---|---|---|
-| Browser tab | `favicon.svg` (switches by itself: lime on a light browser, night on a dark one), `favicon.ico` (16/32/48, fallback) | L2 |
-| iPhone / iPad home | `apple-touch-icon.png` (180, iOS rounds the corners) | L2 lime |
-| Android home (installed app) | `icon-512-maskable.png` (content inside the 80% safe circle) | L2 lime |
-| Desktop installed app (Windows, macOS, Linux) | `icon-192.png`, `icon-512.png` (corners drawn in) | L3 lime |
+| Where | File |
+|---|---|
+| Bar of the site, start page, public pages | `logo.svg` |
+| Pictures to share and printed road book | `v2/lib/logo.mjs` (same outline: `test/logo.test.mjs`) |
+| Browser tab | `favicon.svg` (lime on a light browser, night on a dark one), `favicon.ico` (16/32/48) |
+| iPhone / iPad home | `apple-touch-icon.png` (180, iOS rounds the corners) |
+| Android home (installed app) | `icon-512-maskable.png` (inside the 80% safe circle) |
+| Desktop installed app, link previews | `icon-192.png`, `icon-512.png` |
 
-Masters (the letters are outlines, no font needed): `brand/icon-L2-lime.svg`, `icon-L3-lime.svg`,
-`icon-L2-notte.svg`, `icon-L3-notte.svg`, `icon-L2-lime-maskable.svg`, `icon-L3-lime-rounded.svg`.
-Colours are the v2 tokens: lime `#C8F560`, night `#0B0F14`, summit `#FFD23F`, letters `#B4E04B` / `#1C2733`.
+Masters: `logo-lr-lime.svg`, `logo-lr-notte.svg`, `logo-lr-quadrato.svg` (no round corners, for profile pictures),
+`logo-lr-maskable.svg`, `logo-lr-segno.svg` (the mark alone). Colours: lime `#C8F560`, night `#0B0F14`.
+PNGs: `node brand/render_icons.cjs`.
 
-Rebuild (from the repo root, tools installed ad hoc as CI does):
-```bash
-npm i --no-save opentype.js@1.3.4 @fontsource/barlow-condensed@5
-node brand/build_icons.mjs node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-italic.woff
-node brand/render_icons.cjs     # PNGs with Playwright; then favicon.ico from the 16/32/48 PNGs (Pillow)
-```
+`icon-L2-*` and `icon-L3-*` are the previous icon ("il tornante", 30/10/2026), kept only as a record.
