@@ -369,15 +369,20 @@
    "name": "Passo del Mortirolo",
    "lat": 46.24935,
    "lon": 10.30737,
-   "closes": null,
+   "closes": [
+    "10-25",
+    "11-05"
+   ],
    "opens": [
-    "05-15",
+    "04-28",
     "05-20"
    ],
-   "note": "Chiuso d'inverno; nel 2024 riaperto il 17/5.",
+   "note": "Chiude di solito tra fine ottobre e i primi di novembre (2025: 3/11, 2026: 30/10), riapre tra fine aprile e metà maggio (2024: 17/5, 2026: 30/4). Dipende dalla neve.",
    "sources": [
     "https://www.meteomontagnavaltellina.it/passi_alpini_info.html",
-    "https://valtellinamobile.it/date-apertura-passi-alpini/"
+    "https://valtellinamobile.it/date-apertura-passi-alpini/",
+    "https://valtellinamobile.it/passo-mortirolo/",
+    "https://www.guiddy.it/blog/passi-chiusi-valtellina-mortirolo-gavia-novembre-2026"
    ],
    "now": {
     "closed": true,
