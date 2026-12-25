@@ -105,6 +105,16 @@ export function sideIndex(vs, name) {
   return k ? (vs || []).findIndex((v) => sideKey(v.side) === k) : -1;
 }
 
+/* the address of a climb: #/s/<id>, ?da=<side> (links of the static pages), &mappa (whole-screen map, phones) */
+export function parseClimbHash(h) {
+  const m = /^#\/s\/([^?]+)(?:\?(.*))?$/.exec(String(h || ""));
+  if (!m) return null;
+  const dec = (x) => { try { return decodeURIComponent(x); } catch { return x; } };
+  const q = new URLSearchParams(m[2] || "");
+  return { id: dec(m[1]), da: q.get("da") || "", map: q.has("mappa") };
+}
+export function climbHash(id, { map = false } = {}) { return "#/s/" + encodeURIComponent(id) + (map ? "?mappa" : ""); }
+
 /* profile as SVG pieces for a w x h box: filled segments coloured by gradient + the outline */
 export function profileShapes(v, w, h, pad = 8) {
   const p = v.elevationProfile || [], n = p.length;
@@ -121,6 +131,22 @@ export function profileShapes(v, w, h, pad = 8) {
   }
   const line = p.map((e, i) => (i ? "L" : "M") + X(i) + " " + Y(e)).join(" ");
   return { segs, line, lo: Math.round(lo), hi: Math.round(hi) };
+}
+
+/* the profile coloured km by km (climb page): one area per road book row, so the colour and the number are the ones of
+   the table; the ramps inside a km show with the cursor. mid: x of the middle, where the number goes; w: its width */
+export function kmShapes(v, w, h, pad = 8) {
+  const p = v.elevationProfile || [], pd = p.length > 1 ? pdOf(v) : [], L = pd[pd.length - 1];
+  if (!(L > 0)) return [];
+  const lo = Math.min(...p), span = Math.max(...p) - lo || 1;
+  const X = (k) => +(k / L * w).toFixed(1), Y = (e) => +(h - pad - (e - lo) / span * (h - 2 * pad)).toFixed(1);
+  let a = 0;
+  return kmTable(v).map((r, i, all) => {
+    const b = i === all.length - 1 ? L : Math.min(L, a + 1), from = a;
+    const pts = [[a, eleAt(v, a)], ...pd.map((k, j) => [k, p[j]]).filter(([k]) => k > from && k < b), [b, eleAt(v, b)]];
+    a = b;
+    return { d: `M${X(from)} ${h} ` + pts.map(([k, e]) => `L${X(k)} ${Y(e)}`).join(" ") + ` L${X(b)} ${h} Z`, color: gradeColor(r.g), g: r.g, mid: +((X(from) + X(b)) / 2).toFixed(1), w: +(X(b) - X(from)).toFixed(1) };
+  });
 }
 
 /* the track with an elevation on every point (tracks of the discover files are lat/lon only) */
