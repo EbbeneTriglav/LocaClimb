@@ -107,15 +107,15 @@ test("validateWinterClosures: catches bad windows, missing sources and a pass fa
 });
 
 test("closureTag: the red/orange tag of the lists (Oggi, map cards, search, Vicino a me)", () => {
-  assert.deepEqual(closureTag(STELVIO, "2026-11-11"), { text: "Chiusa", tone: "bad" }, "almost surely closed");
-  assert.deepEqual(closureTag(STELVIO, "2026-10-30"), { text: "Forse chiusa", tone: "warn" }, "closing window");
+  assert.deepEqual(closureTag(STELVIO, "2026-11-11"), { text: "Chiuso", tone: "bad" }, "almost surely closed");
+  assert.deepEqual(closureTag(STELVIO, "2026-10-30"), { text: "Forse chiuso", tone: "warn" }, "closing window");
   assert.equal(closureTag(STELVIO, "2026-07-15"), null, "summer: no tag");
   assert.equal(closureTag(null, "2026-11-11"), null, "not a pass of the file");
   const open = { ...STELVIO, now: { closed: false, checked: "2026-11-10", source: "https://a" } };
   assert.equal(closureState(open, "2026-11-11"), null);
   assert.equal(closureTag(open, "2026-11-11"), null, "a recent check says open: no tag");
   const shut = { ...STELVIO, now: { closed: true, since: "2026-10-20", checked: "2026-10-21", source: "https://a" } };
-  assert.deepEqual(closureTag(shut, "2026-10-22"), { text: "Chiusa", tone: "bad" }, "closed now, even before the usual window");
+  assert.deepEqual(closureTag(shut, "2026-10-22"), { text: "Chiuso", tone: "bad" }, "closed now, even before the usual window");
 });
 
 test("Zoncolan: shut in winter, doubtful until 20 May, open for the summer (Rick 25/12/2026)", () => {
@@ -124,6 +124,6 @@ test("Zoncolan: shut in winter, doubtful until 20 May, open for the summer (Rick
   assert.equal(z && z.id, "zoncolan");
   const usual = { ...z, now: null };                       // whatever the last check said
   assert.ok(blocked(usual, "2026-12-25")); assert.ok(blocked(usual, "2027-03-15"));
-  assert.equal(closureTag(usual, "2027-05-10").text, "Forse chiusa");
+  assert.equal(closureTag(usual, "2027-05-10").text, "Forse chiuso");
   assert.equal(closureState(usual, "2027-05-29"), null, "Giro d'Italia time"); assert.equal(closureState(usual, "2027-08-10"), null);
 });
