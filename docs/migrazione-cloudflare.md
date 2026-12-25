@@ -45,10 +45,11 @@ Cloudflare non ha funzionato per una settimana.
   - Build command: **vuoto**
   - Deploy command: lascia quello proposto (`npx wrangler deploy`)
   - Root directory: `/`
-  - Builds per i branch non di produzione / preview: **disattivale**. Le prove le fai sulla
-    beta privata (Fase E), che è protetta; le anteprime sarebbero raggiungibili da chiunque abbia il link.
-    Se restano attive, ogni PR lancia `wrangler preview`: per questo `wrangler.jsonc` ha il blocco `previews` vuoto
-    (senza, il controllo "Workers Builds" è rosso). Con `preview_urls: false` non nasce nessun indirizzo pubblico.
+  - Builds per i branch non di produzione / preview: **attive** (scelta del 25/12/2026, prima erano spente).
+    Ogni PR riceve un indirizzo `workers.dev`, scritto da Cloudflare in un commento della PR: lo può aprire chiunque
+    abbia il link, ma non i motori di ricerca (`noindex`). Lì login, voti e statistiche sono spenti: per provarli
+    c'è la beta privata (Fase E). `wrangler.jsonc` deve avere il blocco `previews`, anche vuoto: senza, il controllo
+    "Workers Builds" è rosso.
 - [ ] **B4.** **Deploy.** Dopo circa 1 minuto ottieni un indirizzo tipo
   `https://locaride.<tuo-nome>.workers.dev`.
 - [ ] **B5. Login Google sul nuovo indirizzo:** Firebase Console → Authentication →
@@ -158,6 +159,6 @@ e da lì va in produzione.
 | push su `main` → GitHub Pages pubblica | push su `main` → Cloudflare pubblica (~1 min) |
 | nessun controllo sugli header | `_headers`: HSTS, anti-sniffing, CSP |
 | cache fissa, uguale per tutto | dati sempre rivalidati, JS con cache di 5 min |
-| nessuna anteprima | beta privata `beta.locaride.app` protetta da Access |
+| nessuna anteprima | un link di anteprima per ogni PR + beta privata `beta.locaride.app` protetta da Access |
 
 **Non cambiano:** repo, Codespaces, Actions, golden set, Firebase, costi (0 €).

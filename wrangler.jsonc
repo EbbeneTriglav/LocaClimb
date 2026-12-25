@@ -8,9 +8,11 @@
   "name": "locaride",
   "main": "cf/worker.js",
   "compatibility_date": "2026-09-21",
-  "preview_urls": false,
+  // Every PR gets its own workers.dev address (Rick 25/12/2026), to look at a change before merging it. Anyone with the
+  // link can open it; Cloudflare adds X-Robots-Tag: noindex. Firebase stays off there (FB_HOSTS in v2/lib/diary.mjs).
+  "preview_urls": true,
   // Workers Builds runs `wrangler preview` on every branch and stops without this block. Empty on purpose: a branch
-  // build gets no database (cf/stats.js then stores nothing) and, with preview_urls off, no public address.
+  // build gets no database (cf/stats.js then stores nothing) and no secrets.
   "previews": {},
   "assets": {
     "directory": ".",
