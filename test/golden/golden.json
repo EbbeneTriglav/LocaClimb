@@ -472,11 +472,11 @@
    "versanti": [
     {
      "side": "Da Romano d'Ezzelino",
-     "startLat": 45.79628,
-     "startLon": 11.75832,
-     "distance_km": 20.3,
-     "gain": 1516,
-     "avgGradient": 7.5
+     "startLat": 45.79576,
+     "startLon": 11.75922,
+     "distance_km": 25.4,
+     "gain": 1509,
+     "avgGradient": 5.9
     },
     {
      "side": "Da Semonzo",

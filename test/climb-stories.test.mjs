@@ -175,3 +175,19 @@ test("the race table: its own heading, and no stage column when the stages are n
   assert.ok(/Blockhaus ha un solo versante, da Roccamorice: /.test(bh), "one side: nothing to compare");
   assert.ok(bh.includes("<h2>Al Giro d'Italia</h2>") || bh.includes("<h2>Al Giro d&#39;Italia</h2>"));
 });
+
+test("Monte Grappa: the numbers written in the text are still the ones of our data", () => {
+  const id = "grappa", g = sidesOf(id), se = g("Da Semonzo"), ro = g("Da Romano d'Ezzelino"), ca = g("Da Caupo"), po = g("Da Possagno");
+  assert.ok(near(se[10], 3.8) && near(se[12], 12.4) && Math.max(...se) === se[12] && se.at(-1) > 10 && se.filter((x) => x > 5.7 && x < 10.6).length >= 16, txt(se));
+  assert.ok(ro[1] > 9 && ro[2] > 9 && all(ro.slice(13, 16), 0, 2.5) && all(ro.slice(-8), 5.9, 9.1) && near(curated(id, "Da Romano d'Ezzelino").distance_km, 25.4, 0.3), txt(ro));
+  assert.ok(all(ca.slice(0, 5), 7.5, 10.2) && ca.filter((x) => x < 0).length === 2 && near(ca.at(-1), 9.7), txt(ca));
+  assert.ok(all(po.slice(4, 8), 10, 13) && all(po.slice(11, 14), 11, 14) && po.slice(14, 18).filter((x) => x < 0).length === 3 && near(po.at(-1), 12), txt(po));
+  minutes(id, "Da Semonzo", 107, 80); minutes(id, "Da Romano d'Ezzelino", 124, 93); minutes(id, "Da Caupo", 127, 96); minutes(id, "Da Possagno", 135, 102);
+});
+
+test("Mortirolo from Tovo: the real road of the 2012 Giro, no warning left in the text", () => {
+  const side = "Da Tovo di Sant'Agata", t = sidesOf("mortirolo")(side);
+  assert.ok(near(t[1], 14.4) && near(t[4], 15) && Math.max(...t) === t[4] && near(t[8], 4.5) && t[9] > 11 && t[10] > 11 && near(curated("mortirolo", side).distance_km, 12.4, 0.2), txt(t));
+  minutes("mortirolo", side, 86, 65);
+  assert.doesNotMatch(stories.mortirolo.sides[side], /Attenzione|correggiamo/);
+});
