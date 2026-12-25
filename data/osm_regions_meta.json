@@ -723,5 +723,15 @@
   "bbox": null,
   "target": "brazil-sul",
   "builtAt": "2026-12-16"
+ },
+ "osm_passes_gp_mq.json": {
+  "bbox": [
+   -61.9,
+   14.35,
+   -60.75,
+   16.55
+  ],
+  "target": "antille-francesi",
+  "builtAt": "2026-12-25"
  }
 }
