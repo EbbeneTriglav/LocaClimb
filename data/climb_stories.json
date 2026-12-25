@@ -148,5 +148,117 @@
    ["tuttoBICI", "https://www.tuttobiciweb.it/article/2021/05/24/1621776524/giro-italia-2021-percorso-altimetria-16-tappa"],
    ["Le Dolomiti", "https://www.ledolomiti.it/it/guida-pratica/passi-dolomitici/passo-pordoi"]
   ]
+ },
+ "x-alpe-dhuez": {
+  "checked": "2026-12-25",
+  "title": "altimetria, 21 tornanti e Tour",
+  "promise": "Pendenza km per km, tempi, acqua e tutti i vincitori del Tour maschile.",
+  "sides": {
+   "Da Le Bourg-d'Oisans": "Ventuno tornanti numerati al contrario: si parte dal 21 e si conta alla rovescia fino all'1. Il primo chilometro, all'uscita del paese, è quasi piano e serve a scaldare le gambe. Poi si sbatte subito contro il muro: il km 4, al 10,3%, è il più duro. Dopo il km 6 la salita si fa più regolare, tra il 7 e il 9,5%. L'errore classico è partire forte, perché da lì alla cima non c'è un tratto facile."
+  },
+  "sections": [
+   {"h": "Tempi e acqua", "list": ["Con 3 W/kg servono circa 1 ora e 22 minuti. Con 4 W/kg, 1 ora e 1.", "Troviamo acqua al km 3,7, tra il km 9 e il km 10 e al km 11."], "small": "I tempi sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."},
+   {"h": "La Marmotte", "p": ["Domenica 27 giugno 2027 l'Alpe d'Huez è l'arrivo della Marmotte, 174 km e 5000 metri di dislivello, dopo il Col du Galibier."]}
+  ],
+  "giro": {
+   "h": "Al Tour de France",
+   "p": ["È qui che il Tour ha messo il suo primo arrivo in salita, nel 1952: vinse Fausto Coppi. Ogni tornante porta il nome di chi ha vinto in cima.", "Gli italiani ci hanno vinto sette volte, con Coppi, Bugno, Conti, Pantani e Guerini. Nel 2026 il Tour è arrivato all'Alpe due giorni di fila: prima Tadej Pogačar, poi Richard Carapaz.", "La tabella è quella del Tour maschile. Nel 2024 si è chiuso qui anche il Tour femminile, con la vittoria di tappa di Demi Vollering."],
+   "wins": [[1952, "", "", "Fausto Coppi"], [1976, "", "", "Joop Zoetemelk"], [1977, "", "", "Hennie Kuiper"], [1978, "", "", "Hennie Kuiper"], [1979, "", "", "Joaquim Agostinho"], [1979, "", "", "Joop Zoetemelk"], [1981, "", "", "Peter Winnen"], [1982, "", "", "Beat Breu"], [1983, "", "", "Peter Winnen"], [1984, "", "", "Luis Herrera"], [1986, "", "", "Bernard Hinault"], [1987, "", "", "Federico Echave"], [1988, "", "", "Steven Rooks"], [1989, "", "", "Gert-Jan Theunisse"], [1990, "", "", "Gianni Bugno"], [1991, "", "", "Gianni Bugno"], [1992, "", "", "Andrew Hampsten"], [1994, "", "", "Roberto Conti"], [1995, "", "", "Marco Pantani"], [1997, "", "", "Marco Pantani"], [1999, "", "", "Giuseppe Guerini"], [2001, "", "", "Titolo tolto a Lance Armstrong"], [2003, "", "", "Iban Mayo"], [2004, "", "", "Titolo tolto a Lance Armstrong"], [2006, "", "", "Fränk Schleck"], [2008, "", "", "Carlos Sastre"], [2011, "", "", "Pierre Rolland"], [2013, "", "", "Christophe Riblon"], [2015, "", "", "Thibaut Pinot"], [2018, "", "", "Geraint Thomas"], [2022, "", "", "Tom Pidcock"], [2026, "", "", "Tadej Pogačar"], [2026, "", "", "Richard Carapaz"]]
+  },
+  "sources": [
+   ["Alpe d'Huez", "https://www.alpedhuez.com/en/activities/summer-activities/bike/the-winners-of-the-tour-de-france-at-alpe-dhuez/"],
+   ["Wikipedia", "https://en.wikipedia.org/wiki/Alpe_d'Huez"]
+  ]
+ },
+ "osm-1334330072": {
+  "checked": "2026-12-25",
+  "title": "altimetria, pendenze e Tour",
+  "promise": "Tre versanti km per km, tempi, acqua, chiusura e gli arrivi del Tour.",
+  "sides": {
+   "Da Bédoin": "È il Ventoux del Tour. I primi 6 km sono facili, mai sopra il 6%. Poi si entra nel bosco e cambia tutto: il km 7 è all'11,2% e fino al km 14 non si scende mai sotto l'8%. Si respira un attimo al km 16, vicino allo Chalet Reynard. Da lì restano le pietre bianche, senza un albero: con il vento contro, sono i 5 km più lunghi della tua vita.",
+   "Da Malaucène": "Dura quasi quanto Bédoin, ma più riparata dal vento. Va a strappi: si sale regolari fino al km 10, poi arrivano tre chilometri tra il 10 e l'11,7%. Il km 15, al 4%, serve per riprendersi prima degli ultimi 5 km, quasi tutti attorno all'8%.",
+   "Da Sault": "È la più lunga e la più facile. Fino al km 19 si pedala senza soffrire, quasi sempre sotto il 6%. Allo Chalet Reynard trova la strada di Bédoin e gli ultimi 6 km sono gli stessi: tieni le energie per lì."
+  },
+  "sections": [
+   {"h": "Quale versante scegliere", "p": ["Prima volta sul Ventoux? Sali da Sault. Se cerchi la salita del Tour, parti da Bédoin. Se è previsto vento, meglio Malaucène."]},
+   {"h": "Tempi e acqua", "list": ["Con 3 W/kg servono circa 1 ora e 56 minuti da Bédoin, 1 ora e 54 da Malaucène e 1 ora e 46 da Sault.", "Con 4 W/kg, 1 ora e 27, 1 ora e 25 e 1 ora e 19.", "Da Bédoin troviamo acqua al km 5,6, al km 15,2 e al km 16,7.", "Da Sault c'è acqua al km 18,6 e al km 20,1. Da Malaucène solo all'inizio, al km 1,6."], "small": "I tempi sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."}
+  ],
+  "giro": {
+   "h": "Al Tour de France",
+   "p": ["Il Tour maschile è arrivato in cima dieci volte. Nel 2016 il vento era troppo forte e l'arrivo è stato abbassato allo Chalet Reynard.", "L'ultima volta è del 2025: ha vinto Valentin Paret-Peintre, il primo francese dopo Richard Virenque nel 2002. Nel 2026 è salito quassù per la prima volta anche il Tour femminile: ha vinto Kasia Niewiadoma-Phinney, da sola negli ultimi 9 km."],
+   "wins": [[1958, "Bédoin–Mont Ventoux (cronometro)", "", "Charly Gaul"], [1965, "Montpellier–Mont Ventoux", "", "Raymond Poulidor"], [1970, "Gap–Mont Ventoux", "", "Eddy Merckx"], [1972, "Carnon-Plage–Mont Ventoux", "", "Bernard Thévenet"], [1987, "Carpentras–Mont Ventoux (cronometro)", "", "Jean-François Bernard"], [2000, "Carpentras–Mont Ventoux", "", "Marco Pantani"], [2002, "Lodève–Mont Ventoux", "", "Richard Virenque"], [2009, "Montélimar–Mont Ventoux", "", "Juan Manuel Gárate"], [2013, "Givors–Mont Ventoux", "", "Chris Froome"], [2025, "Montpellier–Mont Ventoux", "", "Valentin Paret-Peintre"]]
+  },
+  "sources": [
+   ["Mont Ventoux Online", "https://montventouxonline.fr/histoire.html"],
+   ["La CoVe", "https://www.lacove.fr/ventoux-grande-boucle.html"],
+   ["Wikipedia", "https://fr.wikipedia.org/wiki/Cyclisme_au_mont_Ventoux"],
+   ["Tour de France Femmes", "https://www.letourfemmes.fr/en/news/2026/kasia-the-real-giant-of-provence/1301373"]
+  ]
+ },
+ "osm-261767485": {
+  "checked": "2026-12-25",
+  "title": "altimetria, pendenze e Tour",
+  "promise": "Tre versanti km per km, tempi, chiusura e gli arrivi del Tour in cima.",
+  "sides": {
+   "Da Sainte-Marie-de-Campan": "I primi 10 km ingannano: si pedala quasi sempre sotto il 5%, lungo la valle. Dal km 11 comincia un'altra salita, e fino in cima si sta quasi sempre sopra l'8%. Il km 18, al 10,4%, è il più duro. Se hai speso troppo in basso, qui lo scopri.",
+   "Da Luz-Saint-Sauveur": "È il versante più regolare: quasi 19 km tra il 5 e il 9%, senza veri strappi. Si respira un po' al km 11, poi la strada torna a salire. L'ultimo chilometro è il più duro, oltre il 10%: la cima si vede, ma va guadagnata.",
+   "Da Barèges": "È la parte alta della salita da Luz-Saint-Sauveur: 11,6 km, buona se parti dal paese o hai poco tempo. Gli ultimi 2 km sono i più duri."
+  },
+  "sections": [
+   {"h": "Quale versante scegliere", "p": ["Da Luz se vuoi trovare un ritmo e tenerlo. Da Sainte-Marie-de-Campan se preferisci scaldarti a lungo e poi fare fatica tutta insieme."]},
+   {"h": "Tempi", "list": ["Con 3 W/kg servono circa 1 ora e 53 minuti da Sainte-Marie-de-Campan, 1 ora e 42 da Luz e 1 ora e 5 da Barèges.", "Con 4 W/kg, 1 ora e 25, 1 ora e 17 e 49 minuti.", "La stima non conta la quota: sopra i 2000 metri l'aria è più sottile e si va un po' più piano."], "small": "I tempi sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."}
+  ],
+  "giro": {
+   "h": "Al Tour de France",
+   "p": ["È la salita più affrontata nella storia del Tour. Il primo a passare in cima fu Octave Lapize, nel 1910, in parte a piedi su una strada sterrata.", "Giovedì 22 luglio 2027 il Tour ci torna con la tappa 18, da Pau al Col du Portet.", "Gli arrivi in cima del Tour maschile sono solo tre. Nel 2023 c'è stato anche quello del Tour femminile, vinto da Demi Vollering."],
+   "wins": [[1974, "Saint-Lary-Soulan–Tourmalet", "", "Jean-Pierre Danguillaume"], [2010, "Pau–Tourmalet", "", "Andy Schleck"], [2019, "Tarbes–Tourmalet", "", "Thibaut Pinot"]]
+  },
+  "sources": [
+   ["Le dico du Tour", "https://www.ledicodutour.com/cols/cols_t/tourmalet.html"],
+   ["Cyclingnews", "https://www.cyclingnews.com/features/30-facts-about-the-col-du-tourmalet/"],
+   ["Wikipedia", "https://en.wikipedia.org/wiki/Col_du_Tourmalet"]
+  ]
+ },
+ "osm-5541498001": {
+  "checked": "2026-12-25",
+  "title": "altimetria, pendenze e Tour",
+  "promise": "Tre versanti km per km, tempi, acqua, chiusura e la storia al Tour.",
+  "sides": {
+   "Da Valloire": "È la salita vera, quella che decide le tappe. Fino al km 5 si alternano tratti facili e qualche rampa. Dal km 11 alla cima si sta sempre sopra il 7%, con il km 13 al 9,8%: niente alberi, solo pascoli e roccia. Gli ultimi 2 km, attorno al 9%, sono i più lunghi.",
+   "Da Saint-Michel-de-Maurienne": "Due salite in una. I primi 12 km portano al Col du Télégraphe, quasi sempre tra il 5 e l'8,5%. Poi si scende a Valloire e si ricomincia con il Galibier. Sono quasi 35 km: mangia e bevi prima di averne bisogno.",
+   "Da Briançon": "Lunghissima e dolce. Fino al Col du Lautaret, verso il km 27, si sale quasi sempre sotto il 5,5%. Il Galibier vero sono gli ultimi 8 km, tra il 5,5 e l'8%."
+  },
+  "sections": [
+   {"h": "Quale versante scegliere", "p": ["Per la salita del Tour parti da Saint-Michel-de-Maurienne, se hai le gambe per fare anche il Télégraphe. Da Briançon è la scelta di chi preferisce i chilometri alle pendenze."]},
+   {"h": "Tempi e acqua", "list": ["Con 3 W/kg servono circa 1 ora e 32 minuti da Valloire, 2 ore e 53 da Saint-Michel-de-Maurienne e 2 ore e 19 da Briançon.", "Con 4 W/kg, 1 ora e 9, 2 ore e 10 e 1 ora e 44.", "La stima non conta la quota: sopra i 2000 metri l'aria è più sottile e si va un po' più piano.", "Da Valloire l'ultima acqua che troviamo è al km 9,9. Da Briançon al km 27: riempi le borracce lì."], "small": "I tempi sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."},
+   {"h": "Al Tour de France", "p": ["Il Tour lo scoprì nel 1911: primo in cima Émile Georget, uno dei tre corridori che riuscirono a non scendere dalla bici. Da allora ci è passato più di 60 volte.", "L'unico arrivo in cima è del 2011, cento anni dopo: vinse Andy Schleck, con una fuga di 60 km. Tra gli ultimi primi in cima ci sono Tadej Pogačar nel 2024 e Richard Carapaz nel 2026."]}
+  ],
+  "sources": [
+   ["Valloire", "https://www.valloire.net/en/decouvrirvalloire/incontournable/le-col-du-galibier/"],
+   ["Derailed Labs", "https://derailedlabs.com/climbs/col-du-galibier/"],
+   ["Cycling Library", "https://cyclinglibrary.com/climbs/col-du-galibier/"],
+   ["Wikipedia", "https://en.wikipedia.org/wiki/Col_du_Galibier"]
+  ]
+ },
+ "x-blockhaus": {
+  "checked": "2026-12-25",
+  "title": "altimetria, pendenze e Giro",
+  "promise": "Pendenza km per km, rapporti, tempi, acqua e tutti gli arrivi del Giro.",
+  "sides": {
+   "Da Roccamorice": "I primi 3 km servono per prendere le misure. Dal km 4 al km 12 è una prova di forza: nove chilometri di fila sopra l'8,5%, con il km 9 all'11,8%. Il Giro d'Italia si ferma più o meno lì, dopo 13,6 km. Il nostro tracciato prosegue fino a 2063 metri, in un ambiente aperto e spesso ventoso: la parte alta è più dolce, tra il 5 e l'8,5%."
+  },
+  "sections": [
+   {"h": "Rapporti, tempi e acqua", "list": ["Con 3 W/kg serve un 34×28 e ci vogliono circa 1 ora e 49 minuti fino alla fine della strada. Con 4 W/kg, 1 ora e 22.", "Troviamo acqua al km 2,1, al km 7,2, al km 8,5 e alla Fonte Tettone, al km 12,6: è l'ultima prima della cima.", "Al km 12,8 c'è un ristorante."], "small": "Tempi e rapporti sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."},
+   {"h": "Perché si chiama così", "p": ["Il nome viene da un forte costruito nell'Ottocento dalle truppe austriache per combattere i briganti della Maiella."]}
+  ],
+  "giro": {
+   "p": ["Nel 1967 un ragazzo di 21 anni vinse qui la sua prima tappa al Giro: era Eddy Merckx. L'ultimo arrivo è del 2026, con la vittoria di Jonas Vingegaard. Nel 2024 è arrivato quassù anche il Giro d'Italia Women, con il successo di Neve Bradbury.", "Due note sulla tabella: nel 1968 il primo al traguardo fu Franco Bodrero, poi squalificato per doping. Anche Franco Pellizotti perse poi il successo del 2009."],
+   "wins": [[1967, "Tappa 12", "", "Eddy Merckx"], [1968, "Tappa 21", "", "Franco Bitossi"], [1972, "Tappa 4", "", "José Manuel Fuente"], [1984, "Tappa 5", "", "Moreno Argentin"], [2009, "Tappa 17", "", "Franco Pellizotti (poi squalificato)"], [2017, "Tappa 9", "", "Nairo Quintana"], [2022, "Tappa 9", "", "Jai Hindley"], [2026, "Tappa 7", "", "Jonas Vingegaard"]]
+  },
+  "sources": [
+   ["Giro d'Italia", "https://www.giroditalia.it/en/blockhaus/"],
+   ["Wikipedia", "https://it.wikipedia.org/wiki/Cima_Blockhaus"],
+   ["ProCyclingStats", "https://www.procyclingstats.com/location/blockhaus"]
+  ]
  }
 }
