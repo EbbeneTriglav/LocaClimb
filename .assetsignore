@@ -27,3 +27,5 @@ package-lock.json
 *.zip
 *.osm.pbf
 CNAME
+# raw candidates of osm-discover (485 MB): read by the data scripts only, never by the app
+data/discover_*.json

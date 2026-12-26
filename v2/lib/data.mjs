@@ -5,9 +5,16 @@
  *   data/passes_data.js    the 24 curated passes (loaded by index.html as a classic script)
  *   data/curated_overrides.json  their sides rebuilt by the pipeline
  * Region files (1-14 MB, with tracks) are fetched only when a climb of that file is opened.
+ *
+ * Light start (26/12/2026): on a mid-range phone the full index (98k climbs, 21 MB) cost 5 s of parsing and merging, and
+ * one Italian climb a 16 MB region file. At every deploy scripts/build_app_data.mjs writes data/app/ with that work done:
+ *   index.json   the climbs in and around Europe, already merged, named and with their country
+ *   world.json   the others, read only when needed (loadWorld)
+ *   r/<f>-<k>.json   the region files cut into small pieces (shardOf)
+ * Without data/app/ (local server, GitHub Pages) everything works as before from the full files.
  */
-import { sameOrigin, newSidesFor } from "./climb.mjs?v=100";
-import { passDifficulty } from "./difficulty.mjs?v=100";
+import { sameOrigin, newSidesFor } from "./climb.mjs?v=101";
+import { passDifficulty } from "./difficulty.mjs?v=101";
 
 const DATA = new URL("../../data/", import.meta.url).href;   // from this file, not the page: the page moved from /v2/ to /
 const cache = new Map();          // region file -> Promise<Map(id -> record)>
@@ -18,28 +25,89 @@ const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toL
 /* "🛣️ Asfalto" -> "Asfalto": the classic app's labels start with an emoji */
 export function cleanLabel(s) { return String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").trim(); }
 
-export async function loadIndex() {
-  if (state) return state;
-  const [idx, regions, overrides] = await Promise.all([
-    fetch(DATA + "osm_index.json", { cache: "no-cache" }).then((r) => r.json()),
-    fetch(DATA + "osm_regions.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => []),
-    fetch(DATA + "curated_overrides.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({})),
-    fetch(DATA + "name_fixes.json", { cache: "no-cache" }).then((r) => r.json()).then((o) => { FIXES = o || {}; }).catch(() => {})
-  ]);
-  // curated passes with everything the pipeline rebuilt (position, sides, difficulty, category),
-  // exactly as the classic app applies curated_overrides.json
-  const curated = (globalThis.PASSES_DATA || []).map((p) => {
+const getJson = (f, empty) => fetch(DATA + f, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); })
+  .catch((e) => { if (empty === undefined) throw e; return empty; });
+let loading = null;
+/* one load for everybody: the callers at start used to download and merge the index twice */
+export function loadIndex() {
+  if (state) return Promise.resolve(state);
+  loading ||= readIndex().catch((e) => { loading = null; throw e; });
+  return loading;
+}
+async function readIndex() {
+  const [app, overrides] = await Promise.all([getJson("app/index.json", null), getJson("curated_overrides.json", {}),
+    getJson("name_fixes.json", {}).then((o) => { FIXES = o || {}; })]);
+  const curated = curatedClimbs(globalThis.PASSES_DATA || [], overrides);
+  if (app && app.v === PACK_V) {
+    for (const c of curated) { c.cc = "IT"; c.twins = (app.twins[c.id] || []).map(([id, fs]) => ({ id, fs })); }
+    state = withIds({ climbs: curated.concat(unpackClimbs(app)), regions: app.regions, shards: app.shards, zones: app.zones, total: app.total, world: false });
+  } else {
+    const [idx, regions] = await Promise.all([getJson("osm_index.json"), getJson("osm_regions.json", [])]);
+    const climbs = buildClimbs(idx, regions, curated);
+    state = withIds({ climbs, regions, shards: null, zones: zoneCounts(climbs), total: climbs.length, world: true });
+  }
+  return state;
+}
+const withIds = (st) => { st.byId = new Map(st.climbs.map((c) => [String(c.id), c])); return st; };
+
+/* curated passes with everything the pipeline rebuilt (position, sides, difficulty, category), exactly as the classic app
+   applies curated_overrides.json; difficulty from the sides, on the same scale as the index (lib/difficulty.mjs) */
+export function curatedClimbs(passes, overrides) {
+  return passes.map((p) => {
     const o = overrides[p.id] || {}, versanti = o.versanti && o.versanti.length ? o.versanti : p.versanti;
-    // difficulty from the sides, on the same scale as the index (lib/difficulty.mjs), not the old stored one
     return { ...p, lat: o.lat ?? p.lat, lon: o.lon ?? p.lon, difficulty: passDifficulty(versanti) ?? o.difficulty ?? p.difficulty, cat: o.cat ?? p.cat,
       versanti, curated: true, twins: [] };
   });
-  const climbs = curated.concat(mergeIndex(idx, curated));
-  for (const c of climbs) { if (!c.curated) c.name = displayName(c); c._n = norm(c.name); }
-  assignCountries(climbs, regions);
-  state = { climbs, regions, byId: new Map(climbs.map((c) => [String(c.id), c])) };
-  return state;
 }
+/* the full index -> the climbs of the app: merged, named, with their country (slow: once per deploy) */
+export function buildClimbs(idx, regions, curated) {
+  const climbs = curated.concat(mergeIndex(idx, curated));
+  for (const c of climbs) if (!c.curated) c.name = displayName(c);
+  return assignCountries(climbs, regions);
+}
+
+/* how many climbs each country has (the "Zona" menu) */
+export function zoneCounts(climbs) { const n = {}; for (const c of climbs) if (c.cc) n[c.cc] = (n[c.cc] || 0) + 1; return n; }
+
+/* data/app/: rows instead of objects, repeated words in a list */
+export const PACK_V = 1;
+/* the climbs every visitor gets at start: Europe with its islands (the Canaries too), without Turkey (Cyprus and Rhodes go with it) */
+export const inHome = (lat, lon) => (lat > 34 && lat < 72 && lon > -32 && lon < 45 && !(lon > 27.5 && lat < 42)) || (lat > 27 && lat < 30 && lon > -19 && lon < -13);
+export function packClimbs(climbs) {
+  const words = [""], at = new Map([["", 0]]), w = (x) => { const k = x || ""; if (!at.has(k)) { at.set(k, words.length); words.push(k); } return at.get(k); };
+  return { rows: climbs.map((c) => [c.id, c.name, c.lat, c.lon, c.elevation || 0, c.difficulty || 0, w(c.cat), w(c.surfaceLabel), w(c.tk), w(c.cc), c.q ? 1 : 0, c.fs,
+    ...(c.co.length ? [c.co.map((o) => [o.id, o.fs])] : [])]), words };
+}
+export function unpackClimbs({ rows, words }) {
+  return rows.map(([id, name, lat, lon, elevation, difficulty, cat, surface, tk, cc, q, fs, co]) => {
+    const c = { id, name, lat, lon, elevation, fs, co: co ? co.map((o) => ({ id: o[0], fs: o[1] })) : [], cc: words[cc] || null };
+    if (difficulty) c.difficulty = difficulty;
+    if (cat) c.cat = words[cat];
+    if (surface) c.surfaceLabel = words[surface];
+    if (tk) c.tk = words[tk];
+    if (q) c.q = 1;
+    return c;
+  });
+}
+/* which of the n pieces of a region file holds this climb */
+export function shardOf(id, n) { let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % n; }
+
+/* the climbs outside Europe, once: resolves true when they have just been added. onWorld: the map draws them */
+let worldP = null, onWorldCb = null;
+export function onWorld(cb) { onWorldCb = cb; }
+export function loadWorld() {
+  worldP ||= loadIndex().then(async (st) => {
+    if (st.world) return false;
+    const more = unpackClimbs(await getJson("app/world.json"));
+    for (const c of more) if (!(st.live && c.id.startsWith("usr-"))) { st.climbs.push(c); st.byId.set(String(c.id), c); }
+    st.world = true;
+    if (onWorldCb) onWorldCb(st);
+    return true;
+  }).catch(() => { worldP = null; return false; });
+  return worldP;
+}
+/* the climbs with those around this point surely in: Europe, or all of them */
+export async function indexAt(lat, lon) { const st = await loadIndex(); if (!inHome(lat, lon)) await loadWorld(); return st; }
 
 /* Approved rider proposals read live from Firestore (lib/proposals.mjs, 23/11/2026): they replace the
    copies of data/osm_passes_user.json (that file is only as fresh as the last import). Full records
@@ -49,11 +117,11 @@ export function addLive(list) {
   const keep = state.climbs.filter((c) => !String(c.id).startsWith("usr-"));
   for (const c of list) {
     Object.assign(c, { difficulty: passDifficulty(c.versanti) ?? 0, _full: true, f: null, fs: [], co: [] });
-    c.name = displayName(c); c._n = norm(c.name);
+    c.name = displayName(c);
     c.cc = countryNear(c.lat, c.lon);
   }
-  state.climbs = keep.concat(list);
-  state.byId = new Map(state.climbs.map((c) => [String(c.id), c]));
+  state.climbs = keep.concat(list); state.live = true;
+  withIds(state);
   return list.length;
 }
 
@@ -161,7 +229,7 @@ export function fixSides(vs, fx) {
 async function fullRecord(p) {
   let full = null;
   for (const f of (p.fs || [])) {
-    const r = state.regions[f] && (await regionFile(state.regions[f])).get(String(p.id));
+    const r = state.regions[f] && (await regionRecord(f, p.id));
     if (!r) continue;
     if (!full) full = { ...r, versanti: (r.versanti || []).slice() };
     else for (const v of (r.versanti || [])) if (!full.versanti.some((w) => sameOrigin(v, w))) full.versanti.push(v);
@@ -181,7 +249,8 @@ async function fullRecord(p) {
 
 /* full record (with sides and tracks) of a climb */
 export async function getClimb(id) {
-  const c = state && state.byId.get(String(id));
+  let c = state && state.byId.get(String(id));
+  if (!c && state && !state.world && await loadWorld()) c = state.byId.get(String(id));   // a link to a climb outside Europe
   if (!c) return null;
   if (c._full) return c;
   if (c.curated) {
@@ -208,6 +277,15 @@ export async function getClimb(id) {
   return c;
 }
 
+/* one climb of a region file: from its small piece when the deploy made them, else from the whole file */
+async function regionRecord(f, id) {
+  const n = state.shards && state.shards[f];
+  if (n) {
+    const r = await regionFile("app/r/" + f + "-" + shardOf(id, n) + ".json").then((m) => m.get(String(id))).catch(() => null);
+    if (r) return r;
+  }
+  return (await regionFile(state.regions[f])).get(String(id));
+}
 function regionFile(file) {
   if (!cache.has(file)) {
     cache.set(file, fetch(DATA + file, { cache: "no-cache" }).then((r) => r.json())
