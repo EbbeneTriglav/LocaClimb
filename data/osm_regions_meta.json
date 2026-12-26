@@ -758,5 +758,10 @@
   ],
   "target": "mexico-sud",
   "builtAt": "2026-12-26"
+ },
+ "osm_passes_is.json": {
+  "bbox": null,
+  "target": "iceland",
+  "builtAt": "2026-12-26"
  }
 }
