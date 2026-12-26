@@ -1,7 +1,7 @@
 /* Turn-by-turn navigation along the Giro (Rick 11/11/2026: "come Google Maps, ma per bici").
    BRouter gives the turns with &timode=2: voicehints = [[track index, command, roundabout exit, distance, angle], ...].
    Pure helpers, tested in test/v2-nav.test.mjs; the screen, the GPS and the camera live in app.mjs. */
-import { havKm } from "./climb.mjs?v=101";
+import { havKm } from "./climb.mjs?v=102";
 
 /* BRouter VoiceHint commands */
 const CMD = {
@@ -63,6 +63,101 @@ export function locate(t, c, p, last = 0) {
   return r;
 }
 
+/* Where the rider is, fix after fix (26/12/2026). The nearest segment alone is wrong where the route passes twice: up a
+   pass and back down the same road the position was on the other leg 15-29% of the time (Stelvio, Gavia, Mortirolo, GPS
+   +-5 m), and between hairpins it jumped. Now 0-2% with the GPS at +-12 m. So among the segments about as near as the nearest one the choice looks at:
+   - how far it is from where the rider was: a little ahead costs nothing, far ahead or behind costs more;
+   - the direction the rider moves in: a segment that runs the other way costs more, the longer he rides against it.
+   st = { along, ref, hdg, anti, v, t } kept by the caller, {} at the start; p = { lat, lon, acc }; now in ms.
+   -> { seg, along (km), off (m) }; st.v = metres per second, from the fixes */
+export function follow(st, t, c, p, now = Date.now()) {
+  if (!t || t.length < 2 || !p) return null;
+  const k = Math.cos(p.lat * Math.PI / 180) * 111320, M = 110540, R = Math.PI / 180;
+  let moved = 0;
+  if (!st.ref) st.ref = { lat: p.lat, lon: p.lon, t: now };
+  else {
+    const dx = (p.lon - st.ref.lon) * k, dy = (p.lat - st.ref.lat) * M, d = Math.hypot(dx, dy), dt = (now - st.ref.t) / 1000;
+    if (d >= Math.max(20, Math.min(60, (p.acc || 0) * 2))) { moved = d; st.hdg = Math.atan2(dx, dy) / R; if (dt > 0.5) st.v = d / dt; st.ref = { lat: p.lat, lon: p.lon, t: now }; }
+    else if (dt > 15) st.v = 0;                                   // standing still: the direction stays the last one
+  }
+  const from = st.along || 0, near = [];
+  let dmin = Infinity;
+  for (let i = 0; i < t.length - 1; i++) { const q = proj(p, t[i], t[i + 1]); near.push(q); if (q.d < dmin) dmin = q.d; }
+  let best = null;
+  for (let i = 0; i < near.length; i++) {
+    const q = near[i], along = c[i] + (c[i + 1] - c[i]) * q.f, ahead = (along - from) * 1000;
+    if (q.d > dmin + 30 && !(q.d <= 50 && Math.abs(ahead) < 300)) continue;
+    let cost = q.d + (ahead >= 0 ? Math.min(120, Math.max(0, ahead - 50) * 0.02) : Math.min(120, Math.max(0, -ahead - 15) * 0.1));
+    if (Math.abs(ahead) < 150) cost -= 20;               // where he was a second ago, unless something else is clearly better
+    let against = false;
+    if (st.hdg != null) {
+      const dir = Math.atan2((t[i + 1][1] - t[i][1]) * k, (t[i + 1][0] - t[i][0]) * M) / R;
+      against = Math.abs(((st.hdg - dir) % 360 + 540) % 360 - 180) > 110;
+      if (against) cost += 10 + Math.min(230, (st.anti || 0) * 0.8);
+    }
+    if (!best || cost < best.cost) best = { cost, seg: i, along, off: q.d, against };
+  }
+  if (moved) st.anti = best.against ? (st.anti || 0) + moved : 0;
+  st.along = best.along;
+  return { seg: best.seg, along: best.along, off: best.off };
+}
+
+/* the stops still to reach, in the order of the ride: each one is looked for after the one before it, and the last is
+   the end of the route. (A loop ends where it starts: looked for on its own, its end was "already passed", so a new
+   route after leaving the line stopped at the stop before and never came back to the start.) */
+export function stopsAhead(t, c, stops, along) {
+  const out = [], total = c[c.length - 1];
+  let from = 0;
+  (stops || []).forEach((s, k) => {
+    let at = k === stops.length - 1 ? total : null;
+    if (at == null) {
+      let best = null;
+      for (let i = from; i < t.length - 1; i++) {
+        const q = proj(s, t[i], t[i + 1]);
+        if (!best || q.d < best.d - 5) best = { d: q.d, i, at: c[i] + (c[i + 1] - c[i]) * q.f };
+        else if (best.d < 25 && c[i] > best.at + 0.3) break;       // found: the next pass over the same place is another stop
+      }
+      if (best) { at = best.at; from = best.i; }
+    }
+    if (at != null && at > along + 0.05) out.push(s);
+  });
+  return out;
+}
+
+/* how far off the line the rider surely is: a GPS that knows its place only to 60 m cannot say 70 m off */
+export function sureOff(off, acc) { return Math.max(0, off - Math.max(0, (acc || 0) - 15)); }
+
+/* arrival: minutes left with the time model of the ride (min = cumulative minutes at even steps, route.mjs etaMinutes),
+   corrected by how the rider really goes (ratio, from pace()). Without a model: at 20 km/h */
+export function minutesLeft(min, total, along, ratio = 1) {
+  if (!min || min.length < 2 || !(total > 0)) return Math.max(0, total - along) / 20 * 60;
+  const x = Math.max(0, Math.min(1, along / total)) * (min.length - 1), i = Math.min(min.length - 2, Math.floor(x));
+  return Math.max(0, min[min.length - 1] - (min[i] + (min[i + 1] - min[i]) * (x - i))) * ratio;
+}
+/* real time / model time over what has been ridden, stops left out; 1 until 5 minutes of the model are done.
+   st = { t, left, real, model } kept by the caller */
+export function pace(st, left, moving, now) {
+  if (st.t != null) {
+    const dt = (now - st.t) / 60000, dm = st.left - left;
+    if (moving && dt < 1 && dm >= 0 && dm < 5) { st.real = (st.real || 0) + dt; st.model = (st.model || 0) + dm; }
+  }
+  st.t = now; st.left = left;
+  return st.model >= 5 ? Math.max(0.6, Math.min(1.8, (st.real + 8) / (st.model + 8))) : 1;   // +8: the first flat minutes say little about the climb
+}
+
+/* when the voice speaks: by time, not by metres. At 60 km/h downhill "50 m" is 3 seconds, on a 10% ramp it is half a
+   minute and there may be another road before. v = m/s, null when unknown */
+export function cueDist(v) {
+  if (v == null || !(v > 0)) return { far: 300, near: 50 };
+  const lim = (x, a, b) => Math.round(Math.max(a, Math.min(b, x)));
+  return { far: lim(v * 40, 120, 500), near: lim(v * 6, 25, 120) };
+}
+/* two turns close together: "Gira a destra, poi gira a sinistra", said once before the first */
+export function thenLine(text, then, gapM, v, lang = "it") {
+  if (!then || gapM > Math.max(40, Math.min(90, (v || 5) * 6))) return text;
+  return text + { it: ", poi ", en: ", then ", es: ", luego " }[lang in UNITS ? lang : "it"] + then.charAt(0).toLowerCase() + then.slice(1);
+}
+
 /* the next maneuver after the rider (5 m of slack) and the one after it */
 export function upcoming(ms, c, along) {
   const i = ms.findIndex((m) => c[m.i] > along + 0.005);
@@ -72,7 +167,7 @@ export function upcoming(ms, c, along) {
 
 /* "300 m", "1,2 km"; rounded like a car navigator */
 export function fmtDistNav(m, dec = ",") {
-  if (m >= 1000) return (m / 1000).toFixed(m >= 10000 ? 0 : 1).replace(".", dec) + " km";
+  if (m >= 975) return (m / 1000).toFixed(m >= 10000 ? 0 : 1).replace(".", dec) + " km";
   if (m >= 100) return Math.round(m / 50) * 50 + " m";
   return Math.max(0, Math.round(m / 10) * 10) + " m";
 }
@@ -123,9 +218,10 @@ export function offRoute(state, off, offM = 50, need = 3) {
    st = { i, far, near } kept by the caller; -> "far" | "near" | null */
 export function voiceCue(st, next, distM, far = 300, near = 50) {
   if (!next) return null;
-  if (st.i !== next.i) { st.i = next.i; st.far = st.near = false; }
+  // what was said for each maneuver is remembered: a position that goes back a few metres does not say a turn twice
+  if (st.i !== next.i) { const was = (st.told ||= {}); if (st.i != null) was[st.i] = [st.far, st.near]; st.i = next.i; [st.far, st.near] = was[next.i] || [false, false]; }
   if (distM <= near && !st.near) { st.near = st.far = true; return "near"; }
-  if (distM <= far && distM > near + 70 && !st.far) { st.far = true; return "far"; }
+  if (distM <= far && distM > near + Math.min(70, near * 1.4) && !st.far) { st.far = true; return "far"; }
   return null;
 }
 
@@ -159,10 +255,12 @@ export function localCue(st, along, next, distM, leftKm, gainM) {
   if (!next && distM == null) return null;
   const quiet = distM < 400 || (st.said != null && along - st.said < 1);
   const say = (c) => { st.said = along; return c; };
-  if (next && st.m !== next.i) { const first = st.m === undefined; st.m = next.i; if (!first && !quiet && distM > 1500) return say({ k: "turn", km: distM / 1000 }); }
+  const id = next ? next.i : "end";       // after the last turn: "carry on for X km" to the arrival
+  if (st.m !== id) { const first = st.m === undefined; st.m = id; if (!first && !quiet && distM > 1500) return say({ k: "turn", km: distM / 1000 }); }
   const k5 = Math.floor(along / 5);
   if (st.k5 === undefined) st.k5 = k5;
-  if (k5 > st.k5) { st.k5 = k5; if (!quiet && leftKm > 2) return say({ k: "left", km: leftKm, gain: gainM }); }
+  // a turn is near just as the 5 km are up: said after it, not lost
+  if (k5 > st.k5 && !quiet) { st.k5 = k5; if (leftKm > 2) return say({ k: "left", km: leftKm, gain: gainM }); }
   return null;
 }
 /* "Sei sul percorso giusto" (Rick 12-13/12/2026, both radios, bike and foot).

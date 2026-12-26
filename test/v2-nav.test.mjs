@@ -1,7 +1,8 @@
 // Bike navigator on the Giro (v2/lib/nav.mjs, Rick 11/11/2026)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { maneuvers, cumKm, gainLeft, locate, upcoming, fmtDistNav, routeBearing, offRoute, voiceCue, voiceText, spokenDist, fingerMoved, REROUTE, rerouteDue, rerouteDone, sayReroute, sidesByDistance, needsWakeLock, localCue, localText, reassureDue, reassureEvery, turnsPerKm } from "../v2/lib/nav.mjs";
+import { readFileSync } from "node:fs";
+import { maneuvers, cumKm, gainLeft, locate, upcoming, fmtDistNav, routeBearing, offRoute, voiceCue, voiceText, spokenDist, fingerMoved, REROUTE, rerouteDue, rerouteDone, follow, stopsAhead, sureOff, minutesLeft, pace, cueDist, thenLine, sayReroute, sidesByDistance, needsWakeLock, localCue, localText, reassureDue, reassureEvery, turnsPerKm } from "../v2/lib/nav.mjs";
 
 // a 2 km "L": 1 km north, then 1 km east (~ 0.009 deg lat = 1 km)
 const T = [];
@@ -165,4 +166,71 @@ test("nav: 'sei sul percorso giusto' never near a turn, never on a short stretch
   assert.equal(reassureDue({ ...base, now: t0 + 99 * MIN, every: Infinity }), false, "'Mai'");
   assert.equal(localText({ k: "ok" }), "Sei sul percorso giusto", "'percorso', not 'strada': fine on a trail");
   assert.equal(localText({ k: "ok" }, "en"), "You're on the right route");
+});
+
+/* a simulated ride on a real road (Mortirolo from Mazzo, 26/12/2026): a fix every second, GPS error drifting around +-sigma m */
+const REAL = JSON.parse(readFileSync(new URL("../data/curated_overrides.json", import.meta.url), "utf8")).mortirolo.versanti.find((v) => /Mazzo/.test(v.side)).track;
+function* fixes(t, sigma, mps = 6) {
+  let seed = 7, nx = 0, ny = 0, i = 0;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, g = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
+  const c = cumKm(t);
+  for (let km = 0, n = 0; km < c[c.length - 1]; km += mps / 1000, n++) {
+    while (i < c.length - 2 && c[i + 1] < km) i++;
+    const f = (km - c[i]) / ((c[i + 1] - c[i]) || 1); nx = nx * 0.9 + g() * sigma * 0.436; ny = ny * 0.9 + g() * sigma * 0.436;
+    const lat = t[i][0] + (t[i + 1][0] - t[i][0]) * f, lon = t[i][1] + (t[i + 1][1] - t[i][1]) * f;
+    yield { km, now: n * 1000, lat: lat + ny / 110540, lon: lon + nx / (111320 * Math.cos(lat * Math.PI / 180)) };
+  }
+}
+test("nav: up a pass and back down the same road, the position stays on the right leg", () => {
+  const t = REAL.concat(REAL.slice(0, -1).reverse()), c = cumKm(t), st = {};
+  let n = 0, wrong = 0;
+  for (const p of fixes(t, 6)) { n++; const L = follow(st, t, c, p, p.now); if (Math.abs(L.along - p.km) > 0.15) wrong++; }
+  assert.ok(n > 3000 && wrong / n < 0.02, `${wrong} wrong of ${n} (the nearest segment alone: 28%)`);
+  assert.ok(Math.abs(st.v - 6) < 3, "speed from the fixes: " + st.v);
+});
+test("nav: a short loop does not start at its end, and a gap in the signal is made up", () => {
+  const loop = [...T, ...[...Array(9)].map((_, k) => [46.009 - (k + 1) * 0.0009, 10.013]), ...[...Array(11)].map((_, k) => [46, 10.013 - k * 0.0013])], c = cumKm(loop), st = {};
+  assert.ok(follow(st, loop, c, { lat: 46.00001, lon: 10.00001 }, 0).along < 0.01, "at the start, not arrived");
+  for (let k = 1; k <= 8; k++) follow(st, loop, c, { lat: 46 + k * 0.0003, lon: 10 }, k * 5000);
+  const L = follow(st, loop, c, { lat: 46.009, lon: 10.0065 }, 300000);      // a tunnel, 1.2 km later
+  assert.ok(Math.abs(L.along - 1.5) < 0.03 && L.off < 5, JSON.stringify(L));
+});
+test("nav: turning back before the top moves the rider to the way home", () => {
+  const t = REAL.concat(REAL.slice(0, -1).reverse()), c = cumKm(t), st = {}, top = c[REAL.length - 1];
+  const half = REAL.slice(0, Math.round(REAL.length * 0.7)), there = half.concat(half.slice(0, -1).reverse());
+  let L; for (const p of fixes(there, 4)) L = follow(st, t, c, p, p.now);
+  assert.ok(L.along > top, "on the way down, not going backwards on the way up: " + L.along);
+});
+test("nav: a new route in a loop still comes back to the start", () => {
+  const loop = [...T, ...[...Array(9)].map((_, k) => [46.009 - (k + 1) * 0.0009, 10.013]), ...[...Array(11)].map((_, k) => [46, 10.013 - k * 0.0013])], c = cumKm(loop);
+  const A = { lat: 46, lon: 10, n: "A" }, B = { lat: 46.009, lon: 10, n: "B" }, D = { lat: 46.009, lon: 10.013, n: "D" }, E = { lat: 46, lon: 10, n: "E" };
+  const names = (along) => stopsAhead(loop, c, [A, B, D, E], along).map((s) => s.n).join("");
+  assert.equal(names(0.5), "BDE"); assert.equal(names(1.5), "DE"); assert.equal(names(2.5), "E");
+});
+test("nav: the voice speaks by time, faster means earlier", () => {
+  assert.deepEqual(cueDist(null), { far: 300, near: 50 });
+  assert.deepEqual(cueDist(60 / 3.6), { far: 500, near: 100 }, "downhill: 6 seconds before");
+  assert.deepEqual(cueDist(8 / 3.6), { far: 120, near: 25 }, "on a ramp: not half a minute before");
+  const st = {}, m = { i: 3 }, d = cueDist(8 / 3.6);
+  assert.equal(voiceCue(st, m, 118, d.far, d.near), "far"); assert.equal(voiceCue(st, m, 60, d.far, d.near), null); assert.equal(voiceCue(st, m, 20, d.far, d.near), "near");
+  assert.equal(thenLine("Gira a destra", "Gira a sinistra", 25, 5), "Gira a destra, poi gira a sinistra");
+  assert.equal(thenLine("Turn right", "Turn left", 25, 5, "en"), "Turn right, then turn left");
+  assert.equal(thenLine("Gira a destra", "Gira a sinistra", 300, 5), "Gira a destra");
+});
+test("nav: arrival from the time model and the rider's real pace; an uncertain GPS does not send off the route", () => {
+  const min = [0, 60, 75];                                   // 10 km up in an hour, 10 km down in 15 minutes
+  assert.equal(minutesLeft(min, 20, 0), 75); assert.equal(minutesLeft(min, 20, 10), 15); assert.equal(minutesLeft(min, 20, 5, 1.2), 54);
+  assert.equal(minutesLeft(null, 20, 0), 60, "no model: 20 km/h");
+  const st = {}; let r = 1;
+  for (let k = 0; k <= 60; k++) r = pace(st, 75 - k * 0.2, true, k * 15000);   // 12 model minutes in 15 real ones
+  assert.ok(Math.abs(r - 23 / 20) < 0.02, "slower than the model, taken with care at first: " + r);
+  pace(st, 63, false, 60 * 15000 + 50000); assert.ok(Math.abs(pace(st, 62.8, true, 60 * 15000 + 62000) - 1.15) < 0.02, "a stop does not count");
+  assert.equal(sureOff(70, 60), 25); assert.equal(sureOff(70, 5), 70);
+});
+test("nav: Radio Local - the 5 km line waits for the turn to pass; after the last turn it says how far the end is", () => {
+  const st = { m: 1, k5: 0 };
+  assert.equal(localCue(st, 5.01, { i: 1 }, 350, 10, 300), null);
+  st.m = 2; assert.deepEqual(localCue(st, 5.4, { i: 2 }, 900, 9.6, 280), { k: "left", km: 9.6, gain: 280 }, "said a little later, not lost");
+  assert.deepEqual(localCue({ m: 7, k5: 2 }, 12, null, 8000, 8, 700), { k: "turn", km: 8 }, "last turn done");
+  assert.equal(fmtDistNav(980), "1,0 km");
 });
