@@ -738,5 +738,15 @@
   "bbox": null,
   "target": "england-sud-ovest",
   "builtAt": "2026-12-25"
+ },
+ "osm_passes_mx_n.json": {
+  "bbox": [
+   -118.5,
+   22.4,
+   -97,
+   32.8
+  ],
+  "target": "mexico-nord",
+  "builtAt": "2026-12-26"
  }
 }
