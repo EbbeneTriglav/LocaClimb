@@ -6,3 +6,5 @@ package-lock.json
 .DS_Store
 *.zip
 e2e-shots/
+# written at every deploy by scripts/build_app_data.mjs
+data/app/

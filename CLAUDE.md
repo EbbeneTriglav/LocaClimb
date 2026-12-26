@@ -125,6 +125,9 @@ Production URL: https://locaride.app/ — hosting is GitHub Pages until the Clou
   `?mappa` = whole-screen map), `#/oggi`, `#/eventi` (`?e=<id>`), `#/giri`, `#/giro`, `#/profilo`. On phones and on computers the climb
   (`.cp`) and the start page cover the screen and the ONE map element is moved into their box (`mapToBox`/`mapOut`): take it out before replacing
   the panel's HTML. Search over climbs, rides, events: `v2/lib/find.mjs`. `salite/schede.json` (climb cards) is written with the pages.
+- Light start (26/12/2026): `scripts/build_app_data.mjs` runs at every Cloudflare deploy (`wrangler.jsonc` `build`) and writes `data/app/` (never committed):
+  Europe at start, `world.json` on demand (`loadWorld`/`indexAt`), region files in ~300 kB pieces. Without it the app reads the full files. A new field of
+  `osm_index.json` that the app must show goes in `packClimbs` + `unpackClimbs`.
 - Data URLs in `v2/lib/*.mjs` are built from `import.meta.url`, never from the page address.
 
 ## Code conventions

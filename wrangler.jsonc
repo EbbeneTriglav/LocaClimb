@@ -14,6 +14,8 @@
   // Workers Builds runs `wrangler preview` on every branch and stops without this block. Empty on purpose: a branch
   // build gets no database (cf/stats.js then stores nothing) and no secrets.
   "previews": {},
+  // Before every deploy: the light files the app starts from (data/app/, never committed). See v2/lib/data.mjs, "Light start".
+  "build": { "command": "node scripts/build_app_data.mjs" },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
