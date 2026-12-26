@@ -126,9 +126,10 @@ export function landmarkAt(p, pois, maxM = 40) {
 
 const BAR = /^(bar|caff[eè]|café|cafe|pub|osteria|enoteca)\b/i;
 const W = {
-  it: { at: (m) => m.kind === "water" ? "Alla fontana" : BAR.test(m.name) ? `Al ${m.name}` : `Al bar ${m.name}`, into: (s) => `in ${s}` },
+  it: { at: (m) => m.kind === "water" ? "Alla fontana" : /^(osteria|enoteca)\b/i.test(m.name) ? `All'${m.name}` : BAR.test(m.name) ? `Al ${m.name}` : `Al bar ${m.name}`,
+    into: (s) => (/^(sentiero|lungo\S*|ponte|viadotto|raccordo|passo|colle)\b/i.test(s) ? "sul " : "in ") + s },
   en: { at: (m) => m.kind === "water" ? "At the fountain" : `At ${m.name}`, into: (s) => `onto ${s}` },
-  es: { at: (m) => m.kind === "water" ? "En la fuente" : BAR.test(m.name) ? `En el ${m.name}` : `En el bar ${m.name}`, into: (s) => `hacia ${s}` }
+  es: { at: (m) => m.kind === "water" ? "En la fuente" : /^(osteria|enoteca)\b/i.test(m.name) ? `En la ${m.name}` : BAR.test(m.name) ? `En el ${m.name}` : `En el bar ${m.name}`, into: (s) => `hacia ${s}` }
 };
 /* the turn sentence, maneuver text already in the page language: "Alla fontana, gira a destra in Via Roma".
    The landmark only when the rider is there (near), the street always. */

@@ -82,7 +82,7 @@ test("radiolocal: the sentence, landmark only at the turn, street always", () =>
   assert.equal(turnLine("Turn right", m, true, "en"), "At the fountain, turn right onto Via Roma");
   assert.equal(turnLine("Gira a la derecha", { k: "right", mark: { kind: "bar", name: "Gino" } }, true, "es"), "En el bar Gino, gira a la derecha");
   assert.equal(turnLine("Gira a destra", null, true), "Gira a destra");
-  assert.equal(turnLine("Gira a sinistra", { k: "left", road: { trail: "101" }, mark: { kind: "water", name: "" } }, true), "Alla fontana, gira a sinistra in sentiero 101", "on foot: the trail number");
+  assert.equal(turnLine("Gira a sinistra", { k: "left", road: { trail: "101" }, mark: { kind: "water", name: "" } }, true), "Alla fontana, gira a sinistra sul sentiero 101", "on foot: the trail number");
 });
 
 test("radiolocal: a road is named once, not at every bend", () => {
@@ -116,4 +116,12 @@ test("radiolocal: a path without its own number takes the CAI number of its hiki
   assert.equal(roadAt(p, [{ ...path, tags: { highway: "residential" } }, route]), null, "only paths and tracks get a trail number");
   assert.deepEqual(roadNames([p, p], [path, route]), [{ trail: "101" }, null]);
   assert.match(streetsQuery([p]), /rel\(bw\)\["route"~"\^\(hiking\|foot\)\$"\]\["ref"\];out body;$/);
+});
+
+test("radiolocal: the right Italian article with the place", () => {
+  const L = (name, mark) => turnLine("Gira a destra", { k: "right", road: name && { name }, mark: mark && { kind: "bar", name: mark } }, true);
+  assert.equal(L("Lungolago Marconi"), "Gira a destra sul Lungolago Marconi");
+  assert.equal(L("Via Lungo Adda"), "Gira a destra in Via Lungo Adda");
+  assert.equal(L("", "Osteria del Passo"), "All'Osteria del Passo, gira a destra");
+  assert.equal(L("", "Bar Gino"), "Al Bar Gino, gira a destra");
 });
