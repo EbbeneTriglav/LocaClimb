@@ -748,5 +748,15 @@
   ],
   "target": "mexico-nord",
   "builtAt": "2026-12-26"
+ },
+ "osm_passes_mx_s.json": {
+  "bbox": [
+   -105,
+   14.4,
+   -90.2,
+   18.1
+  ],
+  "target": "mexico-sud",
+  "builtAt": "2026-12-26"
  }
 }
