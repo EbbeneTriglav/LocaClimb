@@ -58,11 +58,11 @@
     },
     {
      "side": "Da Ponte di Legno",
-     "startLat": 46.255,
-     "startLon": 10.50891,
-     "distance_km": 20.7,
-     "gain": 1359,
-     "avgGradient": 6.6
+     "startLat": 46.26086,
+     "startLon": 10.51702,
+     "distance_km": 17,
+     "gain": 1295,
+     "avgGradient": 7.6
     }
    ]
   },
