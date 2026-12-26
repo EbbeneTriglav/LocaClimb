@@ -53,14 +53,14 @@
   "title": "altimetria, pendenze e Giro",
   "promise": "Quattro versanti km per km, rapporti, acqua, chiusura e i passaggi del Giro.",
   "sides": {
-   "Da Tovo di Sant'Agata": "La strada del Giro 2012 parte da Tovo e sale per conto suo: 12,6 km, stretta e irregolare, con un tratto in cemento oltre il 20% prima di unirsi alla strada di Mazzo, poco sotto il passo. Attenzione: altimetria e numeri di questo versante sono ancora quelli di un'altra strada, che da Tovo raggiunge subito quella di Mazzo. Li correggiamo all'inizio di gennaio 2027.",
+   "Da Tovo di Sant'Agata": "È la strada del Giro 2012, e da Tovo sale per conto suo: 12,4 km, stretta e irregolare, con un tratto in cemento oltre il 20%. Il km 2 è già al 14,4% e il km 5, al 15%, è il più duro. Si respira solo al km 9, al 4,5%, poi si torna per 2 km sopra l'11%. Poco sotto il passo trova la strada di Mazzo.",
    "Da Mazzo di Valtellina": "È il Mortirolo di Pantani. Il primo chilometro inganna, perché è quasi piano. Poi non si respira più: dal km 3 al km 9 ogni chilometro resta sopra il 10,5%, e il km 5 e il km 6 superano il 14%. Al km 8 c'è il monumento a Marco Pantani, con un punto acqua lì vicino. Dopo il km 9 si torna sotto il 10%, che a quel punto sembra poco.",
    "Da Grosio": "È il versante più lungo e più regolare. I primi 4 km servono per scaldarsi, il km 7 concede una pausa, poi dal km 9 alla cima si resta attorno al 9%. Faticoso, ma si trova un ritmo.",
    "Da Monno": "È la salita dalla Val Camonica, la più corta. Il km 3 sfiora già il 10%, il km 8 è quasi un falsopiano e il km 9 è il più duro, al 10,9%. L'ultimo tratto è facile."
   },
   "sections": [
    {"h": "Quale versante scegliere", "p": ["Se è la tua prima volta, sali da Monno o da Grosio. Da Mazzo servono gambe e rapporti agili: non c'è un punto in cui recuperare.", "Per scendere scegli Monno o Grosio. Verso Mazzo la strada è stretta e molto ripida."]},
-   {"h": "Rapporti, tempi e acqua", "list": ["Da Mazzo, con 3 W/kg serve un 34×36. Con 3,5 W/kg basta un 34×30.", "Con 3 W/kg servono circa 1 ora e 26 minuti da Mazzo, 1 ora e 28 da Grosio e 58 minuti da Monno.", "Da Mazzo troviamo acqua al km 5,2, al km 8,2 e nell'ultimo chilometro, ma non troviamo bar lungo la salita.", "Da Grosio c'è acqua al km 6,4, al km 8,6, al km 9,8 e al km 11.", "Da Monno trovi un ristorante al km 8,5 e un albergo ristorante al km 9,6."], "small": "Tempi e rapporti sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."},
+   {"h": "Rapporti, tempi e acqua", "list": ["Da Mazzo, con 3 W/kg serve un 34×36. Con 3,5 W/kg basta un 34×30.", "Con 3 W/kg servono circa 1 ora e 26 minuti da Mazzo e da Tovo, 1 ora e 28 da Grosio e 58 minuti da Monno.", "Da Mazzo troviamo acqua al km 5,2, al km 8,2 e nell'ultimo chilometro, ma non troviamo bar lungo la salita.", "Da Grosio c'è acqua al km 6,4, al km 8,6, al km 9,8 e al km 11.", "Da Monno trovi un ristorante al km 8,5 e un albergo ristorante al km 9,6."], "small": "Tempi e rapporti sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."},
    {"h": "Quando salire senza auto", "p": ["Nel 2027 la strada chiude ai mezzi a motore per Enjoy Stelvio Valtellina sabato 12 giugno e giovedì 26 agosto."]}
   ],
   "giro": {
@@ -259,6 +259,29 @@
    ["Giro d'Italia", "https://www.giroditalia.it/en/blockhaus/"],
    ["Wikipedia", "https://it.wikipedia.org/wiki/Cima_Blockhaus"],
    ["ProCyclingStats", "https://www.procyclingstats.com/location/blockhaus"]
+  ]
+ },
+ "grappa": {
+  "checked": "2026-12-25",
+  "title": "altimetria, pendenze e Giro",
+  "promise": "Quattro versanti km per km, tempi, acqua, strada d'inverno e la storia al Giro.",
+  "sides": {
+   "Da Semonzo": "È il Grappa del Giro d'Italia, quello del 2010, del 2014 e del 2024. Dal primo chilometro si sta quasi sempre tra il 6 e il 10%. Si respira solo al km 11, al 3,8%, e subito dopo arriva il pezzo peggiore: il km 13, al 12,4%. Non è finita: l'ultimo chilometro torna oltre il 10%.",
+   "Da Romano d'Ezzelino": "È la strada Cadorna, la scelta giusta per salire con calma. I primi 8 km sono i più impegnativi, con il km 2 e il km 3 oltre il 9%. Poi si sale piano, e tra il km 14 e il km 16 è quasi pianura. Gli ultimi 8 km tornano tra il 6 e il 9%: tieni qualcosa per il finale.",
+   "Da Caupo": "È il versante di Feltre, il più lungo e il più tranquillo. I primi 5 km sono duri, tra il 7,5 e il 10%, poi la strada si addolcisce e ci sono anche due tratti in discesa. Gli ultimi 2 km tornano ripidi, fino al 9,7%.",
+   "Da Possagno": "È il versante più irregolare, con i tratti più ripidi. Dal km 5 al km 8 si sale tra il 10 e il 13%, e tra il km 12 e il km 14 si resta sopra l'11%. Poi la strada scende per circa 3 km prima dell'ultima parte, che chiude al 12%. Da fare solo con gambe allenate e rapporti agili."
+  },
+  "sections": [
+   {"h": "Quale versante scegliere", "p": ["Prima volta sul Grappa? Sali da Romano d'Ezzelino. Se cerchi la salita del Giro, parti da Semonzo. Un bell'anello: su da Semonzo e giù dalla Cadorna."]},
+   {"h": "Tempi, acqua e soste", "list": ["Con 3 W/kg servono circa 1 ora e 47 minuti da Semonzo, 2 ore e 4 da Romano d'Ezzelino, 2 ore e 7 da Caupo e 2 ore e 15 da Possagno.", "Con 4 W/kg, 1 ora e 20, 1 ora e 33, 1 ora e 36 e 1 ora e 42.", "L'acqua è poca su tutti i versanti: la troviamo alla partenza da Semonzo e da Romano, e al km 3,3 da Possagno. Da Caupo non ne troviamo.", "Per una sosta: da Semonzo due ristoranti, al km 7,9 e al km 12,5; da Romano uno a Ponte San Lorenzo, al km 16,9; da Caupo il Forcelletto, al km 20."], "small": "I tempi sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."},
+   {"h": "D'inverno", "p": ["Di solito resta aperta la strada Cadorna, da Romano d'Ezzelino. Le altre possono chiudere per neve, ghiaccio o pericolo valanghe. Controlla la viabilità prima di partire."]},
+   {"h": "La montagna della Grande Guerra", "p": ["In cima c'è il sacrario militare dei caduti della Prima guerra mondiale. La strada da Romano d'Ezzelino nacque allora per l'esercito e porta il nome del generale Cadorna."]},
+   {"h": "Al Giro d'Italia", "p": ["Il Giro ci è salito in otto edizioni: 1968, 1974, 1982, 2010, 2014, 2017, 2024 e 2025. L'arrivo in cima c'è stato due volte: nel 1968 vinse Emilio Casalini, nel 2014 Nairo Quintana, in una cronometro da Bassano del Grappa.", "Nel 2010 Vincenzo Nibali vinse ad Asolo, la sua prima tappa al Giro, dopo una grande discesa dal Grappa. Nel 2024 si è salito due volte da Semonzo nella stessa tappa: Tadej Pogačar è andato via da solo e ha vinto a Bassano, in maglia rosa."]}
+  ],
+  "sources": [
+   ["ProCyclingStats", "https://www.procyclingstats.com/location/monte-grappa"],
+   ["BiciVeneto", "https://biciveneto.it/monte-grappa/climbing-monte-grappa.html"],
+   ["Giro d'Italia", "https://www.giroditalia.it/en/news/memories-from-monte-grappa-2010-nibali-phenomenal-descent-and-first-stage-win-at-the-giro"]
   ]
  }
 }

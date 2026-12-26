@@ -143,7 +143,7 @@ h3{margin:20px 0 4px;font-size:18px}.lead{font-size:18px;color:#c9d2dc}
 .cta{display:block;text-align:center;background:#c6f135;color:#0d1014;font:800 italic 22px BC,sans-serif;text-transform:uppercase;text-decoration:none;padding:14px;border-radius:28px;margin:20px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #232a33}th{color:#8a9aad;font-weight:600}th+th{text-align:right}.txt th{text-align:left}
 td.n{text-align:right;white-space:nowrap}svg,main img{width:100%;height:auto;display:block;background:#11161c;border-radius:12px}.t{fill:#8a9aad;font-size:12px}
-main~footer .px{width:1px;height:1px;opacity:0}ul.list{list-style:none;padding:0;columns:2;column-gap:24px}ul.list li{break-inside:avoid;padding:4px 0}ul.say{padding-left:20px}ul.say li{margin:6px 0}small{color:#8a9aad}
+main~footer .px{width:1px;height:1px;opacity:0}ul.list{list-style:none;padding:0;columns:2;column-gap:24px}ul.list li{break-inside:avoid;padding:4px 0}ul.say{padding-left:20px}ul.say li{margin:6px 0}table.k4 th,table.k4 td{padding-left:3px;padding-right:3px}table.k4 th{font-size:13px}small{color:#8a9aad}
 footer{color:#8a9aad;font-size:13px;padding-top:24px;padding-bottom:40px}@media(max-width:520px){h1{font-size:36px}ul.list{columns:1}}`;
 
 /* these pages run no script: a 1x1 image counts their views (cf/stats.js handlePixel) */
@@ -206,7 +206,7 @@ function kmTableHtml(rows) {
   const tight = rows.length > 2, heads = tight ? shortSides(rows.map((r) => r.side)) : rows.map((r) => r.side);
   const cell = (x) => (x ? `${esc(it1(x.pct))}%${x.to % 1 > 0.01 ? (tight ? `<br><small>fino a ${esc(it1(x.to))}</small>` : ` <small>(fino al km ${esc(it1(x.to))})</small>`) : ""}` : "");
   return `<h2>Pendenza km per km</h2>
-<table><thead><tr><th>Km</th>${heads.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>
+<table${rows.length > 3 ? ' class="k4"' : ""}><thead><tr><th>Km</th>${heads.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>
 ${Array.from({ length: n }, (_, i) => `<tr><td>${i + 1}</td>${cols.map((x) => `<td class="n">${cell(x[i])}</td>`).join("")}</tr>`).join("\n")}
 </tbody></table>`;
 }
