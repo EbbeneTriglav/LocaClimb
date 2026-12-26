@@ -191,3 +191,13 @@ test("Mortirolo from Tovo: the real road of the 2012 Giro, no warning left in th
   minutes("mortirolo", side, 86, 65);
   assert.doesNotMatch(stories.mortirolo.sides[side], /Attenzione|correggiamo/);
 });
+
+test("Gavia: the numbers written in the text are still the ones of our data", () => {
+  const id = "gavia", po = sidesOf(id)("Da Ponte di Legno"), bo = sidesOf(id)("Da Bormio");
+  assert.ok(near(curated(id, "Da Ponte di Legno").distance_km, 17, 0.3) && all(po.slice(0, 3), 0, 5.5) && near(po[7], 13.4) && Math.max(...po) === po[7] && all(po.slice(11), 7.5, 11.1) && near(po[14], 11), txt(po));
+  assert.ok(near(bo[12], 9.8) && near(bo[19], 10.7) && Math.max(...bo) === bo[19] && all(bo.slice(5, 9), 5.7, 8.2) && all(bo.slice(-4), 2.5, 4.8), txt(bo));
+  minutes(id, "Da Ponte di Legno", 100, 75); minutes(id, "Da Bormio", 115, 86);
+  for (const [w, f, r] of [[3, 34, 34], [4, 36, 28]]) { const q = gearsFor(climbSide(id, "Da Ponte di Legno"), w).gear; assert.deepEqual([q.f, q.r], [f, r]); }
+  assert.deepEqual(events.filter((e) => e.climbs.includes(id)).map((e) => e.date).sort(), ["2027-05-25", "2027-06-19", "2027-07-04", "2027-08-29"]);
+  assert.equal(stories[id].giro.wins.length, 10);
+});

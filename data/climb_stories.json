@@ -283,5 +283,30 @@
    ["BiciVeneto", "https://biciveneto.it/monte-grappa/climbing-monte-grappa.html"],
    ["Giro d'Italia", "https://www.giroditalia.it/en/news/memories-from-monte-grappa-2010-nibali-phenomenal-descent-and-first-stage-win-at-the-giro"]
   ]
+ },
+ "gavia": {
+  "checked": "2026-12-26",
+  "title": "altimetria, pendenze e Giro",
+  "promise": "Due versanti km per km, rapporti, tempi, acqua, chiusura e tutti i passaggi del Giro.",
+  "sides": {
+   "Da Ponte di Legno": "È il Gavia del Giro d'Italia 2027. I primi 3 km sono dolci e servono a scaldarsi, poi la strada si fa stretta e ripida. Il km 8, al 13,4%, è il più duro e arriva quando sei appena a metà. Dal km 12 alla cima si resta sempre sopra il 7,5%, con il km 15 all'11%. A circa 3 km dal passo c'è una galleria buia: porta una luce.",
+   "Da Bormio": "Lunga e divisa in due. I primi 12 km seguono la valle fino a Santa Caterina Valfurva, con un tratto più impegnativo tra il km 6 e il km 9. La salita vera comincia al km 13, quasi al 10%, e arriva al punto più duro al km 20, al 10,7%. Gli ultimi 4 km sono più facili, tra il 2,5 e il 5%, in mezzo ai laghi e ai ghiacciai."
+  },
+  "sections": [
+   {"h": "Quale versante scegliere", "p": ["Da Ponte di Legno se vuoi il Gavia più duro, quello del Giro. Da Bormio se preferisci una salita più lunga, con una strada più larga e tratti per respirare."]},
+   {"h": "Rapporti, tempi e acqua", "list": ["Da Ponte di Legno, con 3 W/kg serve un 34×34. Con 4 W/kg basta un 36×28.", "Con 3 W/kg servono circa 1 ora e 40 minuti da Ponte di Legno e 1 ora e 55 da Bormio. Con 4 W/kg, 1 ora e 15 e 1 ora e 26.", "La stima non conta la quota: sopra i 2000 metri l'aria è più sottile e si va un po' più piano.", "Da Ponte di Legno troviamo acqua al km 4,2 e al km 9,5: riempi lì le borracce, poi non ce n'è fino in cima.", "Da Bormio l'ultima acqua è a Santa Caterina, al km 11,1, dove ci sono anche bar, ristoranti e alimentari."], "small": "Tempi e rapporti sono stime di LocaRide, per un ciclista di 70 kg con una bici di 8 kg. Nell'app puoi mettere i tuoi numeri."},
+   {"h": "Quando salire senza auto", "p": ["Nel 2027 la strada chiude ai mezzi a motore per Enjoy Stelvio Valtellina sabato 19 giugno e domenica 29 agosto. Domenica 4 luglio c'è la Granfondo Gavia e Mortirolo, con partenza da Ponte di Legno."]}
+  ],
+  "giro": {
+   "first": true,
+   "p": ["Martedì 25 maggio 2027 il Gavia sarà la Cima Coppi del Giro d'Italia, il punto più alto della corsa: si sale da Ponte di Legno, tra due passaggi sul Mortirolo, nella tappa 16 da Sondrio ad Aprica.", "Il giorno che lo ha reso leggenda è il 5 giugno 1988. Sotto una bufera di neve Johan van der Velde passò primo in cima in maniche corte, poi si fermò a scaldarsi e arrivò con 47 minuti di ritardo. Erik Breukink vinse la tappa, Andrew Hampsten prese la maglia rosa e la portò fino a Milano: fu il primo non europeo a vincere il Giro.", "Finora i passaggi sono dieci, l'ultimo nel 2014. Altre quattro volte la neve lo ha tolto dal percorso: nel 1961, nel 1989, nel 2013 e nel 2019."],
+   "wins": [[1960, "Trento–Bormio", "", "Imerio Massignan"], [1988, "Chiesa in Valmalenco–Bormio", "", "Johan van der Velde"], [1996, "Cavalese–Aprica", "", "Hernán Buenahora"], [1999, "Madonna di Campiglio–Aprica", "", "José Jaime González"], [2000, "Selva di Val Gardena–Bormio", "", "José Jaime González"], [2004, "Cles–Bormio 2000", "", "Vladimir Miholjević"], [2006, "Trento–Aprica", "", "Juan Manuel Gárate"], [2008, "Rovetta–Tirano", "", "Julio Alberto Pérez Cuapio"], [2010, "Bormio–Passo del Tonale", "", "Johann Tschopp"], [2014, "Ponte di Legno–Val Martello", "", "Robinson Chalapud"]]
+  },
+  "sources": [
+   ["Giro d'Italia", "https://www.giroditalia.it/en/gavia/"],
+   ["Wikipedia", "https://en.wikipedia.org/wiki/Gavia_Pass"],
+   ["TOUR Magazin", "https://www.tour-magazin.de/en/professional-cycling/latest-news/giro-d-italia-2027-a-challenging-first-week-a-gruelling-queen-stage-the-highlights-of-the-tour-of-italy/"],
+   ["Cycling Weekly", "https://cyclingweekly.com/news/racing/giro-ditalia/gavia-climb-looking-unlikely-due-significant-risk-avalanches-queen-stage-giro-ditalia-2019-424992"]
+  ]
  }
 }
