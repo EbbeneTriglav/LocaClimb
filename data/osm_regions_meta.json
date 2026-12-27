@@ -768,5 +768,15 @@
   "bbox": null,
   "target": "kosovo",
   "builtAt": "2026-12-27"
+ },
+ "osm_passes_rw.json": {
+  "bbox": [
+   28.8,
+   -2.9,
+   30.9,
+   -1
+  ],
+  "target": "ruanda",
+  "builtAt": "2026-12-27"
  }
 }
