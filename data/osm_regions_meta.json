@@ -778,5 +778,15 @@
   ],
   "target": "ruanda",
   "builtAt": "2026-12-27"
+ },
+ "osm_passes_kg.json": {
+  "bbox": [
+   69.2,
+   39.1,
+   80.3,
+   43.3
+  ],
+  "target": "kirghizistan",
+  "builtAt": "2026-12-27"
  }
 }
