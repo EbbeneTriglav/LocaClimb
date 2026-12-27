@@ -763,5 +763,10 @@
   "bbox": null,
   "target": "iceland",
   "builtAt": "2026-12-26"
+ },
+ "osm_passes_xk.json": {
+  "bbox": null,
+  "target": "kosovo",
+  "builtAt": "2026-12-27"
  }
 }
