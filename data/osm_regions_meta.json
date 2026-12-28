@@ -803,5 +803,15 @@
   "bbox": null,
   "target": "georgia",
   "builtAt": "2026-12-28"
+ },
+ "osm_passes_th.json": {
+  "bbox": [
+   97.3,
+   17.5,
+   101.5,
+   20.5
+  ],
+  "target": "thailandia-nord",
+  "builtAt": "2026-12-28"
  }
 }
