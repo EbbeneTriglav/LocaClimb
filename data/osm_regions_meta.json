@@ -788,5 +788,15 @@
   ],
   "target": "kirghizistan",
   "builtAt": "2026-12-27"
+ },
+ "osm_passes_in_hm.json": {
+  "bbox": [
+   73,
+   29.6,
+   80.5,
+   36.2
+  ],
+  "target": "india-himalaya",
+  "builtAt": "2026-12-28"
  }
 }
