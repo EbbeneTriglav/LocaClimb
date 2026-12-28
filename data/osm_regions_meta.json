@@ -798,5 +798,10 @@
   ],
   "target": "india-himalaya",
   "builtAt": "2026-12-28"
+ },
+ "osm_passes_ge.json": {
+  "bbox": null,
+  "target": "georgia",
+  "builtAt": "2026-12-28"
  }
 }
