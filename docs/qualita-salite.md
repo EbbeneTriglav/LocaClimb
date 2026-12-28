@@ -1,10 +1,10 @@
-# Qualita' della ricerca salite (2026-12-21)
+# Qualita' della ricerca salite (2026-12-28)
 
 Generato da `scripts/discover_quality.mjs` (ogni lunedi', discover-quality.yml). Un segnale = "vai a guardare", non "sbagliato".
 
 - Regioni cercate: 176 su 177; mai cercate: 1
-- Versanti trovati: 138160; con almeno un segnale: 8239 (6.0%)
-- Salite note senza salita pubblicata entro 1 km: 110 su 394
+- Versanti trovati: 138188; con almeno un segnale: 8228 (6.0%)
+- Salite note senza salita pubblicata entro 1 km: 109 su 399
 
 ## Regioni con piu' segnali (prime 15)
 
@@ -12,18 +12,18 @@ Generato da `scripts/discover_quality.mjs` (ogni lunedi', discover-quality.yml).
 |---|---|---|---|---|---|---|---|---|---|
 | faroe | 20 | 29 | 8 | 27.6 | 1 | 6 | 0 | 7 | 0 |
 | nepal | 2589 | 3541 | 680 | 19.2 | 57 | 323 | 52 | 482 | 0 |
-| vietnam-nord | 2050 | 2606 | 486 | 18.6 | 45 | 139 | 10 | 420 | 0 |
-| filippine-luzon | 429 | 598 | 96 | 16.1 | 8 | 26 | 2 | 76 | 0 |
-| oman-emirati | 53 | 62 | 10 | 16.1 | 0 | 3 | 0 | 10 | 0 |
+| vietnam-nord | 2056 | 2620 | 480 | 18.3 | 45 | 140 | 10 | 416 | 0 |
+| filippine-luzon | 430 | 597 | 96 | 16.1 | 8 | 26 | 2 | 76 | 0 |
+| oman-emirati | 54 | 63 | 10 | 15.9 | 0 | 3 | 0 | 10 | 0 |
 | guatemala | 1470 | 2077 | 329 | 15.8 | 29 | 141 | 49 | 195 | 0 |
 | costa-rica | 530 | 745 | 113 | 15.2 | 10 | 39 | 10 | 80 | 0 |
 | colombia-sud | 1214 | 1608 | 203 | 12.6 | 19 | 77 | 19 | 141 | 0 |
 | iceland | 62 | 84 | 10 | 11.9 | 0 | 6 | 0 | 9 | 0 |
-| usa-kentucky | 308 | 374 | 44 | 11.8 | 1 | 13 | 0 | 43 | 0 |
-| india-himalaya | 1680 | 2045 | 235 | 11.5 | 17 | 146 | 26 | 138 | 0 |
+| india-himalaya | 1681 | 2047 | 235 | 11.5 | 17 | 146 | 27 | 137 | 0 |
 | colombia-nord | 1157 | 1543 | 177 | 11.5 | 15 | 59 | 19 | 131 | 0 |
+| usa-kentucky | 306 | 373 | 42 | 11.3 | 1 | 12 | 0 | 42 | 0 |
+| georgia | 607 | 725 | 81 | 11.2 | 1 | 30 | 4 | 66 | 0 |
 | ukraine-carpazi | 303 | 338 | 38 | 11.2 | 2 | 3 | 0 | 37 | 0 |
-| georgia | 608 | 726 | 80 | 11.0 | 1 | 30 | 4 | 65 | 0 |
 | honduras | 1135 | 1531 | 165 | 10.8 | 14 | 31 | 11 | 143 | 0 |
 
 Segnali:
@@ -35,6 +35,8 @@ Segnali:
 
 ## Salite note mancanti (data/climbs_extra.json)
 
+- Capo Berta (capo-berta, 43.89268, 8.07219) - zona liguria: la piu' vicina e' Colle San Leonardo a 1.4 km
+- San Fermo della Battaglia (san-fermo-della-battaglia, 45.80853, 9.04885) - zona lombardia: la piu' vicina e' Sasso di Cavallasca a 1.4 km
 - Puianello (Modena) (puianello, 44.4262, 10.9293) - zona er: la piu' vicina e' Monte Vallaro a 2.5 km
 - Puy de Dôme (puy-de-dome, 45.77265, 2.96441) - zona france-auvergne: la piu' vicina e' Col de Ceyssat a 1.2 km
 - Laguna Negra (Vinuesa) (laguna-negra, 41.99595, -2.84794) - zona spain-nord: la piu' vicina e' Passo a 1.8 km
@@ -66,25 +68,22 @@ Segnali:
 - I Cappuccini (gt-i-cappuccini, 42.99041, 12.57042) - zona marche-umbria: la piu' vicina e' Collemancio a 3.9 km
 - Saver (gt-saver, 45.94615, 13.64308) - zona veneto-fvg: la piu' vicina e' Krašče a 3.5 km
 - Bardonecchia (Jafferau) (gt-bardonecchia-jafferau, 45.08623, 6.74239) - zona france-rhone-alpes: la piu' vicina e' Passo a 4.6 km
-- Andorre Arcalis (gt-andorre-arcalis, 42.61607, 1.49091) - zona france-midi-pyrenees: la piu' vicina e' Port de Rat a 1.2 km
 - Mont des Alouettes (gt-mont-des-alouettes, 46.89477, -1.01026): la piu' vicina e' Col des Montarons a 370.3 km
 - Collada de la Hoz (gt-collada-de-la-hoz, 43.01152, -5.08504) - zona spain-nord: la piu' vicina e' Passo a 1.3 km
 - Puerto de la Ventana (gt-puerto-de-la-ventana, 36.70917, -5.27398) - zona spain-sud: la piu' vicina e' Salita presso Benaoján a 1.5 km
 - Alto del Moncayo (gt-alto-del-moncayo, 41.7662, -1.82083) - zona spain-nord: la piu' vicina e' Collado de Juan Abarca a 3 km
 - Alto Monte Faro (gt-alto-monte-faro, 42.216, -8.91176) - zona spain-nord: la piu' vicina e' Alto da Fanica a 8.2 km
-- Alto de Baeza (gt-alto-de-baeza, 37.64215, -4.33852) - zona spain-sud: la piu' vicina e' Cerro de Alensiano a 2.3 km
 - Alto La Escrita (gt-alto-la-escrita, 42.86403, -3.90828) - zona spain-nord: la piu' vicina e' La Serna a 3.8 km
 - Alto de Babia (gt-alto-de-babia, 43.09898, -6.13115) - zona spain-nord: la piu' vicina e' Torce a 3.6 km
-- Alto de Orgiva (gt-alto-de-orgiva, 36.90052, -3.4239) - zona spain-sud: la piu' vicina e' Casas de Piños a 3.5 km
 - Alto Fuente de Rubielos (gt-alto-fuente-de-rubielos, 40.22752, -0.6969) - zona spain-centro: la piu' vicina e' Cima senza nome a 6.1 km
 - Alto de San Jerónimo (gt-alto-de-san-jeronimo, 37.89248, -4.87377) - zona spain-sud: la piu' vicina e' Puerto Artafi a 7.8 km
 - Alto del Cabecico (gt-alto-del-cabecico, 37.767, -1.1497) - zona spain-sud: la piu' vicina e' La Cadena a 13.1 km
 - Puerto de la Forestal (gt-puerto-de-la-forestal, 38.28455, -4.87058) - zona spain-sud: la piu' vicina e' Puerto de la Chimorra a 8.4 km
 - Puerto del Torcal (gt-puerto-del-torcal, 36.97772, -4.54609) - zona spain-sud: la piu' vicina e' Puerto de Chispa a 2.5 km
-- Puerto del Salto del Caballo (gt-puerto-del-salto-del-caballo, 36.86529, -3.8444) - zona spain-sud: la piu' vicina e' Camino de Frigiliana a 9.4 km
+- Puerto del Salto del Caballo (gt-puerto-del-salto-del-caballo, 36.86529, -3.8444) - zona spain-sud: la piu' vicina e' Collado Carne a 1.1 km
 - Château de Montjuïc (gt-chateau-de-montjuic, 41.36338, 2.16614) - zona spain-centro: la piu' vicina e' Turó de la Creueta del Coll a 6.4 km
 - Alto de Mougás (gt-alto-de-mougas, 42.05057, -8.87386) - zona spain-nord: la piu' vicina e' Alto da Oliveira a 2 km
-- San Marino (gt-san-marino, 43.93333, 12.46667) - zona er: la piu' vicina e' Monte Ventoso a 3.6 km
+- San Marino (gt-san-marino, 43.93333, 12.46667) - zona er: la piu' vicina e' Monte San Lorenzo a 3.3 km
 - San Tomaso Agordino (gt-san-tomaso-agordino, 46.38333, 11.98333) - zona trentino-aa: la piu' vicina e' Canacede a 1.8 km
 - Via Francesco Petrarca (gt-via-francesco-petrarca, 40.81587, 14.20846) - zona italy-sud: la piu' vicina e' Collina dei Camaldoli a 5 km
 - Vajont (gt-vajont, 46.1471, 12.6962) - zona veneto-fvg: la piu' vicina e' Forcella Claupa a 5.4 km
@@ -115,7 +114,8 @@ Segnali:
 - Côte de Mont Violette (gt-cote-de-mont-violette, 50.62087, 1.6752): la piu' vicina e' Mont Lambert a 11.2 km
 - Côte de Herquelingue (gt-cote-de-herquelingue, 50.6915, 1.65292): la piu' vicina e' Mont Lambert a 3.2 km
 - Côte de Burs (gt-cote-de-burs, 42.91745, 0.8733) - zona france-midi-pyrenees: la piu' vicina e' Route de Nabos a 2.9 km
-- ... e altre 30 (elenco completo in docs/qualita-salite.json)
+- Côte de Saint-Rémy-Lès-Chevreuse (gt-cote-de-saint-remy-les-chevreuse, 48.70549, 2.07111): la piu' vicina e' Côte de Châteaufort a 3.9 km
+- ... e altre 29 (elenco completo in docs/qualita-salite.json)
 
 ## Esempi da controllare (2 per regione, le peggiori)
 
@@ -137,16 +137,16 @@ Segnali:
 - colombia-sud: Cima senza nome - Versante Sud-Est (14 km al 4.9%): picco - https://locaride.app/#/s/osm-rt73197x-7759237
 - iceland: Fjarðarheiði - Da Seyðisfjörður (13.4 km al 5%): picco - https://locaride.app/#/s/osm-rt6525925x-1422382
 - iceland: Veiðivötn - Versante Sud-Ovest (2 km al 6.2%): picco, salto - https://locaride.app/#/s/osm-rt6413598x-1880309
-- usa-kentucky: Cima senza nome - Versante Sud (3.6 km al 9.3%): salto - https://locaride.app/#/s/osm-rt3688102x-8297995
-- usa-kentucky: Potato Knob - Versante Nord (2.9 km al 15.9%): ripida, picco, salto - https://locaride.app/#/s/osm-rt3677141x-8336046
 - india-himalaya: Cima senza nome - Versante Sud-Est (9.6 km al 8.4%): salto - https://locaride.app/#/s/osm-rt3350310x7866801
 - india-himalaya: Kaksang La - Versante Nord-Est (26.4 km al 3.4%): piatta - https://locaride.app/#/s/osm-rt3343674x7855630
 - colombia-nord: Vía Chitagá - Cerrito - Da Chitagá (28.9 km al 4.9%): picco - https://locaride.app/#/s/osm-rt698744x-7268103
 - colombia-nord: Cima senza nome - Versante Est (3.7 km al 15.5%): ripida, salto - https://locaride.app/#/s/osm-rt679857x-7274154
+- usa-kentucky: Cima senza nome - Versante Sud (3.6 km al 9.3%): salto - https://locaride.app/#/s/osm-rt3688102x-8297995
+- usa-kentucky: Potato Knob - Versante Nord (2.9 km al 15.9%): ripida, picco, salto - https://locaride.app/#/s/osm-rt3677141x-8336046
+- georgia: Mount Sakhsa - Da Lower Roka (12.8 km al 12.3%): picco, salto - https://locaride.app/#/s/osm-rt4261354x4410314
+- georgia: Jvari Pass - Da Gudauri (5 km al 6%): picco, salto - https://locaride.app/#/s/osm-rt4250446x4445373
 - ukraine-carpazi: Zvorets - Da Verkhnia Rozhanka (3.1 km al 15.3%): ripida - https://locaride.app/#/s/osm-rt4878551x2347984
 - ukraine-carpazi: Salita presso Holovy - Da Yablunytsia (7.7 km al 7.8%): salto - https://locaride.app/#/s/osm-rt4803933x2485810
-- georgia: Сохс - Da Дæллаг Рукъ (12.8 km al 12.3%): picco, salto - https://locaride.app/#/s/osm-rt4261354x4410314
-- georgia: ჯვრის უღელტეხილი - Da გუდაური (5 km al 6%): picco, salto - https://locaride.app/#/s/osm-rt4250446x4445373
 - honduras: Cima senza nome - Da Opatoro (28.2 km al 3.1%): piatta - https://locaride.app/#/s/osm-rt1419188x-8783588
 - honduras: Palo Colorado - Da San Miguel de Selguapa (5 km al 8.3%): salto - https://locaride.app/#/s/osm-rt1441203x-8784080
 

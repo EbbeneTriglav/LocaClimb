@@ -1,14 +1,32 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-28",
  "regions": 177,
  "searched": 176,
  "never": [
   "brazil-nordeste"
  ],
- "totSides": 138160,
- "totFlagged": 8239,
- "known": 394,
+ "totSides": 138188,
+ "totFlagged": 8228,
+ "known": 399,
  "missing": [
+  {
+   "id": "capo-berta",
+   "name": "Capo Berta",
+   "lat": 43.89268,
+   "lon": 8.07219,
+   "nearestKm": 1.4,
+   "nearest": "Colle San Leonardo",
+   "zone": "liguria"
+  },
+  {
+   "id": "san-fermo-della-battaglia",
+   "name": "San Fermo della Battaglia",
+   "lat": 45.80853,
+   "lon": 9.04885,
+   "nearestKm": 1.4,
+   "nearest": "Sasso di Cavallasca",
+   "zone": "lombardia"
+  },
   {
    "id": "puianello",
    "name": "Puianello (Modena)",
@@ -289,15 +307,6 @@
    "zone": "france-rhone-alpes"
   },
   {
-   "id": "gt-andorre-arcalis",
-   "name": "Andorre Arcalis",
-   "lat": 42.61607,
-   "lon": 1.49091,
-   "nearestKm": 1.2,
-   "nearest": "Port de Rat",
-   "zone": "france-midi-pyrenees"
-  },
-  {
    "id": "gt-mont-des-alouettes",
    "name": "Mont des Alouettes",
    "lat": 46.89477,
@@ -343,15 +352,6 @@
    "zone": "spain-nord"
   },
   {
-   "id": "gt-alto-de-baeza",
-   "name": "Alto de Baeza",
-   "lat": 37.64215,
-   "lon": -4.33852,
-   "nearestKm": 2.3,
-   "nearest": "Cerro de Alensiano",
-   "zone": "spain-sud"
-  },
-  {
    "id": "gt-alto-la-escrita",
    "name": "Alto La Escrita",
    "lat": 42.86403,
@@ -368,15 +368,6 @@
    "nearestKm": 3.6,
    "nearest": "Torce",
    "zone": "spain-nord"
-  },
-  {
-   "id": "gt-alto-de-orgiva",
-   "name": "Alto de Orgiva",
-   "lat": 36.90052,
-   "lon": -3.4239,
-   "nearestKm": 3.5,
-   "nearest": "Casas de Piños",
-   "zone": "spain-sud"
   },
   {
    "id": "gt-alto-fuente-de-rubielos",
@@ -428,8 +419,8 @@
    "name": "Puerto del Salto del Caballo",
    "lat": 36.86529,
    "lon": -3.8444,
-   "nearestKm": 9.4,
-   "nearest": "Camino de Frigiliana",
+   "nearestKm": 1.1,
+   "nearest": "Collado Carne",
    "zone": "spain-sud"
   },
   {
@@ -455,8 +446,8 @@
    "name": "San Marino",
    "lat": 43.93333,
    "lon": 12.46667,
-   "nearestKm": 3.6,
-   "nearest": "Monte Ventoso",
+   "nearestKm": 3.3,
+   "nearest": "Monte San Lorenzo",
    "zone": "er"
   },
   {
@@ -1144,15 +1135,15 @@
   },
   {
    "region": "vietnam-nord",
-   "climbs": 2050,
-   "sides": 2606,
-   "flagged": 486,
-   "rate": 0.186,
+   "climbs": 2056,
+   "sides": 2620,
+   "flagged": 480,
+   "rate": 0.183,
    "flags": {
     "ripida": 45,
-    "picco": 139,
+    "picco": 140,
     "piatta": 10,
-    "salto": 420,
+    "salto": 416,
     "incoerente": 0
    },
    "examples": [
@@ -1213,8 +1204,8 @@
   },
   {
    "region": "filippine-luzon",
-   "climbs": 429,
-   "sides": 598,
+   "climbs": 430,
+   "sides": 597,
    "flagged": 96,
    "rate": 0.161,
    "flags": {
@@ -1281,10 +1272,10 @@
   },
   {
    "region": "oman-emirati",
-   "climbs": 53,
-   "sides": 62,
+   "climbs": 54,
+   "sides": 63,
    "flagged": 10,
-   "rate": 0.161,
+   "rate": 0.159,
    "flags": {
     "ripida": 0,
     "picco": 3,
@@ -1618,85 +1609,16 @@
    ]
   },
   {
-   "region": "usa-kentucky",
-   "climbs": 308,
-   "sides": 374,
-   "flagged": 44,
-   "rate": 0.118,
-   "flags": {
-    "ripida": 1,
-    "picco": 13,
-    "piatta": 0,
-    "salto": 43,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt3688102x-8297995",
-     "name": "Cima senza nome",
-     "side": "Versante Sud",
-     "flags": [
-      "salto"
-     ],
-     "km": 3.6,
-     "avg": 9.3
-    },
-    {
-     "id": "osm-rt3677141x-8336046",
-     "name": "Potato Knob",
-     "side": "Versante Nord",
-     "flags": [
-      "ripida",
-      "picco",
-      "salto"
-     ],
-     "km": 2.9,
-     "avg": 15.9
-    },
-    {
-     "id": "osm-rt3726744x-8272752",
-     "name": "Beaver Fork",
-     "side": "Versante Est",
-     "flags": [
-      "picco",
-      "salto"
-     ],
-     "km": 2.8,
-     "avg": 11.1
-    },
-    {
-     "id": "osm-rt3701014x-8320065",
-     "name": "Right Fork of Cutshin Creek Road",
-     "side": "Versante Ovest",
-     "flags": [
-      "salto"
-     ],
-     "km": 2.8,
-     "avg": 6.7
-    },
-    {
-     "id": "osm-rt3729731x-8240525",
-     "name": "Adams Branch Road",
-     "side": "Versante Sud",
-     "flags": [
-      "picco"
-     ],
-     "km": 3,
-     "avg": 10.4
-    }
-   ]
-  },
-  {
    "region": "india-himalaya",
-   "climbs": 1680,
-   "sides": 2045,
+   "climbs": 1681,
+   "sides": 2047,
    "flagged": 235,
    "rate": 0.115,
    "flags": {
     "ripida": 17,
     "picco": 146,
-    "piatta": 26,
-    "salto": 138,
+    "piatta": 27,
+    "salto": 137,
     "incoerente": 0
    },
    "examples": [
@@ -1821,6 +1743,143 @@
    ]
   },
   {
+   "region": "usa-kentucky",
+   "climbs": 306,
+   "sides": 373,
+   "flagged": 42,
+   "rate": 0.113,
+   "flags": {
+    "ripida": 1,
+    "picco": 12,
+    "piatta": 0,
+    "salto": 42,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt3688102x-8297995",
+     "name": "Cima senza nome",
+     "side": "Versante Sud",
+     "flags": [
+      "salto"
+     ],
+     "km": 3.6,
+     "avg": 9.3
+    },
+    {
+     "id": "osm-rt3677141x-8336046",
+     "name": "Potato Knob",
+     "side": "Versante Nord",
+     "flags": [
+      "ripida",
+      "picco",
+      "salto"
+     ],
+     "km": 2.9,
+     "avg": 15.9
+    },
+    {
+     "id": "osm-rt3726744x-8272752",
+     "name": "Beaver Fork",
+     "side": "Versante Est",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 2.8,
+     "avg": 11.1
+    },
+    {
+     "id": "osm-rt3701014x-8320065",
+     "name": "Right Fork of Cutshin Creek Road",
+     "side": "Versante Ovest",
+     "flags": [
+      "salto"
+     ],
+     "km": 2.8,
+     "avg": 6.7
+    },
+    {
+     "id": "osm-rt3665029x-8429348",
+     "name": "Fd-5279",
+     "side": "Versante Est",
+     "flags": [
+      "salto"
+     ],
+     "km": 5.2,
+     "avg": 5.7
+    }
+   ]
+  },
+  {
+   "region": "georgia",
+   "climbs": 607,
+   "sides": 725,
+   "flagged": 81,
+   "rate": 0.112,
+   "flags": {
+    "ripida": 1,
+    "picco": 30,
+    "piatta": 4,
+    "salto": 66,
+    "incoerente": 0
+   },
+   "examples": [
+    {
+     "id": "osm-rt4261354x4410314",
+     "name": "Mount Sakhsa",
+     "side": "Da Lower Roka",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 12.8,
+     "avg": 12.3
+    },
+    {
+     "id": "osm-rt4250446x4445373",
+     "name": "Jvari Pass",
+     "side": "Da Gudauri",
+     "flags": [
+      "picco",
+      "salto"
+     ],
+     "km": 5,
+     "avg": 6
+    },
+    {
+     "id": "osm-rt4175493x4219453",
+     "name": "Gomismta-Shuakhevi",
+     "side": "Da Chvana",
+     "flags": [
+      "picco"
+     ],
+     "km": 18,
+     "avg": 9
+    },
+    {
+     "id": "osm-rt4305825x4211905",
+     "name": "Cima senza nome",
+     "side": "Versante Sud-Est",
+     "flags": [
+      "salto"
+     ],
+     "km": 1.7,
+     "avg": 10.9
+    },
+    {
+     "id": "osm-rt4304107x4288406",
+     "name": "Cima senza nome",
+     "side": "Da Mulakhi",
+     "flags": [
+      "salto"
+     ],
+     "km": 4.6,
+     "avg": 11.1
+    }
+   ]
+  },
+  {
    "region": "ukraine-carpazi",
    "climbs": 303,
    "sides": 338,
@@ -1884,74 +1943,6 @@
      ],
      "km": 3.9,
      "avg": 11.5
-    }
-   ]
-  },
-  {
-   "region": "georgia",
-   "climbs": 608,
-   "sides": 726,
-   "flagged": 80,
-   "rate": 0.11,
-   "flags": {
-    "ripida": 1,
-    "picco": 30,
-    "piatta": 4,
-    "salto": 65,
-    "incoerente": 0
-   },
-   "examples": [
-    {
-     "id": "osm-rt4261354x4410314",
-     "name": "Сохс",
-     "side": "Da Дæллаг Рукъ",
-     "flags": [
-      "picco",
-      "salto"
-     ],
-     "km": 12.8,
-     "avg": 12.3
-    },
-    {
-     "id": "osm-rt4250446x4445373",
-     "name": "ჯვრის უღელტეხილი",
-     "side": "Da გუდაური",
-     "flags": [
-      "picco",
-      "salto"
-     ],
-     "km": 5,
-     "avg": 6
-    },
-    {
-     "id": "osm-rt4175493x4219453",
-     "name": "Salita presso ნაღომვარი",
-     "side": "Da ვარჯანაული",
-     "flags": [
-      "picco"
-     ],
-     "km": 18,
-     "avg": 9.2
-    },
-    {
-     "id": "osm-rt4305825x4211905",
-     "name": "Cima senza nome",
-     "side": "Versante Sud-Est",
-     "flags": [
-      "salto"
-     ],
-     "km": 1.7,
-     "avg": 10.9
-    },
-    {
-     "id": "osm-rt4304107x4288406",
-     "name": "Cima senza nome",
-     "side": "Da მულახი",
-     "flags": [
-      "salto"
-     ],
-     "km": 4.6,
-     "avg": 11.1
     }
    ]
   },
@@ -2069,7 +2060,7 @@
   {
    "region": "marche-umbria",
    "climbs": 423,
-   "sides": 554,
+   "sides": 553,
    "flagged": 12,
    "rate": 0.022,
    "flags": {
@@ -2082,15 +2073,15 @@
   },
   {
    "region": "liguria",
-   "climbs": 269,
+   "climbs": 270,
    "sides": 361,
-   "flagged": 20,
-   "rate": 0.055,
+   "flagged": 21,
+   "rate": 0.058,
    "flags": {
     "ripida": 0,
     "picco": 2,
     "piatta": 0,
-    "salto": 19,
+    "salto": 20,
     "incoerente": 0
    }
   },
@@ -2180,8 +2171,8 @@
   },
   {
    "region": "italy-sud",
-   "climbs": 1840,
-   "sides": 2603,
+   "climbs": 1841,
+   "sides": 2607,
    "flagged": 73,
    "rate": 0.028,
    "flags": {
@@ -2194,8 +2185,8 @@
   },
   {
    "region": "switzerland",
-   "climbs": 957,
-   "sides": 1167,
+   "climbs": 955,
+   "sides": 1165,
    "flagged": 40,
    "rate": 0.034,
    "flags": {
@@ -2208,7 +2199,7 @@
   },
   {
    "region": "austria",
-   "climbs": 1402,
+   "climbs": 1401,
    "sides": 1621,
    "flagged": 7,
    "rate": 0.004,
@@ -2222,7 +2213,7 @@
   },
   {
    "region": "france-rhone-alpes",
-   "climbs": 785,
+   "climbs": 786,
    "sides": 1003,
    "flagged": 26,
    "rate": 0.026,
@@ -2236,14 +2227,14 @@
   },
   {
    "region": "france-paca",
-   "climbs": 377,
-   "sides": 459,
-   "flagged": 11,
-   "rate": 0.024,
+   "climbs": 376,
+   "sides": 454,
+   "flagged": 10,
+   "rate": 0.022,
    "flags": {
     "ripida": 0,
     "picco": 2,
-    "piatta": 2,
+    "piatta": 1,
     "salto": 9,
     "incoerente": 0
    }
@@ -2251,7 +2242,7 @@
   {
    "region": "france-midi-pyrenees",
    "climbs": 271,
-   "sides": 344,
+   "sides": 341,
    "flagged": 12,
    "rate": 0.035,
    "flags": {
@@ -2278,8 +2269,8 @@
   },
   {
    "region": "france-languedoc",
-   "climbs": 324,
-   "sides": 408,
+   "climbs": 323,
+   "sides": 407,
    "flagged": 13,
    "rate": 0.032,
    "flags": {
@@ -2320,7 +2311,7 @@
   },
   {
    "region": "france-jura",
-   "climbs": 234,
+   "climbs": 235,
    "sides": 339,
    "flagged": 3,
    "rate": 0.009,
@@ -2334,8 +2325,8 @@
   },
   {
    "region": "france-est",
-   "climbs": 207,
-   "sides": 271,
+   "climbs": 211,
+   "sides": 277,
    "flagged": 3,
    "rate": 0.011,
    "flags": {
@@ -2348,22 +2339,22 @@
   },
   {
    "region": "spain-nord",
-   "climbs": 1528,
-   "sides": 1902,
+   "climbs": 1529,
+   "sides": 1906,
    "flagged": 71,
    "rate": 0.037,
    "flags": {
-    "ripida": 3,
+    "ripida": 4,
     "picco": 7,
-    "piatta": 3,
-    "salto": 67,
+    "piatta": 2,
+    "salto": 68,
     "incoerente": 0
    }
   },
   {
    "region": "spain-centro",
-   "climbs": 600,
-   "sides": 749,
+   "climbs": 602,
+   "sides": 751,
    "flagged": 11,
    "rate": 0.015,
    "flags": {
@@ -2376,8 +2367,8 @@
   },
   {
    "region": "spain-sud",
-   "climbs": 585,
-   "sides": 749,
+   "climbs": 582,
+   "sides": 745,
    "flagged": 16,
    "rate": 0.021,
    "flags": {
@@ -2418,15 +2409,15 @@
   },
   {
    "region": "portugal",
-   "climbs": 733,
-   "sides": 1236,
-   "flagged": 60,
-   "rate": 0.049,
+   "climbs": 719,
+   "sides": 1220,
+   "flagged": 57,
+   "rate": 0.047,
    "flags": {
     "ripida": 0,
     "picco": 16,
     "piatta": 11,
-    "salto": 38,
+    "salto": 35,
     "incoerente": 0
    }
   },
@@ -2446,8 +2437,8 @@
   },
   {
    "region": "germany-baden-wuerttemberg",
-   "climbs": 281,
-   "sides": 374,
+   "climbs": 282,
+   "sides": 375,
    "flagged": 10,
    "rate": 0.027,
    "flags": {
@@ -2460,8 +2451,8 @@
   },
   {
    "region": "germany-ovest",
-   "climbs": 265,
-   "sides": 427,
+   "climbs": 264,
+   "sides": 426,
    "flagged": 5,
    "rate": 0.012,
    "flags": {
@@ -2475,7 +2466,7 @@
   {
    "region": "germany-nrw",
    "climbs": 90,
-   "sides": 130,
+   "sides": 131,
    "flagged": 0,
    "rate": 0,
    "flags": {
@@ -2503,7 +2494,7 @@
   {
    "region": "slovenia",
    "climbs": 365,
-   "sides": 475,
+   "sides": 476,
    "flagged": 28,
    "rate": 0.059,
    "flags": {
@@ -2516,10 +2507,10 @@
   },
   {
    "region": "croatia",
-   "climbs": 390,
-   "sides": 510,
+   "climbs": 389,
+   "sides": 509,
    "flagged": 14,
-   "rate": 0.027,
+   "rate": 0.028,
    "flags": {
     "ripida": 0,
     "picco": 0,
@@ -2530,8 +2521,8 @@
   },
   {
    "region": "romania",
-   "climbs": 784,
-   "sides": 1010,
+   "climbs": 788,
+   "sides": 1022,
    "flagged": 17,
    "rate": 0.017,
    "flags": {
@@ -2544,15 +2535,15 @@
   },
   {
    "region": "bosnia",
-   "climbs": 1077,
-   "sides": 1330,
-   "flagged": 71,
+   "climbs": 1073,
+   "sides": 1327,
+   "flagged": 70,
    "rate": 0.053,
    "flags": {
     "ripida": 0,
     "picco": 11,
     "piatta": 3,
-    "salto": 67,
+    "salto": 66,
     "incoerente": 0
    }
   },
@@ -2573,7 +2564,7 @@
   {
    "region": "serbia",
    "climbs": 1174,
-   "sides": 1521,
+   "sides": 1522,
    "flagged": 57,
    "rate": 0.037,
    "flags": {
@@ -2614,8 +2605,8 @@
   },
   {
    "region": "czech-republic",
-   "climbs": 422,
-   "sides": 577,
+   "climbs": 420,
+   "sides": 575,
    "flagged": 3,
    "rate": 0.005,
    "flags": {
@@ -2628,15 +2619,15 @@
   },
   {
    "region": "poland",
-   "climbs": 385,
-   "sides": 471,
-   "flagged": 7,
-   "rate": 0.015,
+   "climbs": 397,
+   "sides": 486,
+   "flagged": 8,
+   "rate": 0.016,
    "flags": {
     "ripida": 0,
     "picco": 0,
     "piatta": 0,
-    "salto": 7,
+    "salto": 8,
     "incoerente": 0
    }
   },
@@ -2656,14 +2647,14 @@
   },
   {
    "region": "greece",
-   "climbs": 1691,
+   "climbs": 1690,
    "sides": 2411,
-   "flagged": 59,
-   "rate": 0.024,
+   "flagged": 60,
+   "rate": 0.025,
    "flags": {
     "ripida": 0,
     "picco": 7,
-    "piatta": 12,
+    "piatta": 13,
     "salto": 42,
     "incoerente": 0
    }
@@ -3118,15 +3109,15 @@
   },
   {
    "region": "usa-kentucky",
-   "climbs": 308,
-   "sides": 374,
-   "flagged": 44,
-   "rate": 0.118,
+   "climbs": 306,
+   "sides": 373,
+   "flagged": 42,
+   "rate": 0.113,
    "flags": {
     "ripida": 1,
-    "picco": 13,
+    "picco": 12,
     "piatta": 0,
-    "salto": 43,
+    "salto": 42,
     "incoerente": 0
    }
   },
@@ -3426,15 +3417,15 @@
   },
   {
    "region": "georgia",
-   "climbs": 608,
-   "sides": 726,
-   "flagged": 80,
-   "rate": 0.11,
+   "climbs": 607,
+   "sides": 725,
+   "flagged": 81,
+   "rate": 0.112,
    "flags": {
     "ripida": 1,
     "picco": 30,
     "piatta": 4,
-    "salto": 65,
+    "salto": 66,
     "incoerente": 0
    }
   },
@@ -3538,15 +3529,15 @@
   },
   {
    "region": "australia-sud-est",
-   "climbs": 548,
-   "sides": 719,
-   "flagged": 12,
-   "rate": 0.017,
+   "climbs": 549,
+   "sides": 722,
+   "flagged": 13,
+   "rate": 0.018,
    "flags": {
     "ripida": 0,
     "picco": 0,
     "piatta": 2,
-    "salto": 10,
+    "salto": 11,
     "incoerente": 0
    }
   },
@@ -3622,29 +3613,29 @@
   },
   {
    "region": "japan-shikoku",
-   "climbs": 1203,
-   "sides": 1559,
-   "flagged": 104,
-   "rate": 0.067,
+   "climbs": 1200,
+   "sides": 1555,
+   "flagged": 102,
+   "rate": 0.066,
    "flags": {
     "ripida": 0,
     "picco": 15,
     "piatta": 2,
-    "salto": 98,
+    "salto": 96,
     "incoerente": 0
    }
   },
   {
    "region": "japan-kyushu",
-   "climbs": 1875,
-   "sides": 2682,
-   "flagged": 123,
-   "rate": 0.046,
+   "climbs": 1878,
+   "sides": 2689,
+   "flagged": 122,
+   "rate": 0.045,
    "flags": {
     "ripida": 2,
     "picco": 26,
     "piatta": 5,
-    "salto": 112,
+    "salto": 111,
     "incoerente": 0
    }
   },
@@ -3664,24 +3655,24 @@
   },
   {
    "region": "korea-south",
-   "climbs": 1726,
-   "sides": 2213,
-   "flagged": 109,
-   "rate": 0.049,
+   "climbs": 1727,
+   "sides": 2214,
+   "flagged": 107,
+   "rate": 0.048,
    "flags": {
     "ripida": 0,
-    "picco": 4,
+    "picco": 3,
     "piatta": 0,
-    "salto": 108,
+    "salto": 107,
     "incoerente": 0
    }
   },
   {
    "region": "usa-alaska",
-   "climbs": 122,
-   "sides": 155,
+   "climbs": 124,
+   "sides": 157,
    "flagged": 4,
-   "rate": 0.026,
+   "rate": 0.025,
    "flags": {
     "ripida": 1,
     "picco": 2,
@@ -3707,7 +3698,7 @@
   {
    "region": "usa-arkansas",
    "climbs": 210,
-   "sides": 259,
+   "sides": 257,
    "flagged": 6,
    "rate": 0.023,
    "flags": {
@@ -3748,8 +3739,8 @@
   },
   {
    "region": "usa-maryland",
-   "climbs": 83,
-   "sides": 104,
+   "climbs": 81,
+   "sides": 102,
    "flagged": 1,
    "rate": 0.01,
    "flags": {
@@ -3804,10 +3795,10 @@
   },
   {
    "region": "oman-emirati",
-   "climbs": 53,
-   "sides": 62,
+   "climbs": 54,
+   "sides": 63,
    "flagged": 10,
-   "rate": 0.161,
+   "rate": 0.159,
    "flags": {
     "ripida": 0,
     "picco": 3,
@@ -3819,7 +3810,7 @@
   {
    "region": "thailandia-nord",
    "climbs": 466,
-   "sides": 650,
+   "sides": 649,
    "flagged": 56,
    "rate": 0.086,
    "flags": {
@@ -3832,24 +3823,24 @@
   },
   {
    "region": "vietnam-nord",
-   "climbs": 2050,
-   "sides": 2606,
-   "flagged": 486,
-   "rate": 0.186,
+   "climbs": 2056,
+   "sides": 2620,
+   "flagged": 480,
+   "rate": 0.183,
    "flags": {
     "ripida": 45,
-    "picco": 139,
+    "picco": 140,
     "piatta": 10,
-    "salto": 420,
+    "salto": 416,
     "incoerente": 0
    }
   },
   {
    "region": "malaysia",
-   "climbs": 82,
-   "sides": 107,
+   "climbs": 81,
+   "sides": 106,
    "flagged": 11,
-   "rate": 0.103,
+   "rate": 0.104,
    "flags": {
     "ripida": 0,
     "picco": 1,
@@ -3860,8 +3851,8 @@
   },
   {
    "region": "filippine-luzon",
-   "climbs": 429,
-   "sides": 598,
+   "climbs": 430,
+   "sides": 597,
    "flagged": 96,
    "rate": 0.161,
    "flags": {
@@ -3874,10 +3865,10 @@
   },
   {
    "region": "indonesia-giava",
-   "climbs": 228,
-   "sides": 306,
+   "climbs": 227,
+   "sides": 303,
    "flagged": 13,
-   "rate": 0.042,
+   "rate": 0.043,
    "flags": {
     "ripida": 0,
     "picco": 3,
@@ -3888,15 +3879,15 @@
   },
   {
    "region": "india-himalaya",
-   "climbs": 1680,
-   "sides": 2045,
+   "climbs": 1681,
+   "sides": 2047,
    "flagged": 235,
    "rate": 0.115,
    "flags": {
     "ripida": 17,
     "picco": 146,
-    "piatta": 26,
-    "salto": 138,
+    "piatta": 27,
+    "salto": 137,
     "incoerente": 0
    }
   },
@@ -3916,8 +3907,8 @@
   },
   {
    "region": "sri-lanka",
-   "climbs": 376,
-   "sides": 486,
+   "climbs": 377,
+   "sides": 487,
    "flagged": 24,
    "rate": 0.049,
    "flags": {
@@ -3930,8 +3921,8 @@
   },
   {
    "region": "kirghizistan",
-   "climbs": 398,
-   "sides": 469,
+   "climbs": 397,
+   "sides": 467,
    "flagged": 24,
    "rate": 0.051,
    "flags": {
@@ -3958,8 +3949,8 @@
   },
   {
    "region": "kazakistan-almaty",
-   "climbs": 59,
-   "sides": 70,
+   "climbs": 60,
+   "sides": 72,
    "flagged": 1,
    "rate": 0.014,
    "flags": {
@@ -3972,29 +3963,29 @@
   },
   {
    "region": "ruanda",
-   "climbs": 787,
-   "sides": 1331,
-   "flagged": 58,
-   "rate": 0.044,
+   "climbs": 799,
+   "sides": 1340,
+   "flagged": 60,
+   "rate": 0.045,
    "flags": {
     "ripida": 2,
-    "picco": 21,
+    "picco": 22,
     "piatta": 7,
-    "salto": 34,
+    "salto": 35,
     "incoerente": 0
    }
   },
   {
    "region": "kenya",
-   "climbs": 793,
-   "sides": 1087,
-   "flagged": 63,
-   "rate": 0.058,
+   "climbs": 795,
+   "sides": 1090,
+   "flagged": 65,
+   "rate": 0.06,
    "flags": {
     "ripida": 1,
     "picco": 6,
     "piatta": 32,
-    "salto": 29,
+    "salto": 31,
     "incoerente": 0
    }
   },
@@ -4350,29 +4341,29 @@
   },
   {
    "region": "turkey-centro",
-   "climbs": 3467,
-   "sides": 4646,
-   "flagged": 275,
+   "climbs": 3461,
+   "sides": 4637,
+   "flagged": 273,
    "rate": 0.059,
    "flags": {
     "ripida": 8,
-    "picco": 58,
-    "piatta": 52,
-    "salto": 200,
+    "picco": 57,
+    "piatta": 51,
+    "salto": 199,
     "incoerente": 0
    }
   },
   {
    "region": "turkey-oriente",
-   "climbs": 1906,
-   "sides": 2377,
+   "climbs": 1907,
+   "sides": 2379,
    "flagged": 156,
    "rate": 0.066,
    "flags": {
     "ripida": 6,
     "picco": 47,
-    "piatta": 16,
-    "salto": 116,
+    "piatta": 17,
+    "salto": 114,
     "incoerente": 0
    }
   },
