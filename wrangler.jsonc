@@ -15,7 +15,9 @@
   // build gets no database (cf/stats.js then stores nothing) and no secrets.
   "previews": {},
   // Before every deploy: the light files the app starts from (data/app/, never committed). See v2/lib/data.mjs, "Light start".
-  "build": { "command": "node scripts/build_app_data.mjs" },
+  // First the list of region files and the index, from the files of this same commit: a climb merged with a PR shows at once,
+  // without waiting for the next data run (29/12/2026: Willunga Hill was on main and not in the app).
+  "build": { "command": "node scripts/build_regions_manifest.mjs && node scripts/build_osm_index.mjs && node scripts/build_app_data.mjs" },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

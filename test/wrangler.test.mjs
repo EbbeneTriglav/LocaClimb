@@ -12,3 +12,9 @@ test("wrangler.jsonc: a previews block, without the production database", () => 
   assert.ok(prod.length > 0);
   for (const d of cfg.previews.d1_databases || []) assert.ok(!prod.includes(d.database_id), "a preview must not use the production database");
 });
+
+/* A region file merged with a PR must show at that deploy, not at the next data run (29/12/2026, Willunga Hill) */
+test("wrangler.jsonc: every deploy rebuilds the region list and the index before the app's light files", () => {
+  const text = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8"), cmd = /"build":\s*\{\s*"command":\s*"([^"]+)"/.exec(text)[1];
+  assert.deepEqual(cmd.split(" && "), ["node scripts/build_regions_manifest.mjs", "node scripts/build_osm_index.mjs", "node scripts/build_app_data.mjs"]);
+});
