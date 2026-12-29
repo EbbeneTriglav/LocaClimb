@@ -5,43 +5,44 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=108";
-import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=108";
-import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=108";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, climbHash } from "./lib/climb.mjs?v=108";
-import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=108";
-import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=108";
-import { icon } from "./lib/icons.mjs?v=108";
-import { poisNear } from "./lib/poi.mjs?v=108";
-import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=108";
-import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=108";
-import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=108";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=108";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=108";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=108";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=108";
-import { watchBasemap } from "./lib/basewatch.mjs?v=108";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud } from "./lib/diary.mjs?v=108";
-import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=108";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=108";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=108";
-import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=108";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=108";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=108";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=108";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=108";
-import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=108";
-import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=108";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=108";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=108";
-import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=108";
-import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=108";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=108";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=108";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=108";
-import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=108";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=108";
-import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=108";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=109";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=109";
+import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=109";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, climbHash } from "./lib/climb.mjs?v=109";
+import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=109";
+import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=109";
+import { icon } from "./lib/icons.mjs?v=109";
+import { poisNear } from "./lib/poi.mjs?v=109";
+import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=109";
+import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=109";
+import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=109";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=109";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=109";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=109";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=109";
+import { watchBasemap } from "./lib/basewatch.mjs?v=109";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud } from "./lib/diary.mjs?v=109";
+import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=109";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=109";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=109";
+import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=109";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=109";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=109";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=109";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=109";
+import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=109";
+import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=109";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=109";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=109";
+import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=109";
+import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=109";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=109";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=109";
+import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=109";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=109";
+import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=109";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=109";
+import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=109";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -81,7 +82,7 @@ const MAP_KEY = "lr_map";
 let mapPref = DEFAULT_MAP; try { mapPref = basemap(localStorage.getItem(MAP_KEY)).id; } catch { /* private mode */ }
 let BASE = basemap(mapPref);
 const EMPTY = { type: "FeatureCollection", features: [] };
-let GJ = null, SEL = EMPTY, SELM = EMPTY, SELG = null;                      // our data, re-added after every basemap switch
+let GJ = null, SEL = EMPTY, SELM = EMPTY, SELG = null, KMS = [];                      // our data, re-added after every basemap switch
 const map = new maplibregl.Map({
   container: "map", style: BASE.style,
   center: [10.6, 45.6], zoom: 6.4, maxPitch: 75, attributionControl: { compact: true }, hash: false
@@ -93,7 +94,18 @@ document.getElementById("bzin").addEventListener("click", () => map.zoomIn());
 document.getElementById("bzout").addEventListener("click", () => map.zoomOut());
 const bnorth = document.getElementById("bnorth");
 bnorth.addEventListener("click", () => map.easeTo({ bearing: 0, pitch: S.three ? 58 : 0, duration: 600 }));
-map.on("rotate", () => { bnorth.firstElementChild.style.transform = `rotate(${-map.getBearing()}deg)`; });
+map.on("rotate", () => { const b = map.getBearing(); bnorth.firstElementChild.style.transform = `rotate(${-b}deg)`; bnorth.classList.toggle("off", Math.abs(b) > 2); });
+/* the scale bar (Rick 29/12/2026): it lives in the map element, so it follows the map into the box of the climb page */
+const mscale = document.createElement("div"); mscale.className = "mscale"; mscale.setAttribute("aria-hidden", "true"); mscale.dataset.noi18n = "";
+mscale.innerHTML = "<span></span><i></i>"; map.getContainer().appendChild(mscale);
+let scaleKey = "";
+function paintScale() {
+  const w = map.getContainer().clientWidth, b = scaleBar(metresPerPx(map.getCenter().lat, map.getZoom()), w < 900 ? 100 : 130, map.getPitch() > 10);
+  const key = b ? b.text + b.px : ""; if (key === scaleKey) return;
+  scaleKey = key; mscale.hidden = !b;
+  if (b) { mscale.firstChild.textContent = b.text; mscale.lastChild.style.width = b.px + "px"; }
+}
+map.on("move", paintScale); map.on("resize", paintScale); paintScale();
 /* turn and tilt like Google Earth (Rick 07/12/2026): hold the mouse wheel and drag, left/right turns, up/down tilts.
    MapLibre already does it with the right button or Ctrl+drag, and on phones with two fingers (twist to turn,
    slide up/down to tilt); the wheel button was the missing one. preventDefault stops the browser's autoscroll. */
@@ -136,6 +148,30 @@ function tuneBasemap() {
 }
 function firstSymbolId() { const l = map.getStyle().layers.find((x) => x.type === "symbol"); return l && l.id; }
 
+/* km marks: the number is drawn in the picture, so no font of the map style is needed. A basemap switch drops the
+   pictures: they are put back with the layers */
+const kmGeo = () => ({ type: "FeatureCollection", features: KMS.map((p) => ({ type: "Feature", properties: { k: p.k }, geometry: { type: "Point", coordinates: [p.lon, p.lat] } })) });
+let kmEvery = 0;
+const kmFilter = () => (kmEvery ? ["==", ["%", ["get", "k"], kmEvery], 0] : ["==", ["get", "k"], -1]);
+function kmPictures() {
+  const R = 3, d = 22;
+  for (const { k } of KMS) {
+    if (map.hasImage("km-" + k)) continue;
+    const cv = document.createElement("canvas"); cv.width = cv.height = d * R;
+    const x = cv.getContext("2d"); if (!x) return;
+    x.scale(R, R); x.beginPath(); x.arc(d / 2, d / 2, d / 2 - 1, 0, 7); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 1.6; x.strokeStyle = "#0B0F14"; x.stroke();
+    x.fillStyle = "#0B0F14"; x.font = `600 ${k > 99 ? 10 : 13}px Barlow, system-ui, sans-serif`; x.textAlign = "center"; x.fillText(k, d / 2, d / 2 + 4.6);
+    map.addImage("km-" + k, x.getImageData(0, 0, d * R, d * R), { pixelRatio: R });
+  }
+}
+/* how many numbers fit is known when the map stops */
+function paintKm() {
+  const s = kmStep(KMS.map((p) => ({ k: p.k, ...map.project([p.lon, p.lat]) })));
+  if (s === kmEvery) return;
+  kmEvery = s; if (map.getLayer("kms")) map.setFilter("kms", kmFilter());
+}
+map.on("moveend", paintKm);
+
 /* our sources and layers: added on the first style and again after every basemap switch */
 function addOurLayers() {
   if (!map.getSource("dem")) map.addSource("dem", TERRAIN);
@@ -173,6 +209,10 @@ function addOurLayers() {
   map.addLayer({ id: "c-glow", type: "circle", source: "climbs", paint: { "circle-color": DIFF_COLOR, "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 4, 9, 9, 13, 16], "circle-opacity": 0.22, "circle-blur": 0.8 } });
   map.addLayer({ id: "c-dot", type: "circle", source: "climbs", paint: { "circle-color": DIFF_COLOR, "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 1.6, 9, 4, 13, 7], "circle-stroke-color": "#0B0F14", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 0, 9, 1.2] } });
   map.addLayer({ id: "c-lab", type: "symbol", source: "climbs", minzoom: 9.5, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, 1.1], "text-anchor": "top", "text-optional": true, "symbol-sort-key": ["-", 0, ["get", "d"]] }, paint: { "text-color": "#E8EDF2", "text-halo-color": "#0B0F14", "text-halo-width": 1.4 } });
+  // the kilometres of the chosen side, numbered as in the profile (lib/mapmarks.mjs)
+  kmPictures();
+  map.addSource("kms", { type: "geojson", data: kmGeo() });
+  map.addLayer({ id: "kms", type: "symbol", source: "kms", filter: kmFilter(), layout: { "icon-image": ["concat", "km-", ["get", "k"]], "icon-allow-overlap": true, "icon-ignore-placement": true } });
   setTraffic(trafficOn);
   setContours(contoursOn);
   map.addSource("cur", { type: "geojson", data: EMPTY });
@@ -1509,6 +1549,7 @@ function setChosenLine(v) {
   SELM = t.length > 1 ? { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: t.map((q) => [q[1], q[0]]) } }] } : EMPTY;
   SELG = t.length > 1 ? lineGradient(v) : null;
   const s = map.getSource && map.getSource("selm"); if (s) s.setData(SELM);
+  KMS = kmPoints(v); const ks = map.getSource && map.getSource("kms"); if (ks) { kmPictures(); ks.setData(kmGeo()); paintKm(); }
   if (SELG && map.getLayer && map.getLayer("selm-line")) map.setPaintProperty("selm-line", "line-gradient", SELG);
 }
 function clearSel() { SEL = EMPTY; setChosenLine(null); const s = map.getSource && map.getSource("sel"); if (s) s.setData(EMPTY); const c = map.getSource && map.getSource("cur"); if (c) c.setData(EMPTY); S.sel = null; }

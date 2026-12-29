@@ -31,7 +31,7 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="fonts/barlow/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="v2/vendor/maplibre-gl-6.17.0/maplibre-gl.css">
-<link rel="stylesheet" href="v2/app.css?v=108">
+<link rel="stylesheet" href="v2/app.css?v=109">
 </head>
 <body class="home">
 <div id="map" aria-label="Mappa delle salite"></div>
@@ -64,7 +64,7 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
 <div class="mapbtns">
   <button type="button" id="bzin" class="zoom" aria-label="Avvicina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <button type="button" id="bzout" class="zoom" aria-label="Allontana"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-  <button type="button" id="bnorth" aria-label="Nord in alto"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 9h-8z" fill="#E5484D"/><path d="M12 21l-4-9h8z" fill="#A9B4C0"/></svg></button>
+  <button type="button" id="bnorth" aria-label="Nord in alto"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="13.5" text-anchor="middle" data-noi18n>N</text><path d="M20 15.5l5.5 10.5h-11z" fill="#E5484D"/><path class="s" d="M20 36.5l-5.5-10.5h11z"/></svg></button>
   <button type="button" id="bmaps" aria-label="Mappe" title="Mappe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
   <button type="button" id="bpoi" aria-pressed="false" aria-label="Acqua e bar sulla mappa" title="Acqua e bar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></button>
   <button type="button" id="blang" class="lang" aria-label="Switch to English">EN</button>
@@ -108,6 +108,6 @@ if (!/^(#\/?)?$/.test(location.hash)) { document.body.className = ""; var lrp = 
 <script src="js/gpxclimbs.js?v=1793290000" defer></script>
 <script src="js/myclimbs.js?v=1793290000" defer></script>
 <script src="js/rideimport.js?v=1793290001" defer></script>
-<script type="module" src="v2/app.mjs?v=108"></script>
+<script type="module" src="v2/app.mjs?v=109"></script>
 </body>
 </html>

@@ -9,8 +9,8 @@
  * Cogs checked on 29/12/2026 on the makers' pages: Shimano CS-R8101 (11-30, 11-34), CS-HG710 (11-36), CS-M8100 (10-45, 10-51);
  * SRAM XG-1250 (10-30, 10-36), XPLR XG-1271 (10-44), XG-1371 (10-46), Eagle 10-50 / 10-52. The others carry only the two ends.
  */
-import { eleAt } from "./climb.mjs?v=108";
-import { SETUPS, CRR, RIDER_KG, holdSpeed, speedAt, powerFactor, hardestStretch } from "./gears.mjs?v=108";
+import { eleAt } from "./climb.mjs?v=109";
+import { SETUPS, CRR, RIDER_KG, holdSpeed, speedAt, powerFactor, hardestStretch } from "./gears.mjs?v=109";
 
 export const CASSETTES = {
   "11-28": null, "11-30": [11, 12, 13, 14, 15, 16, 17, 19, 21, 24, 27, 30], "11-32": null,
