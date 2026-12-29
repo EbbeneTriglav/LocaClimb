@@ -798,6 +798,13 @@ body.clmap .mscale { bottom: calc(var(--card-h, 200px) + var(--safe-b) + 14px); 
 .mapcard .prof { margin-top: 14px; }
 .mapcard .mcd { display: flex; align-items: center; gap: 8px; margin-top: 2px; } .mapcard .mcd .badge { align-self: center; font-size: 15px; }
 .mapcard .mcd .wck { color: #FF8A8E; font-weight: 600; } .mapcard .btn.mco { width: 100%; margin-top: 12px; }
+/* a point of the map: the card (phone, link received) and the menu of the right click */
+.ptgot { margin: 0 0 8px; color: var(--acc); font-weight: 600; font-size: 15px; } .mapcard.pt .mcb { align-items: flex-start; }
+#ptOut { display: flex; flex-direction: column; } #ptOut a.btn { display: grid; place-items: center; text-decoration: none; }
+.ptb { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; } .ptb .btn { height: 48px; padding: 0 10px; font-family: var(--body); font-weight: 600; font-size: 16px; text-transform: none; letter-spacing: 0; } .ptb .btn.pri { grid-column: 1 / -1; }
+.ptm .maplibregl-popup-content { padding: 0; width: 270px; border: 1px solid var(--line2); border-radius: 16px; overflow: hidden; font: 500 16px/1.35 var(--body); box-shadow: 0 10px 34px rgba(0, 0, 0, .45); } .ptm .maplibregl-popup-tip { display: none; }
+.ptm .pth { padding: 14px 16px 12px; } .ptm .pth b { display: block; font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 24px; line-height: 1.05; text-transform: uppercase; } .ptm .pth small { display: block; margin-top: 3px; font-size: 15px; color: #C9D2DC; }
+.ptm button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0 16px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--tx); font: 600 16px var(--body); text-align: left; cursor: pointer; } .ptm button:hover, .ptm button:focus-visible { background: var(--s2); } .ptm button svg { flex: none; color: var(--acc); }
 .tolist { position: fixed; left: 16px; top: calc(env(safe-area-inset-top, 0px) + 16px); height: 48px; padding: 0 20px 0 14px; border: 1px solid var(--line2); border-radius: 24px; background: var(--s1); color: var(--tx); font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
 body.navon .mapcard { display: none !important; }
 
@@ -839,7 +846,7 @@ body.navon .mapcard { display: none !important; }
 .tipb { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 6px 4px 6px 14px; border-radius: 12px; background: #DCE8FF; color: #10244A; font-size: 15px; line-height: 1.35; font-weight: 500; }
 .tipb span { flex: 1; } .tipb button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: inherit; }
 .top + .tipb { position: fixed; z-index: 4; left: 12px; right: 12px; top: 146px; margin: 0; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
-body.inner .top + .tipb, body.home .top + .tipb, body.navon .top + .tipb { display: none; }
+body:has(.ptm) .top + .tipb, body.clmap .top + .tipb, body.inner .top + .tipb, body.home .top + .tipb, body.navon .top + .tipb { display: none; }
 body.home .top, body.home .chips, body.home .legend { display: none; }
 @media (max-width: 899px) {
   .panel[data-mode="home"], .panel[data-mode="diario"] { top: 0; max-height: none; border: 0; border-radius: 0; box-shadow: none; transition: none; }

@@ -386,3 +386,57 @@ if (chromium) {
     } finally { await browser.close(); }
   });
 }
+
+/* A point of the map (Rick 29/12/2026): right click on the computer, long press on the phone, the link opens the same point */
+if (chromium) {
+  test("a point of the map: menu, long press, shared link, Giro; contour lines on by default", { timeout: 120000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const open = async (opt, hash) => {
+        const ctx = await browser.newContext(opt), errors = [];
+        await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });
+        await ctx.route(/openfreemap\.org|amazonaws\.com|nominatim\.openstreetmap\.org|open-meteo\.com/, (r) => r.abort());
+        await ctx.route(/\/v2\/app\.mjs/, async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace("const map = new maplibregl.Map({", "const map = window.__map = new maplibregl.Map({") }); });
+        const page = await ctx.newPage(); page.on("pageerror", (e) => errors.push(e.message));
+        await page.goto(BASE_URL + hash); await page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot") && !window.__map.isMoving(), null, { timeout: 45000 }); return { ctx, page, errors };
+      };
+      const pc = await open({ viewport: { width: 1280, height: 800 }, permissions: ["clipboard-read", "clipboard-write"] }, "#/mappa");
+      await pc.page.waitForTimeout(800);
+      await pc.page.mouse.click(800, 380, { button: "right" });
+      await pc.page.waitForSelector(".ptm [data-pt=copy]");
+      const mb = await pc.page.locator(".ptm .maplibregl-popup-content").boundingBox(); assert.ok(mb.y > 130 && mb.y + mb.height <= 800, "the whole menu is in view: " + JSON.stringify(mb));
+      assert.equal(await pc.page.locator(".ptm [data-pt]").count(), 4);
+      await pc.page.click(".ptm [data-pt=copy]");
+      assert.match(await pc.page.evaluate(() => navigator.clipboard.readText()), /^-?\d+\.\d{5}, -?\d+\.\d{5}$/);
+      assert.equal(await pc.page.locator(".ptm").count(), 0, "the menu closes");
+      // contour lines: on by default, unticked they stay off at the next visit
+      const lines = () => pc.page.evaluate(() => !!window.__map.getLayer("contour-line"));
+      assert.equal(await lines(), true);
+      await pc.page.click("#bmaps"); await pc.page.click("#contChk"); assert.equal(await lines(), false);
+      await pc.page.reload(); await pc.page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot"), null, { timeout: 45000 });
+      assert.equal(await lines(), false);
+      assert.deepEqual(pc.errors, []);
+
+      const tel = await open({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true }, "#/mappa");
+      await tel.page.waitForTimeout(800);
+      const cdp = await tel.ctx.newCDPSession(tel.page), touch = (type, touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+      await touch("touchStart", [{ x: 150, y: 260 }]); await touch("touchMove", [{ x: 190, y: 300 }]); await tel.page.waitForTimeout(800); await touch("touchEnd", []);
+      assert.equal(await tel.page.locator("#mapCard").count(), 0, "a drag is not a long press");
+      await touch("touchStart", [{ x: 150, y: 260 }]); await tel.page.waitForTimeout(750); await touch("touchEnd", []);
+      await tel.page.waitForSelector("#mapCard.pt");
+      assert.match(new URL(tel.page.url()).hash, /^#\/p\/-?\d+\.\d{5},-?\d+\.\d{5}$/);
+      await tel.page.waitForTimeout(900); assert.equal(await tel.page.locator("#mapCard.pt").count(), 1, "it stays when the map moves");
+      await tel.page.click("#toPage"); await tel.page.waitForSelector("#mapCard", { state: "detached" });
+      assert.equal(new URL(tel.page.url()).hash, "#/mappa");
+      assert.deepEqual(tel.errors, []);
+
+      const got = await open({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true }, "#/p/46.37540,10.50345");
+      await got.page.waitForSelector("#mapCard.pt .ptgot", { timeout: 45000 });
+      assert.match(await got.page.locator("#mapCard").innerText(), /46\.37540, 10\.50345/);
+      await got.page.waitForFunction(() => /^\d+ m$|^1 km$/.test((document.querySelector(".mscale") || {}).textContent.trim()), null, { timeout: 15000 });   // close to the point, not the whole Alps
+      await got.page.click("#mapCard [data-pt=giro]");
+      await got.page.waitForFunction(() => location.hash.startsWith("#/giro") && /1 tappa/i.test(document.querySelector("#panel").innerText), null, { timeout: 15000 });
+      assert.deepEqual(got.errors, []);
+    } finally { await browser.close(); }
+  });
+}
