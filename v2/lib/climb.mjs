@@ -113,6 +113,9 @@ export function parseClimbHash(h) {
   const q = new URLSearchParams(m[2] || "");
   return { id: dec(m[1]), da: q.get("da") || "", map: q.has("mappa") };
 }
+/* the map view of a climb is reached in two ways: a tap on a dot of the map (Rick 29/12/2026: a small card first, the page
+   with one more tap) or "Apri la mappa 3D" on the page. st = history.state; where its button on top goes: map | page */
+export function mapViewFrom(st) { return st && st.peek ? "map" : "page"; }
 export function climbHash(id, { map = false } = {}) { return "#/s/" + encodeURIComponent(id) + (map ? "?mappa" : ""); }
 
 /* profile as SVG pieces for a w x h box: filled segments coloured by gradient + the outline */
