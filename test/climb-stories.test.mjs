@@ -198,6 +198,6 @@ test("Gavia: the numbers written in the text are still the ones of our data", ()
   assert.ok(near(bo[12], 9.8) && near(bo[19], 10.7) && Math.max(...bo) === bo[19] && all(bo.slice(5, 9), 5.7, 8.2) && all(bo.slice(-4), 2.5, 4.8), txt(bo));
   minutes(id, "Da Ponte di Legno", 100, 75); minutes(id, "Da Bormio", 115, 86);
   for (const [w, f, r] of [[3, 34, 34], [4, 36, 28]]) { const q = gearsFor(climbSide(id, "Da Ponte di Legno"), w).gear; assert.deepEqual([q.f, q.r], [f, r]); }
-  assert.deepEqual(events.filter((e) => e.climbs.includes(id)).map((e) => e.date).sort(), ["2027-05-25", "2027-06-19", "2027-07-04", "2027-08-29"]);
+  assert.deepEqual(events.filter((e) => e.climbs.includes(id)).map((e) => e.date).sort(), ["2027-05-25", "2027-06-19", "2027-07-04", "2027-07-10", "2027-08-29"]);
   assert.equal(stories[id].giro.wins.length, 10);
 });
