@@ -4,13 +4,13 @@
  * The physics of climbing (gravity + rolling resistance + a little air) gives the speed a rider holds on a
  * gradient for as long as that stretch lasts (power-duration: a short ramp can be ridden above FTP, a long
  * climb below it). A cadence floor turns that speed into a development: the metres the bike travels for each
- * turn of the pedals (chainring / cog x wheel circumference). Three checks on every side, the smallest wins:
- *   - ramp: the max gradient over its length (maxGradient is the steepest 300 m in the pipeline's data),
- *           at 50 rpm - out of the saddle is fine there;
+ * turn of the pedals (chainring / cog x wheel circumference). Two checks on every side, the smallest wins:
  *   - hard: the hardest km (a sliding 1 km window on the profile) at 60 rpm;
  *   - avg:  the whole climb at its average gradient at 65 rpm.
  * The floors are what an amateur can still turn without grinding (checked on Zoncolan: 3 W/kg -> 34x36 is
  * just short, what riders actually report), not a coach's ideal 80-90 rpm.
+ * Until 29/12/2026 the steepest 300 m (maxGradient) counted too: in tunnels and tight hairpins the elevation model
+ * has spikes (Stelvio from Prato 20.5%), and that number decided the gear on 6 sides out of 10. Rick: the hardest km.
  *
  * Groupsets (Rick 14/11/2026, second pass): the gear is picked among the combinations the rider can actually
  * fit - road or gravel, Shimano or SRAM, double or single chainring (and its teeth). The first number is the
@@ -22,12 +22,11 @@
  *   Eagle (mullet) 10-50 / 10-52.
  * The gear shown is the HARDEST combination that is still easy enough: one easier never hurts.
  */
-import { eleAt } from "./climb.mjs?v=103";
+import { eleAt } from "./climb.mjs?v=104";
 
 export const GEAR_WKG = [2, 2.5, 3, 3.5, 4, 5];
 export const RIDER_KG = 70;
-export const CADENCE = { ramp: 50, hard: 60, avg: 65 };
-export const RAMP_M = 300;                                          // the window of maxGradient (build_osm_passes.mjs)
+export const CADENCE = { hard: 60, avg: 65 };
 const G = 9.81, CDA = 0.4, RHO = 1.1, ETA = 0.97;
 export const CRR = { paved: 0.005, gravelBike: 0.006, unpaved: 0.010 }; // gravel tyres roll a little worse on tarmac
 
@@ -100,12 +99,11 @@ export function hardestStretch(v, lenKm = 1) {
   return { g: +best.g.toFixed(1), from: +best.from.toFixed(2), len: lenKm };
 }
 
-/* the stretches that decide the gear on a side: [{ k: ramp|hard|avg, g: %, m: metres }] */
+/* the stretches that decide the gear on a side: [{ k: hard|avg, g: %, m: metres }] */
 export function gearChecks(v) {
   const L = (+v.distance_km || 0) * 1000, out = [];
   if (!(L > 0)) return out;
   const hard = hardestStretch(v);
-  if (isFinite(v.maxGradient) && v.maxGradient > 0) out.push({ k: "ramp", g: +v.maxGradient, m: Math.min(RAMP_M, L) });
   if (hard) out.push({ k: "hard", g: hard.g, m: Math.min(1000, L) });
   if (isFinite(v.avgGradient) && v.avgGradient > 0) out.push({ k: "avg", g: +v.avgGradient, m: L });
   return out.filter((c) => c.g >= 2);
