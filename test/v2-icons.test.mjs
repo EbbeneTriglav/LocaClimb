@@ -10,10 +10,11 @@ test("icons: decorative, coloured by the text, unknown names draw nothing", () =
   for (const n of ICONS) assert.match(icon(n), /^<svg class="ico" width="20" [^>]*stroke="currentColor"[^>]*aria-hidden="true">.+<\/svg>$/, n);
   assert.equal(icon("nope"), "");
 });
-test("every icon the app and the levels ask for exists", () => {
+test("every icon the app asks for exists; the levels have a name and a step, no picture (Rick 29/12/2026)", () => {
   const app = at("v2/app.mjs"), used = [...app.matchAll(/\bicon\("([a-z]+)"/g), ...app.matchAll(/\bacc\("\w+", "([a-z]+)"/g)].map((m) => m[1]);
   assert.ok(used.length > 15);
-  for (const n of [...used, ...[...LEVELS, ...GLOBAL_LEVELS].map((l) => l.ic)]) assert.ok(ICONS.includes(n), n);
+  for (const n of used) assert.ok(ICONS.includes(n), n);
+  for (const l of [...LEVELS, ...GLOBAL_LEVELS]) assert.ok(l.it && l.en && !("ic" in l), l.it);
 });
 test("no emoji drawn as an icon in the app (every phone draws them differently)", () => {
   for (const f of ["v2/app.mjs", "v2/lib/propose.mjs"]) assert.doesNotMatch(at(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, ""), /[\u{1F000}-\u{1FAFF}\u26F0\u23F1\u26A0]/u, f);
