@@ -1,6 +1,6 @@
 /*
  * v2/lib/gears.mjs - "Rapporti consigliati" (Rick 14/11/2026): the easiest gear each W/kg needs on a side,
- * from the max ramp (and its length), the hardest km and the average gradient, picked among what the rider can
+ * from the hardest km and the average gradient (the max ramp no longer counts, Rick 29/12/2026), picked among what the rider can
  * fit: road or gravel, Shimano or SRAM, double or single chainring.
  */
 import { test } from "node:test";
@@ -44,8 +44,8 @@ test("gears: the hardest km slides along the profile; short sides use their aver
   assert.ok(h.g >= 15 && h.g <= 17, "Zoncolan's hardest km " + h.g);
   assert.ok(h.from > 1 && h.from < 4);
   assert.deepEqual(hardestStretch({ distance_km: 0.8, avgGradient: 9, elevationProfile: [100, 172] }), { g: 9, from: 0, len: 0.8 });
-  assert.deepEqual(gearChecks(CARPEGNA).map((c) => c.k), ["ramp", "hard", "avg"]);
-  assert.deepEqual(gearChecks({ distance_km: 3, avgGradient: 6, elevationProfile: [100, 280] }).map((c) => c.k), ["hard", "avg"], "no max: no ramp check");
+  assert.deepEqual(gearChecks(CARPEGNA).map((c) => c.k), ["hard", "avg"]);
+  assert.deepEqual(gearChecks({ distance_km: 3, avgGradient: 6, elevationProfile: [100, 280] }).map((c) => c.k), ["hard", "avg"]);
   assert.deepEqual(gearChecks({ distance_km: 3, avgGradient: 1, maxGradient: 1.5, elevationProfile: [100, 130] }), [], "flat: nothing to say");
 });
 
@@ -60,12 +60,12 @@ test("gears: the cassette to fit on the small chainring first, a bigger crank on
 });
 
 test("gears: real climbs give the gears riders actually fit", () => {
-  // Passo Pantani from Carpegna: the ~20% ramp decides
-  assert.equal(gearsFor(CARPEGNA, 3, ROAD_SH).by, "ramp");
-  assert.equal(lab(gearsFor(CARPEGNA, 3, ROAD_SH).gear), "34x34");
-  assert.equal(lab(gearsFor(CARPEGNA, 3, ROAD_SR).gear), "33x33");
-  assert.equal(lab(gearsFor(CARPEGNA, 2, ROAD_SH).gear), "<34x36", "2 W/kg on 20%: easier than any road gear");
-  assert.equal(lab(gearsFor(CARPEGNA, 2.5, XPLR40).gear), "40x50", "a 1x gravel with a mullet cassette gets there");
+  // Passo Pantani from Carpegna: the km at 12.4% decides, not the ~20% ramp
+  assert.equal(gearsFor(CARPEGNA, 3, ROAD_SH).by, "hard");
+  assert.equal(lab(gearsFor(CARPEGNA, 3, ROAD_SH).gear), "34x30");
+  assert.equal(lab(gearsFor(CARPEGNA, 3, ROAD_SR).gear), "33x30");
+  assert.equal(lab(gearsFor(CARPEGNA, 2, ROAD_SH).gear), "<34x36", "2 W/kg on a km at 12.4%: easier than any road gear");
+  assert.equal(lab(gearsFor(CARPEGNA, 2.5, XPLR40).gear), "40x46", "a 1x gravel gets there");
   // Zoncolan from Ovaro: 3 W/kg is just short even with 34x36 - a gravel double makes it
   assert.equal(gearsFor(ZONCOLAN, 3, ROAD_SH).by, "hard");
   assert.equal(lab(gearsFor(ZONCOLAN, 3, ROAD_SH).gear), "<34x36");
@@ -79,4 +79,10 @@ test("gears: real climbs give the gears riders actually fit", () => {
     for (let i = 1; i < d.length; i++) assert.ok(d[i] > d[i - 1], v.side);
   }
   assert.equal(gearsFor({ distance_km: 0 }, 3), null);
+});
+
+test("gears: a wrong max gradient never changes the gear (Stelvio from Prato: 20.5% in the data, a spike of the elevation model)", () => {
+  const st = { distance_km: 24.4, avgGradient: 7.6, elevationProfile: [911, 1030, 1160, 1290, 1425, 1560, 1750, 1880, 2080, 2255, 2425, 2590, 2757] };
+  assert.deepEqual(gearsFor({ ...st, maxGradient: 20.5 }, 3), gearsFor({ ...st, maxGradient: 12 }, 3));
+  assert.deepEqual(gearsFor({ ...st, maxGradient: 20.5 }, 3), gearsFor(st, 3));
 });
