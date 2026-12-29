@@ -241,6 +241,32 @@ test("index merge: one marker per pass (dup ids, co-located, curated twins incl.
   assert.equal(baseName("Passo dello Stelvio"), "stelvio");
 });
 
+test("index merge: a climb put in by hand (x-) keeps its own marker, whatever the order of the index", async () => {
+  const { mergeIndex, climbIds } = await import("../v2/lib/data.mjs");
+  const passo = { id: "osm-502434333", name: "Passo", lat: 45.82115, lon: 9.11884, elevation: 825, hasV: 1, f: 0 };      // 1.1 km away, another top
+  const civiglio = { id: "x-civiglio", name: "Civiglio", lat: 45.81221, lon: 9.11275, elevation: 619, hasV: 1, f: 0 };
+  const llen = { id: "osm-1242936886", name: "Pico Llen", lat: 43.38, lon: -3.78, elevation: 566, hasV: 1, f: 1 };        // the same top
+  const cabarga = { id: "x-pena-cabarga", name: "Peña Cabarga", lat: 43.38, lon: -3.78, elevation: 543, hasV: 1, f: 1 };
+  for (const idx of [[passo, civiglio, llen, cabarga], [cabarga, llen, civiglio, passo]]) {
+    const out = mergeIndex(idx, []), at = (id) => out.find((c) => c.id === id);
+    assert.deepEqual(out.map((c) => c.id), idx.map((c) => c.id).filter((id) => id !== llen.id));
+    assert.equal(at("x-civiglio").elevation, 619);
+    assert.deepEqual(at("x-civiglio").co, []);
+    assert.deepEqual(at("x-pena-cabarga").co.map((c) => c.id), [llen.id]);
+    assert.equal(at("x-pena-cabarga").elevation, 543);
+    assert.equal(climbIds(out).get(llen.id).name, "Peña Cabarga");   // a link to the merged id opens the climb it is in
+  }
+});
+
+test("every climb of climbs_extra.json with sides is reachable by its own name in the app", async () => {
+  const { mergeIndex } = await import("../v2/lib/data.mjs");
+  const read = async (f) => JSON.parse(await (await import("node:fs/promises")).readFile(new URL("../data/" + f, import.meta.url), "utf8"));
+  const idx = await read("osm_index.json"), shown = new Set(mergeIndex(idx, []).map((c) => c.id)), kept = new Map();
+  for (const c of idx) if (c.hasV && c.id.startsWith("x-")) kept.set(c.id, c);
+  const lost = [...kept.values()].filter((c) => !shown.has(c.id) && ![...kept.values()].some((o) => o !== c && Math.abs(o.lat - c.lat) < 0.003 && Math.abs(o.lon - c.lon) < 0.004));
+  assert.deepEqual(lost.map((c) => c.id), []);
+});
+
 test("curated pass adopts only the twin sides from another direction (as v1 newSidesFor)", async () => {
   const { newSidesFor, sameOrigin } = await import("../v2/lib/climb.mjs");
   const p = { lat: 46.34, lon: 10.49, versanti: [{ startLat: 46.467, startLon: 10.383 }] };               // from the NW (Bormio)

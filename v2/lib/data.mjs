@@ -48,7 +48,14 @@ async function readIndex() {
   }
   return state;
 }
-const withIds = (st) => { st.byId = new Map(st.climbs.map((c) => [String(c.id), c])); return st; };
+/* id -> climb. The ids merged into another marker (co, twins) lead to it too: an old or shared link must open
+   the climb, not "Salita non trovata" (29/12/2026) */
+export function climbIds(climbs) {
+  const m = new Map(climbs.map((c) => [String(c.id), c]));
+  for (const c of climbs) for (const o of [...(c.co || []), ...(c.twins || [])]) if (!m.has(String(o.id))) m.set(String(o.id), c);
+  return m;
+}
+const withIds = (st) => { st.byId = climbIds(st.climbs); return st; };
 
 /* curated passes with everything the pipeline rebuilt (position, sides, difficulty, category), exactly as the classic app
    applies curated_overrides.json; difficulty from the sides, on the same scale as the index (lib/difficulty.mjs) */
@@ -99,7 +106,8 @@ export function loadWorld() {
   worldP ||= loadIndex().then(async (st) => {
     if (st.world) return false;
     const more = unpackClimbs(await getJson("app/world.json"));
-    for (const c of more) if (!(st.live && c.id.startsWith("usr-"))) { st.climbs.push(c); st.byId.set(String(c.id), c); }
+    for (const c of more) if (!(st.live && c.id.startsWith("usr-"))) st.climbs.push(c);
+    withIds(st);
     st.world = true;
     if (onWorldCb) onWorldCb(st);
     return true;
@@ -129,20 +137,27 @@ export function addLive(list) {
    same summit can come from two files with different ids. As the classic app (js/data.js):
    - same id -> one marker, sides read from every file ("fs");
    - another pass within ~1 km -> merged into the first ("co"), sides unioned;
-   - within ~800 m of a curated pass -> hidden, its missing sides offered to the curated pass. */
+   - within ~800 m of a curated pass -> hidden, its missing sides offered to the curated pass;
+   - a climb put in by hand (data/climbs_extra.json, id "x-...") always keeps its own marker, name and height: only
+     an OSM climb on the same top (FORCED_KM) goes into it. The ~1 km rule had hidden 22 of them, Civiglio under a
+     nameless "Passo" (another top, 200 m higher), Hautacam under Col de Tramassel (Rick 29/12/2026). */
+const FORCED_KM = 0.3;
+const isForced = (p) => String(p.id).startsWith("x-");
 export function baseName(n) { return norm(n).replace(/\b(passo|colle|col|monte|forcella|sella|giogo|del|della|dello|di|de|la|il|lo)\b/g, "").replace(/[^a-z0-9]/g, ""); }
 export function mergeIndex(idx, curated) {
   const out = [], byId = new Map(), grid = new Map(), G = 0.009;
   const near = (a, b, d) => Math.abs(a.lat - b.lat) < d && Math.abs(a.lon - b.lon) < d;
   const cell = (la, lo) => Math.floor(la / G) + ":" + Math.floor(lo / G);
+  const kmOf = (a, b) => 111.32 * Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos(a.lat * Math.PI / 180));
   const hostNear = (p) => {
     const a = Math.floor(p.lat / G), b = Math.floor(p.lon / G);
     for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) {
-      for (const q of grid.get(i + ":" + j) || []) if (near(q, p, G)) return q;
+      for (const q of grid.get(i + ":" + j) || []) if (near(q, p, G) && (!isForced(q) && !isForced(p) || kmOf(q, p) <= FORCED_KM)) return q;
     }
     return null;
   };
-  for (const p0 of idx) {
+  const place = new Map(idx.map((p, i) => [p.id, i]));   // the forced climbs first (they host), then back in the order of the index
+  for (const p0 of idx.filter(isForced).concat(idx.filter((p) => !isForced(p)))) {
     if (!p0.hasV) continue;
     const seen = byId.get(p0.id);
     if (seen) { if (p0.f != null && !seen.fs.includes(p0.f)) seen.fs.push(p0.f); continue; }
@@ -153,11 +168,11 @@ export function mergeIndex(idx, curated) {
     const cur = curated.find((c) => near(c, p, 0.008) || (near(c, p, 0.02) && baseName(c.name) === baseName(p.name)));
     if (cur) { cur.twins.push(p); continue; }
     const host = hostNear(p);
-    if (host) { host.co.push(p); if ((p.elevation || 0) > (host.elevation || 0)) host.elevation = p.elevation; continue; }
+    if (host) { host.co.push(p); if (!isForced(host) && (p.elevation || 0) > (host.elevation || 0)) host.elevation = p.elevation; continue; }
     out.push(p);
     const k = cell(p.lat, p.lon); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(p);
   }
-  return out;
+  return out.sort((a, b) => place.get(a.id) - place.get(b.id));
 }
 
 /* Names that say nothing: ~1200 OSM tops are called just "Passo" / "Colle" / "Sattel". Show the
