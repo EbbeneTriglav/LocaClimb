@@ -1,13 +1,15 @@
 /* Roads closed and events on the climbs: data/road_events.json (human-curated, like pass_news.json: a weekly
    agent proposes additions in a PR with their sources, Rick merges) + the classic app's BIKE_EVENTS
    (data/passes_data.js) until the classic app is switched off. Pure helpers, tested in test/v2-events.test.mjs.
-   Event: { id, type: "chiusura" | "bikeday" | "granfondo" | "gara", name, date: "yyyy-mm-dd", end?, hours?,
+   Event: { id, type: "chiusura" | "bikeday" | "granfondo" | "randonnee" | "evento" | "gara", name, date: "yyyy-mm-dd", end?, hours?,
             climbs: [climb ids], where?, note?, url, source } */
 export const EVENT_TYPES = {
   chiusura: { label: "Strada chiusa", tone: "bad" },
-  bikeday: { label: "Solo bici", tone: "good" },
+  bikeday: { label: "Strada chiusa ai veicoli", tone: "good" },
   granfondo: { label: "Granfondo", tone: "warn" },
-  gara: { label: "Corsa", tone: "warn" }
+  randonnee: { label: "Randonnée", tone: "warn" },
+  gara: { label: "Gara professionistica", tone: "warn" },
+  evento: { label: "Evento", tone: "warn" }                         // bikepacking, ultracycling, tours of several days
 };
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -47,12 +49,15 @@ export function onDay(evs, ids, day) {
   return evs.filter((e) => e.date <= day && e.end >= day && e.climbs.some((c) => set.has(String(c))));
 }
 
-/* the Eventi page (Rick 12/11/2026): the filters, the events grouped by month, the distance to the rider */
+/* the Eventi page (Rick 12/11/2026): the filters, the events grouped by month, the distance to the rider.
+   29/12/2026: one filter for every kind; "Vicino a me" is a switch on top of them and never changes the order (date) */
 export const EVENT_FILTERS = {
   tutti: () => true,
   granfondo: (e) => e.type === "granfondo",
+  randonnee: (e) => e.type === "randonnee",
   chiuse: (e) => e.type === "chiusura" || e.type === "bikeday",
-  corse: (e) => e.type === "gara"
+  corse: (e) => e.type === "gara",
+  altri: (e) => e.type === "evento"
 };
 /* [{ month: "yyyy-mm", events }] in date order (the input is already sorted by normalizeEvents) */
 export function byMonth(evs) {
