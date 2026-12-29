@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=104";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=105";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -266,6 +266,8 @@ export const DICT = {
   "Scarica GPX": "Download GPX",
   "Road book da stampare": "Printable road book",
   "Proponi una salita": "Suggest a climb",
+  "Ne avevi uno a metà": "You had one half done", "Riprendi il giro": "Resume the ride", "Comincia un giro nuovo": "Start a new ride",
+  "Hai un giro a metà": "You have a ride half done", "È di un altro giorno. Aggiungo la salita a quello o ne comincio uno nuovo?": "It is from another day. Add the climb to it or start a new one?", "Aggiungi a quello": "Add to that one",
   "Svuota il giro": "Clear the ride", "Svuotare il giro?": "Clear the ride?", "Tieni il giro": "Keep the ride",
   "Se vuoi rifarlo un altro giorno, salvalo prima.": "To ride it another day, save it first.",
   "Sfida della settimana": "Challenge of the week",
