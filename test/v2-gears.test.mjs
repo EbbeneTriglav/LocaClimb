@@ -60,11 +60,11 @@ test("gears: the cassette to fit on the small chainring first, a bigger crank on
 });
 
 test("gears: real climbs give the gears riders actually fit", () => {
-  // Passo Pantani from Carpegna: the km at 12.4% decides, not the ~20% ramp
-  assert.equal(gearsFor(CARPEGNA, 3, ROAD_SH).by, "hard");
+  // Passo Pantani from Carpegna: 10.4% for 35 minutes decides (more than its km at 12.4%), never the ~20% ramp
+  assert.equal(gearsFor(CARPEGNA, 3, ROAD_SH).by, "avg");
   assert.equal(lab(gearsFor(CARPEGNA, 3, ROAD_SH).gear), "34x30");
   assert.equal(lab(gearsFor(CARPEGNA, 3, ROAD_SR).gear), "33x30");
-  assert.equal(lab(gearsFor(CARPEGNA, 2, ROAD_SH).gear), "<34x36", "2 W/kg on a km at 12.4%: easier than any road gear");
+  assert.equal(lab(gearsFor(CARPEGNA, 2, ROAD_SH).gear), "<34x36", "2 W/kg at 10.4%: easier than any road gear");
   assert.equal(lab(gearsFor(CARPEGNA, 2.5, XPLR40).gear), "40x46", "a 1x gravel gets there");
   // Zoncolan from Ovaro: 3 W/kg is just short even with 34x36 - a gravel double makes it
   assert.equal(gearsFor(ZONCOLAN, 3, ROAD_SH).by, "hard");
