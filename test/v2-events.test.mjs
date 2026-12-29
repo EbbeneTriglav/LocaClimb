@@ -34,7 +34,7 @@ test("events: upcoming window, per climb, on the day of a ride", () => {
 test("events: calendar helpers", () => {
   assert.equal(addDays("2027-02-27", 2), "2027-03-01");
   assert.equal(isoDay(new Date(2027, 0, 5)), "2027-01-05");
-  for (const k of ["chiusura", "bikeday", "granfondo", "gara"]) assert.ok(EVENT_TYPES[k].label);
+  for (const k of ["chiusura", "bikeday", "granfondo", "randonnee", "evento", "gara"]) assert.ok(EVENT_TYPES[k].label);
 });
 
 test("road_events.json validator", () => {
@@ -75,4 +75,13 @@ test("data/road_events.json: the Eventi page has granfondo and bike days with th
   const gf = j.events.filter((e) => e.type === "granfondo" || e.type === "bikeday");
   assert.ok(gf.length >= 5);
   for (const e of gf) assert.match(e.url, /^https:\/\//, e.id);
+});
+
+test("Eventi page: every kind has its own filter, no event is left out, the list is by date", () => {
+  const evs = normalizeEvents(JSON.parse(readFileSync(new URL("../data/road_events.json", import.meta.url), "utf8")), []);
+  const kinds = Object.entries(EVENT_FILTERS).filter(([k]) => k !== "tutti").map(([, f]) => f);
+  for (const t of Object.keys(EVENT_TYPES)) assert.equal(kinds.filter((f) => f({ type: t })).length, 1, t);
+  assert.deepEqual(evs.map((e) => e.date), evs.map((e) => e.date).sort());
+  assert.ok(evs.filter(EVENT_FILTERS.randonnee).length >= 6 && evs.filter(EVENT_FILTERS.altri).length >= 3);
+  for (const e of evs) if (/randonn/i.test(e.name)) assert.equal(e.type, "randonnee", e.id);
 });

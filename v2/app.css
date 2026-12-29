@@ -197,6 +197,7 @@ a { color: var(--lnk); }
 .dual input:focus-visible::-moz-range-thumb { outline: 2px solid var(--tx); outline-offset: 2px; }
 /* Eventi (Rick 12/11/2026): calendar by month */
 .evf { flex-wrap: wrap; }
+.evn { min-height: 44px; padding: 0 2px 0 30px; margin: -2px 0 8px; border: 0; background: none; position: relative; font-size: 15px; } .evn::before { content: ""; position: absolute; left: 0; top: 12px; width: 18px; height: 18px; border: 2px solid var(--mu); border-radius: 5px; } .evn[aria-pressed="true"]::before { background: var(--acc); border-color: var(--acc); box-shadow: inset 0 0 0 3px var(--bg); }
 .evm { font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 24px; text-transform: uppercase; margin: 18px 0 8px; color: var(--mu); }
 .evk { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 14px; margin: 0 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--s2); }
 .evd { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 2px; }
@@ -735,6 +736,8 @@ body.ingiro .dayend.maplibregl-marker { display: block; }
 .chd .sides::-webkit-scrollbar { display: none; }
 .chd .sides button { flex: none; height: 44px; padding: 0 18px; border-radius: 22px; border-color: #4A5A6B; background: none; color: #E8EDF2; font-size: 16px; }
 .chd .sides button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--acc-tx); }
+.chd .coppi { margin-top: 4px; } .chd .coppi b { color: #FF9CC2; }
+.cp .verdict .vk { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
 .cp .strip { margin-top: 20px; padding: 0; background: none; border: 0; border-radius: 0; gap: 8px; }
 .cp .strip b { font-size: clamp(26px, 8.4vw, 32px); }
 .cp .strip span { font-size: 14px; letter-spacing: 0; text-transform: none; }

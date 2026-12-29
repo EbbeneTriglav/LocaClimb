@@ -81,9 +81,9 @@ export function rideDay(hour) { return hour >= 18 ? 1 : 0; }
 
 /* The climb page's one-look answer. shut: the pass is closed for the winter; maybe: in its closing/reopening window.
    -> { tone, head, sub, more? }: Italian labels known to lib/i18n.mjs (one sentence each: it matches whole labels) */
-export function verdictText(v, { day = 0, shut = false, maybe = false } = {}) {
+export function verdictText(v, { day = 0, shut = false, maybe = false, title = "Meteo sul passo" } = {}) {
   const w = day ? "Domani" : "Oggi";
-  if (shut) return { tone: "na", head: "Che tempo fa lassù", sub: "Per ora da qui non si passa." };
+  if (shut) return { tone: "na", head: title, sub: "Per ora da qui non si passa." };
   const a = advice(v);
   if (!a) return null;
   if (!v.window) return { tone: v.tone, head: a.head, sub: a.sub };

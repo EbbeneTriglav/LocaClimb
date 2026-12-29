@@ -142,7 +142,7 @@ export function validateClimbsExtra(arr) {
 /* data/road_events.json (v2/lib/events.mjs): every event needs a known type, a yyyy-mm-dd date (end not before it),
    at least one climb id and a source; climb ids must exist when the caller passes the known ids */
 export function validateRoadEvents(obj, knownIds) {
-  const errs = [], TYPES = ["chiusura", "bikeday", "granfondo", "gara"], ISO = /^\d{4}-\d{2}-\d{2}$/, seen = new Set();
+  const errs = [], TYPES = ["chiusura", "bikeday", "granfondo", "randonnee", "evento", "gara"], ISO = /^\d{4}-\d{2}-\d{2}$/, seen = new Set();
   if (!obj || typeof obj !== "object" || !Array.isArray(obj.events)) return ["road_events.json: root must be an object with an \"events\" array"];
   obj.events.forEach((e, i) => {
     const label = `road_events.json[${i}]`;

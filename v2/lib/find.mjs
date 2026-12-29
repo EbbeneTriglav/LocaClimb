@@ -45,7 +45,7 @@ const band = (s) => (s >= 45 ? 2 : s >= 30 ? 1 : 0);
 
 const MONTHS = ["gennaio january enero", "febbraio february febrero", "marzo march", "aprile april abril", "maggio may mayo", "giugno june junio",
   "luglio july julio", "agosto august", "settembre september septiembre", "ottobre october octubre", "novembre november noviembre", "dicembre december diciembre"];
-const TYPE_WORDS = { granfondo: "granfondo gran fondo marcha cicloturistica", bikeday: "bike day solo bici strada strade chiusa chiuse closed road", chiusura: "strada strade chiusa chiuse closed road", gara: "corsa professionisti pro" };
+const TYPE_WORDS = { granfondo: "granfondo gran fondo marcha cicloturistica", bikeday: "bike day solo bici strada strade chiusa chiuse closed road", chiusura: "strada strade chiusa chiuse closed road", gara: "corsa gara professionisti professionistica pro", randonnee: "randonnee rando brevetto audax", evento: "evento bikepacking ultracycling" };
 
 /* climbs: [{ id, name, difficulty, curated, q }] in memory -> best first. The name is folded once and kept (_f). */
 export function findClimbs(ts, climbs, limit = 5) {
