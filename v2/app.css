@@ -303,6 +303,9 @@ a { color: var(--lnk); }
 .dform fieldset { border: 0; padding: 0; margin: 4px 0 8px; }
 .dform .radio { display: flex; gap: 8px; align-items: center; color: var(--tx); font-size: 14px; padding: 4px 0; }
 .dform .btn, .voteform .btn { flex: none; margin-top: 6px; }
+/* the ride of another day (app.mjs renderResume) */
+.resume { padding: 18px; border-radius: 16px; background: var(--acc); color: var(--acc-tx); } .resume b { font-family: var(--cond); font-weight: 800; font-size: 26px; line-height: 1.05; text-transform: uppercase; }
+.resume p { margin: 4px 0 14px; font-size: 16px; } .resume .btn { width: 100%; background: #0B0F14; color: #C8F560; border: 0; } #gNew { width: 100%; margin-top: 10px; background: none; }
 /* a question before something is lost (app.mjs ask): the safe answer first; at the bottom of the screen on phones */
 .ask { padding: 24px 20px 20px; } .ask h2 { font-style: italic; font-size: 32px; line-height: 1; margin-bottom: 10px; }
 .ask p { margin: 0 0 6px; font-size: 17px; line-height: 1.4; } .ask p.mu { font-size: 16px; margin-bottom: 16px; }

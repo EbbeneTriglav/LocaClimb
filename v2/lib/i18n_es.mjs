@@ -275,6 +275,8 @@ export const DICT_ES = {
   "Scarica GPX": "Descargar GPX",
   "Road book da stampare": "Road book para imprimir",
   "Proponi una salita": "Proponer una subida",
+  "Ne avevi uno a metà": "Tenías una a medias", "Riprendi il giro": "Seguir con la ruta", "Comincia un giro nuovo": "Empezar una ruta nueva",
+  "Hai un giro a metà": "Tienes una ruta a medias", "È di un altro giorno. Aggiungo la salita a quello o ne comincio uno nuovo?": "Es de otro día. ¿Añado la subida a esa o empiezo una nueva?", "Aggiungi a quello": "Añadir a esa",
   "Svuota il giro": "Vaciar la ruta", "Svuotare il giro?": "¿Vaciar la ruta?", "Tieni il giro": "Conservar la ruta",
   "Se vuoi rifarlo un altro giorno, salvalo prima.": "Si quieres repetirla otro día, guárdala antes.",
   "Sfida della settimana": "Reto de la semana",

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { brouterUrl, parseBrouter, surfCat, ascent, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, trackKm, rideColor, rideProfile, rideColors, rideFeatures, riskyDescents, riskyFeatures, cumKm, islandStop, osrmSnaps, nextSnap } from "../v2/lib/route.mjs";
+import { brouterUrl, parseBrouter, surfCat, ascent, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, trackKm, rideColor, rideProfile, rideColors, rideFeatures, riskyDescents, riskyFeatures, cumKm, islandStop, osrmSnaps, nextSnap, rideIsOld } from "../v2/lib/route.mjs";
 
 // a 10 km northward line: 5 km flat at 500 m, then 5 km climbing to 1000 m (10%)
 const D = 10 / 111.195; // degrees of latitude for 10 km
@@ -232,4 +232,12 @@ test("nextSnap: the named stop first, then the farthest from a road, never a lon
   const far = [{ lat: 45, lon: 10, d: 900 }, { lat: 45, lon: 10, d: 2 }];
   assert.equal(nextSnap("no track found at pass=0", far), -1);
   assert.equal(nextSnap("target island detected for section 0", [{ d: 1 }, { lat: 45, lon: 10, d: 8 }]), 1);
+});
+
+test("the ride on this device: as it was on the same day, a question from the day after", () => {
+  const at = (...a) => new Date(...a).getTime();
+  assert.equal(rideIsOld(at(2026, 11, 29, 8), at(2026, 11, 29, 23, 59)), false);
+  assert.equal(rideIsOld(at(2026, 11, 29, 23, 59), at(2026, 11, 30, 0, 1)), true, "midnight, not 24 hours");
+  assert.equal(rideIsOld(at(2026, 11, 29, 8), at(2027, 11, 29, 8)), true);
+  assert.equal(rideIsOld(0), true, "saved before v105: no date");
 });
