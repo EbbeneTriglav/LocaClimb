@@ -813,5 +813,10 @@
   ],
   "target": "thailandia-nord",
   "builtAt": "2026-12-28"
+ },
+ "osm_passes_am.json": {
+  "bbox": null,
+  "target": "armenia",
+  "builtAt": "2026-12-29"
  }
 }
