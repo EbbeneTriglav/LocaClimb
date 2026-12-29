@@ -1,7 +1,7 @@
 // The climb as a page (Rick 24/12/2026): its address, the profile km by km, the day at the top in one look.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseClimbHash, climbHash, kmShapes, kmTable, gradeColor } from "../v2/lib/climb.mjs";
+import { parseClimbHash, climbHash, mapViewFrom, kmShapes, kmTable, gradeColor } from "../v2/lib/climb.mjs";
 import { dayTemps, rideDay, verdictText, dayVerdict } from "../v2/lib/weather.mjs";
 
 test("climb address: id, side of the static pages, whole-screen map", () => {
@@ -54,4 +54,10 @@ test("verdict: never 'si sale' on a closed or doubtful road", () => {
   const s = verdictText(dayVerdict(storm, 0));
   assert.match(s.sub, /fino alle 15/); assert.equal(s.more, "Dalle 15 sale il rischio temporali.");
   assert.equal(verdictText({ cells: [] }), null);
+});
+
+test("the map view goes back to the map only when it was opened from a dot", () => {
+  assert.equal(mapViewFrom({ lr: 2, from: "#/mappa", peek: true }), "map");
+  assert.equal(mapViewFrom({ lr: 2, from: "#/s/stelvio" }), "page");
+  assert.equal(mapViewFrom(null), "page", "a link opened from outside");
 });

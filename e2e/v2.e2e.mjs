@@ -231,6 +231,51 @@ if (chromium) {
   });
 }
 
+/* A dot of the map (Rick 29/12/2026): first a small card with the map still there, the page with one more tap; from one
+   dot to the next the way back is always the map, with the view it had. */
+if (chromium) {
+  for (const [name, viewport] of [["phone", { width: 390, height: 844 }], ["computer", { width: 1280, height: 800 }]]) test(`a dot opens the small card, then the page (${name})`, { timeout: 90000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport });
+      await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); localStorage.setItem("lr_hint_rot", "1"); } catch { /* ignore */ } });
+      await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org/, (r) => r.abort());
+      await ctx.route(/\/v2\/app\.mjs/, async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace("const map = new maplibregl.Map({", "const map = window.__map = new maplibregl.Map({") }); });
+      const page = await ctx.newPage(), errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(BASE_URL + "#/mappa");
+      await page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot"), null, { timeout: 45000 });
+      const cam = () => page.evaluate(() => { const c = window.__map.getCenter(); return [c.lng, c.lat, window.__map.getZoom(), window.__map.getPitch()].map((x) => +x.toFixed(2)); });
+      const dot = async (other) => {   // a dot with nothing of the app on top of it
+        const at = await page.waitForFunction((other) => { const m = window.__map, k = m.getCanvas().getBoundingClientRect(); if (m.isMoving()) return null;
+          for (const f of m.queryRenderedFeatures({ layers: ["c-dot"] })) { const q = m.project(f.geometry.coordinates), p = { x: q.x + k.left, y: q.y + k.top };
+            if (f.properties.id !== other && p.x > 40 && p.y > 150 && p.x < innerWidth - 90 && document.elementFromPoint(p.x, p.y) === m.getCanvas()) return { id: f.properties.id, x: p.x, y: p.y }; } return null; }, other, { timeout: 20000 });
+        const d = await at.jsonValue(); await page.mouse.click(d.x, d.y); return d.id;
+      };
+      await page.evaluate(() => window.__map.jumpTo({ center: [10.3, 46.3], zoom: 9.5 }));
+      const before = await cam();
+      const a = await dot("");
+      await page.waitForSelector("#mapCard #openPage", { timeout: 20000 });
+      assert.match(await page.evaluate(() => decodeURIComponent(location.hash)), /\?mappa$/);
+      assert.equal(await page.locator("#toPage").innerText(), "Torna alla mappa");
+      assert.equal(await page.evaluate(() => document.querySelector("#map").parentElement.tagName), "BODY", "the map stays");
+      await page.evaluate(() => window.__map.jumpTo({ zoom: 9.5, pitch: 0, bearing: 0 }));
+      const b = await dot(a);
+      await page.waitForFunction((b) => location.hash.includes(encodeURIComponent(b)) && document.querySelector("#mapCard #openPage"), b, { timeout: 20000 });
+      await page.click("#openPage");
+      await page.waitForSelector("#mapBox #map", { timeout: 20000 });
+      assert.equal(await page.evaluate(() => location.hash), "#/s/" + encodeURIComponent(b));
+      await page.click("#clBack");
+      await page.waitForSelector("#mapCard #openPage");
+      await page.click("#toPage");
+      await page.waitForFunction(() => location.hash === "#/mappa" && !document.querySelector("#mapCard") && !window.__map.isMoving(), null, { timeout: 10000 });
+      await page.waitForTimeout(900);
+      assert.deepEqual(await cam(), before, "the map as it was before the first dot");
+      assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  });
+}
+
 /* On a computer too (Rick 25/12/2026): the start page and the climb take the whole width, the map is a box in the page;
    the sections bar stays on top in every page and never covers it; the Giro keeps its own style next to the map. */
 if (chromium) {

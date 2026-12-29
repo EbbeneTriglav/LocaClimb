@@ -53,7 +53,8 @@ a { color: var(--lnk); }
 .legend { position: fixed; top: 114px; left: 12px; z-index: 3; display: flex; align-items: center; gap: 5px; padding: 6px 10px; background: rgba(11,15,20,.82); border-radius: 8px; font-size: 11px; color: var(--mu); }
 .legend i { width: 18px; height: 6px; border-radius: 3px; }
 .legend .lg-t { margin-right: 2px; }
-.mapbtns { position: fixed; right: 12px; z-index: 3; bottom: calc(var(--tabs) + var(--safe-b) + var(--sheet-h, 232px) + 14px); transition: bottom .25s ease; display: flex; flex-direction: column; gap: 8px; }
+.mapbtns { --mb: calc(var(--tabs) + var(--safe-b) + var(--sheet-h, 232px) + 14px); position: fixed; right: 12px; z-index: 3; bottom: var(--mb); transition: bottom .25s ease; display: flex; flex-flow: column wrap-reverse; gap: 8px;
+  max-height: max(160px, calc(100dvh - var(--mb) - env(safe-area-inset-top, 0px) - 146px)); }   /* a short screen: a second column, never under the search and the filters */
 .mapbtns button { width: 48px; height: 48px; border-radius: 24px; border: 1px solid var(--line2); background: var(--s1); display: grid; place-items: center; font-family: var(--cond); font-weight: 800; font-size: 16px; }
 .mapbtns button[aria-pressed="true"] { background: var(--acc); color: var(--acc-tx); }
 .mapbtns .zoom { display: none; }               /* phones: pinch to zoom */
@@ -277,7 +278,7 @@ a { color: var(--lnk); }
   .top { left: 456px; top: calc(var(--nav) + 12px); width: 380px; right: auto; }
   .chips { left: 852px; top: calc(var(--nav) + 18px); right: 12px; }
   .legend { left: 456px; top: calc(var(--nav) + 70px); }
-  .mapbtns { bottom: 44px; }
+  .mapbtns { --mb: 44px; max-height: none; }
   .mapbtns .zoom { display: grid; }
   .maplibregl-ctrl-bottom-right { bottom: 0; }
   .mscale { left: auto; right: 72px; bottom: 44px; }
@@ -786,7 +787,7 @@ body.ingiro .dayend.maplibregl-marker { display: block; }
 /* the whole-screen map of the climb */
 body.clmap .panel { visibility: hidden; }          /* not display:none: the page keeps its scroll */
 body.clmap .top, body.clmap .chips, body.clmap .legend, body.clmap .tabs, body.clmap #blang { display: none; }
-body.clmap .mapbtns { bottom: calc(var(--card-h, 200px) + var(--safe-b) + 14px); }
+body.clmap .mapbtns { --mb: calc(var(--card-h, 200px) + var(--safe-b) + 14px); max-height: calc(100dvh - var(--mb) - env(safe-area-inset-top, 0px) - 16px); }
 body.clmap .maplibregl-ctrl-bottom-right { bottom: calc(var(--card-h, 200px) + var(--safe-b)); }
 body.clmap .mscale { bottom: calc(var(--card-h, 200px) + var(--safe-b) + 14px); }
 .mapcard { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; padding: 16px 20px calc(12px + var(--safe-b)); background: var(--s1); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .35); }
@@ -795,6 +796,8 @@ body.clmap .mscale { bottom: calc(var(--card-h, 200px) + var(--safe-b) + 14px); 
 .mapcard .mct small { font-size: 15px; color: #C9D2DC; }
 .mapcard .btn.pri { flex: none; height: 48px; padding: 0 22px; font-family: var(--body); font-weight: 600; font-size: 16px; text-transform: none; }
 .mapcard .prof { margin-top: 14px; }
+.mapcard .mcd { display: flex; align-items: center; gap: 8px; margin-top: 2px; } .mapcard .mcd .badge { align-self: center; font-size: 15px; }
+.mapcard .mcd .wck { color: #FF8A8E; font-weight: 600; } .mapcard .btn.mco { width: 100%; margin-top: 12px; }
 .tolist { position: fixed; left: 16px; top: calc(env(safe-area-inset-top, 0px) + 16px); height: 48px; padding: 0 20px 0 14px; border: 1px solid var(--line2); border-radius: 24px; background: var(--s1); color: var(--tx); font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
 body.navon .mapcard { display: none !important; }
 
@@ -875,7 +878,7 @@ body.home .top, body.home .chips, body.home .legend { display: none; }
   .mapbox > a:hover .btn { filter: brightness(1.08); }
   /* the climb's map on the whole screen: the card in the corner */
   body.clmap .tabs { display: flex; }
-  body.clmap .mapbtns { bottom: 44px; } body.clmap .maplibregl-ctrl-bottom-right { bottom: 0; } body.clmap .mscale { bottom: 44px; }
+  body.clmap .mapbtns { --mb: 44px; max-height: none; } body.clmap .maplibregl-ctrl-bottom-right { bottom: 0; } body.clmap .mscale { bottom: 44px; }
   .mapcard { left: 24px; right: auto; bottom: 24px; width: 460px; padding: 18px 22px; border-radius: 20px; }
   .tolist { left: 24px; top: calc(var(--nav) + 20px); }
 }
