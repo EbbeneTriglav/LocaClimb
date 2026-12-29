@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=102";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=103";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -266,7 +266,8 @@ export const DICT = {
   "Scarica GPX": "Download GPX",
   "Road book da stampare": "Printable road book",
   "Proponi una salita": "Suggest a climb",
-  "Svuota il giro": "Clear the ride",
+  "Svuota il giro": "Clear the ride", "Svuotare il giro?": "Clear the ride?", "Tieni il giro": "Keep the ride",
+  "Se vuoi rifarlo un altro giorno, salvalo prima.": "To ride it another day, save it first.",
   "Sfida della settimana": "Challenge of the week",
   "Il club LocaRide su Strava": "The LocaRide club on Strava",
   "Ogni lunedì una sfida su tre livelli: conta arrivare in cima, non il tempo.": "A new three-level challenge every Monday: reaching the top counts, not the time.",
@@ -284,7 +285,8 @@ export const DICT = {
 export const RULES = [
   [/^Mostra tutti i (\d+) giri$/, "Show all $1 rides"],
   [/^(?:(.+): )?tre salite, tre livelli\. Scegli la tua e arriva in cima entro (\S+) (\d\d\/\d\d): conta salire, non il tempo\. Posta l'uscita nel club con una foto dalla cima\.$/, "$1: three climbs, three levels. Pick yours and reach the top by $3: getting up there counts, not the time. Post the ride in the club with a photo from the top."],
-  [/^Svuotare il giro\? Togli tutte le (\d+) tappe\.$/, "Clear the ride? This removes all $1 stops."],
+  [/^Togli tutte le (\d+) tappe\.$/, "This removes all $1 stops."],
+  [/^Togli tutte le (\d+) tappe: ([\d,]+) km, \+(\d+) m\.$/, "This removes all $1 stops: $2 km, +$3 m."],
   [/^Tappa (\d+) spostata sulla strada più vicina \((\d+) m\): il punto era in una zona pedonale o privata\.$/, "Stop $1 moved to the nearest road ($2 m): the point was in a pedestrian or private area."],
   [/^Tappe (.+) e (\d+) spostate sulla strada più vicina \((\d+) m\): i punti erano in una zona pedonale o privata\.$/, "Stops $1 and $2 moved to the nearest road ($3 m): the points were in a pedestrian or private area."],
   [/^Preparo il road book di (\d+) giorni…$/, "Preparing the road book for $1 days…"],
