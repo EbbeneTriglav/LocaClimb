@@ -76,6 +76,8 @@ the directory is named in exactly two places — `DATA_DIR` in `js/state.js` and
   climbs/versanti from the in-app editor. `manual_enriched.json` is the same data after
   a Terrarium-elevation re-sampling pass.
 - `climbs_extra.json` — a short list of manually-added extra climbs.
+- `far_climbs.json` (human) — famous climbs where no region is built (e.g. Willunga Hill): the OSM ways of each side.
+  `scripts/build_far_climbs.mjs` turns it into `osm_passes_zz_far.json`; run it by hand after an edit, the index follows at the next data run.
 - `osm_regions.json` — manifest listing which `osm_passes*.json` files to merge
   (multi-country support); a listed file that doesn't exist yet is skipped silently.
 - `osm_passes.json`, `osm_passes_{sud,fr,ch,at}.json`, `osm_passes_xb_{ch,at,fr}.json` —

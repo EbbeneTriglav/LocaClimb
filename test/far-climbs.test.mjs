@@ -1,0 +1,28 @@
+/* famous climbs where no region is built (scripts/build_far_climbs.mjs, 29/12/2026) */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { chain, sideOf, catOf } from "../scripts/build_far_climbs.mjs";
+
+const read = (f) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
+
+test("ways become one line whatever way they are drawn; a gap is an error, never a jump", () => {
+  const a = [[0, 0], [0, 0.01]], b = [[0, 0.02], [0, 0.01]], c = [[0, 0.02], [0, 0.03]], want = [[0, 0], [0, 0.01], [0, 0.02], [0, 0.03]];
+  assert.deepEqual(chain([a, b, c]), want);
+  assert.deepEqual(chain([a.slice().reverse(), b, c]), want, "the first one drawn downhill");
+  assert.throws(() => chain([a, c]), /does not touch/);
+});
+
+test("a side: length, gradients, exposure and category from the line and its heights", () => {
+  const line = Array.from({ length: 31 }, (_, i) => [0, i * 0.0008993]), v = sideOf("Da Prova", line, line.map((_, i) => 100 + i * 8));   // 3 km east, 8%
+  assert.deepEqual([v.distance_km, v.avgGradient, v.maxGradient, v.startElevation, v.endElevation, v.exposure], [3, 8, 8, 100, 340, "Ovest"]);
+  assert.equal(v.elevationProfile.length, 30);
+  assert.equal(catOf(v), "4");
+});
+
+test("every climb of far_climbs.json is in its region file; Willunga matches the race's own numbers", () => {
+  const out = read("osm_passes_zz_far.json");
+  assert.deepEqual(out.map((c) => c.id), read("far_climbs.json").map((c) => "x-" + c.id));
+  const v = out.find((c) => c.id === "x-willunga-hill").versanti[0];       // Tour Down Under 2027, stage 5: 3.0 km, 7.4%, 224 m, max 11%
+  assert.ok(Math.abs(v.distance_km - 3) <= 0.1 && Math.abs(v.avgGradient - 7.4) <= 0.2 && Math.abs(v.endElevation - v.startElevation - 224) <= 5);
+});
