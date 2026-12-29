@@ -818,5 +818,10 @@
   "bbox": null,
   "target": "armenia",
   "builtAt": "2026-12-29"
+ },
+ "osm_passes_pt_az.json": {
+  "bbox": null,
+  "target": "azores",
+  "builtAt": "2026-12-29"
  }
 }
