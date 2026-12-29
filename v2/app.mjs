@@ -5,42 +5,43 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=106";
-import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=106";
-import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=106";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, climbHash } from "./lib/climb.mjs?v=106";
-import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=106";
-import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=106";
-import { icon } from "./lib/icons.mjs?v=106";
-import { poisNear } from "./lib/poi.mjs?v=106";
-import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=106";
-import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=106";
-import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=106";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=106";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=106";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=106";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=106";
-import { watchBasemap } from "./lib/basewatch.mjs?v=106";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut } from "./lib/diary.mjs?v=106";
-import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=106";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=106";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=106";
-import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=106";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=106";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=106";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=106";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=106";
-import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=106";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=106";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=106";
-import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=106";
-import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=106";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=106";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=106";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=106";
-import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=106";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=106";
-import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=106";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=107";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=107";
+import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=107";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, climbHash } from "./lib/climb.mjs?v=107";
+import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=107";
+import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=107";
+import { icon } from "./lib/icons.mjs?v=107";
+import { poisNear } from "./lib/poi.mjs?v=107";
+import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=107";
+import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=107";
+import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=107";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=107";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=107";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=107";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=107";
+import { watchBasemap } from "./lib/basewatch.mjs?v=107";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud } from "./lib/diary.mjs?v=107";
+import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=107";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=107";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=107";
+import { levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=107";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=107";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=107";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=107";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=107";
+import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=107";
+import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=107";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=107";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=107";
+import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=107";
+import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=107";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=107";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=107";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=107";
+import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=107";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=107";
+import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=107";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -975,7 +976,7 @@ function shutTag(c, day = isoDay(new Date())) {
 async function openClimb(id, da = "") {
   setMode("climb");
   panel.innerHTML = `<div class="loading">Carico la salita…</div>`;
-  let c;
+  let c; tryGear = null;
   try { await loadIndex(); c = await getClimb(id); } catch { c = null; }
   if (!c) { panel.innerHTML = `<div class="loading">Salita non trovata. <a href="#/mappa">Torna alla mappa</a></div>`; return; }
   if (S.sel !== c) { S.sel = c; S.side = 0; }
@@ -1037,7 +1038,7 @@ function renderClimb() {
       <thead><tr><th scope="col">KM</th><th scope="col">PENDENZA</th><th scope="col" style="text-align:right">QUOTA</th></tr></thead>
       <tbody>${rows.map((r, i) => `<tr class="${i === hard ? "hard" : ""}"><td>${num(r.k, r.k % 1 ? 1 : 0)}</td><td><div class="bar"><i style="width:${Math.max(4, Math.min(70, r.g / maxG * 70)).toFixed(0)}%;background:${gradeColor(r.g)}"></i><b>${num(r.g)}%</b></div></td><td>${esc(r.e)}</td></tr>`).join("")}
       <tr class="summit"><td>${icon("peak", 18)}</td><td>${top}</td><td>${esc(st.top ?? c.elevation)}</td></tr></tbody></table>`)}
-      ${acc("aGears", "gear", "Che rapporto ti serve", gearsHtml(c, v))}
+      ${acc("aGears", "gear", "Con i tuoi rapporti", gearsHtml(c, v))}
       ${acc("aTimes", "clock", "Quanto ci metti", timesHtml(c, vs))}
       ${acc("aWeek", "weather", meteoTitle(c) + ", 7 giorni", `<section class="sec" id="week"><h3>Meteo 7 giorni in cima</h3><p class="note">Carico…</p></section>`)}
       ${acc("aGiri", "route", "I giri che passano di qui", `<section class="sec" id="giriSal" hidden></section>`)}
@@ -1109,9 +1110,35 @@ function wireTimes(c, vs) {
    its cadence floor; the smallest development wins. The gear is picked among what the rider can fit (Rick, second
    pass): road or gravel, Shimano or SRAM, double or single chainring and its teeth - remembered on this device.
    First number = the small chainring, second = the biggest cog of the cassette. */
-const GEARSET_KEY = "lr_gearset";
+const GEARSET_KEY = "lr_gearset", BIKE_KEY = "lr_bike";   // lr_gearset: the selectors before v107 (kind and ring only), read once to guess the bike
+/* the rider's own bike (lib/bike.mjs), or null until it is saved */
+function myBike() { try { return cleanBike(JSON.parse(localStorage.getItem(BIKE_KEY) || "null")); } catch { return null; } }
+function bikeOr() {
+  const b = myBike(); if (b) return b;
+  let o = null; try { o = JSON.parse(localStorage.getItem(GEARSET_KEY) || "null"); } catch { /* private mode */ }
+  if (!o || o.bike !== "gravel") return firstBike("road");
+  const f = firstBike(o.crank === "1x" ? "gravel1x" : "gravel2x");
+  return cleanBike(o.crank === "1x" ? { ...f, front: String(o.ring) } : f) || f;
+}
+async function saveBike(b) {
+  try { localStorage.setItem(BIKE_KEY, JSON.stringify(b)); } catch { /* private mode */ }
+  if (S.user) saveBikeCloud(S.user, b).catch(() => { /* it stays on this device */ });
+}
+/* signed in: the bike saved here goes to the account the first time, otherwise the account's one comes here */
+async function syncBike(u) {
+  if (!u) return;
+  try {
+    const cloud = cleanBike(await loadBikeCloud(u)), mine = myBike();
+    if (!mine && cloud) localStorage.setItem(BIKE_KEY, JSON.stringify(cloud)); else if (mine && !cloud) await saveBikeCloud(u, mine);
+  } catch { /* offline: it stays as it is */ }
+}
+const bikeLine = (b) => `<span>${esc(KINDS[b.kind].label)}</span> <span data-noi18n>${esc(b.front)} · ${esc(b.cas)}</span>`;
 let gearSide = null, gearClimb = null;
-function gearSet() { try { return cleanSet(JSON.parse(localStorage.getItem(GEARSET_KEY) || "null")); } catch { return cleanSet(null); } }
+/* the bike as gears.mjs wants it, for the table by W/kg: cassettes from 10 teeth are SRAM's (GRX 10-45 / 10-51 aside) */
+function gearSet() {
+  const b = bikeOr(), [lo] = readCassette(b.cas), grx = b.kind === "gravel1x" && /-(45|51)$/.test(b.cas);
+  return cleanSet({ bike: b.kind === "road" ? "road" : "gravel", crank: b.kind === "gravel1x" ? "1x" : "2x", brand: lo === 10 && !grx ? "sram" : "shimano", ring: readFront(b.front).pop() });
+}
 function gearOpts() { return { unpaved: !!(gearClimb && isGravel(gearClimb)) }; }
 function gearCell(r) {
   if (!r) return "<td>–</td><td>–</td>";
@@ -1131,29 +1158,92 @@ function gearsHtml(c, v) {
   const rows = GEAR_WKG.map((w) => `<tr><td>${num(w, w % 1 ? 1 : 0)} W/kg</td>${gearCell(gearsFor(v, w, set, opt))}</tr>`).join("");
   const why = [by.hard ? `<span>km più duro</span> ${num(by.hard.g)}% <span>a</span> ${CADENCE.hard} rpm` : "",
     by.avg ? `<span>media</span> ${num(by.avg.g)}% <span>a</span> ${CADENCE.avg} rpm` : ""].filter(Boolean).join(" · ");
-  /* "La tua bici" (Rick 14/11/2026: the first selectors went unnoticed): a card with labelled rows and big
-     buttons - bike, groupset, crank (gravel) and the single ring's teeth (1x) - the choice stays on this device */
-  const row = (k, label, opts) => `<div class="grow"><span class="k">${label}</span><div class="gopt" role="group" aria-label="${label}" style="--n:${opts.length}">${opts.map(([val, l, sub]) => `<button type="button" data-gs="${k}:${val}" aria-pressed="${String(set[k]) === String(val)}"><b>${l}</b>${sub ? `<small>${sub}</small>` : ""}</button>`).join("")}</div></div>`;
-  const rings1x = SETUPS.gravel1x.brands[set.brand].rings;
-  return `<section class="sec" id="gears"><h3>Rapporti consigliati</h3>
-    <div class="gbike"><div class="gh"><span>La tua bici</span><small>${esc(set.bike === "gravel" ? "Gravel" : "Strada")} · ${esc(set.brand === "sram" ? "SRAM" : "Shimano")}${set.bike === "gravel" ? " · " + (key === "gravel1x" ? set.ring + "T" : "2×") : ""}</small></div>
-      ${row("bike", "Bici", [["road", "Strada", "700×28"], ["gravel", "Gravel", "700×40"]])}
-      ${row("brand", "Cambio", ["shimano", "sram"].map((b) => { const s2 = SETUPS[key].brands[b]; return [b, b === "sram" ? "SRAM" : "Shimano", key === "gravel1x" ? "" : `<span>fino a</span> ${s2.rings[0]}×${Math.max(...s2.cogs)}`]; }))}
-      ${set.bike === "gravel" ? row("crank", "Guarnitura", [["2x", "Doppia", "2 corone"], ["1x", "Monocorona", "1 corona"]]) : ""}
-      ${key === "gravel1x" ? row("ring", "Denti corona", rings1x.map((r) => [r, String(r), ""])) : ""}</div>
+  return `<section class="sec" id="gears"><h3>Rapporti</h3>${myGearsHtml(c, v)}
+    <details class="gtab"><summary>Che rapporto serve, da 2 a 5 W/kg</summary>
     <table class="vt gr"><thead><tr><th>W/kg</th><th>Sviluppo minimo</th><th>Rapporto</th></tr></thead><tbody>${rows}
       <tr class="me" id="gearMe"><td>Tu</td>${my ? gearCell(gearsFor(v, my, set, opt)) : "<td>–</td><td>–</td>"}</tr></tbody></table>
     <p class="note small"><span>Versante</span> <span data-noi18n>${esc(v.side || "")}</span>: ${why}.</p>
     <p class="note small"><span>Il primo numero è la corona piccola, il secondo il pignone più grande della cassetta.</span> <span>Corone</span> ${pt.rings.join(", ")} · <span>pignoni</span> ${pt.cogs.join(", ")}.</p>
-    <p class="note small"><span>Sviluppo = metri percorsi a ogni giro di pedali.</span> <span>Ruota</span> ${key === "road" ? "700×28" : "700×40"}, <span>bici di</span> ${num(st.bikeKg, st.bikeKg % 1 ? 1 : 0)} kg, <span>corridore di</span> 70 kg${opt.unpaved ? ", <span>fondo sterrato</span>" : ""}. <span>È il rapporto più duro che basta: uno più agile non guasta, e sulle rampe brevi ci si può alzare sui pedali.</span></p></section>`;
+    <p class="note small"><span>Sviluppo = metri percorsi a ogni giro di pedali.</span> <span>Ruota</span> ${key === "road" ? "700×28" : "700×40"}, <span>bici di</span> ${num(st.bikeKg, st.bikeKg % 1 ? 1 : 0)} kg, <span>corridore di</span> 70 kg${opt.unpaved ? ", <span>fondo sterrato</span>" : ""}. <span>È il rapporto più duro che basta: uno più agile non guasta, e sulle rampe brevi ci si può alzare sui pedali.</span></p></details></section>`;
+}
+/* "Con la tua bici" (Rick 29/12/2026, sheets B + C): the profile coloured by cadence in the easiest gear, and the ladder
+   of gears under it. A tap on a gear tries it here; the bike changes only from "Cambia bici" */
+let tryGear = null;
+function myGears() {
+  const b = bikeOr(), w = myWkg() || 3, list = gearLadder(b), own = list.find((x) => x.own), g = list.find((x) => tryGear && x.f === tryGear.f && x.r === tryGear.r) || own;
+  const view = (x) => climbInGear(gearSide, w, x.dev, { kind: x.kind || b.kind, unpaved: gearOpts().unpaved });
+  return { b, w, list, g, x: view(g), own, view };
+}
+function myGearsHtml() {
+  return `<div class="myg" id="myg">${myGearsBody()}</div>
+    <label class="gw"><span>I tuoi watt per chilo</span> <b id="gwV" data-noi18n>${num(myWkg() || 3)}</b><input type="range" id="gwR" min="1.5" max="6" step="0.1" value="${myWkg() || 3}"></label>
+    ${myWkg() ? "" : `<p class="note small">3 W/kg è un esempio: sposta il cursore sui tuoi.</p>`}`;
+}
+function myGearsBody() {
+  const { b, w, list, g, x, view } = myGears(); if (!x) return "";
+  const W = DESKTOP() ? 680 : 350, H = DESKTOP() ? 230 : 190, top = 46, n = x.kms.length, L = x.kms[n - 1].b;
+  const h = [0]; x.kms.forEach((k) => h.push(h[h.length - 1] + k.g * (k.b - k.a)));
+  const lo = Math.min(...h), sp = Math.max(...h) - lo || 1, X = (km) => +(km / L * W).toFixed(1), Y = (i) => +(H - 14 - (h[i] - lo) / sp * (H - 14 - top)).toFixed(1);
+  const mid = Math.min(L, x.hard.from + x.hard.len / 2), k = Math.max(0, x.kms.findIndex((q) => mid <= q.b)), q = x.kms[k];
+  const mx = X(mid), my = Y(k) + (Y(k + 1) - Y(k)) * (mid - q.a) / (q.b - q.a), tx = Math.max(20, Math.min(W - 20, mx)), t = gearWords(x, g, w), max = list[0].dev;
+  return `<div class="gh"><span>${bikeLine(b)}</span><button type="button" class="linkbtn" id="bikeBtn">${myBike() ? "Cambia bici" : "Metti la tua bici"}</button></div>
+    <h4 class="gt ${x.band}">${esc(t.title)}</h4>${t.lines.map((l) => `<p>${esc(l)}</p>`).join("")}
+    <svg class="gsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pedalate al minuto, chilometro per chilometro"><title>Pedalate al minuto, chilometro per chilometro</title>
+      ${x.kms.map((s, i) => `<path class="${band(s.rpm)}" d="M${X(s.a)} ${H}L${X(s.a)} ${Y(i)}L${X(s.b)} ${Y(i + 1)}L${X(s.b)} ${H}Z"/>`).join("")}
+      <path class="ln" d="M${h.map((_, i) => `${i < n ? X(x.kms[i].a) : W} ${Y(i)}`).join("L")}"/><path class="mk" d="M${mx - 6} ${(my - 15).toFixed(1)}h12l-6 9z"/><text x="${tx}" y="${(my - 20).toFixed(1)}" text-anchor="middle">${x.hard.rpm}</text></svg>
+    <div class="gk"><span class="ok">60 o più, giri bene</span><span class="mid">da 48 a 59, dura</span><span class="low">sotto 48, molto dura</span></div>
+    <p class="gl">Metri a ogni pedalata. Tocca un rapporto per provarlo su questa salita.</p>
+    <div class="glad">${list.map((r) => { const y = view(r); return `<button type="button" data-g="${r.f}x${r.r}" aria-pressed="${r === g}"><span class="gn"><b data-noi18n>${r.f}×${r.r}</b><small>${esc(r.label)}</small></span><span class="gb"><i class="${y.band}" style="width:${(r.dev / max * 100).toFixed(1)}%" data-noi18n>${num(r.dev, 2)} m</i></span><span class="gr" data-noi18n>${y.hard.rpm}</span></button>`; }).join("")}</div>`;
+}
+/* the short answer on the closed row of the page */
+function gearChip() { const m = gearSide && myBike() ? myGears() : null; const x = m && m.view(m.own); return x ? `<em class="gchip ${x.band}"><b data-noi18n>${x.hard.rpm}</b> <span>al minuto</span></em>` : ""; }
+/* the bike: kind, chainrings, cassette, and at once how far it goes for each turn of the pedals */
+function bikeDialog(onDone) {
+  let b = bikeOr();
+  const typed = { front: !KINDS[b.kind].fronts.includes(b.front), cas: !KINDS[b.kind].cas.includes(b.cas) };
+  const row = (key, label, opts) => `<div class="bg" role="group" aria-label="${label}"><span class="k">${label}</span><div class="bo">${opts.map(([v, l]) => `<button type="button" data-b="${key}:${v}" aria-pressed="${v === "altro" ? typed[key] : !typed[key] && b[key] === v}">${l}</button>`).join("")}</div>
+      ${typed[key] ? `<label class="bt">${key === "front" ? "Denti delle corone" : "Primo e ultimo pignone"}<input data-t="${key}" value="${esc(b[key])}" maxlength="7" autocomplete="off" placeholder="${key === "front" ? (b.kind === "gravel1x" ? "42" : "48/32") : "11-29"}"></label>` : ""}</div>`;
+  const live = () => {
+    const c = cleanBike(b), out = $("#bLive"), ok = $("#bSave"); ok.disabled = !c;
+    if (!c) { out.innerHTML = `<p class="note">${b.kind === "gravel1x" ? "Scrivi la corona così: 42. La cassetta così: 11-29." : "Scrivi le corone così: 48/32. La cassetta così: 11-29."}</p>`; return; }
+    const g = gearRange(c), l = ringLadder(c), max = l[l.length - 1].dev;
+    out.innerHTML = `<div class="bbig"><b data-noi18n>${num(g.low.dev, 2)} m</b><span>a ogni pedalata col rapporto più agile, <span data-noi18n>${g.low.f}×${g.low.r}</span></span></div>
+      <details><summary>Tutti i pignoni</summary><ul class="blad">${l.map((r) => `<li data-noi18n><span>${r.f}×${r.r}</span><i style="width:${(r.dev / max * 100).toFixed(1)}%"></i><small>${num(r.dev, 2)} m</small></li>`).join("")}</ul></details>`;
+  };
+  const draw = () => {
+    openDialog(`<div class="dform bike"><div class="dh"><h2>La tua bici</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div>
+      ${row("kind", "Tipo", Object.entries(KINDS).map(([k, v]) => [k, v.label]))}
+      ${row("front", b.kind === "gravel1x" ? "Corona" : "Corone", [...KINDS[b.kind].fronts.map((x) => [x, x]), ["altro", "Altro"]])}
+      ${row("cas", "Cassetta", [...KINDS[b.kind].cas.map((x) => [x, x]), ["altro", "Altro"]])}
+      <div id="bLive" aria-live="polite"></div>
+      <button type="button" class="btn pri" id="bSave">Salva la bici</button></div>`);
+    dlg.querySelectorAll("[data-b]").forEach((el) => el.addEventListener("click", () => {
+      const [k, v] = el.dataset.b.split(":");
+      if (k === "kind") { if (v !== b.kind) { b = firstBike(v); typed.front = typed.cas = false; } }
+      else { typed[k] = v === "altro"; if (v !== "altro") b = { ...b, [k]: v }; }
+      const y = dlg.scrollTop; draw(); dlg.scrollTop = y;
+      const f = v === "altro" ? dlg.querySelector(`[data-t="${k}"]`) : dlg.querySelector(`[data-b="${k}:${v}"]`); if (f) { f.focus(); if (f.select) f.select(); }
+    }));
+    dlg.querySelectorAll("[data-t]").forEach((el) => el.addEventListener("input", () => { b = { ...b, [el.dataset.t]: el.value.trim() }; live(); }));
+    $("#bSave").addEventListener("click", async () => { const c = cleanBike(b); if (!c) return; await saveBike(c); tryGear = null; closeDialog(); toast("Bici salvata"); if (onDone) onDone(); });
+    live();
+  };
+  draw();
 }
 function wireGears() {
-  const sec = $("#gears"); if (!sec) return;
-  const save = (s) => { try { localStorage.setItem(GEARSET_KEY, JSON.stringify(cleanSet(s))); } catch { /* private mode */ } };
-  const repaint = () => { const n = $("#gears"); if (!n || !gearSide) return; n.outerHTML = gearsHtml(gearClimb, gearSide); wireGears(); };
-  sec.querySelectorAll("[data-gs]").forEach((b) => b.addEventListener("click", () => {
-    const [k, val] = b.dataset.gs.split(":"); save({ ...gearSet(), [k]: val }); repaint();
-  }));
+  const box = $("#myg"); if (!box) return;
+  const wire = () => {
+    $("#bikeBtn").addEventListener("click", () => bikeDialog(() => { const n = $("#gears"); if (!n || !gearSide) return; n.outerHTML = gearsHtml(gearClimb, gearSide); wireGears(); }));
+    box.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => { const [f, r] = b.dataset.g.split("x").map(Number); tryGear = { f, r }; paint(); box.querySelector(`[data-g="${b.dataset.g}"]`)?.focus({ preventScroll: true }); }));
+  };
+  const chip = () => { const s = $("#aGears > summary"), e = s && s.querySelector(".gchip"); if (e) e.remove(); if (s) s.insertAdjacentHTML("beforeend", gearChip()); };
+  const paint = () => { box.innerHTML = myGearsBody(); wire(); chip(); };
+  wire(); chip();
+  $("#gwR").addEventListener("input", (e) => {
+    const w = +e.target.value; try { localStorage.setItem(WKG_KEY, String(w)); } catch { /* private mode */ }
+    $("#gwV").textContent = num(w); paint();
+    const t = $("#wkg"); if (t) { t.value = String(w); t.dispatchEvent(new Event("input")); } else paintGearMe(w);
+  });
 }
 function paintGearMe(w) {
   const row = $("#gearMe"); if (!row || !gearSide) return;
@@ -3423,7 +3513,7 @@ addEventListener("lr-install", () => {
   setTimeout(() => nudgeInstall(false), 20000);                 // a returning visitor: after 20 s of use, not on top of the first paint
 });
 instSave(countVisit(instState()));
-addEventListener("load", () => setTimeout(() => onUser((u) => { S.user = u; paintTabAvatar(u); paintHomeUser(); }), panel.dataset.mode === "home" ? 600 : 2500), { once: true });
+addEventListener("load", () => setTimeout(() => onUser((u) => { S.user = u; paintTabAvatar(u); paintHomeUser(); syncBike(u); }), panel.dataset.mode === "home" ? 600 : 2500), { once: true });
 if (instMode() !== "none") setTimeout(() => nudgeInstall(false), 20000);   // the dialog may have been offered before this module ran
 
 /* Service worker (sw.js, shared with the classic app): installable everywhere and a last copy of the page

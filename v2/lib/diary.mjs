@@ -189,6 +189,13 @@ export async function whoAmI(user) {
   const o = (d && d.exists && d.data()) || {};
   return { uid: user.uid, canPropose: !!o.canPropose, admin: o.role === "admin" };
 }
+/* the rider's bike (lib/bike.mjs) on users/{uid}: the same on the phone and on the computer */
+export async function saveBikeCloud(user, bike) { const x = init(); if (x && user) await x.db.collection("users").doc(user.uid).set({ bike }, { merge: true }); }
+export async function loadBikeCloud(user) {
+  const x = init(); if (!x || !user) return null;
+  const d = await x.db.collection("users").doc(user.uid).get();
+  return (d.exists && d.data().bike) || null;
+}
 export async function sendProposal(doc) { const x = init(); if (!x) throw new Error("Accesso non disponibile"); return (await x.db.collection("proposals").add(doc)).id; }
 export async function myProposals(uid) {
   const x = init(); if (!x) return [];
