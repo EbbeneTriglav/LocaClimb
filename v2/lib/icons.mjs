@@ -17,6 +17,7 @@ const P = {
   device: `<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M9 7h6M9 11h6M9 15h2.5"/>`,
   image: `<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/>`,
   download: `<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>`,
+  copy: `<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M5 16H4.5A1.5 1.5 0 0 1 3 14.5v-10A1.5 1.5 0 0 1 4.5 3h10A1.5 1.5 0 0 1 16 4.5V5"/>`,
   add: `<path d="M12 5v14M5 12h14"/>`,
   peak: `<path d="M3 19L10 7l3.5 6 2-3L21 19z"/>`,
   check: `<path d="M5 12.5l4.5 4.5L19 7.5"/>`,

@@ -5,44 +5,45 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=110";
-import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=110";
-import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=110";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=110";
-import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=110";
-import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=110";
-import { icon } from "./lib/icons.mjs?v=110";
-import { poisNear } from "./lib/poi.mjs?v=110";
-import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=110";
-import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=110";
-import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=110";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=110";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=110";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=110";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=110";
-import { watchBasemap } from "./lib/basewatch.mjs?v=110";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud } from "./lib/diary.mjs?v=110";
-import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=110";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=110";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=110";
-import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=110";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=110";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=110";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=110";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=110";
-import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=110";
-import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=110";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=110";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=110";
-import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=110";
-import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=110";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=110";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=110";
-import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=110";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=110";
-import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=110";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=110";
-import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=110";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=111";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=111";
+import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=111";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=111";
+import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=111";
+import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=111";
+import { icon } from "./lib/icons.mjs?v=111";
+import { poisNear } from "./lib/poi.mjs?v=111";
+import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=111";
+import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=111";
+import { PROFILES, MAX_STOPS, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=111";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=111";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=111";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=111";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_CLASSES, TRAFFIC_SOURCE, trafficLayer } from "./lib/maps.mjs?v=111";
+import { watchBasemap } from "./lib/basewatch.mjs?v=111";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud } from "./lib/diary.mjs?v=111";
+import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=111";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=111";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=111";
+import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=111";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=111";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=111";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=111";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=111";
+import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace } from "./lib/place.mjs?v=111";
+import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=111";
+import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=111";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=111";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=111";
+import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=111";
+import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=111";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=111";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=111";
+import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=111";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=111";
+import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=111";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=111";
+import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN } from "./lib/transit.mjs?v=111";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -232,10 +233,11 @@ function setBase(id, auto = false) {
   BASE = b; baseWatch.picked(); map.setStyle(b.style, { diff: false });
 }
 /* Isoipse (Rick 07/12/2026): contour lines drawn in the browser from the Terrarium DEM already used for the
-   hillshade and the 3D (maplibre-contour, shared web worker from a blob: URL, allowed by worker-src). Remembered like
-   the traffic layer. Thin line every 10-50 m by zoom, thicker index line with the height in metres. */
-const CONTOUR_KEY = "lr_contours";
-let contoursOn = (() => { try { return localStorage.getItem(CONTOUR_KEY) === "1"; } catch { return false; } })();
+   hillshade and the 3D (maplibre-contour, shared web worker from a blob: URL, allowed by worker-src). On unless the
+   rider unticks them (Rick 29/12/2026); only that choice is saved, under a new key: the old "lr_contours" held "0" for
+   everybody, chosen or not. Thin line every 10-50 m by zoom, thicker index line with the height in metres. */
+const CONTOUR_KEY = "lr_isoipse";
+let contoursOn = (() => { try { return localStorage.getItem(CONTOUR_KEY) !== "0"; } catch { return true; } })();
 let demContour = null;
 function contourSource() {
   if (!demContour) {
@@ -246,20 +248,23 @@ function contourSource() {
     thresholds: { 10: [100, 500], 11: [100, 500], 12: [50, 250], 13: [20, 100], 14: [20, 100], 15: [10, 50] },
     elevationKey: "ele", levelKey: "level", contourLayer: "contours" })] };
 }
-function setContours(on) {
+function contourLayers(dark) {
+  const col = dark ? "#9FB3C6" : "#8A7A5C", lab = dark ? "#DCE6EF" : "#5E5440", halo = dark ? "#0E141B" : "#F2EFE6";
+  return [{ id: "contour-line", type: "line", source: "contours", "source-layer": "contours", minzoom: 10,
+    paint: { "line-color": col, "line-opacity": dark ? 0.45 : 0.6, "line-width": ["match", ["get", "level"], 1, 1.3, 0.6] } },
+  { id: "contour-lab", type: "symbol", source: "contours", "source-layer": "contours", minzoom: 12, filter: [">", ["get", "level"], 0],
+    layout: { "symbol-placement": "line", "symbol-spacing": 220, "text-max-angle": 30, "text-field": ["concat", ["number-format", ["get", "ele"], {}], " m"], "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 12, 11, 15, 13] },
+    paint: { "text-color": lab, "text-halo-color": halo, "text-halo-width": 2 } }];
+}
+function setContours(on, byHand = false) {
   contoursOn = on;
-  try { localStorage.setItem(CONTOUR_KEY, on ? "1" : "0"); } catch { /* private mode */ }
+  if (byHand) try { localStorage.setItem(CONTOUR_KEY, on ? "1" : "0"); } catch { /* private mode */ }
   if (!map.isStyleLoaded() && !map.getSource("climbs")) return;            // addOurLayers() calls it again
   const dark = BASE.id === "notte" || BASE.id === "satellite";
-  const col = dark ? "#9FB3C6" : "#8A7A5C", lab = dark ? "#DCE6EF" : "#5E5440", halo = dark ? "#0E141B" : "#F2EFE6";
   if (on && !map.getLayer("contour-line")) {
     if (!map.getSource("contours")) map.addSource("contours", contourSource());
     const before = map.getLayer("sel-glow") ? "sel-glow" : undefined;    // under the climbs and the ride
-    map.addLayer({ id: "contour-line", type: "line", source: "contours", "source-layer": "contours", minzoom: 10,
-      paint: { "line-color": col, "line-opacity": dark ? 0.45 : 0.6, "line-width": ["match", ["get", "level"], 1, 1.3, 0.6] } }, before);
-    map.addLayer({ id: "contour-lab", type: "symbol", source: "contours", "source-layer": "contours", minzoom: 12, filter: [">", ["get", "level"], 0],
-      layout: { "symbol-placement": "line", "symbol-spacing": 220, "text-max-angle": 30, "text-field": ["concat", ["number-format", ["get", "ele"], {}], " m"], "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 12, 11, 15, 13] },
-      paint: { "text-color": lab, "text-halo-color": halo, "text-halo-width": 2 } }, before);
+    for (const l of contourLayers(dark)) map.addLayer(l, before);
   } else if (!on && map.getLayer("contour-line")) { map.removeLayer("contour-lab"); map.removeLayer("contour-line"); }
 }
 /* main roads over any basemap (lib/maps.mjs trafficLayer), remembered like the basemap */
@@ -289,7 +294,7 @@ $("#bmaps").addEventListener("click", () => {
     <button class="btn" value="x">Chiudi</button></form>`);
   d.querySelectorAll("[data-map]").forEach((b) => b.addEventListener("click", () => { setBase(b.dataset.map); closeDialog(); }));
   $("#trafChk").addEventListener("change", (e) => setTraffic(e.target.checked));
-  $("#contChk").addEventListener("change", (e) => setContours(e.target.checked));
+  $("#contChk").addEventListener("change", (e) => setContours(e.target.checked, true));
 });
 
 map.on("load", async () => {
@@ -308,19 +313,20 @@ map.on("load", async () => {
   }).catch(() => {});
   // delegated handlers: registered once, they follow the layer ids through every basemap switch
   map.on("click", "poi-dot", (e) => {
-    const f = e.features && e.features[0]; if (!f || giroOn()) return;
+    const f = e.features && e.features[0]; if (!f || giroOn() || held()) return;
     const at = f.geometry && f.geometry.coordinates ? f.geometry.coordinates : [e.lngLat.lng, e.lngLat.lat];
     const pop = new maplibregl.Popup({ closeButton: false, className: "pop" }).setLngLat(at)
       .setHTML(`<div class="popn"><div><b>${esc(f.properties.n)}</b>${f.properties.n !== f.properties.l ? `<br><span>${esc(f.properties.l)}</span>` : ""}</div><button type="button" class="ib sm navgo" aria-label="Naviga fin qui" title="Naviga fin qui">${ICON.nav}</button></div>`).addTo(map);
     pop.getElement().querySelector(".navgo").addEventListener("click", () => { pop.remove(); navTo({ lat: at[1], lon: at[0] }); });
   });
   for (const id of ["c-dot", "c-glow"]) {
-    map.on("click", id, (e) => { if (giroOn()) return; const f = e.features && e.features[0]; if (f) { tipDone("dots"); peek(f.properties.id); } });
+    map.on("click", id, (e) => { if (giroOn() || held()) return; const f = e.features && e.features[0]; if (f) { tipDone("dots"); peek(f.properties.id); } });
     map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
     map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; });
   }
   map.on("click", giroClick);
   lineDrag();
+  pointTouch();
   applyFilter();
   if (panel.dataset.mode === "home" && panel.querySelector("#hNear")) { const h = knownHere(); if (h) homeBox(h, (HOMEW && HOMEW.show) || []); }   // the page is there already: only the map moves
   else route();
@@ -689,7 +695,7 @@ function route() {
   stampHistory();
   const h = location.hash || "#/";
   document.querySelectorAll(".tabs a").forEach((a) => a.removeAttribute("aria-current"));
-  const tab = h.startsWith("#/mappa") || h.startsWith("#/s/") ? "map" : h.startsWith("#/eventi") ? "eventi" : h.startsWith("#/profilo") || h.startsWith("#/diario") ? "profilo" : h.startsWith("#/giro") || h.startsWith("#/giri") ? "giro" : "home";
+  const tab = h.startsWith("#/mappa") || h.startsWith("#/s/") || h.startsWith("#/p/") ? "map" : h.startsWith("#/eventi") ? "eventi" : h.startsWith("#/profilo") || h.startsWith("#/diario") ? "profilo" : h.startsWith("#/giro") || h.startsWith("#/giri") ? "giro" : "home";
   const t = document.querySelector(`.tabs a[data-tab="${tab}"]`); if (t) t.setAttribute("aria-current", "page");
   const cl = parseClimbHash(h);
   if (cl) {
@@ -699,6 +705,7 @@ function route() {
     return openClimb(cl.id, cl.da);
   }
   clearSel();
+  pinOff(); const pt = parsePlaceHash(h); if (pt) return openPoint(pt);
   if (tab !== "map") S.cam = null;
   if (h.startsWith("#/oggi")) return renderOggi();
   if (tab === "eventi") return renderEventi(new URLSearchParams(h.split("?")[1] || "").get("e") || "");
@@ -738,7 +745,7 @@ function mapToBox() {
   if (mapEl.parentElement !== box) { box.prepend(mapEl); mapEl.classList.add("boxed"); map.resize(); }
 }
 const climbSide = () => { const vs = ((S.sel && S.sel.versanti) || []).filter((v) => v.distance_km > 0); return vs[S.side] || vs[0] || null; };
-function closeMapCard() { document.body.classList.remove("clmap"); const o = $("#mapCard"); if (o) o.remove(); }
+function closeMapCard() { document.body.classList.remove("clmap"); const o = $("#mapCard"); if (o) { o.remove(); pinOff(); } }   // the list redraws at every move: the computer's menu stays
 function setClimbView(view) {
   const on = view === "map";
   S.view = view; closeMapCard();
@@ -776,6 +783,123 @@ function setClimbView(view) {
   flyToClimb(c, v);
 }
 matchMedia("(min-width: 900px)").addEventListener("change", () => { if (panel.dataset.mode === "climb" && panel.querySelector(".cl")) { mapOut(); renderClimb(); } else if (panel.dataset.mode === "home") mapToBox(); });
+
+/* ------------------------------------------------------------------ a point of the map (lib/place.mjs, Rick 29/12/2026)
+   Right click on the computer: a menu next to the pin. Long press on the phone, or a link received (#/p/lat,lon): the same
+   things in the low card. The point is in the link only: nothing is saved. */
+const PT = { pin: null, pop: null, held: 0, seq: 0 };
+const PIN = `<svg width="34" height="44" viewBox="-53 -145 106 150" aria-hidden="true"><path d="M0 0C-18-44-46-58-46-92A46 46 0 0 1 46-92C46-58 18-44 0 0Z" fill="#C8F560" stroke="#0B0F14" stroke-width="9" stroke-linejoin="round"/><circle cy="-92" r="17" fill="#0B0F14"/></svg>`;
+function held() { return Date.now() - PT.held < 700; }                 // the click that ends a long press
+function pinOff() { PT.seq++; if (PT.pin) PT.pin.remove(); PT.pin = null; const p = PT.pop; PT.pop = null; if (p) p.remove(); }
+function pinOn(p) {
+  const el = document.createElement("div"); el.innerHTML = PIN; el.style.pointerEvents = "none"; el.style.lineHeight = "0";
+  PT.pin = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([p.lon, p.lat]).addTo(map);
+}
+function roadHere(p) {
+  const out = []; for (const [id, src] of Object.entries((map.getStyle() || {}).sources || {})) if (src.type === "vector" && id !== "contours") { try { out.push(...map.querySourceFeatures(id, { sourceLayer: "transportation_name" })); } catch { /* not this source */ } }
+  return roadName(p, out);
+}
+async function heightAt(p) {
+  try {
+    const h = heightPixel(p.lat, p.lon), r = await fetch(TERRAIN.tiles[0].replace("{z}", h.z).replace("{x}", h.x).replace("{y}", h.y)); if (!r.ok) return null;
+    const im = await createImageBitmap(await r.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" }), cv = document.createElement("canvas"); cv.width = cv.height = 1;
+    const x = cv.getContext("2d"); x.drawImage(im, -h.px, -h.py); return heightOf(...x.getImageData(0, 0, 1, 1).data);
+  } catch { return null; }
+}
+/* name, height and the nearest climb, each when it is ready; the climb is as the crow flies */
+async function pointFacts(p, paint) {
+  const my = PT.seq, f = { road: roadHere(p), ele: null, near: null }, put = () => { if (my === PT.seq) paint(f); };
+  put();
+  await Promise.all([heightAt(p).then((e) => { f.ele = e; put(); }), loadIndex().then((st) => { f.near = nearest(p, st.climbs, 1, 25)[0] || null; put(); }).catch(() => {}),
+    f.road ? null : new Promise((r) => { map.once("idle", r); setTimeout(r, 6000); }).then(() => { f.road = roadHere(p); put(); })]);
+  return f;
+}
+const pointHead = (p, f) => `<b${f.road ? " data-noi18n" : ""}>${f.road ? esc(f.road) : "Punto sulla mappa"}</b><small data-noi18n>${coordText(p.lat, p.lon)}${f.ele != null ? ` · ${esc(f.ele)} m` : ""}</small>${f.near ? `<small data-noi18n>${esc(f.near.name)} · ${esc(fmtDist(f.near.km, LANG))}</small>` : ""}`;
+function pointDo(k, p, f) {
+  if (k === "share") return sharePoint(p, f);
+  if (k === "copy") return navigator.clipboard.writeText(coordText(p.lat, p.lon)).then(() => toast("Coordinate copiate"), () => toast(coordText(p.lat, p.lon), 5000));
+  if (k === "nav") return navTo(p);
+  if (k === "giro") { addStop({ lat: p.lat, lon: p.lon, name: f.road || null }); if (!giroOn()) location.hash = "#/giro"; }
+}
+/* the computer's menu */
+function pointMenu(p) {
+  pinOff(); pinOn(p);
+  // below the point; above it when there is no room below; else the map moves up a little. Never under the search bar or the list
+  const box = map.getContainer().getBoundingClientRect(), at = map.project([p.lon, p.lat]), left = Math.max(0, panel.getBoundingClientRect().right - box.left), below = box.height - at.y, up = below < 310 && at.y > 480;
+  if (below < 310 && !up) map.panBy([0, 310 - below], { duration: 250 });
+  const anchor = (up ? "bottom" : "top") + (at.x - left < 150 ? "-left" : box.width - at.x < 220 ? "-right" : "");
+  const pop = new maplibregl.Popup({ closeButton: false, className: "pop ptm", anchor, offset: up ? [0, -50] : [0, 10], maxWidth: "300px" }).setLngLat([p.lon, p.lat])
+    .setHTML(`<div class="pth"></div>${[["share", ICON.share, "Condividi questo punto"], ["copy", icon("copy"), "Copia le coordinate"], ["giro", icon("add"), "Aggiungi al Giro"], ["nav", ICON.nav, "Naviga fin qui"]].map(([k, ic, t]) => `<button type="button" data-pt="${k}">${ic}<span>${t}</span></button>`).join("")}`).addTo(map);
+  PT.pop = pop; let f = {};
+  pop.on("close", () => { if (PT.pop === pop) { PT.pop = null; pinOff(); } });
+  pop.getElement().addEventListener("click", (e) => { const b = e.target.closest("[data-pt]"); if (!b) return; pinOff(); pointDo(b.dataset.pt, p, f); });
+  pointFacts(p, (x) => { f = x; const h = pop.getElement() && pop.getElement().querySelector(".pth"); if (h) h.innerHTML = pointHead(p, x); });
+}
+/* the card: a long press, or a link received */
+function openPoint(p) {
+  const got = !(history.state && history.state.peek), was = map.getZoom ? map.getZoom() : 0;
+  setMode("point"); panel.innerHTML = ""; S.cam = null;                                  // its own mode: in "list" the map redraws the list at every move
+  document.body.classList.add("clmap"); pinOn(p);
+  const card = document.createElement("section"); card.id = "mapCard"; card.className = "mapcard pt";
+  card.innerHTML = `<button type="button" class="tolist" id="toPage">${ICON.back}<span>Torna alla mappa</span></button>
+    ${got ? `<p class="ptgot">Ti hanno mandato un punto</p>` : ""}<div class="mcb"><div class="mct"></div><button type="button" class="ib" data-pt="copy" aria-label="Copia le coordinate" title="Copia le coordinate">${icon("copy")}</button></div>
+    <div class="ptb">${(got ? [["nav", "Naviga fin qui"], ["giro", "Aggiungi al Giro"], ["share", "Condividi"]] : [["share", "Condividi"], ["nav", "Naviga fin qui"], ["giro", "Aggiungi al Giro"]]).map(([k, t], i) => `<button type="button" class="btn${i ? "" : " pri"}" data-pt="${k}">${t}</button>`).join("")}</div>`;
+  document.body.appendChild(card);
+  let f = {};
+  const paint = (x) => { f = x; card.querySelector(".mct").innerHTML = pointHead(p, x); document.documentElement.style.setProperty("--card-h", Math.round(card.getBoundingClientRect().height) + "px"); };
+  $("#toPage").addEventListener("click", () => { if (/^#\/mappa/.test((history.state && history.state.from) || "")) history.back(); else location.replace("#/mappa"); });
+  card.addEventListener("click", (e) => { const b = e.target.closest("[data-pt]"); if (b) pointDo(b.dataset.pt, p, f); });
+  pointFacts(p, paint);
+  clearPad(); map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(was, got ? 14 : 0), offset: DESKTOP() ? [0, 0] : [0, -Math.round(card.getBoundingClientRect().height / 2)], duration: got ? 0 : 700 });   // a link just opened: no flight, the first resize of the map would stop it half way
+}
+function pointTouch() {
+  const free = () => !giroOn() && !document.body.classList.contains("navon") && !mapEl.classList.contains("boxed");
+  let t = null, at = null, touch = 0; const off = () => { clearTimeout(t); t = null; };
+  map.on("contextmenu", (e) => { if (Date.now() - touch < 1500 || document.body.classList.contains("navon") || mapEl.classList.contains("boxed")) return; e.preventDefault(); pointMenu({ lat: e.lngLat.lat, lon: e.lngLat.lng }); });
+  map.on("touchstart", (e) => {
+    touch = Date.now(); off(); if ((e.originalEvent.touches || []).length > 1 || !free()) return;
+    at = e.point; const ll = e.lngLat;
+    t = setTimeout(() => { t = null; PT.held = touch = Date.now(); try { navigator.vibrate && navigator.vibrate(12); } catch { /* no vibration */ }
+      const h = placeHash(ll.lat, ll.lng); if (/^#\/p\//.test(location.hash) && history.state && history.state.peek) { history.replaceState(history.state, "", h); route(); } else { PEEK = true; location.hash = h; } }, 550);
+  });
+  map.on("touchmove", (e) => { if (t && ((e.originalEvent.touches || []).length > 1 || Math.hypot(e.point.x - at.x, e.point.y - at.y) > 10)) off(); });
+  for (const k of ["touchend", "touchcancel"]) map.on(k, () => { off(); if (held()) PT.held = Date.now(); touch = Date.now(); });
+}
+/* the picture: the light map from above, north up, with contour lines (a second hidden map, as in "Crea post") */
+async function snapPoint(p) {
+  const pr = 2, side = PLACE / pr, box = document.createElement("div");
+  box.style.cssText = `position:fixed;left:-${PLACE + 200}px;top:0;width:${side}px;height:${side}px;pointer-events:none;opacity:0`; document.body.appendChild(box);
+  let m = null;
+  try {
+    m = new maplibregl.Map({ container: box, style: basemap("chiara").style, center: [p.lon, p.lat], zoom: 13.6, interactive: false, attributionControl: false, canvasContextAttributes: { preserveDrawingBuffer: true }, pixelRatio: pr, fadeDuration: 0 });
+    if (!await new Promise((res) => { m.once("load", () => res(true)); setTimeout(() => res(false), 15000); })) return null;
+    const top = m.getStyle().layers.find((l) => l.type === "symbol"), under = top && top.id;
+    m.addSource("dem", TERRAIN); m.addLayer({ id: "hs", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.35 } }, under);
+    m.addSource("contours", contourSource());
+    for (const l of contourLayers(false)) m.addLayer(l, l.type === "line" ? under : undefined);
+    await new Promise((res) => { m.once("idle", res); setTimeout(res, 15000); });
+    const out = document.createElement("canvas"); out.width = out.height = PLACE; out.getContext("2d").drawImage(m.getCanvas(), 0, 0, PLACE, PLACE);
+    const sc = scaleBar(metresPerPx(p.lat, m.getZoom()), 120);
+    return { bg: out, scale: sc && { px: sc.px * pr, text: sc.text } };
+  } catch { return null; } finally { try { if (m) m.remove(); } catch { /* gone */ } box.remove(); }
+}
+async function sharePoint(p, f) {
+  const url = location.origin + location.pathname + placeHash(p.lat, p.lon);
+  openDialog(`<div class="dform shr"><div class="dh"><h2>Condividi questo punto</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div><div id="ptOut"><p class="note">Preparo l'immagine…</p></div>
+    <button type="button" class="btn" id="ptLink">Copia il link</button><p class="note small">Chi apre il link vede questo punto. Noi non lo salviamo.</p></div>`);
+  $("#ptLink").addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); toast("Link copiato"); } catch { toast(url, 6000); } });
+  const box = $("#ptOut");
+  try { await Promise.all([document.fonts.load("italic 800 60px 'Barlow Condensed'"), document.fonts.load("600 34px Barlow"), document.fonts.load("700 34px Barlow")]); } catch { /* system font */ }
+  const s = await snapPoint(p); if (!box.isConnected) return;                    // meanwhile the height and the road are ready too
+  const title = f.road || tr("Punto sulla mappa"), text = title + " · " + coordText(p.lat, p.lon) + (f.ele != null ? ` · ${f.ele} m` : "");
+  const cv = document.createElement("canvas"); cv.width = cv.height = PLACE;
+  drawPlace(cv.getContext("2d"), { bg: s && s.bg, scale: s && s.scale, title, sub: coordText(p.lat, p.lon) + (f.ele != null ? ` · ${f.ele} m` : ""), note: f.near ? `${f.near.name} · ${fmtDist(f.near.km, LANG)}` : "", credit: "© OpenStreetMap · OpenMapTiles · " + tr("rilievo") + ": AWS Terrain Tiles" });
+  const blob = await new Promise((r) => cv.toBlob(r, "image/jpeg", 0.9)); if (!blob || !box.isConnected) return;
+  const file = new File([blob], "locaride_" + coordText(p.lat, p.lon).replace(", ", "_") + ".jpg", { type: "image/jpeg" }), src = URL.createObjectURL(blob), can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  box.innerHTML = `<img class="shimg" src="${src}" alt="Anteprima del punto">${can ? `<button type="button" class="btn pri" id="ptGo">Condividi</button>` : `<a class="btn pri" href="${src}" download="${esc(file.name)}">Scarica l'immagine</a>`}`;
+  // the link goes in the text too: with a picture some apps drop the url field
+  if (can) $("#ptGo").addEventListener("click", async () => { try { await navigator.share({ files: [file], title, text: text + "\n" + url }); } catch { /* cancelled */ } });
+}
 
 /* ------------------------------------------------------------------ phone sheet: three heights
    On phones the ride builder opens LOW ("peek"), so the map stays the main thing; drag the handle (or the
