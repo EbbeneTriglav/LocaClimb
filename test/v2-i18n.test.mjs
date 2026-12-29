@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { translate, DICT, monthsFor } from "../v2/lib/i18n.mjs";
 
 test("exact labels are translated, unknown text (names, comments) is left alone", () => {
@@ -73,4 +74,15 @@ test("Sole e ombra: month names in the page language, dynamic labels translated"
   assert.equal(translate("sole diretto 6,5 h", "es"), "sol directo 6,5 h");
   assert.equal(translate("Ombra mese per mese"), "Shade month by month");
   assert.equal(translate("Ombra mese per mese", "es"), "Sombra mes a mes");
+});
+
+test("clearing the ride asks in our own window: texts in the three languages, no browser confirm() or alert() in v2", () => {
+  assert.equal(translate("Svuotare il giro?"), "Clear the ride?");
+  assert.equal(translate("Togli tutte le 6 tappe: 94,3 km, +1480 m."), "This removes all 6 stops: 94,3 km, +1480 m.");
+  assert.equal(translate("Togli tutte le 6 tappe: 120 km, +1480 m.", "es"), "Se quitan los 6 puntos: 120 km, +1480 m.");
+  assert.equal(translate("Togli tutte le 3 tappe.", "es"), "Se quitan los 3 puntos.");
+  for (const f of ["v2/app.mjs", "js/rideimport.js"]) {
+    const code = readFileSync(new URL("../" + f, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+    assert.doesNotMatch(code, /(^|[^.\w])(confirm|alert)\(/, f);
+  }
 });
