@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=106";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=107";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -268,6 +268,8 @@ export const DICT = {
   "Proponi una salita": "Suggest a climb",
   "Ne avevi uno a metà": "You had one half done", "Riprendi il giro": "Resume the ride", "Comincia un giro nuovo": "Start a new ride",
   "Hai un giro a metà": "You have a ride half done", "È di un altro giorno. Aggiungo la salita a quello o ne comincio uno nuovo?": "It is from another day. Add the climb to it or start a new one?", "Aggiungi a quello": "Add to that one",
+  "Giri bene": "You spin well", "Dura, ma ci stai": "Hard, but you can do it", "Molto dura con questi rapporti": "Very hard with these gears", "Con un rapporto più agile qui ti diverti di più.": "With an easier gear you'd enjoy this one more.",
+  "Con i tuoi rapporti": "With your gears", "Rapporti": "Gears", "Che rapporto serve, da 2 a 5 W/kg": "The gear you need, from 2 to 5 W/kg", "I tuoi watt per chilo": "Your watts per kilo", "3 W/kg è un esempio: sposta il cursore sui tuoi.": "3 W/kg is an example: move the slider to yours.", "Cambia bici": "Change bike", "Metti la tua bici": "Add your bike", "Pedalate al minuto, chilometro per chilometro": "Cadence, km by km", "60 o più, giri bene": "60 or more, you spin well", "da 48 a 59, dura": "48 to 59, hard", "sotto 48, molto dura": "below 48, very hard", "Metri a ogni pedalata. Tocca un rapporto per provarlo su questa salita.": "Metres for each turn of the pedals. Tap a gear to try it on this climb.", "al minuto": "rpm", "la tua": "yours", "strada 50/34": "road 50/34", "compact 50/34": "compact 50/34", "monocorona": "single ring", "Gravel, 2 corone": "Gravel, 2 rings", "Tipo": "Type", "Cassetta": "Cassette", "Denti delle corone": "Chainring teeth", "Primo e ultimo pignone": "First and last cog", "Scrivi la corona così: 42. La cassetta così: 11-29.": "Type the ring like this: 42. The cassette like this: 11-29.", "Scrivi le corone così: 48/32. La cassetta così: 11-29.": "Type the rings like this: 48/32. The cassette like this: 11-29.", "a ogni pedalata col rapporto più agile,": "for each turn of the pedals in the easiest gear,", "Tutti i pignoni": "All the cogs", "Salva la bici": "Save the bike", "Bici salvata": "Bike saved",
   "Svuota il giro": "Clear the ride", "Svuotare il giro?": "Clear the ride?", "Tieni il giro": "Keep the ride",
   "Se vuoi rifarlo un altro giorno, salvalo prima.": "To ride it another day, save it first.",
   "Sfida della settimana": "Challenge of the week",
@@ -287,6 +289,12 @@ export const DICT = {
 export const RULES = [
   [/^Mostra tutti i (\d+) giri$/, "Show all $1 rides"],
   [/^(?:(.+): )?tre salite, tre livelli\. Scegli la tua e arriva in cima entro (\S+) (\d\d\/\d\d): conta salire, non il tempo\. Posta l'uscita nel club con una foto dalla cima\.$/, "$1: three climbs, three levels. Pick yours and reach the top by $3: getting up there counts, not the time. Post the ride in the club with a photo from the top."],
+  [/^Nel chilometro più duro, al (\S+)%, col (\S+) fai (\d+) pedalate al minuto\.$/, (m, g, r, n) => `On the hardest kilometre, at ${g.replace(",", ".")}%, your ${r} turns at ${n} rpm.`],
+  [/^Il tratto sotto le (\d+) è lungo (\S+) km: se ci arrivi fresco e spingi di più, sali a circa (\d+)\.$/, (m, a, k, n) => `The stretch below ${a} rpm is ${k.replace(",", ".")} km long: get there fresh, push harder and you reach about ${n}.`],
+  [/^Sotto le (\d+) ci resti per (\S+) km: parti piano e tieni da parte le gambe\.$/, (m, a, k) => `You stay below ${a} rpm for ${k.replace(",", ".")} km: start easy and save your legs.`],
+  [/^Con (\S+) W\/kg ci si riesce, risparmiandosi prima del km (\S+)\.$/, (m, w, k) => `At ${w.replace(",", ".")} W/kg it can be done, if you save yourself before km ${k.replace(",", ".")}.`],
+  [/^Con (\S+) W\/kg ci si riesce, ma il pezzo duro arriva subito\.$/, (m, w) => `At ${w.replace(",", ".")} W/kg it can be done, but the hard part comes right away.`],
+  [/^cassetta (\S+)$/, "cassette $1"],
   [/^Togli tutte le (\d+) tappe\.$/, "This removes all $1 stops."],
   [/^Togli tutte le (\d+) tappe: ([\d,]+) km, \+(\d+) m\.$/, "This removes all $1 stops: $2 km, +$3 m."],
   [/^Tappa (\d+) spostata sulla strada più vicina \((\d+) m\): il punto era in una zona pedonale o privata\.$/, "Stop $1 moved to the nearest road ($2 m): the point was in a pedestrian or private area."],
