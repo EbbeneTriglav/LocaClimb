@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=107";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=108";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -270,6 +270,7 @@ export const DICT = {
   "Hai un giro a metà": "You have a ride half done", "È di un altro giorno. Aggiungo la salita a quello o ne comincio uno nuovo?": "It is from another day. Add the climb to it or start a new one?", "Aggiungi a quello": "Add to that one",
   "Giri bene": "You spin well", "Dura, ma ci stai": "Hard, but you can do it", "Molto dura con questi rapporti": "Very hard with these gears", "Con un rapporto più agile qui ti diverti di più.": "With an easier gear you'd enjoy this one more.",
   "Con i tuoi rapporti": "With your gears", "Rapporti": "Gears", "Che rapporto serve, da 2 a 5 W/kg": "The gear you need, from 2 to 5 W/kg", "I tuoi watt per chilo": "Your watts per kilo", "3 W/kg è un esempio: sposta il cursore sui tuoi.": "3 W/kg is an example: move the slider to yours.", "Cambia bici": "Change bike", "Metti la tua bici": "Add your bike", "Pedalate al minuto, chilometro per chilometro": "Cadence, km by km", "60 o più, giri bene": "60 or more, you spin well", "da 48 a 59, dura": "48 to 59, hard", "sotto 48, molto dura": "below 48, very hard", "Metri a ogni pedalata. Tocca un rapporto per provarlo su questa salita.": "Metres for each turn of the pedals. Tap a gear to try it on this climb.", "al minuto": "rpm", "la tua": "yours", "strada 50/34": "road 50/34", "compact 50/34": "compact 50/34", "monocorona": "single ring", "Gravel, 2 corone": "Gravel, 2 rings", "Tipo": "Type", "Cassetta": "Cassette", "Denti delle corone": "Chainring teeth", "Primo e ultimo pignone": "First and last cog", "Scrivi la corona così: 42. La cassetta così: 11-29.": "Type the ring like this: 42. The cassette like this: 11-29.", "Scrivi le corone così: 48/32. La cassetta così: 11-29.": "Type the rings like this: 48/32. The cassette like this: 11-29.", "a ogni pedalata col rapporto più agile,": "for each turn of the pedals in the easiest gear,", "Tutti i pignoni": "All the cogs", "Salva la bici": "Save the bike", "Bici salvata": "Bike saved",
+  "I tuoi giri": "Your rides", "salita fatta": "climb done", "salite fatte": "climbs done", "volte in cima": "times at the top", "la più alta": "the highest", "Quali file vanno bene": "Which files work", "Dicci corone e cassetta: ti diciamo come vai su ogni salita.": "Tell us your chainrings and cassette: we tell you how you ride every climb.", "Questo è un esempio: 50/34 con cassetta 11-30.": "This is an example: 50/34 with an 11-30 cassette.", "corona": "ring", "Metri a ogni pedalata, corona per corona": "Metres for each turn of the pedals, ring by ring", "Dove ti porta": "Where it takes you", "Pedalate al minuto nel chilometro più duro, col": "Cadence on the hardest kilometre, in", "giri bene": "you spin well", "dura, ci stai": "hard, you can", "molto dura": "very hard", "Il tuo livello in": "Your level in", "Il livello sale con le salite che aggiungi, regione per regione.": "Your level grows with the climbs you add, region by region.", "Nel mondo:": "In the world:", "1 volta": "once",
   "Svuota il giro": "Clear the ride", "Svuotare il giro?": "Clear the ride?", "Tieni il giro": "Keep the ride",
   "Se vuoi rifarlo un altro giorno, salvalo prima.": "To ride it another day, save it first.",
   "Sfida della settimana": "Challenge of the week",
@@ -294,6 +295,7 @@ export const RULES = [
   [/^Sotto le (\d+) ci resti per (\S+) km: parti piano e tieni da parte le gambe\.$/, (m, a, k) => `You stay below ${a} rpm for ${k.replace(",", ".")} km: start easy and save your legs.`],
   [/^Con (\S+) W\/kg ci si riesce, risparmiandosi prima del km (\S+)\.$/, (m, w, k) => `At ${w.replace(",", ".")} W/kg it can be done, if you save yourself before km ${k.replace(",", ".")}.`],
   [/^Con (\S+) W\/kg ci si riesce, ma il pezzo duro arriva subito\.$/, (m, w) => `At ${w.replace(",", ".")} W/kg it can be done, but the hard part comes right away.`],
+  [/^(\d+) volte$/, "$1 times"], [/^Tutte e (\d+)$/, "All $1"],
   [/^cassetta (\S+)$/, "cassette $1"],
   [/^Togli tutte le (\d+) tappe\.$/, "This removes all $1 stops."],
   [/^Togli tutte le (\d+) tappe: ([\d,]+) km, \+(\d+) m\.$/, "This removes all $1 stops: $2 km, +$3 m."],
@@ -342,7 +344,7 @@ export const RULES = [
   [/^bar o ristori lungo la salita$/, "bars or food along the climb"],
   [/^bar o ristori lungo la salita \(più (\d+) in partenza\)$/, "bars or food along the climb (plus $1 at the start)"],
   [/^\(più (\d+) in partenza\)$/, "(plus $1 at the start)"],
-  [/^Tempo stimato a (\S+) W\/kg(.*)$/, (m, w, rest) => `Estimated time at ${w} W/kg${rest.replace("(impostalo nella scheda di una salita)", "(set it on a climb page)").replace("soste escluse.", "stops excluded.")}`],
+  [/^Tempo stimato a (\S+) W\/kg(.*)$/, (m, w, rest) => `Estimated time at ${w} W/kg${rest.replace("(impostalo nel profilo)", "(set it in your profile)").replace("soste escluse.", "stops excluded.")}`],
   [/^(\d+) (voti|voto)$/, (m, n) => n + (n === "1" ? " vote" : " votes")],
   [/^Non sei su questa salita: sei a (.+) km dalla strada\.$/, "You're not on this climb: you're $1 km from the road."],
   [/^Voto non salvato: (.*)$/, "Vote not saved: $1"],
