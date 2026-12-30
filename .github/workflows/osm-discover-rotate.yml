@@ -2,8 +2,8 @@ name: OSM discover rotate (auto - sei zone a giro)
 
 # Fa girare da sola la ricerca salite (osm-discover.yml) su TUTTE le zone del catalogo
 # (11 regioni italiane + zone del mondo di scripts/lib/zones.json con discover:true).
-# Due volte al giorno lancia le 6 zone mai fatte o aggiornate da piu' tempo: 12 zone/giorno,
-# tutto il catalogo (~150 zone) si rinnova in circa 2 settimane. Una zona dura ~15 minuti (3 in
+# Due volte al giorno lancia fino a 6 zone: prima quelle mai cercate, poi (solo Europa) quelle cercate piu' di
+# 180 giorni fa (30/12/2026, Rick: meno ricostruzioni di aree gia' fatte). Se non c'e' niente da fare non lancia nulla. Una zona dura ~15 minuti (3 in
 # parallelo): il run tiene la coda osm-data per ~30 minuti (21/11/2026: erano 2 zone a giro e
 # meta' del catalogo non era mai stata cercata). Una zona fallita negli ultimi 3
 # giorni va in fondo alla fila, una gia' in corso non si rilancia (21/11/2026). Orari lontani da osm-rotate
@@ -37,6 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           NEXT=$(node scripts/discover_next.mjs --n 6)
+          if [ -z "$NEXT" ]; then echo "Niente da cercare: nessuna zona nuova, e quelle cercate hanno meno di 180 giorni"; exit 0; fi
           echo "Prossime zone: $NEXT"
           echo "### Prossime zone: $NEXT" >> "$GITHUB_STEP_SUMMARY"
           gh workflow run osm-discover.yml -f zona=italia -f region="$NEXT"

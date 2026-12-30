@@ -55,3 +55,15 @@ test("a zone that keeps failing is skipped except one tick in 4 (brazil-sudeste,
   assert.equal(nextTarget(T, q, m, 3, ["brazil-sudeste"], ["brazil-sudeste"]), "brazil-sudeste", "one tick in 4 retries it");
   assert.equal(nextTarget(["brazil-sudeste"], q, m, 0, ["brazil-sudeste"], ["brazil-sudeste"]), "brazil-sudeste", "every zone stuck: nothing is left out");
 });
+
+test("zones already built are left alone for 180 days; new ones and the queue still go (Rick 30/12/2026)", () => {
+  const now = Date.parse("2026-12-30T00:00:00Z"), T = ["slovenia", "iceland", "eritrea"], o = { maxAgeDays: 180, now };
+  const m = { "a.json": { target: "slovenia", builtAt: "2026-08-01" }, "b.json": { target: "iceland", builtAt: "2026-12-20" } };
+  assert.equal(nextTarget(T, null, m, 0, [], [], o), "eritrea", "never built");
+  const all = { ...m, "c.json": { target: "eritrea", builtAt: "2026-12-29" } };
+  for (const i of [0, 3, 7]) assert.equal(nextTarget(T, null, all, i, [], [], o), null, "all recent: nothing to do");
+  assert.equal(nextTarget(T, { since: "2026-12-30", targets: ["iceland"] }, all, 0, [], [], o), "iceland", "the queue asks for it");
+  assert.equal(nextTarget(T, null, { ...all, "a.json": { target: "slovenia", builtAt: "2026-05-01" } }, 0, [], [], o), "slovenia", "older than 180 days");
+  const rot = readFileSync(new URL("../.github/workflows/osm-rotate.yml", import.meta.url), "utf8");
+  assert.match(rot, /if \[ -z "\$T" \]; then [^\n]*exit 0; fi/, "nothing to do is not an error");
+});

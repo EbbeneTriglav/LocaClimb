@@ -1,7 +1,7 @@
 // scripts/discover_next.mjs: the rotation picks never-run regions first, then the oldest.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pickNext, failedRecently, busyRegions, inFocus } from "../scripts/discover_next.mjs";
+import { pickNext, failedRecently, busyRegions, inFocus, due } from "../scripts/discover_next.mjs";
 import { DISCOVER_REGIONS } from "../scripts/lib/discover.mjs";
 
 test("only Europe is searched while the far zones are paused (Rick 24/12/2026)", () => {
@@ -47,4 +47,12 @@ test("regions of a queued or running osm-discover are not picked again", () => {
   const busy = busyRegions(runs);
   assert.deepEqual([...busy].sort(), ["sweden", "usa-kentucky", "usa-maine"]);
   assert.deepEqual(pickNext(["usa-kentucky", "usa-maine", "sweden", "peru", "chile"], {}, 2, new Set(), busy), ["peru", "chile"]);
+});
+
+test("a new nation is searched once even if far; a searched zone waits 180 days (Rick 30/12/2026)", () => {
+  const now = Date.parse("2026-12-30T00:00:00Z"), ago = (d) => now - d * 864e5, D = DISCOVER_REGIONS;
+  assert.ok(due("eritrea", D.eritrea, 0, now), "far, never searched");
+  assert.ok(!due("eritrea", D.eritrea, ago(400), now), "far, already searched: paused");
+  assert.ok(!due("er", D.er, ago(16), now));
+  assert.ok(due("er", D.er, ago(181), now));
 });

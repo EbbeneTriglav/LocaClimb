@@ -218,6 +218,37 @@ on:
           - brazil-nordeste
           - brazil-centro-oeste
           - uruguay
+          - denmark
+          - eritrea
+          - china-guangxi
+          - china-qinghai
+          - saudi-arabia
+          - azerbaijan
+          - tunisia
+          - algeria
+          - israel-palestine
+          - lebanon
+          - jordan
+          - iran-nord
+          - pakistan-nord
+          - ethiopia
+          - laos
+          - bhutan
+          - uganda
+          - tanzania
+          - burundi
+          - malawi
+          - zimbabwe
+          - eswatini
+          - madagascar
+          - mauritius
+          - cape-verde
+          - cameroon
+          - malta
+          - moldova
+          - haiti
+          - new-caledonia
+          - east-timor
       dry_run:
         description: "Solo verifica: risolve il target e si ferma"
         required: false
