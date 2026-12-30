@@ -91,6 +91,7 @@ One backlog item per PR. UI changes are reviewed by Rick on the Cloudflare previ
 Production URL: https://locaride.app/ — hosting is GitHub Pages until the Cloudflare migration
 (`docs/migrazione-cloudflare.md`) is complete; then Cloudflare Workers static assets
 (`wrangler.jsonc`, `_headers`, `.assetsignore`, `cf/worker.js` = Firebase Auth proxy on /__/*).
+- `/installa` (`installa.html` + `installa.mjs`, IT/EN/ES): the link to send to whoever wants the app; shows the steps of the phone that opens it.
 
 ## Automations that use NO AI (don't reimplement them)
 - `osm-rotate.yml` (cron, 6×/day) dispatches `osm-expand.yml` for one target of its list;
