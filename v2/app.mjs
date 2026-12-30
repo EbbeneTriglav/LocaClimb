@@ -5,47 +5,48 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=118";
-import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=118";
-import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=118";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=118";
-import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=118";
-import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=118";
-import { icon } from "./lib/icons.mjs?v=118";
-import { poisNear } from "./lib/poi.mjs?v=118";
-import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=118";
-import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=118";
-import { PROFILES, MAX_STOPS, legKey, joinLegs, isLong, cutPoints, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, ascent, encodeTrack, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=118";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=118";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=118";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=118";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_SOURCE, trafficLayers, roadSigns } from "./lib/maps.mjs?v=118";
-import { watchBasemap } from "./lib/basewatch.mjs?v=118";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud } from "./lib/diary.mjs?v=118";
-import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=118";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=118";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=118";
-import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=118";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=118";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=118";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=118";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=118";
-import { HOURS as LIVE_HOURS, POLL_MS, OLD_MS, secret, seal, unseal, liveHash, parseLiveHash, packFix, goodFix, dueToSend, ageOf } from "./lib/live.mjs?v=118";
-import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace } from "./lib/place.mjs?v=118";
-import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=118";
-import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=118";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=118";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=118";
-import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=118";
-import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=118";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=118";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=118";
-import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=118";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=118";
-import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=118";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=118";
-import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=118";
-import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=118";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=119";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=119";
+import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=119";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=119";
+import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=119";
+import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=119";
+import { icon } from "./lib/icons.mjs?v=119";
+import { poisNear } from "./lib/poi.mjs?v=119";
+import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=119";
+import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=119";
+import { PROFILES, MAX_STOPS, legKey, joinLegs, isLong, cutPoints, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, ascent, encodeTrack, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap } from "./lib/route.mjs?v=119";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=119";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=119";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=119";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_SOURCE, trafficLayers, roadSigns } from "./lib/maps.mjs?v=119";
+import { watchBasemap } from "./lib/basewatch.mjs?v=119";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud, getPerson, myPersonName, savePerson, closePerson, shareRide, unshareRide, getShared, approvedOf } from "./lib/diary.mjs?v=119";
+import { cleanName, nameProblem, personHash, parsePersonHash, personDoc, packClimbs, readPerson, trimRide, MAX as PERSON_MAX } from "./lib/people.mjs?v=119";
+import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=119";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=119";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=119";
+import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=119";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=119";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS } from "./lib/install.mjs?v=119";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=119";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=119";
+import { HOURS as LIVE_HOURS, POLL_MS, OLD_MS, secret, seal, unseal, liveHash, parseLiveHash, packFix, goodFix, dueToSend, ageOf } from "./lib/live.mjs?v=119";
+import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace } from "./lib/place.mjs?v=119";
+import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=119";
+import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=119";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=119";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=119";
+import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=119";
+import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=119";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=119";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=119";
+import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=119";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=119";
+import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance } from "./lib/nav.mjs?v=119";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=119";
+import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=119";
+import { MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=119";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -723,7 +724,7 @@ function route() {
   stampHistory();
   const h = location.hash || "#/";
   document.querySelectorAll(".tabs a").forEach((a) => a.removeAttribute("aria-current"));
-  const tab = h.startsWith("#/mappa") || h.startsWith("#/s/") || h.startsWith("#/p/") || h.startsWith("#/live/") || h.startsWith("#/gruppo/") ? "map" : h.startsWith("#/eventi") ? "eventi" : h.startsWith("#/profilo") || h.startsWith("#/diario") ? "profilo" : h.startsWith("#/giro") || h.startsWith("#/giri") ? "giro" : "home";
+  const tab = h.startsWith("#/mappa") || h.startsWith("#/s/") || h.startsWith("#/p/") || h.startsWith("#/live/") || h.startsWith("#/gruppo/") ? "map" : h.startsWith("#/eventi") ? "eventi" : h.startsWith("#/profilo") || h.startsWith("#/diario") || h.startsWith("#/u/") ? "profilo" : h.startsWith("#/giro") || h.startsWith("#/giri") ? "giro" : "home";
   const t = document.querySelector(`.tabs a[data-tab="${tab}"]`); if (t) t.setAttribute("aria-current", "page");
   const cl = parseClimbHash(h);
   if (cl) {
@@ -740,6 +741,7 @@ function route() {
   if (h.startsWith("#/oggi")) return renderOggi();
   if (tab === "eventi") return renderEventi(new URLSearchParams(h.split("?")[1] || "").get("e") || "");
   if (h.startsWith("#/giri")) return renderGiri();
+  if (h.startsWith("#/u/")) return renderPerson(parsePersonHash(h));
   if (tab === "profilo") return renderDiario();
   if (tab === "giro") return openGiro(h);
   if (tab === "map") { renderList(); camBack(); } else renderHome();
@@ -2919,11 +2921,12 @@ async function renderDiario() {
   who.innerHTML = `<div class="prome">${avatarHtml(u, "pav")}<div><h1>${esc(u.displayName || (u.email || "").split("@")[0])}</h1><p id="proLv"></p></div></div><div class="pronum" id="proNum"></div>`;
   body.innerHTML = `<div class="pcol"><section class="hsec" id="mine"><h2>Le tue salite</h2><p class="hsub">Carico…</p></section>
       <section class="hsec" id="rides"><h2>I tuoi giri</h2><p class="hsub">Carico…</p></section></div>
-    <div class="pcol">${reach}<section class="hsec prolev" id="props"><p class="hsub">Carico…</p></section>
+    <div class="pcol"><section class="hsec" id="pubp"></section>${reach}<section class="hsec prolev" id="props"><p class="hsub">Carico…</p></section>
       <section class="hsec" id="queue" hidden></section><div id="diClub"></div>${settingsHtml(u)}${installSec()}</div>`;
-  fillRides(u); fillProposals(u); wireSettings(); wireInstallSec(); paintClub("#diClub"); paintReach();
+  fillRides(u); fillProposals(u); const pub = fillPerson(u); wireSettings(); wireInstallSec(); paintClub("#diClub"); paintReach();
   let list;
   try { list = await loadClimbs(u.uid); } catch { const m = $("#mine"); if (m) m.innerHTML = `<h2>Le tue salite</h2><p class="hsub">Non riesco a leggere le tue salite ora.</p>`; return; }
+  pub.then((p) => { if (p) syncPerson(u, p, list); });
   if (!$("#mine")) return;
   const cards = new Map((await loadCards().catch(() => [])).map((c) => [c.id, c])), s = diaryStats(list);
   if (!$("#mine")) return;
@@ -3409,6 +3412,107 @@ async function fillRides(u) {
     if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Conferma"; b.classList.add("pri"); return; }   // two taps: no confirm() dialogs
     try { await deleteRoute(u.uid, list[+b.dataset.del].id); fillRides(u); } catch { toast("Non eliminato"); }
   }));
+}
+/* ------------------------------------------------------------------ profilo pubblico (Rick 30/12/2026, lib/people.mjs)
+   Private until the rider opens it; then one switch per item. #/u/<name> is what everybody sees: only what is switched on
+   ever reaches the database, so there is nothing to hide here. */
+const personUrl = (n) => "https://locaride.app/" + personHash(n);
+const bikeText = () => { const b = myBike(); return b ? `${b.front} · ${b.cas}`.slice(0, PERSON_MAX.bike) : ""; };
+async function fillPerson(u) {
+  const el = $("#pubp"); if (!el) return null;
+  let p = null; try { const n = await myPersonName(u); p = n ? readPerson(n, await getPerson(n)) : null; } catch { return null; }      // no signal, or the rules are not there yet: no section
+  if (!el.isConnected) return null;
+  el.innerHTML = `<h2>Profilo pubblico</h2>${p ? `<p class="hsub"><span>Aperto: lo vede chi ha il link o conosce il nome</span> <b data-noi18n>@${esc(p.name)}</b></p><div class="ptb"><a class="btn pri" href="${esc(personHash(p.name))}">Guardalo</a><button type="button" class="btn" id="pbShare">Condividi</button><button type="button" class="btn" id="pbEdit">Cosa mostro</button></div>`
+    : `<p class="hsub">Adesso è privato: questa pagina la vedi solo tu. Se lo apri, scegli voce per voce cosa mostrare.</p><button type="button" class="btn" id="pbEdit">Apri il profilo pubblico</button>`}`;
+  $("#pbEdit").addEventListener("click", () => personDialog(u, p));
+  const sh = $("#pbShare"); if (sh) sh.addEventListener("click", () => sharePerson(p.name));
+  return p;
+}
+const sharePerson = (n) => shareLink("@" + n + " · LocaRide", personUrl(n));
+/* a climb done since, a new bike: the open profile follows */
+async function syncPerson(u, p, climbs) {
+  const bike = p.bike ? bikeText() || p.bike : "", done = p.hasDone ? packClimbs(climbs) : null;
+  if (bike === p.bike && (done === null || done === JSON.stringify(p.done.map((c) => [c.id, c.name])))) return;
+  try { await savePerson(u, p.name, personDoc({ uid: u.uid, area: p.area, on: { props: p.props, done: p.hasDone, bike: !!bike }, climbs, bike, rides: p.rides, now: Date.now() }), p.name); } catch { /* next time */ }
+}
+async function personDialog(u, p) {
+  openDialog(`<div class="dform"><div class="dh"><h2>Profilo pubblico</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div><p class="wait">Carico…</p></div>`);
+  let climbs = [], rides = []; try { [climbs, rides] = await Promise.all([loadClimbs(u.uid), listRoutes(u.uid)]); } catch { /* the switches work anyway */ }
+  if (!dlg.open || !dlg.querySelector(".wait")) return;
+  const bike = bikeText(), first = !p, on = p ? { props: p.props, done: p.hasDone, bike: !!p.bike } : { props: true }, pubd = p ? p.rides : [], gone = pubd.filter((r) => !rides.some((x) => x.id === r.r));
+  const sw = (id, t, sub, is, off = false) => `<label class="setrow psw"><span>${t}<small>${sub}</small></span><input type="checkbox" id="${id}"${is ? " checked" : ""}${off ? " disabled" : ""}></label>`;
+  const rideSw = (r) => `<label class="setrow psw"><span><span data-noi18n>${esc(r.name || "Giro")}</span><small data-noi18n>${num(+r.distKm || 0, 0)} km · +${esc(Math.round(+r.ascent || 0))} m</small></span><input type="checkbox" data-pr="${esc(r.id)}"${pubd.some((x) => x.r === r.id) ? " checked" : ""}></label>`;
+  openDialog(`<form class="dform pdlg" id="pForm" novalidate><div class="dh"><h2>Profilo pubblico</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div>
+    <label>Nome utente<input id="pUser" maxlength="21" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="es. mario.rossi" value="${p ? esc(p.name) : ""}"></label><p class="note small" id="pUrl" data-noi18n></p>
+    <label>Dove pedali (se vuoi)<input id="pArea" maxlength="${PERSON_MAX.area}" autocomplete="off" placeholder="es. Valle Brembana" value="${p ? esc(p.area) : ""}"></label>
+    <h3>Cosa mostro</h3>
+    ${sw("pProps", "Salite che ho aggiunto alla mappa", "quelle accettate, e il mio livello", on.props)}
+    ${sw("pDone", "Salite che ho fatto", climbs.length ? `<span data-noi18n>${climbs.length} ·</span> <span>solo i nomi: niente date né tempi</span>` : "non ne hai ancora", on.done, !climbs.length && !on.done)}
+    ${sw("pBike", "La mia bici", bike ? `<span data-noi18n>${esc(bike)}</span>` : "prima mettila nel profilo", on.bike && bike, !bike)}
+    ${rides.length || gone.length ? `<h3>Quali giri</h3><p class="note small">Il pezzo intorno alla partenza e all'arrivo viene tolto: non si vede dove abiti.</p>${rides.slice(0, 30).map(rideSw).join("")}${gone.map((r) => rideSw({ id: r.r, name: r.n, distKm: r.km, ascent: r.up })).join("")}` : ""}
+    <p class="note small">Non si vedono mai: email, tempi, date, watt per chilo e posizione.</p>
+    ${first ? `<label class="setrow psw"><span>Ho almeno 14 anni</span><input type="checkbox" id="pAge"></label>` : ""}
+    <p class="note small" id="pMsg" role="alert"></p>
+    <button type="submit" class="btn pri" id="pSave">${first ? "Apri il profilo" : "Salva"}</button>${first ? "" : `<button type="button" class="btn danger" id="pClose">Torna privato</button>`}</form>`);
+  const inp = $("#pUser"), msg = $("#pMsg"), url = () => { const n = cleanName(inp.value); $("#pUrl").textContent = n ? "locaride.app/" + personHash(n) : ""; }; url(); inp.addEventListener("input", url);
+  const fail = (e) => { msg.textContent = /permission/i.test(String((e && e.code) || (e && e.message))) ? (u.emailVerified === false ? "Prima conferma la tua email: apri il messaggio che ti abbiamo mandato." : "Non ancora attivo: manca una regola sul server. Riprova tra poco.") : (e && e.message) || "Non salvato: riprova."; };
+  $("#pForm").addEventListener("submit", async (e) => {
+    e.preventDefault(); const name = cleanName(inp.value), bad = nameProblem(name), save = $("#pSave"); inp.value = name; url();
+    if (bad) { msg.textContent = bad; inp.focus(); return; }
+    if (first && !$("#pAge").checked) { msg.textContent = "Il profilo pubblico è solo per chi ha almeno 14 anni."; return; }
+    save.disabled = true; msg.textContent = "Salvo…"; const made = [];
+    try {
+      if (!p || p.name !== name) { const d = await getPerson(name); if (d && d.uid !== u.uid) throw new Error("Questo nome è già preso: provane un altro."); }
+      const want = [...dlg.querySelectorAll("[data-pr]:checked")].map((x) => x.dataset.pr), keep = pubd.filter((r) => want.includes(r.r)), out = [...keep]; let short = "";
+      for (const id of want.filter((x) => !keep.some((r) => r.r === x)).slice(0, PERSON_MAX.nRides - keep.length)) {
+        const r = rides.find((x) => x.id === id), t = r && trimRide(decodeTrack(r.track)); if (!t) { short = (r && r.name) || "Giro"; continue; }
+        const up = t.track.some((q) => q[2] != null) ? Math.round(ascent(t.track)) : 0, ends = [t.track[0], t.track[t.track.length - 1]].map((q) => ({ lat: q[0], lon: q[1] }));
+        const sid = await shareRide(u, name, { name: String(r.name || "Giro").slice(0, 60), stops: ends, track: encodeTrack(t.track), distKm: +t.km.toFixed(1), ascent: up }); made.push(sid); out.push({ s: sid, n: r.name || "Giro", km: t.km, up, r: id });
+      }
+      await savePerson(u, name, personDoc({ uid: u.uid, area: $("#pArea").value, on: { props: $("#pProps").checked, done: $("#pDone").checked, bike: $("#pBike").checked }, climbs, bike, rides: out, now: Date.now() }), p ? p.name : "");
+      made.length = 0; for (const r of pubd.filter((x) => !keep.includes(x))) await unshareRide(r.s).catch(() => {});
+      closeDialog(); toast(short ? `«${short}» è troppo corto per togliere partenza e arrivo: resta privato` : first ? "Il profilo è aperto" : "Salvato", short ? 6000 : 2500); fillPerson(u);
+    } catch (err) { for (const s of made) unshareRide(s).catch(() => {}); fail(err); save.disabled = false; }
+  });
+  const off = $("#pClose"); if (off) off.addEventListener("click", async () => {
+    if (off.dataset.sure !== "1") { off.dataset.sure = "1"; off.textContent = "Conferma: cancella la pagina pubblica"; return; }
+    try { await closePerson(u, p.name, p.rides); closeDialog(); toast("Il profilo è di nuovo privato", 3000); fillPerson(u); } catch (err) { fail(err); }
+  });
+}
+/* #/u/<name> */
+async function renderPerson(name) {
+  setMode("diario"); const none = (t) => { panel.innerHTML = `<div class="hm pro"><header class="hero"><div class="hsay"><h1>${t}</h1><p>Il nome è sbagliato, o chi lo usa ha scelto di restare privato.</p></div><div class="proin"><a class="btn pri" href="#/">Torna alla home</a></div></header></div>`; };
+  if (!name) return none("Qui non c'è nessuno");
+  panel.innerHTML = `<div class="hm pro"><header class="hero" id="pwho"><p class="wait">Carico…</p></header><div class="hbody" id="pBody"></div></div>`; const who = $("#pwho");
+  await new Promise((r) => (document.readyState === "complete" ? r() : addEventListener("load", r, { once: true })));
+  let p = null, u = null; try { p = readPerson(name, await getPerson(name)); u = await currentUser(); } catch { if (who.isConnected) none("Non riesco a leggerlo ora"); return; }
+  if (!who.isConnected) return; if (!p) return none("Qui non c'è nessuno");
+  const mine = u && u.uid === p.uid;
+  who.innerHTML = `<div class="prome"><span class="pav ini" data-noi18n>${esc(p.name[0].toUpperCase())}</span><div><h1 data-noi18n>@${esc(p.name)}</h1><p id="pLv" data-noi18n>${esc(p.area)}</p></div></div><div class="pronum" id="pNum"></div>
+    <div class="ptb"><button type="button" class="btn" id="psShare">Condividi</button>${mine ? `<a class="btn" href="#/profilo">Cosa mostro</a>` : `<button type="button" class="btn" id="psRep">Segnala</button>`}</div>`;
+  $("#psShare").addEventListener("click", () => sharePerson(p.name)); const rep = $("#psRep"); if (rep) rep.addEventListener("click", () => reportPerson(p));
+  const row = (id, t, sub, card) => `<a class="hrow pr" href="${esc(climbHash(id))}"><span class="ht"><b data-noi18n>${esc(t)}</b>${sub ? `<small data-noi18n>${esc(sub)}</small>` : ""}</span>${card ? `<svg class="mini" width="80" height="40" viewBox="0 0 80 40" aria-hidden="true">${miniProfile(card)}</svg>` : "<span></span>"}</a>`;
+  $("#pBody").innerHTML = `<div class="pcol">${p.hasDone ? `<section class="hsec" id="pcDone"><h2>Salite fatte</h2><div class="hlist"></div></section>` : ""}</div>
+    <div class="pcol">${p.rides.length ? `<section class="hsec"><h2>Giri</h2><ul class="rides">${p.rides.map((r, i) => `<li><div><b data-noi18n>${esc(r.n)}</b><span class="mu" data-noi18n>${num(r.km, 0)} km · +${esc(r.up)} m</span></div><div class="ra"><button type="button" class="btn" data-ride="${i}">Apri</button></div></li>`).join("")}</ul></section>` : ""}
+      ${p.bike ? `<section class="hsec"><h2>La bici</h2><p class="pbk" data-noi18n>${esc(p.bike)}</p></section>` : ""}${p.props ? `<section class="hsec" id="pcProps" hidden><h2>Aggiunte alla mappa</h2><div class="hlist"></div></section>` : ""}
+      ${!p.hasDone && !p.rides.length && !p.bike && !p.props ? `<section class="hsec"><p class="hsub">Per ora mostra solo il nome.</p></section>` : ""}</div>`;
+  panel.querySelectorAll("[data-ride]").forEach((b) => b.addEventListener("click", async () => { b.disabled = true; const r = p.rides[+b.dataset.ride], d = await getShared(r.s).catch(() => null); if (d && d.track) return openSaved(d); b.disabled = false; toast("Questo giro non c'è più"); }));
+  const cards = new Map((await loadCards().catch(() => [])).map((c) => [c.id, c])); if (!who.isConnected) return;
+  const paint = (n) => { const el = $("#pcDone .hlist"); if (!el) return; el.innerHTML = p.done.slice(0, n).map((c) => row(c.id, c.name, "", cards.get(c.id))).join("") + (p.done.length > n ? `<button type="button" class="hmore linkbtn" id="pAll">Tutte e ${p.done.length}</button>` : ""); const a = $("#pAll"); if (a) a.addEventListener("click", () => paint(Infinity)); };
+  // the climbs everybody knows (with a card) first, then the others by name
+  p.done.sort((a, b) => (cards.has(b.id) ? 1 : 0) - (cards.has(a.id) ? 1 : 0)); paint(8);
+  const box = (n, one, many) => `<div><b data-noi18n>${n}</b><span>${n === 1 ? one : many}</span></div>`; let nums = p.hasDone && p.done.length ? box(p.done.length, "salita fatta", "salite fatte") : ""; $("#pNum").innerHTML = nums;
+  if (!p.props) return;
+  const rows = await approvedOf(p.uid).catch(() => []); if (!who.isConnected || !rows.length) return;
+  const reg = await loadRegions().catch(() => null), top = pointsByArea(rows, (r) => (r.lat == null ? null : regionAt(reg, +r.lat, +r.lon) || COUNTRIES[countryNear(+r.lat, +r.lon)] || null))[0]; if (!who.isConnected) return;
+  $("#pNum").innerHTML = nums + box(rows.length, "salita aggiunta", "salite aggiunte"); if (top) $("#pLv").textContent = [LANG === "en" ? top.lv.en : top.lv.it, p.area].filter(Boolean).join(" · ");
+  $("#pcProps").hidden = false; $("#pcProps .hlist").innerHTML = rows.slice(0, 40).map((r) => row("usr-" + r.id, r.name, r.elevation ? r.elevation + " m" : "")).join("");
+}
+async function reportPerson(p) {
+  const u = await currentUser(); if (!u) { openAccount(() => reportPerson(p)); return; }
+  openDialog(`<form class="dform" id="prep"><div class="dh"><h2>Segnala il profilo</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div><p class="note" data-noi18n>@${esc(p.name)}</p>
+    <label>Cosa non va<textarea id="prTxt" rows="4" maxlength="1000" required placeholder="Es.: nome offensivo, si finge un'altra persona."></textarea></label><button type="submit" class="btn pri" style="width:100%">Invia segnalazione</button><p class="note small" id="prMsg" role="status"></p></form>`);
+  $("#prep").addEventListener("submit", async (e) => { e.preventDefault(); try { await sendReport("profilo:" + p.name, "@" + p.name, "profilo", $("#prTxt").value, u); $("#prMsg").textContent = "Grazie: segnalazione inviata, la controlliamo."; setTimeout(closeDialog, 1600); } catch (err) { $("#prMsg").textContent = "Non inviata: " + ((err && err.message) || err); } });
 }
 function rideVisible(on) {
   for (const id of ["route-risk", "route-case", "route-line", "route-hit", "route-surf", "route-tun", "route-riskpt", "route-train"]) if (map.getLayer && map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");

@@ -10,7 +10,7 @@
  */
 import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
 import { readFileSync } from "node:fs";
-import { doc, setDoc, getDoc, addDoc, collection, updateDoc, deleteDoc, runTransaction } from "firebase/firestore";
+import { doc, setDoc, getDoc, getDocs, writeBatch, addDoc, collection, updateDoc, deleteDoc, runTransaction } from "firebase/firestore";
 const env = await initializeTestEnvironment({ projectId: "demo-locaride", firestore: { rules: readFileSync(new URL("../firestore.rules", import.meta.url), "utf8"), host: "127.0.0.1", port: 8085 } });
 await env.withSecurityRulesDisabled(async (c) => { const db = c.firestore(); await setDoc(doc(db, "users/rick"), { role: "admin" }); await setDoc(doc(db, "users/tester"), { canPropose: true }); await setDoc(doc(db, "reports/r1"), { passId: "x", status: "new", uid: "anna" }); });
 const anna = env.authenticatedContext("anna", { email_verified: true }).firestore();
@@ -79,6 +79,35 @@ await t("shared: owner deletes", assertSucceeds(deleteDoc(doc(anna, "shared/s1")
 await t("proposals: approve by tester refused", assertFails(updateDoc(doc(tester, "proposals/p1"), { status: "approved" })));
 await t("proposals: admin approves", assertSucceeds(updateDoc(doc(rick, "proposals/p1"), { status: "approved" })));
 await t("proposals: approved is public", assertSucceeds(getDoc(doc(anon, "proposals/p1"))));
+// people: the public profile (30/12/2026)
+const carl = env.authenticatedContext("carl", { email_verified: true }).firestore();
+const card = (uid, o = {}) => ({ uid, t: 1, props: true, ...o });
+const open = (db, uid, name, old = "", o = {}) => { const b = writeBatch(db); if (old) b.delete(doc(db, "people/" + old)); b.set(doc(db, "people/" + name), card(uid, o)); b.set(doc(db, "users/" + uid), { uname: name }, { merge: true }); return b.commit(); };
+await t("people: opened with its username", assertSucceeds(open(anna, "anna", "anna.b")));
+await t("people: anybody reads one", assertSucceeds(getDoc(doc(anon, "people/anna.b"))));
+await t("people: nobody downloads the list", assertFails(getDocs(collection(anna, "people"))));
+await t("people: a taken name refused", assertFails(open(carl, "carl", "anna.b")));
+await t("people: without the name on users refused", assertFails(setDoc(doc(carl, "people/carl"), card("carl"))));
+await t("people: unverified email refused", assertFails(open(unver, "bob", "bob.b")));
+await t("people: reserved name refused", assertFails(open(carl, "carl", "admin")));
+await t("people: bad name refused", assertFails(open(carl, "carl", "Carl B")));
+await t("people: extra field refused", assertFails(open(carl, "carl", "carl.b", "", { email: "c@b.it" })));
+await t("people: giant list refused", assertFails(open(carl, "carl", "carl.b", "", { done: "x".repeat(24001) })));
+await t("people: in someone else's name refused", assertFails(open(carl, "rick", "carl.b")));
+await t("people: a second name keeping the first refused", assertFails(open(anna, "anna", "anna.c")));
+await t("people: dropping the name but not the profile refused", assertFails(updateDoc(doc(anna, "users/anna"), { uname: "" })));
+await t("people: deleting the account document but not the profile refused", assertFails(deleteDoc(doc(anna, "users/anna"))));
+await t("people: the other fields of users still free", assertSucceeds(updateDoc(doc(anna, "users/anna"), { bike: { kind: "road" } })));
+await t("people: owner changes what is shown", assertSucceeds(setDoc(doc(anna, "people/anna.b"), card("anna", { props: false, area: "Bergamo" }))));
+await t("people: someone else changes it refused", assertFails(setDoc(doc(carl, "people/anna.b"), card("carl"))));
+await t("people: someone else deletes it refused", assertFails(deleteDoc(doc(carl, "people/anna.b"))));
+await t("people: renamed in one write", assertSucceeds(open(anna, "anna", "anna.c", "anna.b")));
+await t("people: the old name is free", assertSucceeds(open(carl, "carl", "anna.b")));
+await t("people: the admin takes one down", assertSucceeds(deleteDoc(doc(rick, "people/anna.b"))));
+await t("people: and its owner can pick another", assertSucceeds(open(carl, "carl", "carl.c")));
+await t("people: private again", assertSucceeds((async () => { const b = writeBatch(anna); b.delete(doc(anna, "people/anna.c")); b.set(doc(anna, "users/anna"), { uname: "" }, { merge: true }); await b.commit(); })()));
+await t("people: then the account document goes", assertSucceeds(deleteDoc(doc(anna, "users/anna"))));
+await t("people: still no way to be admin", assertFails(setDoc(doc(anna, "users/anna"), { uname: "", role: "admin" })));
 await env.cleanup();
 console.log(`\n${ok} ok, ${ko} failed`);
 process.exit(ko ? 1 : 0);

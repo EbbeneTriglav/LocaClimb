@@ -568,3 +568,44 @@ if (chromium) {
     } finally { await browser.close(); }
   });
 }
+
+/* the public profile (30/12/2026): a small Firestore in memory stands for the real one; who may write what is firestore-rules.emu.mjs */
+function fakeFirebase([db0, user]) {
+  localStorage.setItem("lr_dev_firebase", "1"); const db = window.__db = db0, clone = (x) => (x === undefined ? x : JSON.parse(JSON.stringify(x))); let n = 0;
+  const snap = (path) => ({ id: path.split("/").pop(), exists: path in db, data: () => clone(db[path]) });
+  const docRef = (path) => ({ path, id: path.split("/").pop(), get: async () => snap(path), set: async (v, o) => { db[path] = o && o.merge ? { ...db[path], ...clone(v) } : clone(v); }, update: async (v) => { Object.assign(db[path], clone(v)); }, delete: async () => { delete db[path]; }, collection: (c) => col(path + "/" + c) });
+  const query = (path, f) => ({ where: (k, _, v) => query(path, [...f, [k, v]]), orderBy: () => query(path, f), limit: () => query(path, f), get: async () => Object.keys(db).filter((k) => k.startsWith(path + "/") && !k.slice(path.length + 1).includes("/") && f.every(([a, b]) => db[k][a] === b)).map(snap) });
+  const col = (path) => ({ ...query(path, []), doc: (id) => docRef(path + "/" + id), add: async (v) => { const id = "auto" + (++n) + "x" + Math.random().toString(36).slice(2, 10); db[path + "/" + id] = clone(v); return { id }; } });
+  const fs = () => ({ collection: col, batch: () => { const l = []; return { set: (r, v, o) => l.push(() => r.set(v, o)), delete: (r) => l.push(() => r.delete()), commit: async () => { for (const f of l) await f(); } }; } });
+  const auth = () => ({ onAuthStateChanged: (cb) => { setTimeout(() => cb(user), 0); return () => {}; }, signOut: async () => {}, currentUser: user }); auth.GoogleAuthProvider = function () {};
+  Object.defineProperty(window, "firebase", { value: { apps: [1], initializeApp() {}, auth, firestore: fs }, writable: false });
+}
+if (chromium) {
+  test("public profile: private at first, a switch per item, somebody else sees only that, private again", { timeout: 120000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const track = Array.from({ length: 300 }, (_, i) => `${(45.7 + i * 0.0008).toFixed(5)},9.66000,${300 + i}`).join(";");
+      const db = { "users/u1": {}, "users/u1/climbs/stelvio": { passId: "stelvio", name: "Passo dello Stelvio", elevation: 2758, lastAt: "2026-07-01", dates: ["2026-07-01"], efforts: [{ sec: 5432, date: "2026-07-01" }] }, "users/u1/climbs/gavia": { passId: "gavia", name: "Passo Gavia", dates: ["2026-08-01"] },
+        "users/u1/routes/r1": { name: "Giro della valle", track, distKm: 26.6, ascent: 299, savedAt: 5, stops: [] }, "proposals/p1": { uid: "u1", status: "approved", name: "Salita di prova", lat: 45.8, lon: 9.7, elevation: 900 }, "proposals/p2": { uid: "u1", status: "pending", name: "Segreta", lat: 45.8, lon: 9.7 } };
+      const open = async (db, user, hash, lang = "it") => { const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true }), errors = []; await ctx.route(/gstatic\.com|openfreemap\.org|amazonaws\.com|open-meteo\.com/, (r) => r.abort());
+        await ctx.addInitScript((l) => { localStorage.setItem("locaride_lang", l); localStorage.setItem("lr_tip_dots", "1"); navigator.share = async (d) => { window.__shared = d.url; }; }, lang); await ctx.addInitScript(fakeFirebase, [db, user]); const page = await ctx.newPage(); page.on("pageerror", (e) => errors.push(e.message)); await page.goto(BASE_URL + hash); return { page, errors }; };
+      const a = await open(db, { uid: "u1", email: "mario.privato@example.com", displayName: "Mario", emailVerified: true }, "#/profilo"), p = a.page;
+      await p.waitForSelector("#pbEdit", { timeout: 45000 }); assert.match(await p.locator("#pubp").innerText(), /Adesso è privato/); await p.click("#pbEdit"); await p.waitForSelector("#pUser");
+      assert.equal(await p.inputValue("#pUser"), "", "no name guessed from the email"); assert.deepEqual([await p.isChecked("#pProps"), await p.isChecked("#pDone"), await p.isChecked("[data-pr=r1]")], [true, false, false]);
+      await p.fill("#pUser", "Mario Rossi"); await p.click("#pSave"); assert.match(await p.locator("#pMsg").innerText(), /14 anni/); await p.check("#pAge"); await p.check("#pDone"); await p.check("[data-pr=r1]"); await p.click("#pSave");
+      await p.waitForSelector("#pbShare", { timeout: 20000 }); await p.click("#pbShare"); assert.equal(await p.evaluate(() => window.__shared), "https://locaride.app/#/u/mario.rossi");
+      let now = await p.evaluate(() => window.__db); const pub = JSON.stringify(now["people/mario.rossi"]); assert.equal(now["users/u1"].uname, "mario.rossi"); assert.ok(!/5432|2026-0|example|Mario"/.test(pub), pub);
+      const sh = Object.keys(now).filter((k) => k.startsWith("shared/")); assert.equal(sh.length, 1); assert.ok(!JSON.stringify(now[sh[0]]).includes("45.70000,"), "not from the door"); assert.ok(now[sh[0]].distKm < 25.5);
+      // somebody else, without an account, in English
+      const b = await open(now, null, "#/u/mario.rossi", "en"), q = b.page; await q.waitForSelector("#pcDone .hrow", { timeout: 45000 }); await q.waitForSelector("#pcProps .hrow", { timeout: 20000 });
+      const t = await q.locator("#panel").innerText(); assert.match(t, /@mario\.rossi/i); assert.match(t, /Climbs done/i); assert.match(t, /Passo Gavia/i); assert.match(t, /Salita di prova/i); assert.doesNotMatch(t, /Segreta|example|1h|90'|2026/i);
+      await q.click("[data-ride]"); await q.waitForFunction(() => location.hash.startsWith("#/giro") && document.querySelector("#panel .strip b"), null, { timeout: 20000 });
+      const c = await open(now, null, "#/u/nessuno"); await c.page.waitForFunction(() => /Qui non c'è nessuno/i.test(document.querySelector("#panel").innerText), null, { timeout: 45000 });
+      // one item off, then all private
+      await p.click("#pbEdit"); await p.waitForSelector("#pUser"); assert.ok(await p.isChecked("[data-pr=r1]")); await p.uncheck("#pDone"); await p.uncheck("[data-pr=r1]"); await p.click("#pSave"); await p.waitForFunction(() => !Object.keys(window.__db).some((k) => k.startsWith("shared/")), null, { timeout: 15000 });
+      now = await p.evaluate(() => window.__db); assert.deepEqual(Object.keys(now["people/mario.rossi"]).sort(), ["props", "t", "uid"]);
+      await p.waitForSelector("#pbShare"); await p.click("#pbEdit"); await p.waitForSelector("#pClose"); await p.click("#pClose"); await p.click("#pClose"); await p.waitForFunction(() => /Adesso è privato/.test(document.querySelector("#pubp").innerText), null, { timeout: 15000 });
+      now = await p.evaluate(() => window.__db); assert.ok(!("people/mario.rossi" in now)); assert.equal(now["users/u1"].uname, ""); assert.deepEqual([a.errors, b.errors, c.errors], [[], [], []]);
+    } finally { await browser.close(); }
+  });
+}
