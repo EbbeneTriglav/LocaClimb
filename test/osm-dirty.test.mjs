@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { changedEntries, filesFor, dirtyTargets, repairFirst } from "../scripts/osm_dirty.mjs";
+import { changedEntries, filesFor, filesOrZones, dirtyTargets, repairFirst } from "../scripts/osm_dirty.mjs";
 
 test("climbs_extra: added, moved and removed entries count; untouched ones do not", () => {
   const prev = [{ id: "a", lat: 45, lon: 7 }, { id: "b", lat: 46, lon: 8 }, { id: "c", lat: 44, lon: 6 }];
@@ -113,4 +113,29 @@ test("the end of a chain refreshes the SEO pages (workflow_run does not fire aft
   assert.match(rot, /permissions:\n  actions: write/, "osm-rotate may dispatch");
   assert.match(seo, /\n  workflow_dispatch:/, "seo-pages accepts a dispatch");
   assert.match(seo, /group: seo-pages\n  cancel-in-progress: true/, "a newer run replaces an older one");
+});
+
+test("base_hints: a changed start makes the zone of that pass dirty, not a pass with the same name elsewhere (29/12/2026)", () => {
+  const zones = [{ id: "spain-baleari", out: "osm_passes_es_bal.json" }, { id: "spain-nord", out: "osm_passes_es_n.json" }];
+  const files = {
+    "osm_passes_es_bal.json": [{ id: "osm-1123226364", name: "Coll dels Reis", lat: 39.83, lon: 2.82 }],
+    "osm_passes_es_n.json": [{ id: "osm-9", name: "Coll dels Reis", lat: 42.3, lon: 1.2 }]
+  };
+  const before = { extra: [], not: {}, hints: { _note: "a", "Coll dels Reis": ["Sa Calobra"], "Passo Gavia": ["Bormio"] } };
+  const now = { extra: [], not: {}, hints: { _note: "b", "Coll dels Reis": [[[39.85035, 2.79994], [39.84123, 2.79535], "Sa Calobra"]], "Passo Gavia": ["Bormio"] } };
+  const e = changedEntries(before.hints, now.hints, "hint");
+  assert.deepEqual(e.map((x) => x.key), ["Coll dels Reis"], "only the changed key, notes ignored");
+  assert.deepEqual(dirtyTargets(e, files, now, () => before, zones), ["spain-baleari"]);
+  assert.deepEqual(dirtyTargets(e, files, now, () => now, zones), [], "rebuilt with the new hint: clean");
+  const town = changedEntries({ "Coll dels Reis": ["Sa Calobra"] }, { "Coll dels Reis": ["Escorca"] }, "hint");
+  assert.deepEqual(filesFor(town[0], files).sort(), Object.keys(files).sort(), "a town name has no place: every pass with that name");
+});
+
+test("a climbs_extra point with no pass within 5 km belongs to the zones whose bbox holds it (southern Spain)", () => {
+  const zones = [{ id: "spain-sud", out: "osm_passes_es_s.json", bbox: "-7.6,35.9,-1.6,38.9" }, { id: "spain-nord", out: "osm_passes_es_n.json", bbox: "-9.4,41.0,3.4,43.9" }, { id: "finland", out: "osm_passes_fi.json" }];
+  const files = { "osm_passes_es_s.json": [{ id: "osm-1", name: "A", lat: 37.2, lon: -3.0 }] };
+  const torcal = { kind: "extra", key: "t", id: "x-t", lat: 36.978, lon: -4.546 };
+  assert.deepEqual(filesOrZones(torcal, files, zones), ["osm_passes_es_s.json"]);
+  assert.deepEqual(filesOrZones({ ...torcal, lat: 37.21, lon: -3.01 }, files, zones), ["osm_passes_es_s.json"], "a pass near: as before");
+  assert.deepEqual(filesOrZones({ kind: "not", key: "osm-5", id: "osm-5" }, files, zones), [], "not_climbs already gone: nothing");
 });
