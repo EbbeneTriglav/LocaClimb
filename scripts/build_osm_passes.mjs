@@ -34,6 +34,7 @@ import { fetchWithRetry, mixedDumps } from "./lib/download.mjs";
 import { reachable, pickTop } from "./lib/seektop.mjs";
 import { fwdGrade, trimValley, trimParams } from "./lib/walltrim.mjs";
 import { EXTRA_HW, extraBoxes, extractConfigs } from "./lib/extraroads.mjs";
+import { nearestVertex } from "./lib/nearroad.mjs";
 import { latinName, hasNonLatin } from "./lib/latinname.mjs";
 const { PNG } = createRequire(import.meta.url)("pngjs");
 
@@ -859,6 +860,12 @@ async function main() {
     }
     return best;
   }
+  // forced climbs with "exact": true: the nearest road vertex, whatever its class (scripts/lib/nearroad.mjs)
+  function snapExact(lat, lon, maxKm) {
+    const ci = Math.floor(lat / 0.05), cj = Math.floor(lon / 0.05), near = new Set();
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const c of wgrid.get((ci + a) + ":" + (cj + b)) || []) near.add(c.w);
+    return nearestVertex(lat, lon, near, maxKm, (t) => CLS[t.highway] != null ? CLS[t.highway] : 3);
+  }
   function candWays(lat, lon, radKm, maxN) {
     const ci = Math.floor(lat / 0.05), cj = Math.floor(lon / 0.05);
     const bestBy = new Map(); // uid -> {w,idx,dd}
@@ -902,7 +909,7 @@ async function main() {
     return out;
   }
   // BFS shortest road-paths from the summit over the buffer network (no branch guessing)
-  async function buildVersanti(lat, lon, capKm, relax, anchor, targets) {
+  async function buildVersanti(lat, lon, capKm, relax, anchor, targets, exact) {
     var ch = snap(lat, lon, 0.8);
     if (!ch) return [];
     // The hint key is matched by substring, so a key can hit a DIFFERENT/far pass too. Keep only
@@ -965,7 +972,7 @@ async function main() {
       // snap() ranks road CLASS before distance, so re-snapping a waypoint on an unclassified road could
       // jump to a tertiary vertex hundreds of metres away: the chain then had a straight gap across the
       // hairpins (Mortirolo da Mazzo: 478 m, read by the DEM as 48% and stored as max 27%).
-      function dijkstraSeg(aLat, aLon, bLat, bLon, capSeg, fromKey) {
+      function dijkstraSeg(aLat, aLon, bLat, bLon, capSeg, fromKey, goalKm = 0.12) {
         var startK, startC;
         if (fromKey) { var fk = fromKey.split(","); startK = fromKey; startC = [parseFloat(fk[0]), parseFloat(fk[1])]; }
         else { var sa = snap(aLat, aLon, 0.6); if (!sa) return null; startK = vkey(gx(sa.w, sa.idx), gy(sa.w, sa.idx)); startC = [gx(sa.w, sa.idx), gy(sa.w, sa.idx)]; } // tight: a waypoint must sit ON its road, not a parallel one
@@ -976,7 +983,7 @@ async function main() {
           var t = hpop(h), c = t[1];
           if (seen.has(c)) continue; seen.add(c);
           var cc = crd.get(c);
-          if (hav(cc[0], cc[1], bLat, bLon) < 0.12) { goalK = c; break; }
+          if (hav(cc[0], cc[1], bLat, bLon) < goalKm) { goalK = c; break; }
           var dc = distM.get(c), kc = costM.get(c);
           if (dc > capSeg) continue;
           for (var nb of neighbors(c)) {
@@ -1006,7 +1013,7 @@ async function main() {
           at = seg.goalKey; // continuous chain: no gap between hops
         }
         var lw = wps[wps.length - 1];
-        var toTop = dijkstraSeg(lw[0], lw[1], lat, lon, hav(lw[0], lw[1], lat, lon) * 3 + 5, at);
+        var toTop = dijkstraSeg(lw[0], lw[1], lat, lon, hav(lw[0], lw[1], lat, lon) * 3 + 5, at, exact ? 0.005 : 0.12); // exact: up to the summit itself, not 120 m before it
         if (toTop && toTop.length > 1) full = full.concat(toTop.slice(1));
         return full;
       }
@@ -1301,10 +1308,10 @@ async function main() {
     const extra = extraClimbs;
     console.log("  extra climbs: " + extra.length);
     for (const x of extra) {
-      const ch = snap(x.lat, x.lon, 0.5);
+      const ch = x.exact ? snapExact(x.lat, x.lon, 0.1) : snap(x.lat, x.lon, 0.5); // exact: the point IS the top, on its own road
       if (!ch) { console.log("    - " + x.name + ": no road"); continue; }
       let slat = gx(ch.w,ch.idx), slon = gy(ch.w,ch.idx);
-      if (x.short) { // walls/côtes: OSM gives the street's midpoint -> climb the road graph to the real top (<= 0.8 km)
+      if (x.short && !x.exact) { // walls/côtes: OSM gives the street's midpoint -> climb the road graph to the real top (<= 0.8 km)
         const nodes = reachable(vkey(slat, slon), neighbors, 0.8);
         const ev = nodes.length > 1 ? await elevations(nodes.map((n) => [n.lat, n.lon])) : null;
         const tp = ev ? pickTop(nodes, ev) : null;
@@ -1313,7 +1320,7 @@ async function main() {
       // pin the historic base(s) if given. Road range 35 km (was 16: Cogne came out 15.9 km instead of 22, and a base
       // farther than 16 x 1.3 km in a straight line - Châtillon for Cervinia, Assergi for Campo Imperatore - was dropped)
       const xtg = x.from ? resolveTowns([].concat(x.from), slat, slon) : null;
-      const vs = await buildVersanti(slat, slon, xtg ? 35 : 12, x.short ? "short" : true, nameTokens(x.name), xtg); // short: walls/côtes floor (climbfloor.mjs)
+      const vs = await buildVersanti(slat, slon, xtg ? 35 : 12, x.short ? "short" : true, nameTokens(x.name), xtg, !!x.exact); // short: walls/côtes floor (climbfloor.mjs)
       if (!vs.length) { console.log("    - " + x.name + ": no climb"); continue; }
       const id = "x-" + x.id;
       const rec = byId.get(id) || { id };
