@@ -59,6 +59,11 @@ export const PAGES = ["/", "/privacy", "/v2/", "/classica/", "/salite/", "/giri/
 /* the ?v= the live page uses for the v2 modules (the road book import needs the same one) */
 export function moduleVersion(html) { return (html.match(/v2\/app\.mjs\?v=(\d+)/) || [])[1] || null; }
 
+/* Google refuses the API key because of the referrer restriction. The reason was API_KEY_HTTP_REFERRER_BLOCKED until
+   December 2026, now it is the generic ACCESS_DENIED: accepted because the caller also asks for HTTP 403 here and for
+   200 with our own referrer, same key and same request (so the referrer is what makes the difference) */
+export function keyRefused(text) { return /"reason":\s*"(API_KEY_HTTP_REFERRER_BLOCKED|ACCESS_DENIED)"/.test(text || ""); }
+
 const results = [];
 export function record(level, name, ok, detail = "") { results.push({ level, name, ok: !!ok, detail: String(detail) }); }
 
@@ -85,7 +90,7 @@ async function httpChecks() {
     const { status: st, res } = await status(`https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key=${apiKey}`,
       { method: "POST", headers, body: JSON.stringify({ identifier: "nobody-lr-guard@example.com", continueUri: SITE + "/" }) });
     const text = res ? await res.text() : "";
-    return { st, blocked: /API_KEY_HTTP_REFERRER_BLOCKED/.test(text), registered: /"registered"/.test(text) };
+    return { st, blocked: keyRefused(text), registered: /"registered"/.test(text) };
   };
   const none = await authUri(null), evil = await authUri("https://evil.example/"), ours = await authUri(SITE + "/");
   record("FAIL", "chiave API bloccata senza referrer", none.st === 403 && none.blocked, `HTTP ${none.st}`);
@@ -127,7 +132,8 @@ async function browserChecks() {
   });
   const ROADBOOK = `(async()=>{const m=await import('/v2/lib/rideout.mjs?v=${v}');const d={title:'Test',lang:'it',km:10,gain:100,side:{track:[[46,10],[46.01,10.01],[46.02,10.02]],elevationProfile:[100,150,200],distance_km:2},climbs:[],water:[],stops:[],weather:null,eta:null};location.href=URL.createObjectURL(new Blob([m.roadbookHtml(d)],{type:'text/html'}));})()`;
   const SESSIONS = [
-    ["mappa", "/", []],
+    ["inizio", "/", []],
+    ["mappa", "/#/mappa", []],
     ["salita", "/#/s/mortirolo", []],
     ["oggi", "/#/oggi", []],
     ["giro", "/#/giro?p=46.46690,10.37120;46.34430,10.48750;46.25880,10.50980", []],
