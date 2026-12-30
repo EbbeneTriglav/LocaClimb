@@ -519,3 +519,45 @@ if (chromium) {
     } finally { await browser.close(); }
   });
 }
+
+/* Segui il Gruppetto (30/12/2026): the organiser, a friend, somebody who only watches; the real handler of cf/group.js */
+if (chromium) {
+  test("group: create from a GPX, join by link, arrival times at the top, leave, close for everybody", { timeout: 150000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const phone = async (geo, lang = "it") => {
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true, ...(geo ? { geolocation: { accuracy: 5, ...geo }, permissions: ["geolocation"] } : {}) }), errors = [];
+        await ctx.addInitScript((l) => { try { localStorage.setItem("locaride_lang", l); localStorage.setItem("lr_tip_dots", "1"); } catch { /* ignore */ } navigator.share = async (d) => { window.__shared = d.url; }; }, lang);
+        await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org/, (r) => r.abort());
+        const page = await ctx.newPage(); page.on("pageerror", (e) => errors.push(e.message)); return { ctx, page, errors };
+      };
+      // 25 km towards the Stelvio side: up all the way
+      const at = (i) => ({ latitude: 46.3 + i * 0.0009, longitude: 10.3 }), gpx = `<gpx><trk><trkseg>${Array.from({ length: 251 }, (_, i) => `<trkpt lat="${at(i).latitude.toFixed(5)}" lon="10.3"><ele>${600 + i * 5}</ele></trkpt>`).join("")}</trkseg></trk></gpx>`;
+      const a = await phone(at(50)), b = await phone(at(20)), w = await phone(null, "en");
+      await a.page.goto(BASE_URL + "#/mappa"); await a.page.waitForTimeout(2500);
+      await a.page.click("#bnear"); await a.page.click("#nearLive"); await a.page.click("#lvGrp");
+      await a.page.fill("#grName", "Sabato in salita"); await a.page.setInputFiles("#grFile", { name: "giro.gpx", mimeType: "application/gpx+xml", buffer: Buffer.from(gpx) });
+      await a.page.waitForFunction(() => /2[45],\d km/.test(document.querySelector("#grTrk").innerText), null, { timeout: 30000 });
+      await a.page.click("#grGo"); await a.page.waitForSelector("#giSend", { timeout: 20000 }); await a.page.click("#giSend");
+      const url = await a.page.evaluate(() => window.__shared); assert.match(url, /#\/gruppo\/[\w-]{22}\.[\w-]{22}$/); const hash = new URL(url).hash, key = hash.split(".")[1];
+      await a.page.click("dialog [data-close]"); await a.page.waitForSelector("#grJoin"); await a.page.fill("#grMe", "Rick"); await a.page.click("#grJoin button");
+      await a.page.waitForSelector(".grl [data-gw]", { timeout: 20000 }); assert.match(await a.page.locator(".grl").innerText(), /Rick[\s\S]*tu[\s\S]*km/);
+      const asked = []; b.page.on("request", (r) => asked.push(r.url() + (r.postData() || "")));
+      await b.page.goto(BASE_URL + hash); await b.page.waitForSelector("#grJoin", { timeout: 45000 }); assert.match(await b.page.locator("#mapCard").innerText(), /SABATO IN SALITA/i);
+      await b.page.click("#grJoin button"); assert.match(await b.page.locator("#grJm").innerText(), /Scrivi il tuo nome/); await b.page.fill("#grMe", "Sara"); await b.page.click("#grJoin button");
+      await b.page.waitForFunction(() => document.querySelectorAll(".grl [data-gw]").length === 2, null, { timeout: 20000 });
+      const rows = await b.page.locator(".grl").innerText(); assert.ok(rows.indexOf("Rick") < rows.indexOf("Sara"), "who is ahead is on top: " + rows); assert.match(rows, /\d\d:\d\d[\s\S]*−\d+'/, "times, and how far ahead of me");
+      assert.equal(await b.page.locator(".grpin").count(), 2); assert.ok(!asked.some((u) => u.replace(/#.*/, "").includes(key) || u.includes("Sara")), "key and names never leave the phone in the clear");
+      await w.page.goto(BASE_URL + hash); await w.page.waitForFunction(() => document.querySelectorAll(".grl [data-gw]").length === 2, null, { timeout: 45000 }); assert.match(await w.page.locator("#mapCard").innerText(), /live, until[\s\S]*Join/i, "who only watches, in English");
+      // elsewhere in the app I am still in it, and a reload does not throw me out
+      await b.page.click("#toPage"); await b.page.waitForSelector(".grbar"); await b.page.reload(); await b.page.waitForSelector(".grbar", { timeout: 45000 }); await b.page.click(".grbar"); await b.page.waitForSelector("[data-gr=leave]", { timeout: 20000 });
+      // the friend rides past the organiser; the watcher sees it
+      await b.page.waitForTimeout(16000); await b.ctx.setGeolocation({ accuracy: 5, ...at(249) });
+      await w.page.waitForFunction(() => /arrived/.test(document.querySelector(".grl").innerText), null, { timeout: 50000 });
+      await b.page.click("[data-gr=leave]"); await b.page.waitForFunction(() => document.querySelectorAll(".grl [data-gw]").length === 1); assert.equal(await b.page.locator(".grbar").count(), 0);
+      await a.page.click("[data-gr=leave]"); await a.page.click("#geAll"); await a.page.waitForFunction(() => /Gruppo finito/i.test(document.querySelector("#mapCard").innerText));
+      await w.page.waitForFunction(() => /Group over/i.test(document.querySelector("#mapCard").innerText), null, { timeout: 25000 }); assert.equal(await w.page.locator(".grpin").count(), 0);
+      assert.deepEqual([a.errors, b.errors, w.errors], [[], [], []]);
+    } finally { await browser.close(); }
+  });
+}

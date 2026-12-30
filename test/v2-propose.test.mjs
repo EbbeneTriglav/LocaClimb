@@ -26,7 +26,7 @@ test("proposal: what the rules accept (pending, own uid, name 3-70, flat <= 2400
   assert.match(proposalProblem({ km: 70, gain: 3000 }), /Troppo lungo/);
   assert.equal(proposalProblem({ km: 3, gain: 240 }), null);
   const d = proposalDoc({ uid: "u1", email: "rick@x.it" }, { name: "  Monte Nerone ", side: "", note: "fondo ok" }, facts(tr, 3, 240), tr, 9);
-  assert.equal(d.uid, "u1"); assert.equal(d.author, "rick"); assert.equal(d.status, "pending"); assert.equal(d.name, "Monte Nerone");
+  assert.equal(d.uid, "u1"); assert.equal(d.author, "anonimo", "no display name: never a piece of the email, an approved climb is public"); assert.ok(!JSON.stringify(d).includes("rick")); assert.equal(d.status, "pending"); assert.equal(d.name, "Monte Nerone");
   assert.equal(d.side, "Versante unico"); assert.ok(d.flat.length <= 2400); assert.ok(d.km > 0 && d.km < 60); assert.equal(d.createdAt, 9);
   assert.equal(d.lat, 46.027);
 });

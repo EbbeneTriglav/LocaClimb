@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleTransit } from "../cf/transit.js";
 import { handleLive, sqliteAsD1 } from "../cf/live.js";
+import { handleGroup } from "../cf/group.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = parseInt(process.argv[2] || process.env.PORT || "8000", 10);
@@ -40,10 +41,10 @@ const server = createServer(async (req, res) => {
       res.end(await r.text());
       return;
     }
-    if (reqPath.startsWith("/api/live/")) {   // the Worker's handler over a database in memory
+    if (/^\/api\/(live|group)\//.test(reqPath)) {   // the Worker's handlers over a database in memory
       if (!live) live = { STATS_DB: sqliteAsD1(new (await import("node:sqlite")).DatabaseSync(":memory:")), LIVE_ORIGINS: ["http://localhost:" + PORT] };
       const body = await new Promise((ok) => { let s = ""; req.on("data", (d) => { s += d; }); req.on("end", () => ok(s)); });
-      const r = await handleLive(new Request("http://localhost:" + PORT + req.url, { method: req.method, headers: { Origin: req.headers.origin || "" }, body: req.method === "POST" ? body : undefined }), live);
+      const r = await (reqPath.startsWith("/api/live/") ? handleLive : handleGroup)(new Request("http://localhost:" + PORT + req.url, { method: req.method, headers: { Origin: req.headers.origin || "" }, body: req.method === "POST" ? body : undefined }), live);
       res.writeHead(r.status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }); res.end(await r.text());
       return;
     }

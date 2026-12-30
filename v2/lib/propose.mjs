@@ -5,7 +5,7 @@
  * approves; scripts/import_proposals.mjs moves approved ones into data/osm_passes_user.json.
  * Pure and tested (test/v2-propose.test.mjs).
  */
-import { havKm } from "./climb.mjs?v=116";
+import { havKm } from "./climb.mjs?v=117";
 
 export const MAXPTS = 800, MINKM = 1.5, MINGAIN = 100;
 /* levels count ACCEPTED climbs (a second side of the same pass counts half), as the classic app */
@@ -83,7 +83,7 @@ export function proposalProblem(f) {
 /* the document the rules accept (firestore.rules /proposals create) */
 export function proposalDoc(user, form, f, tr, now = Date.now()) {
   return {
-    uid: user.uid, author: user.displayName || String(user.email || "").split("@")[0] || "anonimo",
+    uid: user.uid, author: user.displayName || "anonimo",   // never a piece of the email: an approved climb is public
     name: String(form.name || "").trim().slice(0, 70), side: String(form.side || "").trim().slice(0, 50) || "Versante unico",
     note: String(form.note || "").trim().slice(0, 400), status: "pending",
     lat: f.endLat, lon: f.endLon, elevation: f.endElevation,

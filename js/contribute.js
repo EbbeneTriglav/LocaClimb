@@ -230,7 +230,7 @@ function lrcSubmit(tr, f) {
   msg.className = "lrc-msg"; msg.textContent = lrcT("Invio...", "Sending...");
   db.collection("proposals").add({
     uid: u.uid,
-    author: u.displayName || (u.email || "").split("@")[0] || "anonimo",
+    author: u.displayName || "anonimo",
     name: name,
     side: side || lrcT("Versante unico", "Single side"),
     note: note,
