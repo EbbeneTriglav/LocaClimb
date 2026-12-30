@@ -11,6 +11,7 @@
  *      GPMs, walls) must have a published climb within KNOWN_KM in data/osm_index.json;
  *   2. suspicious sides in data/discover_<region>.json, by region (rates point at the algorithm or the
  *      DEM: a region far above the others is where to look first);
+ *   4. the climbs of Giro, Tour and Vuelta not in the app yet, the most important first (lib/proclimbs.mjs);
  *   3. coverage: discover regions never searched (no data/discover_<region>.json).
  *
  *   node scripts/discover_quality.mjs [--md docs/qualita-salite.md] [--json docs/qualita-salite.json]
@@ -19,6 +20,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dataPath } from "./lib/paths.mjs";
 import { DISCOVER_REGIONS } from "./lib/discover.mjs";
+import { proTodo } from "./lib/proclimbs.mjs";
 
 export const KNOWN_KM = 1.0;
 /* flag -> rule. Thresholds are deliberately loose: a flag is "go and look", not "wrong". */
@@ -106,13 +108,20 @@ export function renderMarkdown(rep) {
   const MAXL = 80;   // the full list is in the .json (23/11/2026: ~800 Grand Tour climbs forced at once)
   for (const m of rep.missing.slice(0, MAXL)) L.push(`- ${m.name} (${m.id}, ${m.lat}, ${m.lon})${m.zone ? " - zona " + m.zone : ""}: la piu' vicina e' ${m.nearest || "nessuna"}${m.nearestKm != null ? " a " + m.nearestKm + " km" : ""}`);
   if (rep.missing.length > MAXL) L.push(`- ... e altre ${rep.missing.length - MAXL} (elenco completo in docs/qualita-salite.json)`);
+  if (rep.pro) {
+    const p = rep.pro, row = (x) => `- ${x.cat === "HC" ? "HC" : x.cat + "a"} ${x.name} (${x.races.join(", ")})`;
+    L.push("", "## Salite di Giro, Tour e Vuelta da aggiungere a mano (scripts/ref/pro_climbs.json)", "",
+      `Elenco: ${p.total}; ora nell'app con lo stesso nome: ${p.found}; da controllare, nome simile: ${p.maybe.length}; mancanti: ${p.missing.length}.`,
+      "", "### Mancanti, prime 40", "", ...p.missing.slice(0, 40).map(row),
+      "", "### Nome simile, prime 40: e' la stessa salita?", "", ...p.maybe.slice(0, 40).map((x) => row(x) + ` -> ${x.like}, https://locaride.app/#/s/${encodeURIComponent(x.id)}`));
+  }
   L.push("", "## Esempi da controllare (2 per regione, le peggiori)", "");
   for (const r of rep.worst) for (const e of r.examples.slice(0, 2)) L.push(`- ${r.region}: ${e.name} - ${e.side} (${e.km} km al ${e.avg}%): ${e.flags.join(", ")} - https://locaride.app/#/s/${encodeURIComponent(e.id)}`);
   L.push("", "## Regioni mai cercate", "", rep.never.length ? rep.never.join(", ") : "Nessuna.", "");
   return L.join("\n");
 }
 
-export function buildReport({ regions, discover, refs, index, date }) {
+export function buildReport({ regions, discover, refs, index, date, pro = null }) {
   const rows = [];
   let totSides = 0, totFlagged = 0;
   const never = [];
@@ -124,7 +133,7 @@ export function buildReport({ regions, discover, refs, index, date }) {
   }
   const worst = rows.filter((r) => r.sides >= 20).sort((a, b) => b.rate - a.rate || b.flagged - a.flagged).slice(0, 15);
   const missing = knownMissing(refs, index).map((m) => ({ ...m, zone: regions.find((id) => inBbox(DISCOVER_REGIONS[id]?.bbox, m.lat, m.lon)) || null }));
-  return { date, regions: regions.length, searched: rows.length, never, totSides, totFlagged, known: refs.length, missing, worst, byRegion: rows.map(({ examples, ...r }) => r) };
+  return { date, regions: regions.length, searched: rows.length, never, totSides, totFlagged, known: refs.length, missing, ...(pro ? { pro: proTodo(pro, index) } : {}), worst, byRegion: rows.map(({ examples, ...r }) => r) };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -136,7 +145,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   const refs = JSON.parse(readFileSync(dataPath("climbs_extra.json"), "utf8")).filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon));
   const index = JSON.parse(readFileSync(dataPath("osm_index.json"), "utf8"));
-  const rep = buildReport({ regions, discover, refs, index, date: new Date().toISOString().slice(0, 10) });
+  const rep = buildReport({ regions, discover, refs, index, date: new Date().toISOString().slice(0, 10),
+    pro: JSON.parse(readFileSync(new URL("./ref/pro_climbs.json", import.meta.url), "utf8")) });
   const md = renderMarkdown(rep);
   if (arg("--md")) writeFileSync(arg("--md"), md);
   if (arg("--json")) writeFileSync(arg("--json"), JSON.stringify(rep, null, 1) + "\n");
