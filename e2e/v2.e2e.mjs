@@ -477,3 +477,40 @@ if (chromium) {
     } finally { await browser.close(); }
   });
 }
+
+/* Posizione in tempo reale (30/12/2026): two phones, the real handler of cf/live.js behind scripts/serve.mjs */
+if (chromium) {
+  test("live position: one phone shares, the other sees it move, stop ends it", { timeout: 120000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const phone = async (geo) => {
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true, ...(geo ? { geolocation: geo, permissions: ["geolocation"] } : {}) }), errors = [];
+        await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); localStorage.setItem("lr_tip_dots", "1"); } catch { /* ignore */ } });
+        await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org/, (r) => r.abort());
+        const page = await ctx.newPage(); page.on("pageerror", (e) => errors.push(e.message)); return { ctx, page, errors };
+      };
+      const a = await phone({ latitude: 46.5, longitude: 10.4, accuracy: 5 }), b = await phone();
+      await a.page.addInitScript(() => { navigator.share = async (d) => { window.__shared = d.url; }; });
+      await a.page.goto(BASE_URL + "#/mappa"); await a.page.waitForSelector("#panel [data-id], #panel .card", { timeout: 45000 }).catch(() => {}); await a.page.waitForTimeout(1500);
+      await a.page.click("#bloc"); await a.page.click("#bnear"); await a.page.click("#nearLive");
+      await a.page.fill("#lvName", "Rick"); await a.page.click("[data-h='1']"); await a.page.click("#lvGo");
+      await a.page.waitForSelector("#lvSend", { timeout: 20000 }); await a.page.click("#lvSend");
+      const url = await a.page.evaluate(() => window.__shared); assert.match(url, /#\/live\/[\w-]{22}\.[\w-]{22}$/);
+      await a.page.click("dialog [data-close]"); assert.equal(await a.page.locator(".livebar").count(), 1, "the rider sees it is on");
+      const asked = []; b.page.on("request", (r) => asked.push(r.url()));
+      await b.page.goto(BASE_URL + new URL(url).hash);
+      await b.page.waitForSelector(".seedot", { timeout: 45000 });
+      const seen = await b.page.locator("#mapCard").innerText(); assert.match(seen, /RICK/i); assert.match(seen, /adesso/); assert.match(seen, /Condivisa fino alle/);
+      const key = new URL(url).hash.split(".")[1]; assert.ok(!asked.some((u) => u.replace(/#.*/, "").includes(key)), "the key never leaves the phone");
+      const x0 = await b.page.evaluate(() => fetch("/api/live/" + location.hash.split("/")[2].split(".")[0]).then((r) => r.json()));
+      await a.page.waitForTimeout(16000); await a.ctx.setGeolocation({ latitude: 46.51, longitude: 10.41, accuracy: 5 });
+      await a.page.waitForTimeout(2500);
+      const x1 = await b.page.evaluate(() => fetch("/api/live/" + location.hash.split("/")[2].split(".")[0]).then((r) => r.json()));
+      assert.ok(x1.at > x0.at && x1.d !== x0.d, "a new position went up");
+      await a.page.click(".livebar"); await a.page.click("#lvStop"); await a.page.waitForSelector(".livebar", { state: "detached" });
+      await b.page.waitForFunction(() => /Condivisione finita/i.test(document.querySelector("#mapCard").innerText), null, { timeout: 20000 });
+      assert.equal(await b.page.locator(".seedot").count(), 0);
+      assert.deepEqual(a.errors, []); assert.deepEqual(b.errors, []);
+    } finally { await browser.close(); }
+  });
+}

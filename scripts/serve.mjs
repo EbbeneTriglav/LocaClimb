@@ -10,6 +10,7 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleTransit } from "../cf/transit.js";
+import { handleLive, sqliteAsD1 } from "../cf/live.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = parseInt(process.argv[2] || process.env.PORT || "8000", 10);
@@ -27,6 +28,7 @@ const MIME = {
   ".ico": "image/x-icon"
 };
 
+let live = null;
 const server = createServer(async (req, res) => {
   try {
     let reqPath = decodeURIComponent(req.url.split("?")[0]);
@@ -36,6 +38,13 @@ const server = createServer(async (req, res) => {
       const r = await handleTransit(new Request("http://localhost:" + PORT + req.url), {}, null);
       res.writeHead(r.status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache" });
       res.end(await r.text());
+      return;
+    }
+    if (reqPath.startsWith("/api/live/")) {   // the Worker's handler over a database in memory
+      if (!live) live = { STATS_DB: sqliteAsD1(new (await import("node:sqlite")).DatabaseSync(":memory:")), LIVE_ORIGINS: ["http://localhost:" + PORT] };
+      const body = await new Promise((ok) => { let s = ""; req.on("data", (d) => { s += d; }); req.on("end", () => ok(s)); });
+      const r = await handleLive(new Request("http://localhost:" + PORT + req.url, { method: req.method, headers: { Origin: req.headers.origin || "" }, body: req.method === "POST" ? body : undefined }), live);
+      res.writeHead(r.status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }); res.end(await r.text());
       return;
     }
     if (reqPath.endsWith("/")) reqPath += "index.html";   // like Cloudflare/Pages: /classica/ -> /classica/index.html

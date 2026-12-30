@@ -11,6 +11,7 @@ import { handleMeteo } from "./meteo.js";
 import { handleEvent, handlePixel, handleStats } from "./stats.js";
 import { handleTransit } from "./transit.js";
 import { handleRoads } from "./roads.js";
+import { handleLive } from "./live.js";
 
 const FIREBASE_HOST = "locaride-ce1ad.firebaseapp.com";
 
@@ -22,6 +23,7 @@ export default {
     if (url.pathname === "/api/px") return handlePixel(request, env, ctx); // views of the static pages, no script (cf/stats.js)
     if (url.pathname === "/api/stats") return handleStats(request, env);   // the totals, behind a token
     if (url.pathname === "/api/roads") return handleRoads(request, ctx);   // street and trail names, shared cache (cf/roads.js)
+    if (url.pathname.startsWith("/api/live/")) return handleLive(request, env);   // the last position a rider shares, encrypted (cf/live.js)
     if (url.pathname.startsWith("/api/transit/")) return handleTransit(request, env, ctx); // trains for the Giro (cf/transit.js)
     if (url.pathname.startsWith("/__/auth/") || url.pathname.startsWith("/__/firebase/")) {
       const target = new URL(url.pathname + url.search, "https://" + FIREBASE_HOST);
