@@ -47,6 +47,8 @@ quello che trova. Nessun passaggio a mano.
 1. **Misura**: `discover-quality.yml` ogni lunedi' lancia `scripts/discover_quality.mjs`: salite note di
    `data/climbs_extra.json` senza salita pubblicata entro 1 km, versanti sospetti per regione
    (ripida, picco, piatta, salto, incoerente), regioni mai cercate.
+   Dal 30/12/2026 anche le salite di Giro, Tour e Vuelta 2007-2026 non ancora nell'app, le piu' importanti prima
+   (`scripts/ref/pro_climbs.json`): si aggiungono a mano, con il percorso vero.
 2. **Rapporto**: `docs/qualita-salite.md` (e `.json` per gli agenti).
 3. **Correzione**: una PR sull'algoritmo partendo dalle regioni in cima alla tabella (Rick la unisce).
    Un cambio dell'algoritmo vuole il salto di `ALGO_VERSION` in `build_osm_passes.mjs`.
