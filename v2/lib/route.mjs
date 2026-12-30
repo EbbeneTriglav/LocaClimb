@@ -3,7 +3,7 @@
  * Routing is BRouter (same server and profiles as the classic app, js/routebuilder.js), with
  * OSRM as a geometry-only fallback. Nothing here touches the DOM or the map.
  */
-import { havKm, speedKmh, vamFor, gradeColor, GRADE_STOPS } from "./climb.mjs?v=112";
+import { havKm, speedKmh, vamFor, gradeColor, GRADE_STOPS } from "./climb.mjs?v=113";
 
 export const BROUTER = "https://brouter.de/brouter";
 export const PROFILES = [["fastbike", "Solo asfalto"], ["safety", "Più ciclabili"], ["trekking", "Anche sterrato"], ["shortest", "Più corto"]];
@@ -13,8 +13,10 @@ export function brouterUrl(stops, profile = "fastbike") {
   const ll = stops.map((s) => (+s.lon).toFixed(5) + "," + (+s.lat).toFixed(5)).join("|");
   return `${BROUTER}?lonlats=${ll}&profile=${encodeURIComponent(profile)}&alternativeidx=0&format=geojson&timode=2`;   // timode: turn hints (lib/nav.mjs)
 }
-export function osrmUrl(stops) {
-  return "https://router.project-osrm.org/route/v1/bike/" + stops.map((s) => (+s.lon).toFixed(5) + "," + (+s.lat).toFixed(5)).join(";") + "?overview=full&geometries=geojson";
+/* OSRM with OpenStreetMap's own bike and foot networks (FOSSGIS): a third of a second, geometry only. It draws the first
+   line while BRouter works, and tells where the nearest road of every stop is */
+export function osrmUrl(stops, foot = false) {
+  return "https://routing.openstreetmap.de/routed-" + (foot ? "foot" : "bike") + "/route/v1/driving/" + stops.map((s) => (+s.lon).toFixed(5) + "," + (+s.lat).toFixed(5)).join(";") + "?overview=full&geometries=geojson";
 }
 
 /* A stop on a pedestrian square or a private yard sits on an "island" of BRouter's bike graph: the whole route
@@ -45,9 +47,9 @@ export function nextSnap(msg, snaps, moved = []) {
 /* The standard BRouter profiles do not report tunnel=yes in the WayTags (only the tags a profile uses are kept).
    A copy of the profile with one dummy rule that reads the tag does: it is uploaded once (POST /profile ->
    "custom_<n>") and used instead of the base profile; if the upload or the custom route fails the base one is used. */
-/* brouter.de serves the .brf files without CORS: the same files come from the BRouter repository (MIT) on GitHub */
-export const PROFILE_SRC = "https://raw.githubusercontent.com/abrensch/brouter/master/misc/profiles2/";
-export function profileSrcUrl(base) { return PROFILE_SRC + encodeURIComponent(base) + ".brf"; }
+/* our own copies in v2/brf/ (30/12/2026). They came from BRouter's GitHub at every session until a new tag there, unknown to
+   brouter.de, made it refuse every copy: no tunnels, and "Più ciclabili" was silently the same as "Solo asfalto" */
+export function profileSrcUrl(base) { return new URL("../brf/" + encodeURIComponent(base) + ".brf", import.meta.url).href; }
 export function patchProfile(brf) {
   if (!/---context:way/.test(brf) || /lr_tunnel/.test(brf)) return brf;
   return brf.replace(/(---context:way[^\n]*\n)/, "$1assign lr_tunnel = if tunnel=yes then 1 else 0\n");
@@ -120,6 +122,27 @@ export function parseBrouter(j) {
     }
   }
   return { track, km, gain, surf: segs.length ? surf : null, segs, tunnels, cycM: Math.round(cyc), hints: Array.isArray(pr.voicehints) ? pr.voicehints : [] };
+}
+
+/* One request per stretch between two stops instead of one for the whole ride (30/12/2026): moving a stop asks again only for
+   its own stretches, and a long ride is no longer dropped by the server. Same line, same turns, same metres as the whole
+   (Stelvio loop: 99.54 km both ways, +3227 / +3230 m) */
+export function legKey(a, b, profile) { return [a.lat, a.lon, b.lat, b.lon].map((x) => (+x).toFixed(5)).join(",") + "|" + profile; }
+export function joinLegs(legs) {
+  if (legs.length === 1) return legs[0];
+  const out = { track: [], km: 0, gain: 0, surf: null, segs: [], tunnels: [], cycM: 0, hints: [] };
+  let m = 0;                                                              // metres so far, as the stretches count them
+  for (const l of legs) {
+    const at = out.track.length ? out.track.length - 1 : 0;              // the last point of one is the first of the next
+    out.track.push(...(at ? l.track.slice(1) : l.track));
+    for (const h of l.hints || []) out.hints.push([h[0] + at, ...h.slice(1)]);
+    for (const s of l.segs || []) out.segs.push({ ...s, from: s.from + m, to: s.to + m });
+    for (const t of l.tunnels || []) { const p = out.tunnels[out.tunnels.length - 1], a = t.from + m, b = t.to + m; if (p && a - p.to < 30) p.to = b; else out.tunnels.push({ from: a, to: b }); }
+    if (l.surf) { out.surf = out.surf || {}; for (const [k, v] of Object.entries(l.surf)) out.surf[k] = (out.surf[k] || 0) + v; }
+    out.km += l.km; out.gain += l.gain || 0; out.cycM += l.cycM || 0;
+    m += l.segs && l.segs.length ? l.segs[l.segs.length - 1].to : l.km * 1000;
+  }
+  return out;
 }
 
 /* tunnels (m, along the route) -> what the Giro says: count, total, the longest, the list in km */

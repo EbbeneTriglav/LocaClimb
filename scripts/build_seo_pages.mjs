@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import { mergeIndex, displayName, assignCountries, isGravel, setNameFixes, fixSides, COUNTRIES } from "../v2/lib/data.mjs";
 import { passDifficulty } from "../v2/lib/difficulty.mjs";
 import { sameOrigin, newSidesFor } from "../v2/lib/climb.mjs";
+import { cleanSide } from "../v2/lib/profilefix.mjs";
 import { pageGiri, giroPage, giriHub } from "./lib/seo-giri.mjs";
 import { SITE, CSS, assignSlugs, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest, pageKey, movedPages, parseRedirects, redirectsTxt, sideImages, evenProfile } from "./lib/seo.mjs";
 
@@ -72,7 +73,7 @@ function sidesFromFiles(sel, regions) {
     for (const p of Array.isArray(arr) ? arr : arr.passes || []) {
       if (!ids.has(String(p.id))) continue;
       // the track is needed to space the profile, then only its ends (newSidesFor wants a real track)
-      recs.set(`${f}|${p.id}`, (p.versanti || []).map((v) => ({ ...v, elevationProfile: evenProfile(v), track: Array.isArray(v.track) && v.track.length > 1 ? [v.track[0], v.track.at(-1)] : [] })));
+      recs.set(`${f}|${p.id}`, (p.versanti || []).map(cleanSide).map((v) => ({ ...v, elevationProfile: evenProfile(v), track: Array.isArray(v.track) && v.track.length > 1 ? [v.track[0], v.track.at(-1)] : [] })));
     }
   }
   const of = (p) => { const vs = []; for (const f of p.fs || []) for (const v of recs.get(`${f}|${p.id}`) || []) if (!vs.some((w) => sameOrigin(v, w))) vs.push(v); return vs; };

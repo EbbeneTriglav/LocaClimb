@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=112";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=113";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -145,7 +145,7 @@ export const DICT = {
   // giro (route builder)
   "Il tuo giro": "Your ride", "nessuna tappa": "no stops", "Partenza": "Start", "Arrivo": "Finish", "Sposta su": "Move up", "Sposta giù": "Move down",
   "Togli tappa": "Remove stop", "Tipo di strada": "Road type", "Anche sterrato": "Gravel ok", "Più corto": "Shortest",
-  "Calcolo il percorso…": "Calculating the route…", "Percorso non trovato: sposta una tappa su una strada.": "No route found: move a stop onto a road.",
+  "Calcolo salite, quote e fondo…": "Working out climbs, heights and surface…", "km circa": "km approx.", "Calcolo il percorso…": "Calculating the route…", "Percorso non trovato: sposta una tappa su una strada.": "No route found: move a stop onto a road.",
   "Passaggio": "Via point", "Trascina la linea per passare da un'altra strada.": "Drag the line to take another road.",
   "Tieni premuto sulla linea e trascina per passare da un'altra strada.": "Hold the line and drag it to take another road.", "Trascina per cambiare il percorso": "Drag to change the route",
   "Più giorni": "Several days", "Bici e bagagli": "Bike and luggage", "Allenamento": "Fitness", "Cerco i paesi dove fermarsi…": "Looking for towns to stop in…",

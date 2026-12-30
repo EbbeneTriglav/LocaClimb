@@ -181,7 +181,7 @@ test("BRouter profile with the tunnel rule: one line after the way context, once
   assert.match(p, /---context:way {3}# comment\nassign lr_tunnel = if tunnel=yes then 1 else 0\nassign costfactor 1/);
   assert.equal(patchProfile(p), p, "idempotent");
   assert.equal(patchProfile("404: Not Found"), "404: Not Found", "not a profile: left alone, never uploaded");
-  assert.equal(profileSrcUrl("fastbike"), "https://raw.githubusercontent.com/abrensch/brouter/master/misc/profiles2/fastbike.brf");
+  assert.match(profileSrcUrl("fastbike"), /\/v2\/brf\/fastbike\.brf$/, "our own copy: GitHub's changed under us and brouter.de refused it (30/12/2026)");
   assert.ok(PROFILES.some(([k]) => k === "safety"), "«Più ciclabili»");
 });
 
@@ -240,4 +240,28 @@ test("the ride on this device: as it was on the same day, a question from the da
   assert.equal(rideIsOld(at(2026, 11, 29, 23, 59), at(2026, 11, 30, 0, 1)), true, "midnight, not 24 hours");
   assert.equal(rideIsOld(at(2026, 11, 29, 8), at(2027, 11, 29, 8)), true);
   assert.equal(rideIsOld(0), true, "saved before v105: no date");
+});
+
+import { legKey, joinLegs, parseBrouter as parseLeg } from "../v2/lib/route.mjs";
+import { existsSync } from "node:fs";
+test("our copies of the BRouter profiles: every bike profile is there, takes both rules, has no tag brouter.de refuses", () => {
+  for (const f of ["fastbike", "trekking", "shortest"]) {
+    const u = new URL("../v2/brf/" + f + ".brf", import.meta.url); assert.ok(existsSync(u), f);
+    const t = readBrf(u, "utf8"); assert.ok(!/cycleway:both:oneway=/.test(t), f); assert.match(patchProfile(t), /assign lr_tunnel/); assert.match(t, /MIT License/);
+  }
+  assert.ok(roadSafetyProfile(readBrf(new URL("../v2/brf/fastbike.brf", import.meta.url), "utf8")), "«Più ciclabili» finds all its lines");
+});
+test("the ride in stretches: joined it is the same ride (30/12/2026)", () => {
+  const H = ["Longitude", "Latitude", "Elevation", "Distance", "WayTags"], leg = (co, d, tags, gain, hints) => parseLeg({ features: [{ geometry: { coordinates: co }, properties: { "track-length": String(d), "filtered ascend": String(gain), voicehints: hints, messages: [H, ["", "", "", String(d), tags]] } }] });
+  const a = leg([[10, 46, 100], [10.01, 46, 110], [10.02, 46, 120]], 1500, "highway=secondary surface=asphalt tunnel=yes", 20, [[1, 2, 0, 5, -90]]);
+  const b = leg([[10.02, 46, 120], [10.03, 46, 115]], 800, "highway=track surface=gravel", 0, [[1, 5, 0, 5, 90]]);
+  const c = leg([[10.03, 46, 115], [10.04, 46, 150]], 700, "highway=secondary surface=asphalt", 35, []);
+  const r = joinLegs([a, b, c]);
+  assert.equal(r.track.length, 5); assert.deepEqual(r.track[2], [46, 10.02, 120]);
+  assert.equal(r.km, 3); assert.equal(r.gain, 55);
+  assert.deepEqual(r.hints.map((h) => h[0]), [1, 3], "the turns keep their place on the whole line");
+  assert.deepEqual(r.segs.map((x) => [x.from, x.to, x.cat]), [[0, 1500, "asfalto"], [1500, 2300, "sterrato"], [2300, 3000, "asfalto"]]);
+  assert.deepEqual(r.surf, { asfalto: 2200, sterrato: 800 }); assert.deepEqual(r.tunnels, [{ from: 0, to: 1500 }]);
+  assert.equal(joinLegs([a]), a); assert.equal(a.hints[0][0], 1, "the stretches are not changed");
+  assert.notEqual(legKey({ lat: 46, lon: 10 }, { lat: 46, lon: 11 }, "x"), legKey({ lat: 46, lon: 11 }, { lat: 46, lon: 10 }, "x"));
 });

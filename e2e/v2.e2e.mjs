@@ -72,7 +72,7 @@ if (chromium) {
     const browser = await chromium.launch();
     try {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-      await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org|brouter\.de|project-osrm\.org|githubusercontent\.com/, (r) => r.abort());
+      await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org|brouter\.de|project-osrm\.org|routing\.openstreetmap\.de|githubusercontent\.com/, (r) => r.abort());
       await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });   // the texts waited for below
       const page = await ctx.newPage(), errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -437,6 +437,43 @@ if (chromium) {
       await got.page.click("#mapCard [data-pt=giro]");
       await got.page.waitForFunction(() => location.hash.startsWith("#/giro") && /1 tappa/i.test(document.querySelector("#panel").innerText), null, { timeout: 15000 });
       assert.deepEqual(got.errors, []);
+    } finally { await browser.close(); }
+  });
+}
+
+/* The Giro in stretches (30/12/2026): a first line at once from OSRM, then BRouter's, and a new stop asks only for its own stretch */
+if (chromium) {
+  test("Giro: first line at once, one request per stretch, only the new one after a change", { timeout: 90000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } }), asked = [], H = { "access-control-allow-origin": "*" };
+      await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });
+      await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org|overpass/, (r) => r.abort());
+      await ctx.route(/routing\.openstreetmap\.de/, (r) => { const co = /driving\/([^?]+)/.exec(r.request().url())[1].split(";").map((x) => x.split(",").map(Number)); r.fulfill({ headers: H, json: { code: "Ok", waypoints: co.map((c) => ({ location: c, distance: 1 })), routes: [{ distance: 21000, geometry: { coordinates: co } }] } }); });
+      await ctx.route(/brouter\.de\/brouter\/profile/, (r) => r.fulfill({ headers: H, json: { profileid: "custom_1", error: "refused" } }));
+      await ctx.route(/brouter\.de\/brouter\?/, async (r) => {
+        const q = new URL(r.request().url()).searchParams, co = q.get("lonlats").split("|").map((x) => x.split(",").map(Number)); asked.push(q.get("lonlats") + " " + q.get("profile"));
+        await new Promise((k) => setTimeout(k, 1200));
+        const N = 40, line = Array.from({ length: N + 1 }, (_, i) => [co[0][0] + (co[1][0] - co[0][0]) * i / N, co[0][1] + (co[1][1] - co[0][1]) * i / N, 100 + i * 5]);
+        await r.fulfill({ headers: H, json: { features: [{ geometry: { coordinates: line }, properties: { "track-length": "10000", "filtered ascend": "200", messages: [["Distance", "WayTags"], ["10000", "highway=secondary surface=asphalt"]], voicehints: [] } }] } });
+      });
+      const page = await ctx.newPage(), errors = []; page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(BASE_URL + "#/giro?p=45.50000,10.70000;45.55000,10.80000;45.60000,10.90000");
+      await page.waitForFunction(() => /km circa/.test(document.querySelector("#panel").innerText.toLowerCase()), null, { timeout: 45000 });
+      await page.waitForSelector("#giroProf", { timeout: 20000 });
+      assert.match(await page.locator("#panel .strip").first().innerText(), /20,0[\s\S]*\+400/);
+      assert.deepEqual([...asked].sort(), ["10.70000,45.50000|10.80000,45.55000 fastbike", "10.80000,45.55000|10.90000,45.60000 fastbike"]);
+      asked.length = 0;
+      await page.locator("[data-rm='0']").click();                                       // the second stretch alone: already known
+      await page.waitForFunction(() => /10,0/.test(document.querySelector("#panel .strip b")?.textContent || ""), null, { timeout: 5000 });
+      assert.deepEqual(asked, [], "nothing asked again");
+      // our profile arrives in the meantime (tunnels): a new stop still asks only for its own stretch first
+      await page.evaluate(() => localStorage.setItem("lr_brp3_fastbike", JSON.stringify({ id: "custom_9", t: Date.now() })));
+      await page.evaluate(() => { location.hash = "#/giro?p=45.55000,10.80000;45.60000,10.90000;45.65000,11.00000"; });
+      await page.waitForFunction(() => /20,0/.test(document.querySelector("#panel .strip b")?.textContent || "") && document.querySelector("#giroProf"), null, { timeout: 15000 });
+      assert.equal(asked[0], "10.90000,45.60000|11.00000,45.65000 custom_9");
+      await page.waitForTimeout(1600); assert.deepEqual(asked.slice(1), ["10.80000,45.55000|10.90000,45.60000 custom_9"], "then, quietly, the tunnels of the other one");
+      assert.deepEqual(errors, []);
     } finally { await browser.close(); }
   });
 }
