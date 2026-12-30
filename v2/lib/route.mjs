@@ -3,7 +3,7 @@
  * Routing is BRouter (same server and profiles as the classic app, js/routebuilder.js), with
  * OSRM as a geometry-only fallback. Nothing here touches the DOM or the map.
  */
-import { havKm, speedKmh, vamFor, gradeColor, GRADE_STOPS } from "./climb.mjs?v=119";
+import { havKm, speedKmh, vamFor, gradeColor, GRADE_STOPS } from "./climb.mjs?v=120";
 
 export const BROUTER = "https://brouter.de/brouter";
 export const PROFILES = [["fastbike", "Solo asfalto"], ["safety", "Più ciclabili"], ["trekking", "Anche sterrato"], ["shortest", "Più corto"]];
@@ -432,13 +432,23 @@ export function decodeTrack(s) {
     .filter((q) => isFinite(q[0]) && isFinite(q[1]));
 }
 /* the document to store for the current ride (track resampled like the classic app) */
-export function rideDoc(name, stops, track, km, gain, now = Date.now()) {
+/* the turns next to a saved track, as text (Firestore takes no lists inside lists): "index,command,exit,angle;..." on the
+   shorter track that is saved */
+export function packHints(hints, len, n = len) {
+  const k = (n - 1) / Math.max(1, len - 1);
+  return (hints || []).slice(0, 2000).filter((h) => Array.isArray(h) && h[0] >= 0 && h[0] < len).map((h) => [Math.round(h[0] * k), h[1] | 0, h[2] | 0, Math.round(h[4] || 0)].join(",")).join(";");
+}
+export function readHints(s, n) {
+  if (Array.isArray(s)) return s;
+  return String(s || "").split(";").map((x) => x.split(",").map(Number)).filter((h) => h.length === 4 && h.every(Number.isFinite) && h[0] >= 0 && h[0] < n).map((h) => [h[0], h[1], h[2], 0, h[3]]);
+}
+export function rideDoc(name, stops, track, km, gain, now = Date.now(), hints = []) {
   let t = fitTrack(track, MAX_TRACK_PTS), enc = encodeTrack(t);
   if (enc.length > 900000) { t = fitTrack(track, 3000); enc = encodeTrack(t); }
   return {
     name: String(name || "Il mio giro").trim().slice(0, 80) || "Il mio giro",
     stops: stops.map((s) => ({ type: s.id ? "pass" : "point", name: String(s.name || "").slice(0, 80), lat: +s.lat, lon: +s.lon, elevation: s.elevation ?? null })),
-    track: enc, pts: t.length, distKm: +(+km).toFixed(2), ascent: gain == null ? 0 : Math.round(gain), savedAt: now
+    track: enc, pts: t.length, distKm: +(+km).toFixed(2), ascent: gain == null ? 0 : Math.round(gain), savedAt: now, ...(hints && hints.length ? { hints: packHints(hints, track.length, t.length) } : {})
   };
 }
 

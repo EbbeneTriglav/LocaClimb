@@ -3,9 +3,9 @@
  * to the next summit. The gruppetto is the group of riders who climb together at their own pace and get to the top anyway.
  * Pure helpers, tested in test/v2-group.test.mjs; encryption is live.mjs, the server is cf/group.js, the screen is app.mjs.
  */
-import { havKm } from "./climb.mjs?v=119";
-import { cumKm, asSide, etaMinutes } from "./route.mjs?v=119";
-import { follow, pace, spokenDist } from "./nav.mjs?v=119";
+import { havKm } from "./climb.mjs?v=120";
+import { cumKm, asSide, etaMinutes } from "./route.mjs?v=120";
+import { follow, pace, spokenDist } from "./nav.mjs?v=120";
 
 export const MAX_RIDERS = 10, HOURS = [6, 12], EARLY = 36e5, TICK_MS = 15000, OLD_MS = 150000, OFF_M = 300, THERE_KM = 0.15;
 /* ten colours that read on the dark and on the light map, with dark letters on them */
@@ -69,11 +69,13 @@ export function modelAt(min, total, km) {
 }
 /* my place on the route and my minutes to every meeting point, by my own legs: the model at my W/kg, corrected by how I am
    really going today (nav.mjs pace). Sent with the position, so nobody has to know the W/kg of the others.
-   st = {} kept by the caller. -> { k: km, e: [minutes, -1 = already passed] }, or { k: -1 } off the route */
+   st = {} kept by the caller. -> { k: km, e: [minutes, -1 = already passed] }, or { k: -1 } off the route, with w: 1 if I have never been on it: on my way
+   to the start, not lost */
 export function progress(st, meta, p, now) {
   if (!meta || !meta.track) return {};
   const f = follow(st.f || (st.f = {}), meta.track, meta.cum, p, now);
-  if (!f || f.off > OFF_M) return { k: -1 };
+  if (!f || f.off > OFF_M) return st.on ? { k: -1 } : { k: -1, w: 1 };
+  st.on = 1;
   const here = modelAt(meta.min, meta.km, f.along), r = pace(st.p || (st.p = {}), modelAt(meta.min, meta.km, meta.km) - here, (p.speed || 0) > 0.8, now);
   return { k: +f.along.toFixed(2), e: meta.meet.map((m) => (m.km <= f.along + THERE_KM ? -1 : Math.max(0, Math.round((modelAt(meta.min, meta.km, m.km) - here) * r)))) };
 }
@@ -92,7 +94,7 @@ export function groupRows(fixes, meta, i, now, mine = "", here = null) {
   const rows = fixes.map((f) => {
     const r = { m: f.m, no: f.no, n: f.n, t: f.t, me: f.m === mine, old: now - f.t > OLD_MS, state: "free", km: null, at: null, gap: null };
     if (!p) { if (here && !r.me) r.km = havKm(here.lat, here.lon, f.la, f.lo); return r; }
-    if (!(f.k >= 0)) { r.state = "off"; return r; }
+    if (!(f.k >= 0)) { r.state = f.w ? "start" : "off"; return r; }
     const e = f.e && Number.isFinite(f.e[i]) ? f.e[i] : null;
     if (e === -1 || f.k >= p.km - THERE_KM) { r.state = "there"; return r; }
     r.state = "on"; r.km = Math.max(0, p.km - f.k); if (e != null) r.at = f.t + e * 60000;
@@ -100,7 +102,7 @@ export function groupRows(fixes, meta, i, now, mine = "", here = null) {
   });
   const my = rows.find((r) => r.me);
   if (my && my.at) for (const r of rows) if (!r.me && r.at) r.gap = Math.round((r.at - my.at) / 60000);
-  const rank = { there: 0, on: 1, free: 2, off: 3 };
+  const rank = { there: 0, on: 1, free: 2, start: 3, off: 4 };
   return rows.sort((a, b) => rank[a.state] - rank[b.state] || (a.at || Infinity) - (b.at || Infinity) || (a.km ?? 1e9) - (b.km ?? 1e9) || a.no - b.no);
 }
 /* ------------------------------------------------------------------ Radio Gruppetto (Rick 30/12/2026)
@@ -118,7 +120,7 @@ const STILL_MS = 180000, LOST_MS = 45000, MUTE_MS = 600000, NOSIG_MS = 180000, A
    radio says it: how long who is behind takes, at his own pace, to get where the one ahead is now */
 function seen(f, my, meta) {
   if (!my) return null;
-  if (!(f.k >= 0) || !(my.k >= 0)) return { far: havKm(my.la, my.lo, f.la, f.lo), off: f.k === -1 };
+  if (!(f.k >= 0) || !(my.k >= 0)) return { far: havKm(my.la, my.lo, f.la, f.lo), off: f.k === -1 && !f.w };
   const d = f.k - my.k, z = d > 0 ? my : f, i = meta.meet.findIndex((m, j) => z.e && z.e[j] > 0 && m.km - z.k >= Math.abs(d));
   return { d, min: i < 0 ? null : Math.round(z.e[i] * Math.abs(d) / (meta.meet[i].km - z.k)) };
 }
@@ -140,6 +142,7 @@ export function groupCue(st, { list, meta, mine, me = null, now, heard = now, ev
   }
   st.nosig = false;
   for (const f of mates) {
+    if (f.w) { delete was[f.m]; continue; }                                 // still on the way to the start: neither lost nor stopped
     const r = was[f.m], off = f.k === -1, one = { n: f.n, see: seen(f, my, meta) };
     if (!r) { was[f.m] = { la: f.la, lo: f.lo, t: f.t, off, offT: f.t, told: first && off ? "off" : "", mute: first && now - f.t > MUTE_MS }; continue; }
     if (now - f.t > OLD_MS) { if (now - f.t > MUTE_MS && !r.mute) ev.push({ p: 1, c: { k: "mute", ...one, min: Math.round((now - f.t) / 60000) }, ok: () => { r.mute = true; } }); continue; }
