@@ -289,7 +289,8 @@ jobs:
             echo "Ritaglio bbox: $ZBBOX"
             export LC_BBOX="$ZBBOX"
           fi
-          node --max-old-space-size=6144 scripts/build_osm_passes.mjs --out "${{ steps.cfg.outputs.out }}" --no-curated
+          # 30/12/2026: 12 GB come osm-discover (il runner ne ha 16): brazil-sudeste finiva i 6 GB nel grafo
+          node --max-old-space-size=12288 scripts/build_osm_passes.mjs --out "${{ steps.cfg.outputs.out }}" --no-curated
 
       - name: Summary
         if: ${{ github.event.inputs.dry_run != 'true' }}
