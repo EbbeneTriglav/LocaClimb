@@ -2196,7 +2196,7 @@ async function share(c) {
   const url = location.origin + location.pathname + "#/s/" + encodeURIComponent(c.id);
   await shareLink(c.name + " · LocaRide", url);
 }
-function toast(t, ms = 1600) { const d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;background:#E8EDF2;color:#0B0F14;padding:8px 14px;border-radius:18px;font-weight:600"; document.body.appendChild(d); setTimeout(() => d.remove(), ms); }
+function toast(t, ms = 1600) { const d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;left:50%;top:" + (NAV.on ? 118 : 76) + "px;transform:translateX(-50%);z-index:30;background:#E8EDF2;color:#0B0F14;padding:8px 14px;border-radius:18px;font-weight:600"; document.body.appendChild(d); setTimeout(() => d.remove(), ms); }
 
 /* ------------------------------------------------------------------ modalità salita */
 /* PARKED (31/10/2026, Rick): live "modalità salita" on the phone. Not reachable from the UI any more -
