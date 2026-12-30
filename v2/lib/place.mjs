@@ -3,8 +3,8 @@
  * its address (#/p/46.37540,10.50345), its name from the map's own tiles, its height, and the picture with contour
  * lines, north and scale. The point lives in the link only: nothing is saved anywhere. Tested in test/v2-place.test.mjs.
  */
-import { drawLogo } from "./logo.mjs?v=117";
-import { roadAt } from "./radiolocal.mjs?v=117";
+import { drawLogo } from "./logo.mjs?v=118";
+import { roadAt } from "./radiolocal.mjs?v=118";
 
 const ok = (la, lo) => Number.isFinite(la) && Number.isFinite(lo) && Math.abs(la) <= 85 && Math.abs(lo) <= 180;
 /* five decimals = about a metre */
