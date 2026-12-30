@@ -190,7 +190,7 @@ const SAY = {
 };
 /* the words for groupCue; a long list of names is a number, and of many riders only the two ends are said */
 export function groupWords(c, lang = "it") {
-  const L = SAY[lang] || SAY.it, p = L.at(c.end), mins = (at) => L.in(Math.max(1, Math.round((at - c.now) / 60000)));
+  const L = SAY[lang] || SAY.it, p = L.at(c.end && !c.name), mins = (at) => L.in(Math.max(1, Math.round((at - c.now) / 60000)));
   const names = (n) => (n.length > 3 ? L.many(n.length) : n.length > 1 ? n.slice(0, -1).join(", ") + L.and + n[n.length - 1] : n[0]);
   const dist = (km) => spokenDist(km >= 5 ? Math.round(km) * 1000 : km * 1000, lang);
   const here = (s) => s.far == null && Math.abs(s.d) < 0.15;

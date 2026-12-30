@@ -1090,7 +1090,7 @@ function groupPaint() {
   const inIt = GRP.on && GRP.on.id === GRP.see.id, now = Date.now(), soon = now < GRP.s - EARLY, i = GRP.pick != null ? GRP.pick : nextMeet(GRP.list, meta.meet, now), rows = groupRows(GRP.list, meta, i, now, inIt ? GRP.on.m : "", groupHere());
   const live = rows.filter((r) => !r.old).length, old = box.querySelector(".grl"), y = old ? old.scrollTop : 0, typed = $("#grMe") ? $("#grMe").value : null, focus = document.activeElement && document.activeElement.id;
   const pt = meta.meet[i], label = (m) => (m.n ? esc(m.n) : tr("Arrivo"));
-  const cell = (r) => (r.state === "there" ? `<em class="ok">${icon("check", 15)}<span>${pt && pt.end ? "arrivato" : "in cima"}</span></em>` : r.state === "off" ? `<em>fuori traccia</em>` : r.state === "free" ? (r.km != null ? `<span class="grk" data-noi18n>${esc(fmtDist(r.km, LANG))}</span>` : "") : `<span class="grk" data-noi18n>${num(r.km, 1)} km</span>${r.at ? `<b class="gra" data-noi18n>${hm(new Date(Math.max(now, r.at)).toISOString())}</b>` : ""}<i class="grg ${r.gap < 0 ? "up" : ""}" data-noi18n>${r.gap ? (r.gap > 0 ? "+" : "−") + Math.abs(r.gap) + "'" : ""}</i>`);
+  const cell = (r) => (r.state === "there" ? `<em class="ok">${icon("check", 15)}<span>${pt && pt.end && !pt.n ? "arrivato" : "in cima"}</span></em>` : r.state === "off" ? `<em>fuori traccia</em>` : r.state === "free" ? (r.km != null ? `<span class="grk" data-noi18n>${esc(fmtDist(r.km, LANG))}</span>` : "") : `<span class="grk" data-noi18n>${num(r.km, 1)} km</span>${r.at ? `<b class="gra" data-noi18n>${hm(new Date(Math.max(now, r.at)).toISOString())}</b>` : ""}<i class="grg ${r.gap < 0 ? "up" : ""}" data-noi18n>${r.gap ? (r.gap > 0 ? "+" : "−") + Math.abs(r.gap) + "'" : ""}</i>`);
   box.innerHTML = `<div class="mcb"><div class="mct"><b data-noi18n>${esc(meta.name)}</b><small class="${live ? "liv" : ""}">${soon ? `<span>Si parte</span> <span data-noi18n>${esc(groupDay(GRP.s))}</span>` : `${live ? `<span data-noi18n>${live}</span> <span>in diretta, fino alle</span>` : `<span>Aperto fino alle</span>`} <span data-noi18n>${esc(hm(new Date(GRP.exp).toISOString()))}</span>`}</small></div>
       <button type="button" class="btn grinv" data-gr="invite">Invita</button></div>
     ${meta.meet.length > 1 ? `<div class="grm" role="group" aria-label="Punto di ritrovo">${meta.meet.map((m, k) => `<button type="button" data-gm="${k}" aria-pressed="${k === i}"${m.n ? " data-noi18n" : ""}>${label(m)}</button>`).join("")}</div>` : pt ? `<p class="note small grp1"><span>Ritrovo</span>: <b${pt.n ? " data-noi18n" : ""}>${label(pt)}</b></p>` : ""}
@@ -2565,7 +2565,7 @@ function groupSpeak(quiet) {
   const o = GRP.on, m = GRP.meta; if (!NAV.voice || !GRP.list.some((f) => f.m === o.m)) return false;      // not on the server yet: nothing to compare
   if (NAV.gc?.id !== o.id) NAV.gc = { id: o.id, st: {} };
   const c = groupCue(NAV.gc.st, { list: GRP.list, meta: m, mine: o.m, me: GRP.pr && GRP.pos ? { ...GRP.pr, la: GRP.pos.lat, lo: GRP.pos.lon, t: Date.now() } : null, now: Date.now(), heard: GRP.heard, every: navGrpEvery === "off" ? Infinity : +navGrpEvery * 60000, quiet });
-  if (c) { NAV.gsaid = groupWords(c, LANG); navSpeak(NAV.gsaid, true); }
+  if (c) { NAV.gsaid = groupWords(c, LANG); navSpeak(NAV.gsaid, true); if (!NAV.pk) toast(NAV.gsaid, 7000); }
   return !!c;
 }
 /* the friends on the map of the navigator too (me: the arrow) */
