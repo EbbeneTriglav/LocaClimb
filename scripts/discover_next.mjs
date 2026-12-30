@@ -36,6 +36,13 @@ export function inFocus(id, region) {
   return !FAR_IN_EUROPE.has(id) && (!pbf || /\/europe\//.test(pbf));
 }
 
+/* 30/12/2026 (Rick): a zone never searched goes even if it is far (the new nations); one already searched is searched again
+   only after MAX_AGE_DAYS, and only in Europe while FAR_PAUSED. Nothing due = an empty line, and the workflow stops there. */
+export const MAX_AGE_DAYS = 180;
+export function due(id, region, last, now) {
+  return !last || (inFocus(id, region) && now - last > MAX_AGE_DAYS * 864e5);
+}
+
 export const FAIL_WINDOW_MS = 3 * 86400e3;
 
 /* pure: jobs of recent osm-discover runs ({ name: "discover (x)", conclusion, completed_at }) -> the
@@ -79,8 +86,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const i = process.argv.indexOf("--n"), n = i > 0 ? +process.argv[i + 1] : 2;
   const repo = process.env.GITHUB_REPOSITORY, token = process.env.GH_TOKEN;
   if (!repo || !token) { console.error("GITHUB_REPOSITORY e GH_TOKEN servono"); process.exit(1); }
-  const regions = Object.keys(DISCOVER_REGIONS).filter((id) => inFocus(id, DISCOVER_REGIONS[id])), last = {};
-  for (const r of regions) last[r] = await lastCommit(repo, token, r);
+  const all = Object.keys(DISCOVER_REGIONS), last = {};
+  for (const r of all) last[r] = await lastCommit(repo, token, r);
+  const regions = all.filter((id) => due(id, DISCOVER_REGIONS[id], last[id], Date.now()));
   const runs = (await gh(token, `repos/${repo}/actions/workflows/osm-discover.yml/runs?per_page=30`)).workflow_runs || [];
   const now = Date.now(), jobs = [];
   for (const run of runs) {

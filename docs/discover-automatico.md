@@ -35,9 +35,9 @@ quello che trova. Nessun passaggio a mano.
 - Lancio a mano: Actions -> OSM discover -> Run workflow -> menu **zona** (`italia`, `mondo` = tutte le
   zone fuori dall'Italia, oppure una zona). Il campo di testo sotto accetta piu' id separati da
   virgola e vince sul menu (lo usa il giro automatico).
-- Giro automatico: `osm-discover-rotate.yml` (01:17 e 19:17 UTC) lancia ogni volta le 6 zone mai
-  fatte o aggiornate da piu' tempo (`scripts/discover_next.mjs`, stato = storia git): 12 zone al giorno,
-  tutto il catalogo si rinnova in circa 2 settimane. Una zona fallita negli ultimi 3 giorni va in fondo
+- Giro automatico: `osm-discover-rotate.yml` (01:17 e 19:17 UTC) lancia fino a 6 zone:
+  prima quelle mai cercate, poi (solo Europa) quelle cercate piu' di 180 giorni fa (`scripts/discover_next.mjs`,
+  stato = storia git; 30/12/2026). Se non c'e' niente da fare non lancia nulla. Una zona fallita negli ultimi 3 giorni va in fondo
   alla fila e una gia' in corso non si rilancia (21/11/2026: usa-kentucky e usa-maine fallivano a ogni
   giro e bloccavano tutto il resto).
 - Nuova zona: aggiungila a `zones.json` e il suo id al menu di `osm-expand.yml` e di `osm-discover.yml`

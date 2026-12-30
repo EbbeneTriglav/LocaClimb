@@ -95,7 +95,7 @@ const ROADCOL_PROM = _rc ? _rc.prom : 150;
 const ROADCOL_MINELE = _rc ? _rc.minEle : 500;
 const ROADCOL_STEP = 0.25;   // passo di campionamento (km): fitto per i muri corti
 const ROADCOL_MINSEP = _rc ? _rc.minSep : 3;
-const MIN_ELE = /osm_passes_(be|nl_lu)\.json$/.test(OUT) ? 20 : parseInt(arg("--min-ele", "130"), 10);
+const MIN_ELE = /osm_passes_(be|nl_lu|dk)\.json$/.test(OUT) ? 20 : parseInt(arg("--min-ele", "130"), 10);
 const MAX_ENRICH = parseInt(arg("--max", "100000"), 10);
 const SKIP_DL = process.argv.includes("--skip-download");
 const NO_CURATED = process.argv.includes("--no-curated") || !!DISC; // curated_overrides.json belongs to osm-refresh only
@@ -127,7 +127,7 @@ const CAND_MIN_GAIN = parseInt(process.env.LC_CAND_MIN_GAIN || arg("--cand-min-g
 const MIN_DIST_KM = parseFloat(process.env.LC_MIN_DIST || arg("--min-dist", "1.5"));
 const MIN_GAIN_M = parseInt(process.env.LC_MIN_GAIN || arg("--min-gain", "125"), 10);
 // Muri corti (Fiandre/Olanda): pavimento salita piu' basso SOLO per questi due file.
-const FLATCOUNTRY = /osm_passes_(be|nl_lu)\.json$/.test(OUT);
+const FLATCOUNTRY = /osm_passes_(be|nl_lu|dk)\.json$/.test(OUT);
 // Display-name fixes for OSM passes whose tag name is not the locally-known name.
 // NOTE: names are stored RAW (UTF-8, apostrophes and accents intact). HTML escaping is the
 // frontend's job (esc() at render time). Encoding here produced "Passo Ucc&#39;Aidu" on screen.
