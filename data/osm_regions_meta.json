@@ -833,5 +833,10 @@
   "bbox": null,
   "target": "cyprus",
   "builtAt": "2026-12-30"
+ },
+ "osm_passes_dk.json": {
+  "bbox": null,
+  "target": "denmark",
+  "builtAt": "2026-12-30"
  }
 }
