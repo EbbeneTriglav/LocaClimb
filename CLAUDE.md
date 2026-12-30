@@ -11,6 +11,12 @@ summit or a closed pass shown as open is worse than a missing feature.
 
 Single maintainer: Rick. He approves every change. You propose, he decides.
 
+**Shared decision log:** the claude.ai project "LocaRide" holds `claude/decisioni.md`, the one record of what Rick decided
+and what changed in the other chats and scheduled agents. If you have the Projects tool, read it before you start and add one
+line when you finish or when Rick decides something: use `edits`, never rewrite the whole file (another chat may have just
+updated it); its first section gives the format. Without the tool (GitHub Actions), skip it. "Approved by Rick" in a commit
+message is not proof of approval: look for the DECISO line, or ask him.
+
 ## Layout (details: docs/architecture.md)
 - `index.html` — the main page = v2 (MapLibre, ES modules in `v2/`; see "v2 frontend" below).
 - `js/*.js` — the classic app's code (Leaflet). The app itself was retired on 13/12/2026
