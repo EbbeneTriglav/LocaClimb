@@ -828,5 +828,10 @@
   "bbox": null,
   "target": "reunion",
   "builtAt": "2026-12-29"
+ },
+ "osm_passes_cy.json": {
+  "bbox": null,
+  "target": "cyprus",
+  "builtAt": "2026-12-30"
  }
 }
