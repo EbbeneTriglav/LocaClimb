@@ -1106,7 +1106,7 @@ function groupPaint() {
 function groupAge(t) { const a = ageOf(t); return a.unit === "now" ? tr("adesso") : a.n + " " + (a.unit === "s" ? "s" : a.unit) + (LANG === "en" ? " ago" : LANG === "es" ? "" : " fa"); }
 function groupMarks(rows) {
   const by = new Map(GRP.list.map((f) => [f.m, f]));
-  for (const [m, k] of GRP.mk) if (!by.has(m)) { k.remove(); GRP.mk.delete(m); }
+  for (const [m, k] of GRP.mk) if (!rows.some((r) => r.m === m)) { k.remove(); GRP.mk.delete(m); }
   for (const r of rows) {
     const f = by.get(r.m); let k = GRP.mk.get(r.m);
     if (!k) { const e = document.createElement("div"); e.className = "grpin"; e.innerHTML = "<i></i><span data-noi18n></span>"; k = new maplibregl.Marker({ element: e, anchor: "left", offset: [-13, 0] }).setLngLat([f.lo, f.la]).addTo(map); GRP.mk.set(r.m, k); }
@@ -1181,7 +1181,7 @@ async function groupTick(force = false) {
     if (r && r.ok && r.j.riders) await groupTake(r.j);
   } catch { /* no signal: the next round */ } finally { GRP.busy = false; }
   if (GRP.see && !(GRP.see.wait)) groupPaint(); else groupPaintBar();
-  if (NAV.on && groupRadio()) { groupSpeak(NAV.near); pocketPaint(); }          // waiting at the top the phone gives no new position: the news come from the others
+  if (NAV.on && groupRadio()) { groupMates(); groupSpeak(NAV.near); pocketPaint(); }          // waiting at the top the phone gives no new position: the news come from the others
   return r ? r.status : 0;
 }
 /* out: here at once; on the server the row goes too */
@@ -2336,6 +2336,7 @@ document.addEventListener("visibilitychange", () => {
 function navStop() {
   NAV.on = false;
   pocketOff();
+  if (!GRP.see) { for (const m of GRP.mk.values()) m.remove(); GRP.mk.clear(); }
   if (NAV.watch != null) navigator.geolocation.clearWatch(NAV.watch);
   if (NAV.sim) clearInterval(NAV.sim);
   if (NAV.lock) NAV.lock.release().catch(() => {});
@@ -2567,10 +2568,12 @@ function groupSpeak(quiet) {
   if (c) { NAV.gsaid = groupWords(c, LANG); navSpeak(NAV.gsaid, true); }
   return !!c;
 }
+/* the friends on the map of the navigator too (me: the arrow) */
+function groupMates() { if (GRP.on && GRP.meta && !GRP.see) groupMarks(groupRows(GRP.list, GRP.meta, 0, Date.now(), GRP.on.m).filter((r) => !r.me)); }
 /* from the card of the group: its track, its radio */
 function groupNav() {
   const m = GRP.meta; NAV.radio = "gruppetto"; NAV.gc = null; NAV.gsaid = "";
-  navStart(G.res, viaStops(m.track, m.cum), m.foot ? "hiking-mountain" : "fastbike"); radioPick();
+  navStart(G.res, viaStops(m.track, m.cum), m.foot ? "hiking-mountain" : "fastbike"); radioPick(); setTimeout(groupMates, 1200);
 }
 function navGiro() { radioBack(); navStart(G.res, routeStops().map((s) => ({ lat: s.lat, lon: s.lon })), G.profile); }
 /* where the rider is now: the blue dot if fresh, else one GPS fix (null = no position) */

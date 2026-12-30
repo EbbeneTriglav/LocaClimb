@@ -556,8 +556,8 @@ if (chromium) {
       await b.page.click("[data-gr=nav]"); await b.page.waitForSelector("#navGr"); assert.equal(await b.page.isChecked("#navGr"), false, "the turns are a tick"); await b.page.click("[data-radio=gruppetto]"); assert.match(await b.page.locator(".navpocket small").first().innerText(), /Radio Gruppetto/);
       await b.page.waitForTimeout(16000); await b.ctx.setGeolocation({ accuracy: 5, ...at(247) }); await b.page.waitForTimeout(1500); await b.ctx.setGeolocation({ accuracy: 5, ...at(249.9) });
       await b.page.waitForFunction(() => window.__said.some((x) => /^Sei all'arrivo\. Manca Rick, tra \d+ minuti\.$/.test(x)), null, { timeout: 30000 }).catch(async () => assert.fail("heard: " + JSON.stringify(await b.page.evaluate(() => window.__said))));
-      assert.ok(!(await b.page.evaluate(() => window.__said)).some((x) => /svolta|gira|percorso giusto/i.test(x)), "no turns"); assert.match(await b.page.locator(".pkt").innerText(), /Manca Rick/);
-      await b.page.keyboard.press("Escape"); await b.page.click("#navX"); await b.page.click(".grbar"); await b.page.waitForSelector("[data-gr=leave]", { timeout: 20000 });
+      assert.ok(!(await b.page.evaluate(() => window.__said)).some((x) => /svolta|gira|percorso giusto/i.test(x)), "no turns"); assert.deepEqual(await b.page.locator(".grpin span").allInnerTexts(), ["Rick"], "the friend on the navigator's map, not me"); assert.match(await b.page.locator(".pkt").innerText(), /Manca Rick/);
+      await b.page.keyboard.press("Escape"); await b.page.click("#navX"); assert.equal(await b.page.locator(".grpin").count(), 0); await b.page.click(".grbar"); await b.page.waitForSelector("[data-gr=leave]", { timeout: 20000 });
       // the friend rides past the organiser; the watcher sees it
       await b.page.waitForTimeout(1000); await b.ctx.setGeolocation({ accuracy: 5, ...at(249) });
       await w.page.waitForFunction(() => /arrived/.test(document.querySelector(".grl").innerText), null, { timeout: 50000 });
