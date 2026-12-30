@@ -39,10 +39,11 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (reqPath.endsWith("/")) reqPath += "index.html";   // like Cloudflare/Pages: /classica/ -> /classica/index.html
-    const filePath = path.normalize(path.join(ROOT, reqPath));
+    let filePath = path.normalize(path.join(ROOT, reqPath));
     if (!filePath.startsWith(ROOT)) { res.writeHead(403); res.end("Forbidden"); return; }
 
-    const st = await stat(filePath).catch(() => null);
+    let st = await stat(filePath).catch(() => null);
+    if (!st && !path.extname(filePath)) { filePath += ".html"; st = await stat(filePath).catch(() => null); }   // like Cloudflare: /installa -> installa.html
     if (!st || !st.isFile()) { res.writeHead(404); res.end("Not found"); return; }
 
     const body = await readFile(filePath);
