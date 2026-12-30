@@ -8,13 +8,13 @@
  * Stored: random id, hash of the write token, expiry, time, box. No IP, no user agent, no account. Same D1 database as the
  * anonymous counts (binding STATS_DB), its own table; without the binding (branch previews) it answers 503.
  */
-const ORIGINS = ["https://locaride.app", "https://beta.locaride.app"];
-const ID = /^[\w-]{22}$/, BOX = /^[\w-]{16}\.[\w-]{22,700}$/, HOURS = [1, 3, 6], GAP_MS = 5000, MAX_ROWS = 5000;
+export const ORIGINS = ["https://locaride.app", "https://beta.locaride.app"], ID = /^[\w-]{22}$/;   // cf/group.js uses these too
+const BOX = /^[\w-]{16}\.[\w-]{22,700}$/, HOURS = [1, 3, 6], GAP_MS = 5000, MAX_ROWS = 5000;
 const SCHEMA = "CREATE TABLE IF NOT EXISTS live (id TEXT PRIMARY KEY, tok TEXT NOT NULL, exp INTEGER NOT NULL, at INTEGER NOT NULL, d TEXT NOT NULL)";
 let ready = false;
 
-const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
-async function sha(s) { return [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+export const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+export async function sha(s) { return [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join(""); }
 
 export async function handleLive(request, env, now = Date.now()) {
   const db = env.STATS_DB, id = new URL(request.url).pathname.slice("/api/live/".length);
@@ -51,6 +51,6 @@ export async function handleLive(request, env, now = Date.now()) {
 }
 /* D1's shape over node:sqlite: the tests and scripts/serve.mjs run the same SQL */
 export function sqliteAsD1(sq) {
-  const st = (sql, args = []) => ({ bind: (...a) => st(sql, a), first: async () => sq.prepare(sql).get(...args) || null, run: async () => sq.prepare(sql).run(...args) });
+  const st = (sql, args = []) => ({ bind: (...a) => st(sql, a), first: async () => sq.prepare(sql).get(...args) || null, run: async () => sq.prepare(sql).run(...args), all: async () => ({ results: sq.prepare(sql).all(...args) }) });
   return { prepare: (sql) => st(sql) };
 }
