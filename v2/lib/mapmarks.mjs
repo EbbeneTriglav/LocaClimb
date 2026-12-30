@@ -2,7 +2,7 @@
  * mapmarks.mjs - what makes the map readable at a glance (Rick 29/12/2026: "nord e scala ben visibili", and the
  * kilometres written along the climb): the scale bar and the km marks. Pure functions, test/v2-mapmarks.test.mjs.
  */
-import { pointAt, profileLength } from "./profile.mjs?v=113";
+import { pointAt, profileLength } from "./profile.mjs?v=114";
 
 /* metres in one css pixel at the centre of the map (512 px tiles). It holds in 3D too, but only at the centre: nearer
    roads look longer and farther ones shorter, so there the bar says "≈" */
