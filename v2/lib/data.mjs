@@ -13,8 +13,9 @@
  *   r/<f>-<k>.json   the region files cut into small pieces (shardOf)
  * Without data/app/ (local server, GitHub Pages) everything works as before from the full files.
  */
-import { sameOrigin, newSidesFor } from "./climb.mjs?v=112";
-import { passDifficulty } from "./difficulty.mjs?v=112";
+import { sameOrigin, newSidesFor } from "./climb.mjs?v=113";
+import { cleanSide } from "./profilefix.mjs?v=113";
+import { passDifficulty } from "./difficulty.mjs?v=113";
 
 const DATA = new URL("../../data/", import.meta.url).href;   // from this file, not the page: the page moved from /v2/ to /
 const cache = new Map();          // region file -> Promise<Map(id -> record)>
@@ -259,6 +260,7 @@ async function fullRecord(p) {
       for (const m of maps) { const r = m.get(String(p.id)); if (r && !full) full = { ...r, versanti: (r.versanti || []).slice() }; }
     }
   }
+  if (full) full.versanti.forEach(cleanSide);
   return full;
 }
 

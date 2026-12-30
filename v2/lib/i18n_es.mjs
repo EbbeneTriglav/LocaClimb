@@ -142,7 +142,7 @@ export const DICT_ES = {
   // ride builder
   "Il tuo giro": "Tu ruta", "nessuna tappa": "ningún punto", "Partenza": "Salida", "Arrivo": "Llegada", "Sposta su": "Subir", "Sposta giù": "Bajar",
   "Togli tappa": "Quitar punto", "Tipo di strada": "Tipo de carretera", "Anche sterrato": "También tierra", "Più corto": "Más corto",
-  "Calcolo il percorso…": "Calculando la ruta…", "Percorso non trovato: sposta una tappa su una strada.": "Ruta no encontrada: mueve un punto a una carretera.",
+  "Calcolo salite, quote e fondo…": "Calculando subidas, alturas y firme…", "km circa": "km aprox.", "Calcolo il percorso…": "Calculando la ruta…", "Percorso non trovato: sposta una tappa su una strada.": "Ruta no encontrada: mueve un punto a una carretera.",
   "Passaggio": "Punto de paso", "Trascina la linea per passare da un'altra strada.": "Arrastra la línea para pasar por otra carretera.",
   "Tieni premuto sulla linea e trascina per passare da un'altra strada.": "Mantén pulsada la línea y arrástrala para pasar por otra carretera.", "Trascina per cambiare il percorso": "Arrastra para cambiar la ruta",
   "Più giorni": "Varios días", "Bici e bagagli": "Bici y equipaje", "Allenamento": "Forma física", "Cerco i paesi dove fermarsi…": "Buscando pueblos donde parar…",
