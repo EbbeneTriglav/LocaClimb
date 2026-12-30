@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseHeaders, expectedHeaders, moduleVersion, firebaseConfig, PAGES } from "../scripts/security_guard.mjs";
+import { parseHeaders, expectedHeaders, moduleVersion, firebaseConfig, keyRefused, PAGES } from "../scripts/security_guard.mjs";
 
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const RULES = parseHeaders(read("_headers"));
@@ -45,6 +45,15 @@ test("moduleVersion reads the ?v= of v2/app.mjs from the page; firebaseConfig re
   assert.match(c.apiKey, /^AIza[\w-]{35}$/);
   assert.equal(c.projectId, "locaride-ce1ad");
   assert.throws(() => firebaseConfig("const x = 1;"));
+});
+
+test("keyRefused: both reasons Google gives for a key locked to our referrer, nothing else", () => {
+  const body = (reason) => JSON.stringify({ error: { code: 403, status: "PERMISSION_DENIED", details: [{ reason }] } }, null, 2);
+  assert.ok(keyRefused(body("API_KEY_HTTP_REFERRER_BLOCKED")));
+  assert.ok(keyRefused(body("ACCESS_DENIED")));
+  for (const other of ["API_KEY_INVALID", "SERVICE_DISABLED", "RATE_LIMIT_EXCEEDED"]) assert.equal(keyRefused(body(other)), false, other);
+  assert.equal(keyRefused('{"sessionId":"x"}'), false);
+  assert.equal(keyRefused(""), false);
 });
 
 test("the workflow is safe in a public repo: no PR triggers, read-only token, no secrets, pinned actions", () => {
