@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=111";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=112";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -321,7 +321,7 @@ export const RULES = [
   [/^vento (-?\d+) km\/h$/, "wind $1 km/h"],
   [/^pioggia (\d+|–)%$/, "rain $1%"],
   [/^difficoltà (\d+|–)\/10$/, "difficulty $1/10"],
-  [/^(Entro 60 km da te|Intorno al centro della mappa), ordinate in base al meteo sul GPM\.$/, (m, w) => (w === "Entro 60 km da te" ? "Within 60 km of you" : "Around the map centre") + ", sorted by weather at the top."],
+  [/^(Entro 60 km da te|Intorno al centro della mappa|Posizione non disponibile: intorno al centro della mappa), ordinate in base al meteo sul GPM\.$/, (m, w) => (w === "Entro 60 km da te" ? "Within 60 km of you" : w === "Intorno al centro della mappa" ? "Around the map centre" : "Location not available: around the map centre") + ", sorted by weather at the top."],
   [/^Meteo sulla Cima Coppi del (\d{4})$/, "Weather on the $1 Cima Coppi"], [/^Meteo sulla Cima Coppi del (\d{4}), 7 giorni$/, "Weather on the $1 Cima Coppi, 7 days"],
   [/^cat\. (.+)$/, "cat. $1"],
   [/^Da (.+)$/, "From $1"],

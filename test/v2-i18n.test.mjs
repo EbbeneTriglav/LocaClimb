@@ -86,3 +86,13 @@ test("clearing the ride asks in our own window: texts in the three languages, no
     assert.doesNotMatch(code, /(^|[^.\w])(confirm|alert)\(/, f);
   }
 });
+
+test("Oggi: every sentence under the title is translated, also without GPS (30/12/2026: Italian on the English page)", () => {
+  const code = readFileSync(new URL("../v2/app.mjs", import.meta.url), "utf8"), end = ", ordinate in base al meteo sul GPM.";
+  assert.ok(code.includes('"Posizione non disponibile: intorno al centro della mappa"') && code.includes(end), "the sentences this test knows");
+  for (const s of ["Entro 60 km da te", "Intorno al centro della mappa", "Posizione non disponibile: intorno al centro della mappa"]) {
+    assert.match(translate(s + end), /, sorted by weather at the top\.$/, s);
+    assert.match(translate(s + end, "es"), /, ordenadas por el tiempo en la cima\.$/, s);
+  }
+  assert.equal(translate("Posizione non disponibile: intorno al centro della mappa" + end), "Location not available: around the map centre, sorted by weather at the top.");
+});
