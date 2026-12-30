@@ -1,7 +1,7 @@
 // scripts/lib/download.mjs - OSM extract download with mirrors and retries (16/11/2026)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mirrors, why, fetchWithRetry, UA, geofabrikFolder, mixedDumps } from "../scripts/lib/download.mjs";
+import { mirrors, why, fetchWithRetry, UA, geofabrikFolder, mixedDumps, covered } from "../scripts/lib/download.mjs";
 import { readFile } from "node:fs/promises";
 
 const GF = "https://download.geofabrik.de/north-america/us/maine-latest.osm.pbf";
@@ -66,4 +66,20 @@ test("parts from different dumps (mirror, cache) are time-filtered after the mer
   assert.match(src, /const mixed = mixedDumps\(used\);[\s\S]{0,400}"time-filter", WORK \+ "\/merged_all\.osm\.pbf", "-o", WORK \+ "\/merged\.osm\.pbf"/,
     "the newest-version file keeps the name merged.osm.pbf (the shade step of osm-expand reads it)");
   assert.ok(src.indexOf('"time-filter"') < src.indexOf('osmium extract bbox'), "before the bbox extract that failed");
+});
+
+test("Italian macro-regions fall back on osm.fr's whole Italy, only when the build clips its zone, and only once (30/12/2026)", async () => {
+  const it = (r) => "https://download.geofabrik.de/europe/italy/" + r + "-latest.osm.pbf", FR = "https://download.openstreetmap.fr/extracts/europe/italy.osm.pbf";
+  assert.deepEqual(mirrors(it("centro"), true), ["https://download.geofabrik.de/europe/italy/centro/centro-latest.osm.pbf", it("centro"), FR]);
+  assert.ok(!mirrors(it("centro")).includes(FR), "no bbox (Italy's refresh, italy-sud): never the whole country");
+  assert.equal(mirrors(GF, true).length, 4, "other zones as before");
+  const refused = Object.assign(new Error("fetch failed"), { cause: { code: "ECONNREFUSED" } });
+  const f = fake((u) => (u.includes("geofabrik.de") ? refused : 200));
+  assert.equal(await fetchWithRetry(it("nord-ovest"), async () => {}, { ...opts(f), clip: true }), FR);
+  assert.equal(f.calls.length, 3, "third try, after 45 s");
+  assert.equal(covered(it("nord-est"), [FR]), true, "er needs three parts: the country file already holds them");
+  assert.equal(covered(it("nord-est"), [it("nord-ovest")]), false);
+  assert.equal(covered("https://download.geofabrik.de/europe/austria-latest.osm.pbf", [FR]), false);
+  const src = await readFile(new URL("../scripts/build_osm_passes.mjs", import.meta.url), "utf8");
+  assert.match(src, /clip: !!BBOX/);
 });

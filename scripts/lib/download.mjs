@@ -37,15 +37,29 @@ export function geofabrikFolder(url) {
   return dir + id + "/" + id + "-latest.osm.pbf";
 }
 
+/* Extracts that osm.fr cuts differently (30/12/2026). Geofabrik refused the runner for 20 minutes (ECONNREFUSED) and the
+   Italian macro-regions had no mirror: "er" and "toscana-sud" failed. osm.fr has the whole of Italy (2.6 GB): the same roads
+   and more. ONLY for a build that clips its zone (clip: true): without a bbox the whole country would enter the graph (Italy's
+   refresh is already at the limit of its memory) and the south would be written twice. Cyprus and the Canary Islands are not on osm.fr. */
+const OSM_FR = [[/^europe\/italy\/(nord-ovest|nord-est|centro|sud|isole)$/, "europe/italy"]];
+
 /* the URL in Geofabrik's current layout first, then the URL as given, then the osm.fr mirror paths */
-export function mirrors(url) {
+export function mirrors(url, clip = false) {
   const nu = geofabrikFolder(url), out = nu ? [nu, url] : [url], m = String(url).match(/geofabrik\.de\/(.+?)-latest\.osm\.pbf$/);
-  if (m) {
+  const whole = m && OSM_FR.find(([re]) => re.test(m[1]));
+  if (whole) { if (clip) out.push("https://download.openstreetmap.fr/extracts/" + whole[1] + ".osm.pbf"); }
+  else if (m) {
     out.push("https://download.openstreetmap.fr/extracts/" + m[1] + ".osm.pbf");
     const u = "https://download.openstreetmap.fr/extracts/" + m[1].replace(/-/g, "_") + ".osm.pbf";
     if (!out.includes(u)) out.push(u);
   }
   return out;
+}
+
+/* pure: an extract already inside a country file downloaded for another part of the same build (used: the URLs that served) */
+export function covered(url, used) {
+  const own = new Set(mirrors(url)), big = mirrors(url, true).filter((u) => !own.has(u));
+  return big.some((u) => (used || []).includes(u));
 }
 
 /* "fetch failed" hides the real reason in e.cause (ECONNRESET, UND_ERR_CONNECT_TIMEOUT, ...) */
@@ -55,8 +69,8 @@ export function why(e) {
 }
 
 /* fetches until one candidate answers 2xx; save(response) writes the body. Injected fetch/sleep/log for tests. */
-export async function fetchWithRetry(url, save, { fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), log = console.warn, waits = WAITS, jitter = process.env.CI ? 45 : 0 } = {}) {
-  let cands = mirrors(url);
+export async function fetchWithRetry(url, save, { fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), log = console.warn, waits = WAITS, clip = false, jitter = process.env.CI ? 45 : 0 } = {}) {
+  let cands = mirrors(url, clip);
   if (jitter > 0) await sleep(Math.floor(Math.random() * jitter * 1000));   // parallel jobs of one run do not all knock at once
   for (let attempt = 0; attempt <= waits.length && cands.length; attempt++) {
     const u = cands[attempt % cands.length];

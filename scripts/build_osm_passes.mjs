@@ -30,7 +30,7 @@ import { loadNotClimbs } from "./lib/notclimbs.mjs";
 import { difficultyOf } from "./lib/difficulty.mjs";
 import { DISCOVER_REGIONS, inRegion, findRoadTops, dropKnown, nameTop, csrTyped, flatCutBase } from "./lib/discover.mjs";
 import { climbFloor } from "./lib/climbfloor.mjs";
-import { fetchWithRetry, mixedDumps } from "./lib/download.mjs";
+import { fetchWithRetry, mixedDumps, covered } from "./lib/download.mjs";
 import { reachable, pickTop } from "./lib/seektop.mjs";
 import { fwdGrade, trimValley, trimParams } from "./lib/walltrim.mjs";
 import { EXTRA_HW, extraBoxes, extractConfigs } from "./lib/extraroads.mjs";
@@ -599,7 +599,7 @@ async function download(url, dest) {
   try { await access(dest); console.log("  cached " + dest); return null; } catch {}
   // mirrors, retries and the dropped-404 rule: scripts/lib/download.mjs (tested)
   const used = await fetchWithRetry(url, (r) => new Promise((res, rej) => { Readable.fromWeb(r.body).pipe(createWriteStream(dest)).on("finish", res).on("error", rej); }),
-    { log: (m) => console.warn(m) });
+    { log: (m) => console.warn(m), clip: !!BBOX });
   console.log("  downloaded " + used);
   return used;
 }
@@ -624,7 +624,7 @@ async function main() {
 
   if (!SKIP_DL) {
     const parts = [], used = [];
-    for (let i = 0; i < PBF_URLS.length; i++) { const f = WORK + "/part" + i + ".osm.pbf"; used.push(await download(PBF_URLS[i], f)); parts.push(f); }
+    for (let i = 0; i < PBF_URLS.length; i++) { if (covered(PBF_URLS[i], used)) continue; const f = WORK + "/part" + i + ".osm.pbf"; used.push(await download(PBF_URLS[i], f)); parts.push(f); }
     console.log("  osmium merge+filter ...");
     const mixed = mixedDumps(used); // parts from different days (mirror/cache): two versions of the same object
     osmium(["merge", ...parts, "-o", WORK + (mixed ? "/merged_all.osm.pbf" : "/merged.osm.pbf"), "--overwrite"]);
