@@ -265,3 +265,14 @@ test("the ride in stretches: joined it is the same ride (30/12/2026)", () => {
   assert.equal(joinLegs([a]), a); assert.equal(a.hints[0][0], 1, "the stretches are not changed");
   assert.notEqual(legKey({ lat: 46, lon: 10 }, { lat: 46, lon: 11 }, "x"), legKey({ lat: 46, lon: 11 }, { lat: 46, lon: 10 }, "x"));
 });
+
+test("a long stretch is cut along the line, about every 40 km; a short one is not", async () => {
+  const { isLong, cutPoints } = await import("../v2/lib/route.mjs");
+  assert.equal(isLong({ lat: 45.4864, lon: 9.2045 }, { lat: 46.5285, lon: 10.4534 }), true);
+  assert.equal(isLong({ lat: 46.2158, lon: 10.1657 }, { lat: 46.5285, lon: 10.4534 }), false);
+  const line = Array.from({ length: 201 }, (_, i) => [45 + i * 0.01, 9]);   // 222 km due north
+  const c = cutPoints(line);
+  assert.equal(c.length, 5);
+  assert.ok(Math.abs(c[0].lat - 45.34) < 0.02 && c.every((p, i) => !i || p.lat > c[i - 1].lat), JSON.stringify(c));
+  assert.deepEqual(cutPoints(line.slice(0, 40)), []); assert.deepEqual(cutPoints([]), []);
+});

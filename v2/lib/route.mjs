@@ -3,7 +3,7 @@
  * Routing is BRouter (same server and profiles as the classic app, js/routebuilder.js), with
  * OSRM as a geometry-only fallback. Nothing here touches the DOM or the map.
  */
-import { havKm, speedKmh, vamFor, gradeColor, GRADE_STOPS } from "./climb.mjs?v=114";
+import { havKm, speedKmh, vamFor, gradeColor, GRADE_STOPS } from "./climb.mjs?v=115";
 
 export const BROUTER = "https://brouter.de/brouter";
 export const PROFILES = [["fastbike", "Solo asfalto"], ["safety", "Più ciclabili"], ["trekking", "Anche sterrato"], ["shortest", "Più corto"]];
@@ -124,6 +124,17 @@ export function parseBrouter(j) {
   return { track, km, gain, surf: segs.length ? surf : null, segs, tunnels, cycM: Math.round(cyc), hints: Array.isArray(pr.voicehints) ? pr.voicehints : [] };
 }
 
+/* a stretch between two stops too long for brouter.de (it kills the search when the server is busy): from LONG_KM in a
+   straight line it is asked in pieces of about CUT_KM, cut along the OSRM line. Measured 30/12/2026: Milano -> Stelvio 222 km
+   in 5 s instead of no heights, pieces that meet within 60 m of double road */
+export const LONG_KM = 55, CUT_KM = 40;
+export function isLong(a, b) { return havKm(+a.lat, +a.lon, +b.lat, +b.lon) >= LONG_KM; }
+export function cutPoints(line, piece = CUT_KM) {
+  const cum = [0]; for (let i = 1; i < (line || []).length; i++) cum.push(cum[i - 1] + havKm(...line[i - 1], ...line[i]));
+  const km = cum[cum.length - 1], n = Math.round(km / piece), out = [];
+  for (let k = 1, i = 0; k < n; k++) { while (cum[i] < km * k / n) i++; out.push({ lat: line[i][0], lon: line[i][1] }); }
+  return out;
+}
 /* One request per stretch between two stops instead of one for the whole ride (30/12/2026): moving a stop asks again only for
    its own stretches, and a long ride is no longer dropped by the server. Same line, same turns, same metres as the whole
    (Stelvio loop: 99.54 km both ways, +3227 / +3230 m) */

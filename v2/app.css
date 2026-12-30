@@ -945,3 +945,5 @@ body.home .top, body.home .chips, body.home .legend { display: none; }
 .wc > p[data-noi18n]::first-letter { text-transform: uppercase; }
 @media (max-width: 374px) { .clbar .btn:not(.pri) svg { display: none; } }
 .results .rno { padding: 12px 14px; color: var(--mu); font-size: 15px; line-height: 1.4; }
+.trmiss { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px solid #F2C14E; background: var(--s2); }
+.mapcard .ptlive { width: 100%; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
