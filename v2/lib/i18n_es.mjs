@@ -330,7 +330,7 @@ export const RULES_ES = [
   [/^vento (-?\d+) km\/h$/, "viento $1 km/h"],
   [/^pioggia (\d+|–)%$/, "lluvia $1%"],
   [/^difficoltà (\d+|–)\/10$/, "dificultad $1/10"],
-  [/^(Entro 60 km da te|Intorno al centro della mappa), ordinate in base al meteo sul GPM\.$/, (m, w) => (w === "Entro 60 km da te" ? "A menos de 60 km de ti" : "Alrededor del centro del mapa") + ", ordenadas por el tiempo en la cima."],
+  [/^(Entro 60 km da te|Intorno al centro della mappa|Posizione non disponibile: intorno al centro della mappa), ordinate in base al meteo sul GPM\.$/, (m, w) => (w === "Entro 60 km da te" ? "A menos de 60 km de ti" : w === "Intorno al centro della mappa" ? "Alrededor del centro del mapa" : "Ubicación no disponible: alrededor del centro del mapa") + ", ordenadas por el tiempo en la cima."],
   [/^Meteo sulla Cima Coppi del (\d{4})$/, "El tiempo en la Cima Coppi de $1"], [/^Meteo sulla Cima Coppi del (\d{4}), 7 giorni$/, "El tiempo en la Cima Coppi de $1, 7 días"],
   [/^cat\. (.+)$/, "cat. $1"],
   [/^Da (.+)$/, "Desde $1"],
