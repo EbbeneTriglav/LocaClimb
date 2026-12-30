@@ -4,7 +4,7 @@
  * Transitous, HERE as the fallback), already in one shape; whether a bike may ride along comes from
  * data/rail_bike_rules.json, because no timetable says it (Italian feeds leave bikes_allowed empty).
  */
-import { havKm } from "./climb.mjs?v=114";
+import { havKm } from "./climb.mjs?v=115";
 
 export const TRANSIT = "/api/transit";
 export const MIN_KM = 25;          // shorter than this from home to the first stop: no train offered
@@ -16,12 +16,14 @@ export function planUrl(from, to, iso, n = 3, rideHome = false) {
   return `${TRANSIT}/plan?from=${(+from.lat).toFixed(5)},${(+from.lon).toFixed(5)}&to=${(+to.lat).toFixed(5)},${(+to.lon).toFixed(5)}&time=${encodeURIComponent(iso)}&n=${n}${rideHome ? "&post=bike" : ""}`;
 }
 
-/* the moment the rider leaves home: day offset (0 today) + "HH:MM", local time -> ISO (UTC) */
+/* the moment the rider leaves home: day offset (0 today) + "HH:MM", local time -> ISO (UTC). It may be past: trainFrom */
 export function departIso(day, hhmm, now = new Date()) {
   const [h, m] = String(hhmm || "08:00").split(":").map(Number), d = new Date(now);
   d.setHours(h || 0, m || 0, 0, 0); d.setDate(d.getDate() + (+day || 0));
   return d.toISOString();
 }
+/* trains are searched from there, never from a time already gone (today at 08:00, asked at 15:00) */
+export function trainFrom(iso, now = new Date()) { return Date.parse(iso) < +now - 60000 ? { iso: new Date(now).toISOString(), past: true } : { iso, past: false }; }
 /* minutes after local midnight of an ISO time (the Giro counts its clock that way) */
 export function minuteOfDay(iso) { const d = new Date(iso); return d.getHours() * 60 + d.getMinutes(); }
 export function hm(iso) { const d = new Date(iso); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
@@ -44,9 +46,23 @@ export function pickStations(stations, home, target, max = 3, maxKm = 60) {
     if (k >= 0) { if ((s.imp || 0) > (out[k].imp || 0)) out[k] = s; continue; }
     out.push(s);
   }
-  return out.slice(0, max);
+  // the max quickest guesses, not the max nearest: 15 Engadin halts pushed Merano out of Bolzano -> Stelvio (30/12/2026)
+  const keep = new Set([...out].sort((a, b) => guessHours(a) - guessHours(b)).slice(0, max));
+  return out.filter((s) => keep.has(s));
+}
+/* a train that brings you to the first stop later than riding all the way is no help (Bolzano -> Stelvio through Milano
+   and Edolo; Barcelona -> Ripoll through France): an hour of grace, because the train is rest */
+export const GRACE_H = 1;
+export function worthIt(eta, leaveMs, homeRoadKm) { return !(homeRoadKm > 0) || eta <= leaveMs + (homeRoadKm / 18 + GRACE_H) * 3600000; }
+
+/* lines that run but are not in the timetables we read (data/rail_bike_rules.json "missing"): said, not hidden.
+   A line counts when one of its stations is clearly closer to the climb than home is */
+export function missingLines(rules, home, target, maxKm = 45) {
+  const direct = havKm(home.lat, home.lon, target.lat, target.lon);
+  return ((rules && rules.missing) || []).filter((m) => (!m.home || inBox(home, m.home)) && (m.stations || []).some(([, la, lo]) => { const d = havKm(la, lo, target.lat, target.lon); return d <= maxKm && d < direct - MIN_KM / 2; }));
 }
 
+const inBox = (p, b) => !!(p && b) && p.lat >= b[0] && p.lon >= b[1] && p.lat <= b[2] && p.lon <= b[3];
 /* the operator rule for one train leg; unknown operators and kinds: "check" */
 export function bikeRule(leg, rules) {
   const cat = leg && leg.cat;
@@ -54,6 +70,8 @@ export function bikeRule(leg, rules) {
     let re; try { re = new RegExp(o.match, "i"); } catch { continue; }
     if (!re.test((leg && leg.agency) || "")) continue;
     const r = cat === "long" ? o.long || { bike: "no", price: "", note: "" } : cat === "regional" ? o.regional : null;
+    const at = r && cat === "regional" && (o.areas || []).find((x) => inBox(leg.from, x.box) && inBox(leg.to, x.box));
+    if (at) return { ...r, price: at.price, note: at.note, op: o.name, ticket: o.ticket, source: at.source, checked: o.checked };
     if (r) return { ...r, op: o.name, ticket: o.ticket, source: o.source, checked: o.checked };
   }
   if (cat === "long") return { bike: "check", price: "", note: "Treno a lunga percorrenza: di solito la bici montata non sale o va prenotata.", op: (leg && leg.agency) || "", ticket: "" };
@@ -119,11 +137,12 @@ export function toStation(last, st) {
 }
 
 /* the verdict from the trains searched from `readyMs` (bike allowed, ride home included in the arrival):
-   ok = the first one gets you home the same day; late = only after midnight; none = no train with the bike */
+   ok = the first one gets you home the same day; late = only after midnight; next = the last one is gone, the first
+   leaves another day; none = no train with the bike */
 export function dayTrip(readyMs, backs, rules) {
   const vs = (backs || []).map((it) => itinView(it, rules)).filter((v) => v.bike !== "no" && Date.parse(v.dep) >= readyMs - 60000)
     .sort((a, b) => Date.parse(a.dep) - Date.parse(b.dep));
   if (!vs.length) return { state: "none" };
-  const v = vs[0], sameDay = new Date(v.arr).toDateString() === new Date(readyMs).toDateString();
-  return { state: sameDay ? "ok" : "late", dep: v.dep, arr: v.arr, names: v.names, wait: Math.round((Date.parse(v.dep) - readyMs) / 60000) };
+  const v = vs[0], day = (x) => new Date(x).toDateString(), today = day(readyMs);
+  return { state: day(v.arr) === today ? "ok" : day(v.dep) === today ? "late" : "next", dep: v.dep, arr: v.arr, names: v.names, wait: Math.round((Date.parse(v.dep) - readyMs) / 60000) };
 }

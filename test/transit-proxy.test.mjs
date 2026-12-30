@@ -90,3 +90,21 @@ test("Transitous down -> HERE (only with the key); nothing found -> an empty ans
     assert.deepEqual(b, { source: null, itineraries: [] }, "no HERE key: Transitous only");
   } finally { globalThis.fetch = real; }
 });
+
+test("too many stops in the box (422, Klausen): asked again in quarters, one list out", async () => {
+  const real = globalThis.fetch, boxes = [];
+  globalThis.fetch = async (u) => {
+    const q = new URL(String(u)).searchParams, [s, w] = q.get("min").split(",").map(Number), [n, e] = q.get("max").split(",").map(Number); boxes.push([s, w, n, e]);
+    if (n - s > 0.8) return new Response('{"error":"too many stops"}', { status: 422 });
+    const st = [{ name: "Linthal", lat: 46.92, lon: 8.99, modes: ["REGIONAL_RAIL"], importance: 1e-3 }, { name: "Schwyz", lat: 47.03, lon: 8.63, modes: ["REGIONAL_RAIL"], importance: 1e-3 }];
+    return new Response(JSON.stringify(st.filter((x) => x.lat >= s && x.lat < n && x.lon >= w && x.lon < e)), { status: 200 });
+  };
+  try {
+    const j = await (await handleTransit(new Request("https://locaride.app/api/transit/stops?lat=46.8684&lon=8.8553&km=60"), {}, null)).json();
+    assert.deepEqual(j.stations.map((s) => s.name).sort(), ["Linthal", "Schwyz"]);
+    assert.equal(boxes.length, 5);
+    globalThis.fetch = async () => { boxes.push(0); return new Response("{}", { status: 422 }); }; boxes.length = 0;
+    const none = await (await handleTransit(new Request("https://locaride.app/api/transit/stops?lat=46&lon=8&km=60"), {}, null)).json();
+    assert.deepEqual(none, { source: null, stations: [] }); assert.ok(boxes.length <= 21, "it stops after two rounds");
+  } finally { globalThis.fetch = real; }
+});

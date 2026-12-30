@@ -144,7 +144,7 @@ export function planKey(origin, q) {
   return origin + "/api/transit/plan?from=" + ll(q.get("from")) + "&to=" + ll(q.get("to")) + "&time=" + quarter + "&n=" + (q.get("n") || 3) + (q.get("post") === "bike" ? "&post=bike" : "");
 }
 export function stopsKey(origin, q) {
-  return origin + "/api/transit/stops?lat=" + (+q.get("lat")).toFixed(2) + "&lon=" + (+q.get("lon")).toFixed(2) + "&km=" + Math.round(+q.get("km") || 40);
+  return origin + "/api/transit/stops?v=2&lat=" + (+q.get("lat")).toFixed(2) + "&lon=" + (+q.get("lon")).toFixed(2) + "&km=" + Math.round(+q.get("km") || 40);
 }
 const LL = /^-?\d{1,2}(\.\d+)?,-?\d{1,3}(\.\d+)?$/;
 export function validPlan(q) {
@@ -172,12 +172,21 @@ async function herePlan(q, key) {
   const j = await r.json();
   return (j.routes || []).slice(0, n).map(normHere);
 }
+/* Transitous refuses a box with too many stops (422 "too many stops": 60 km around the Klausen, 30/12/2026): then the
+   same box in four quarters, and in four again where a quarter is still too full */
+async function stopsBox(s, w, n, e, deep = 0) {
+  const u = `${MOTIS}/v1/map/stops?min=${s.toFixed(4)},${w.toFixed(4)}&max=${n.toFixed(4)},${e.toFixed(4)}&grouped=true`;   // grouped: one entry per station, half the bytes
+  const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(7000) });
+  if (r.status === 422 && deep < 2) {
+    const m = (s + n) / 2, c = (w + e) / 2;
+    return (await Promise.all([[s, w, m, c], [s, c, m, e], [m, w, n, c], [m, c, n, e]].map((b) => stopsBox(...b, deep + 1)))).flat();
+  }
+  if (!r.ok) throw new Error("transitous " + r.status);
+  return r.json();
+}
 async function motisStops(lat, lon, km) {
   const dlat = km / 111, dlon = km / (111 * Math.cos(lat * Math.PI / 180));
-  const u = `${MOTIS}/v1/map/stops?min=${(lat - dlat).toFixed(4)},${(lon - dlon).toFixed(4)}&max=${(lat + dlat).toFixed(4)},${(lon + dlon).toFixed(4)}`;
-  const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(7000) });
-  if (!r.ok) throw new Error("transitous " + r.status);
-  return railStations(await r.json(), lat, lon, km);
+  return railStations(await stopsBox(lat - dlat, lon - dlon, lat + dlat, lon + dlon), lat, lon, km);
 }
 async function hereStops(lat, lon, km, key) {
   const u = `${HERE_STATIONS}?in=${lat.toFixed(5)},${lon.toFixed(5)};r=${Math.round(Math.min(km, 50) * 1000)}&return=transport&maxPlaces=50&apiKey=${encodeURIComponent(key)}`;

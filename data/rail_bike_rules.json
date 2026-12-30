@@ -1,13 +1,28 @@
 {
- "_note": "Bikes on trains, per operator, for the Giro 'Treno + bici' (v2/lib/transit.mjs bikeRule). Human-curated: every rule cites the operator page (or the article) it comes from and the day it was checked. 'match' is a case-insensitive regular expression on the agency name of the timetable (Transitous/HERE). 'regional' = regional and suburban trains, 'long' = high-speed and long-distance. bike: yes = an assembled bike rides with you (possibly with a ticket), reserve = only with a reservation, no = only folded or in a bag, check = depends on the train: look at the timetable.",
+ "_note": "Bikes on trains, per operator, for the Giro 'Treno + bici' (v2/lib/transit.mjs bikeRule). Human-curated: every rule cites the operator page (or the article) it comes from and the day it was checked. 'match' is a case-insensitive regular expression on the agency name of the timetable (Transitous/HERE). 'regional' = regional and suburban trains, 'long' = high-speed and long-distance. bike: yes = an assembled bike rides with you (possibly with a ticket), reserve = only with a reservation, no = only folded or in a bag, check = depends on the train: look at the timetable. 'missing' = lines that run but are not in the timetables we read: the Giro says so and links the operator, to riders who start inside 'home' [south, west, north, east]. 'areas' = another price when the train stays inside the box.",
  "operators": [
   { "id": "trenord", "name": "Trenord", "match": "trenord",
     "regional": { "bike": "yes", "price": "Gratis in Lombardia", "note": "Solo sui treni col simbolo della bici, una bici a testa. Se il treno è pieno il capotreno può dire di no." },
     "ticket": "https://www.trenord.it/", "source": "https://www.trenord.it/biglietti/agevolazioni-e-supplementi/trasporto-biciclette/", "checked": "2026-11-18" },
   { "id": "trenitalia", "name": "Trenitalia", "match": "trenitalia",
     "regional": { "bike": "yes", "price": "Supplemento bici 3,50 € al giorno (gratis in alcune regioni)", "note": "Solo sui regionali col simbolo della bici nell'orario." },
-    "long": { "bike": "no", "price": "", "note": "Frecciarossa, Frecciargento, Frecciabianca: solo bici piegata o in sacca. Intercity: alcuni con prenotazione obbligatoria." },
-    "ticket": "https://www.trenitalia.com/", "source": "https://www.sicurauto.it/news/attualita-e-curiosita/trasporto-bici-in-treno-quanto-costa-e-condizioni/", "checked": "2026-11-18" },
+    "areas": [{ "name": "Alto Adige", "box": [46.22, 10.4, 47.1, 12.5], "price": "Biglietto bici 7,50 € al giorno", "note": "Dentro l'Alto Adige vale il biglietto bici provinciale, senza posto garantito.", "source": "https://altoadigemobilita.info/it/ticket/sistema-ticketing-e-convalida-dei-biglietti/trasporto-biciclette" }],
+    "long": { "bike": "no", "price": "", "note": "Frecciarossa, Frecciargento, Frecciabianca: solo bici piegata o in sacca. Intercity: dove il servizio c'è, con prenotazione e 3,50 €." },
+    "ticket": "https://www.trenitalia.com/", "source": "https://www.trenitalia.com/it/servizi/bici-al-seguito.html", "checked": "2026-12-30" },
+  { "id": "altoadige", "name": "altoadigemobilità", "match": "altoadigemobilit|südtirolmobil|suedtirolmobil",
+    "regional": { "bike": "yes", "price": "Biglietto bici 7,50 € al giorno", "note": "Vale fino a Trento, senza posto garantito. Sui bus sostitutivi la bici non sale." },
+    "ticket": "https://www.altoadigemobilita.info/", "source": "https://altoadigemobilita.info/it/ticket/sistema-ticketing-e-convalida-dei-biglietti/trasporto-biciclette", "checked": "2026-12-30" },
+  { "id": "trentino", "name": "Trentino trasporti", "match": "trentino trasporti",
+    "regional": { "bike": "check", "price": "", "note": "Di solito 2 € a viaggio: chiedi conferma prima di partire." },
+    "ticket": "https://www.trentinotrasporti.it/", "source": "https://citynext.it/2026/10/26/trasporto-bici-in-treno-in-italia-non-esiste-una-tariffa-unica-ecco-quanto-costa-regione-per-regione/", "checked": "2026-12-30" },
+  { "id": "renfe", "name": "Renfe", "match": "renfe|rodalies",
+    "regional": { "bike": "yes", "price": "Gratis", "note": "Se il treno ha i posti numerati serve il biglietto gratuito Tren+Bici. A treno pieno la bici può restare a terra." },
+    "long": { "bike": "no", "price": "", "note": "AVE, Avlo e Intercity: solo bici piegata o smontata in sacca." },
+    "ticket": "https://www.renfe.com/", "source": "https://www.renfe.com/es/es/viajar/informacion-util/equipajes/bicicletas-y-patines", "checked": "2026-12-30" },
+  { "id": "sz", "name": "Slovenske železnice", "match": "(^|\\W)sž(\\W|$)|slovenske železnice",
+    "regional": { "bike": "yes", "price": "Biglietto bici 3 € a tratta", "note": "Si compra solo a bordo, senza prenotazione. Nei feriali evita 6-8 e 14-16. Sui bus sostitutivi la bici non sale." },
+    "long": { "bike": "check", "price": "", "note": "Sul Pendolino ICS la bici non sale." },
+    "ticket": "https://potniski.sz.si/", "source": "https://potniski.sz.si/dobro-je-vedeti/s-kolesom-na-vlak/", "checked": "2026-12-30" },
   { "id": "oebb", "name": "ÖBB", "match": "(^|\\W)(öbb|oebb|österreichische bundesbahnen)(\\W|$)",
     "regional": { "bike": "yes", "price": "Biglietto bici: ~10% della tariffa, minimo 1,40 €", "note": "Senza prenotazione: se lo spazio è pieno non si sale." },
     "long": { "bike": "reserve", "price": "Biglietto bici + prenotazione obbligatoria (3 € online)", "note": "Railjet, ICE, IC e Nightjet." },
@@ -21,7 +36,14 @@
     "long": { "bike": "reserve", "price": "TGV INOUI e Intercités: prenotazione 10 € (5 € su alcune linee)", "note": "Bici smontata in sacca: gratis." },
     "ticket": "https://www.sncf-connect.com/", "source": "https://www.sncf-voyageurs.com/fr/voyagez-avec-nous/train-et-velo/votre-velo-a-bord/", "checked": "2026-11-18" },
   { "id": "ch", "name": "Ferrovie svizzere", "match": "(^|\\W)(sbb|cff|ffs|bls|rhb|rhätische|ferrovia retica|sob|thurbo|zentralbahn|tilo|matterhorn gotthard|mgb|regionalps|travys|tpf)(\\W|$)",
-    "regional": { "bike": "yes", "price": "Carta giornaliera bici CHF 15", "note": "Posti limitati con il bel tempo; su alcuni treni in estate serve la prenotazione: controlla l'orario." },
-    "ticket": "https://www.sbb.ch/", "source": "https://help.bls.ch/hc/it/articles/11001808259857-%C3%88-possibile-portare-sul-treno-la-propria-bicicletta", "checked": "2026-11-18" }
+    "regional": { "bike": "yes", "price": "Carta giornaliera bici CHF 16", "note": "Vale fino alle 5 del giorno dopo. Posti limitati con il bel tempo." },
+    "long": { "bike": "reserve", "price": "Carta giornaliera bici CHF 16", "note": "Dal 21 marzo al 31 ottobre sugli InterCity serve anche la prenotazione: CHF 2." },
+    "ticket": "https://www.sbb.ch/", "source": "https://www.bls.ch/en/fahren/fahrausweise/billette/velo", "checked": "2026-12-30" }
+ ],
+ "missing": [
+  { "id": "venosta", "name": "Ferrovia della Val Venosta (Merano-Malles).", "note": "Treni ogni ora, con la bici a bordo, ma non sono nei nostri orari: guarda quelli ufficiali.",
+    "stations": [["Malles", 46.687, 10.546], ["Spondigna", 46.637, 10.605], ["Silandro", 46.627, 10.776], ["Laces", 46.617, 10.862], ["Naturno", 46.649, 11.003]],
+    "home": [45.0, 10.6, 47.6, 12.6],
+    "url": "https://www.altoadigemobilita.info/", "source": "https://www.altoadigemobilita.info/it/notizie/chiusure/translate-to-italian-faq-vinschgau", "checked": "2026-12-30" }
  ]
 }

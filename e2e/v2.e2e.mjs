@@ -405,10 +405,15 @@ if (chromium) {
       await pc.page.mouse.click(800, 380, { button: "right" });
       await pc.page.waitForSelector(".ptm [data-pt=copy]");
       const mb = await pc.page.locator(".ptm .maplibregl-popup-content").boundingBox(); assert.ok(mb.y > 130 && mb.y + mb.height <= 800, "the whole menu is in view: " + JSON.stringify(mb));
-      assert.equal(await pc.page.locator(".ptm [data-pt]").count(), 4);
+      assert.equal(await pc.page.locator(".ptm [data-pt]").count(), 5);
       await pc.page.click(".ptm [data-pt=copy]");
       assert.match(await pc.page.evaluate(() => navigator.clipboard.readText()), /^-?\d+\.\d{5}, -?\d+\.\d{5}$/);
       assert.equal(await pc.page.locator(".ptm").count(), 0, "the menu closes");
+      await pc.page.mouse.click(800, 380, { button: "right" }); await pc.page.click(".ptm [data-pt=live]");
+      await pc.page.waitForSelector("dialog[open] #lvGo"); await pc.page.click("dialog[open] [data-close]");   // live position, from the same menu
+      await pc.ctx.grantPermissions(["geolocation", "clipboard-read", "clipboard-write"]); await pc.ctx.setGeolocation({ latitude: 45.85, longitude: 9.4 });
+      await pc.page.click("#bnear"); await pc.page.waitForSelector("dialog[open] #nearOut .nl", { timeout: 20000 });   // near me finds the position by itself
+      await pc.page.click("dialog[open] [data-close]"); await pc.page.click("#bloc");
       // contour lines: on by default, unticked they stay off at the next visit
       const lines = () => pc.page.evaluate(() => !!window.__map.getLayer("contour-line"));
       assert.equal(await lines(), true);

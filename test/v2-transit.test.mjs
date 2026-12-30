@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { pickStations, bikeRule, itinView, bikeable, departIso, minuteOfDay, hm, dur, trainFeatures, planUrl, stopsUrl, roadTableUrl, roadKm, guessHours, toStation, dayTrip } from "../v2/lib/transit.mjs";
+import { pickStations, bikeRule, itinView, bikeable, departIso, minuteOfDay, hm, dur, trainFeatures, planUrl, stopsUrl, roadTableUrl, roadKm, guessHours, toStation, dayTrip, trainFrom, worthIt, missingLines } from "../v2/lib/transit.mjs";
 
 const RULES = JSON.parse(readFileSync(new URL("../data/rail_bike_rules.json", import.meta.url), "utf8"));
 const MILANO = { lat: 45.4642, lon: 9.19 }, STELVIO = { lat: 46.5285, lon: 10.4532 };
@@ -103,4 +103,46 @@ test("dayTrip: first train with the bike after the ride -> home the same day, la
   assert.equal(dayTrip(ready, [], RULES).state, "none");
   const late = dayTrip(ready, [back("2026-11-21T22:30:00Z", "2026-11-22T01:10:00Z")], RULES);
   assert.equal(late.state, new Date("2026-11-22T01:10:00Z").toDateString() === new Date(ready).toDateString() ? "ok" : "late");
+});
+
+/* the field trips of 30/12/2026 (Bolzano -> Stelvio, Barcelona -> Montseny, Ljubljana -> Vršič) */
+const BOLZANO = { lat: 46.4966, lon: 11.3583 };
+test("stations: a crowd of halts near the climb does not push out the one near home that gets there first", () => {
+  const halts = Array.from({ length: 16 }, (_, i) => ({ name: "Engadin " + i, lat: 46.35 + i * 0.03, lon: 9.95 - (i % 4) * 0.09, imp: 5e-4 }));
+  const p = pickStations([...halts, { name: "MERANO", lat: 46.6735, lon: 11.15, imp: 6e-4 }], BOLZANO, STELVIO, 8);
+  assert.ok(p.some((s) => s.name === "MERANO"), p.map((s) => s.name).join(", "));
+  assert.equal(p.length, 8);
+});
+test("a train slower than the whole ride from home is not offered; road unknown: it stays", () => {
+  const t0 = Date.parse("2027-01-09T07:00:00Z"), h = (x) => t0 + x * 3600000;
+  assert.equal(worthIt(h(10.3), t0, 103), false, "Bolzano -> Edolo -> Stelvio, 103 km by bike: 5h43");
+  assert.equal(worthIt(h(6.5), t0, 103), true, "within the hour of grace");
+  assert.equal(worthIt(h(20), t0, null), true);
+});
+test("a line missing from the timetables is named only where it helps", () => {
+  assert.deepEqual(missingLines(RULES, BOLZANO, STELVIO).map((m) => m.id), ["venosta"]);
+  assert.deepEqual(missingLines(RULES, MILANO, STELVIO), [], "from Milano the way is Tirano");
+  assert.deepEqual(missingLines(RULES, { lat: 46.69, lon: 10.55 }, STELVIO), [], "home is already there");
+  assert.deepEqual(missingLines({ operators: [] }, BOLZANO, STELVIO), []);
+  for (const m of RULES.missing) { assert.match(m.url, /^https:\/\//); assert.match(m.source, /^https:\/\//); assert.match(m.checked, /^\d{4}-\d{2}-\d{2}$/); assert.ok(m.stations.length); }
+});
+test("trains are never searched from a time already gone", () => {
+  const now = new Date("2026-12-30T14:00:00Z");
+  assert.deepEqual(trainFrom("2026-12-30T07:00:00.000Z", now), { iso: "2026-12-30T14:00:00.000Z", past: true });
+  assert.deepEqual(trainFrom("2026-12-31T07:00:00.000Z", now), { iso: "2026-12-31T07:00:00.000Z", past: false });
+});
+test("dayTrip: the last train is gone and the first is tomorrow -> not 'after midnight'", () => {
+  const ready = new Date(2027, 0, 9, 21, 0).getTime(), at = (d, h) => new Date(2027, 0, d, h, 10).toISOString();
+  const r = dayTrip(ready, [{ dep: at(10, 6), arr: at(10, 13), legs: [leg({ dep: at(10, 6), arr: at(10, 13) })] }], RULES);
+  assert.equal(r.state, "next");
+});
+test("bike rules checked 30/12/2026: Renfe, Slovenia, Trentino, Alto Adige", () => {
+  const b = (agency, cat = "regional") => bikeRule({ cat, agency }, RULES);
+  assert.equal(b("RENFE OPERADORA").bike, "yes"); assert.equal(b("Renfe Cercanias").op, "Renfe"); assert.equal(b("Renfe Operadora", "long").bike, "no");
+  assert.equal(b("SŽ - Potniški promet, d.o.o.").op, "Slovenske železnice");
+  assert.equal(b("OEBB Personenverkehr AG Kundenservice").op, "ÖBB");
+  assert.equal(b("Trentino trasporti S.p.A.").bike, "check", "only a newspaper says 2 €: to be confirmed");
+  assert.equal(b("altoadigemobilità").op, "altoadigemobilità");
+  const tr = (from, to) => bikeRule({ cat: "regional", agency: "TRENITALIA", from, to }, RULES).price, MERANO = { lat: 46.6735, lon: 11.15 };
+  assert.match(tr(BOLZANO, MERANO), /7,50/); assert.match(tr({ lat: 45.43, lon: 10.98 }, BOLZANO), /3,50/);
 });
