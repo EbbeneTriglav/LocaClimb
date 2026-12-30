@@ -31,7 +31,7 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="fonts/barlow/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="v2/vendor/maplibre-gl-6.17.0/maplibre-gl.css">
-<link rel="stylesheet" href="v2/app.css?v=115">
+<link rel="stylesheet" href="v2/app.css?v=116">
 </head>
 <body class="home">
 <div id="map" aria-label="Mappa delle salite"></div>
@@ -58,7 +58,8 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
   <span class="lg-t">Difficoltà</span>
   <i style="background:#5B8DEF"></i><i style="background:#F2C14E"></i><i style="background:#F28C38"></i><i style="background:#E5484D"></i><i style="background:#C04BD6"></i>
   <span class="lg-n">1 · 4 · 6 · 8 · 10</span>
-  <span id="trafLeg" class="lg-tr" role="button" tabindex="0" aria-expanded="false" aria-label="Legenda delle strade" hidden><span class="lg-t">Strade</span><i style="background:#2DD4BF"></i><span class="nm">autostrade</span><i style="background:#5EEAD4"></i><span class="nm">statali</span><i style="background:#99F6E4"></i><span class="nm">provinciali</span></span>
+  <span id="trafLeg" class="lg-tr" role="button" tabindex="0" aria-expanded="false" aria-label="Legenda delle strade" hidden><span class="lg-t">Strade</span><i class="rg"></i><span class="nm">autostrade</span><i class="rn"></i><span class="nm">principali</span><i class="rl"></i><span class="nm">secondarie</span></span>
+  <span id="cycLeg" class="lg-tr" role="button" tabindex="0" aria-expanded="false" aria-label="Legenda delle ciclabili" hidden><span class="lg-t">Ciclabili</span><i class="ck"></i><span class="nm">solo bici</span><i class="ck da"></i><span class="nm">coi pedoni o sterrate</span></span>
 </div>
 
 <div class="mapbtns">
@@ -108,6 +109,6 @@ if (!/^(#\/?)?$/.test(location.hash)) { document.body.className = ""; var lrp = 
 <script src="js/gpxclimbs.js?v=1793290000" defer></script>
 <script src="js/myclimbs.js?v=1793290000" defer></script>
 <script src="js/rideimport.js?v=1793290001" defer></script>
-<script type="module" src="v2/app.mjs?v=115"></script>
+<script type="module" src="v2/app.mjs?v=116"></script>
 </body>
 </html>

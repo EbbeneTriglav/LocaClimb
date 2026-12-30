@@ -17,7 +17,7 @@ export const BASEMAPS = [
     style: "https://tiles.openfreemap.org/styles/dark" },
   { id: "chiara", label: "Chiara", sub: "di giorno", hillshade: true, swatch: "linear-gradient(135deg,#F2EFE6 40%,#F6C445 41%,#F6C445 47%,#DDE8CF 48%)",
     style: "https://tiles.openfreemap.org/styles/liberty" },
-  { id: "ciclabile", label: "Ciclabile", sub: "per il Giro", hillshade: true, cycle: true, swatch: "linear-gradient(135deg,#F2EFE6 40%,#2F54EB 41%,#2F54EB 45%,#DDE8CF 46%)",
+  { id: "ciclabile", label: "Ciclabile", sub: "per il Giro", hillshade: true, cycle: true, swatch: "linear-gradient(135deg,#F2EFE6 40%,#E0117F 41%,#E0117F 45%,#DDE8CF 46%)",
     style: "https://tiles.openfreemap.org/styles/liberty" },
   { id: "topo", label: "Topografica", sub: "terreno", hillshade: false, swatch: "repeating-radial-gradient(circle at 70% 30%,#E8E4C9 0 6px,#C9B98A 7px 8px)",
     style: raster(abc("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"), 'Stile © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA) · ' + OSM, 17) },
@@ -45,10 +45,14 @@ export function exportLayer(layer) { return !!layer && (layer.type !== "symbol" 
 /* "Ciclabile" (Rick 14/11/2026: the CyclOSM raster loaded slowly from a volunteer server and drew badly over
    3D terrain): OpenFreeMap's light vector map with the bike network drawn on top from the SAME vector tiles
    (OpenMapTiles "transportation": subclass, bicycle, surface) - same fast CDN as the other maps, sharp at any
-   zoom. Blue with a white edge = cycleways and roads signed for bikes; brown dashes = unpaved roads and tracks
+   zoom. Magenta with a white edge = cycleways and roads signed for bikes (blue until 30/12/2026: lost among rivers and main
+   roads); magenta dashes = the same, but shared with pedestrians or unpaved: legal, slower on a road bike. That is what the
+   tiles know; how smooth or how interrupted a cycleway is, almost nobody maps. Brown dashes = unpaved roads and tracks
    (hiking paths left out: too many in the mountains). */
+export const CYCLE_COLOR = "#E0117F";
 export const CYCLE_SOURCE = "openmaptiles";
 const BIKE = ["any", ["==", ["get", "subclass"], "cycleway"], ["==", ["get", "class"], "cycleway"], ["==", ["get", "bicycle"], "designated"]];
+const SLOW = ["any", ["==", ["get", "surface"], "unpaved"], ["in", ["get", "foot"], ["literal", ["designated", "yes", "official", "permissive"]]]];
 export function cycleLayers(src = CYCLE_SOURCE) {
   const tl = { source: src, "source-layer": "transportation" }, w = (a, b) => ["interpolate", ["linear"], ["zoom"], 11, a, 16, b];
   return [
@@ -57,8 +61,10 @@ export function cycleLayers(src = CYCLE_SOURCE) {
       paint: { "line-color": "#8A5A2B", "line-width": w(1, 3), "line-dasharray": [2, 1.5] } },
     { id: "cyc-case", type: "line", ...tl, minzoom: 9, filter: BIKE, layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": "#FFFFFF", "line-width": w(2.5, 7) } },
-    { id: "cyc-line", type: "line", ...tl, minzoom: 9, filter: BIKE, layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": "#2F54EB", "line-width": w(1.2, 4) } }
+    { id: "cyc-line", type: "line", ...tl, minzoom: 9, filter: ["all", BIKE, ["!", SLOW]], layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": CYCLE_COLOR, "line-width": w(1.8, 5) } },
+    { id: "cyc-shared", type: "line", ...tl, minzoom: 9, filter: ["all", BIKE, SLOW], layout: { "line-cap": "butt" },
+      paint: { "line-color": CYCLE_COLOR, "line-width": w(1.8, 5), "line-dasharray": [2.2, 1.1] } }
   ];
 }
 
@@ -75,26 +81,41 @@ export function notteRoads(layer) {
   return null;
 }
 
-/* "Strade trafficate": the main roads (motorway, trunk = superstrade, primary = statali, secondary =
-   provinciali principali) highlighted over any basemap, from OpenFreeMap's vector tiles. It is the road
-   class, not a traffic count - said so in the picker - but it is real data for every road, and the
-   class is what decides cars and trucks on a climb (the same rule as the "trucks" field). */
-/* turquoise, a hue the climbs never use: red/orange/yellow roads read as climb gradients (Rick, 01/11) */
+/* "Strade trafficate": the main roads highlighted over any basemap, from OpenFreeMap's vector tiles. It is the road
+   class, not a traffic count - said so in the picker - but it is real data for every road, and the class is what decides
+   cars and trucks on a climb (the same rule as the "trucks" field).
+   Colours as on the signs (Rick 30/12/2026, tested on three maps): motorways green, main roads (trunk + primary) dark blue
+   with a white edge, secondary light blue, and the number of the road on it. "Principali / secondarie", not "statali /
+   provinciali": the class is how important the road is, not who owns it (SS469 on the Iseo lake is "secondary"), and the
+   words work abroad too. Never red, orange or yellow: those are gradients. */
 export const TRAFFIC_CLASSES = [
-  { k: "motorway", c: "#2DD4BF", label: "autostrade" }, { k: "trunk", c: "#2DD4BF", label: "superstrade" },
-  { k: "primary", c: "#5EEAD4", label: "statali" }, { k: "secondary", c: "#99F6E4", label: "provinciali" }
+  { k: "motorway", c: "#27B35F", light: "#008A45", label: "autostrade" },
+  { k: "trunk", c: "#2447B8", light: "#14338A", label: "principali" }, { k: "primary", c: "#2447B8", light: "#14338A", label: "principali" },
+  { k: "secondary", c: "#7CC8FF", light: "#4AA8E8", label: "secondarie" }
 ];
 export const TRAFFIC_SOURCE = { type: "vector", url: "https://tiles.openfreemap.org/planet" };
-export function trafficLayer() {
-  return {
-    id: "traffic", type: "line", source: "traffic", "source-layer": "transportation", minzoom: 6,
-    filter: ["all", ["in", ["get", "class"], ["literal", TRAFFIC_CLASSES.map((x) => x.k)]], ["!=", ["get", "brunnel"], "tunnel"]],
-    layout: { "line-cap": "round", "line-join": "round" },
-    paint: {
-      "line-color": ["match", ["get", "class"], ...TRAFFIC_CLASSES.flatMap((x) => [x.k, x.c]), "#99F6E4"],
-      "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1, 10, 2.2, 14, 5],
-      "line-opacity": 0.85
-    }
-  };
+export function trafficLayers(dark = true) {
+  const col = (x) => (dark ? x.c : x.light), all = TRAFFIC_CLASSES.map((x) => x.k), main = ["trunk", "primary"];
+  const of = (ks) => ["all", ["in", ["get", "class"], ["literal", ks]], ["!=", ["get", "brunnel"], "tunnel"]];
+  const size = ["match", ["get", "class"], "motorway", 1.25, "secondary", 0.75, 1], w = (add) => ["interpolate", ["linear"], ["zoom"], 6, ["+", size, add / 3], 10, ["+", ["*", size, 2.8], add], 14, ["+", ["*", size, 6.5], add * 1.4]];
+  const line = { type: "line", source: "traffic", "source-layer": "transportation", minzoom: 6 }, round = { "line-cap": "round", "line-join": "round" };
+  return [
+    { id: "traffic-case", ...line, filter: of(main), layout: round, paint: { "line-color": "#FFFFFF", "line-width": w(2) } },
+    { id: "traffic", ...line, filter: of(all), layout: { ...round, "line-sort-key": ["match", ["get", "class"], "motorway", 3, "secondary", 1, 2] },
+      paint: { "line-color": ["match", ["get", "class"], ...TRAFFIC_CLASSES.flatMap((x) => [x.k, col(x)]), col(TRAFFIC_CLASSES[3])], "line-width": w(0) } },
+    /* the number, on a small sign of the same colour. Only real road numbers: the layer also has motorway exits ("23") and
+       long internal codes ("SPexSS671AI") */
+    { id: "traffic-ref", type: "symbol", source: "traffic", "source-layer": "transportation_name", minzoom: 9,
+      filter: ["all", ["has", "ref"], ["in", ["get", "class"], ["literal", all]], ["<=", ["length", ["get", "ref"]], 8], ["in", ["slice", ["get", "ref"], 0, 1], ["literal", [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"]]]],
+      layout: { "symbol-placement": "line", "symbol-spacing": 320, "symbol-sort-key": ["match", ["get", "class"], "motorway", 1, "secondary", 3, 2],
+        "text-field": ["get", "ref"], "text-font": ["Noto Sans Bold"], "text-size": 10.5, "text-rotation-alignment": "viewport",
+        "icon-image": ["match", ["get", "class"], "motorway", "sign-g", "secondary", "sign-l", "sign-n"], "icon-rotation-alignment": "viewport", "icon-text-fit": "both" },
+      paint: { "text-color": ["match", ["get", "class"], "secondary", "#0B0F14", "#FFFFFF"] } }
+  ];
+}
+/* the empty signs behind the numbers: fill and edge */
+export function roadSigns(dark = true) {
+  const c = Object.fromEntries(TRAFFIC_CLASSES.map((x) => [x.k, dark ? x.c : x.light]));
+  return [{ id: "sign-g", fill: c.motorway, edge: "#FFFFFF" }, { id: "sign-n", fill: c.primary, edge: "#FFFFFF" }, { id: "sign-l", fill: c.secondary, edge: "#0B0F14" }];
 }
 
