@@ -532,7 +532,11 @@ body.ingiro .wp.maplibregl-marker { display: grid; }
 .legend { flex-wrap: wrap; max-width: calc(100vw - 24px); row-gap: 4px; }
 .legend .lg-tr { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 4px 2px 8px; border-left: 1px solid var(--line); cursor: pointer; border-radius: 0 6px 6px 0; }
 .legend .lg-tr[hidden] { display: none; }
-.legend .lg-tr i { width: 12px; height: 4px; }
+.legend .lg-tr i { width: 14px; height: 4px; }
+.legend .rg { background: #27B35F; } .legend .rn { background: #2447B8; outline: 1px solid #fff; } .legend .rl { background: #7CC8FF; }
+.legend .lt .rg { background: #008A45; } .legend .lt .rn { background: #14338A; } .legend .lt .rl { background: #4AA8E8; }
+.legend .ck, .cyk .ck { background: #E0117F; } .legend .ck.da { width: 20px; border-radius: 0; background: repeating-linear-gradient(90deg, #E0117F 0 5px, transparent 5px 7.5px); }
+.cyk .ck { display: inline-block; width: 18px; height: 5px; border-radius: 3px; vertical-align: middle; }
 .legend .lg-tr .nm { display: none; margin-right: 4px; }
 .legend .lg-tr.open .nm { display: inline; }
 .legend .lg-tr:not(.open) .lg-t::after { content: " ›"; color: var(--tx); }

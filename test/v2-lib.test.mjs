@@ -366,7 +366,7 @@ test("basemaps: Ciclabile is vector (bike network from OpenFreeMap's tiles), Sat
   const cy = basemap("ciclabile");
   assert.equal(typeof cy.style, "string"); assert.match(cy.style, /openfreemap/); assert.equal(cy.cycle, true);
   const ls = cycleLayers();
-  assert.deepEqual(ls.map((l) => l.id), ["cyc-unpaved", "cyc-case", "cyc-line"]);
+  assert.deepEqual(ls.map((l) => l.id), ["cyc-unpaved", "cyc-case", "cyc-line", "cyc-shared"]);
   for (const l of ls) { assert.equal(l.source, CYCLE_SOURCE); assert.equal(l["source-layer"], "transportation"); assert.equal(l.type, "line"); }
   assert.match(JSON.stringify(ls[2].filter), /cycleway/);
   assert.match(JSON.stringify(ls[0].filter), /unpaved/);
