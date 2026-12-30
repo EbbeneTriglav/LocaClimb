@@ -2,8 +2,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { groupHash, parseGroupHash, packTrack, unpackTrack, meetPoints, groupMeta, readMeta, progress, nextMeet, groupRows, gpxTrack, COLORS, MAX_RIDERS, HOURS, EARLY } from "../v2/lib/group.mjs";
+import { groupHash, parseGroupHash, packTrack, unpackTrack, meetPoints, groupMeta, readMeta, progress, nextMeet, groupRows, groupCue, groupWords, viaStops, gpxTrack, COLORS, MAX_RIDERS, HOURS, EARLY } from "../v2/lib/group.mjs";
 import { secret, seal, unseal, packFix } from "../v2/lib/live.mjs";
+import { maneuvers } from "../v2/lib/nav.mjs";
 import { handleGroup, MAX_RIDERS as MAX_S, HOURS as HOURS_S, EARLY as EARLY_S } from "../cf/group.js";
 import { sqliteAsD1 } from "../cf/live.js";
 
@@ -80,4 +81,50 @@ test("the server: opens, ten riders, one request to send and look, nobody writes
   const g = secret(); await req({ t, d: meta, s: T0, h: 6 }, T0, { g }); await req({ ...R[0], d: await box("a") }, T0 + 1, { g }); assert.deepEqual(await req({ t, end: 1 }, T0 + 2, { g }), [200, { ok: 1 }]); assert.equal((await req(null, T0 + 3, { g }))[0], 404); assert.equal(sq.prepare("SELECT COUNT(*) n FROM grpm").get().n, 0);
   for (const bad of [{ t }, { m: R[0].m }, { ...R[0], d: "<b>" }, { t, d: "x", h: 6, s: T0 }]) assert.equal((await req(bad, T0, { g: secret() }))[0], 400); assert.equal((await req(null, T0, { g: "../x" }))[0], 400);
   assert.equal((await handleGroup(new Request("https://locaride.app/api/group/" + id), {}, T0)).status, 503);
+});
+
+test("Radio Gruppetto: who has stopped, who is off the route, who is at the top, never a stream of words", () => {
+  const meta = readMeta(groupMeta({ name: "x", track, on: [climb("Passo", 12)] })), M = 60000, top = meta.meet[0].km, end = meta.meet[1].km;
+  const f = (m, n, k, e, t) => { const q = track[Math.max(0, Math.min(track.length - 1, Math.round(Math.max(0, k) / end * (track.length - 1))))]; return { m, n, no: 0, la: q[0], lo: q[1], k, e, t }; };
+  const run = (x0 = { every: Infinity }, lang = "it") => { const st = {}; return (now, list, x = {}) => { const c = groupCue(st, { list, meta, mine: "a", now, ...x0, ...x }); return c && groupWords(c, lang); }; };
+  const me = (k, e, t) => f("a", "Rick", k, e, t), S = (k, e, t) => f("b", "Sara", k, e, t), L = (k, e, t) => f("c", "Luca", k, e, t);
+  let say = run(), t = T0;
+  assert.equal(say(t, [me(5, [30, 50], t), S(8, [15, 35], t), L(3, [40, 60], t)]), null, "nothing at the start");
+  t += M; const up = () => [me(6, [28, 48], t), S(top, [-1, 20], t), L(3.4, [38, 58], t)];
+  assert.equal(say(t, up(), { quiet: true }), null, "a turn is near");
+  t += 5000; assert.equal(say(t, up()), "Sara è in cima", "kept, not lost"); t += 5000; assert.equal(say(t, up()), null, "once");
+  t += 10000; assert.equal(say(t, [me(top, [-1, 20], t), S(top, [-1, 20], t), L(9, [8, 28], t)]), "Sei in cima. Manca Luca, tra 8 minuti.", "my arrival does not wait");
+  t += 3 * M; assert.equal(say(t, [me(top, [-1, 20], t), S(top, [-1, 20], t), L(top, [-1, 20], t)]), "Tutti in cima");
+  t += M; assert.equal(say(t, [me(top + 2, [-1, 15], t), S(top + 2, [-1, 15], t), L(top + 1, [-1, 18], t)]), null);
+  // a long stop, told once, and when he goes again; a stop together (bar) or at the meeting point is not news
+  say = run(); t = T0; const sit = (l = 3) => [me(8, [15, 35], t), S(8, [15, 35], t), L(l, [40, 60], t)];
+  say(t, sit()); t += 2 * M; assert.equal(say(t, sit()), null, "a traffic light"); t += 2 * M; assert.equal(say(t, sit()), "Luca non si muove da 4 minuti, 5 chilometri dietro");
+  t += 5 * M; assert.equal(say(t, sit()), null, "told once"); t += M; assert.equal(say(t, sit(3.2)), "Luca si muove di nuovo"); t += M; assert.equal(say(t, sit(3.5)), null);
+  // off the route and back
+  const lost = () => [me(8, [15, 35], t), { ...S(8, null, t), lo: 10.02, k: -1 }, L(4, [40, 60], t)]; t += M; assert.equal(say(t, lost()), null, "a GPS jump"); t += M; assert.equal(say(t, lost()), "Sara è fuori traccia, a 1,5 chilometri da te"); t += M; assert.equal(say(t, lost()), null);
+  t += M; assert.equal(say(t, sit(4.4)), "Sara è di nuovo sulla traccia");
+  // no news from one of them; or it is my phone that has no signal
+  say = run(); t = T0; say(t, sit()); const quietL = (m) => [me(8, [15, 35], t), S(8, [15, 35], t), L(3, [40, 60], t - m * M)];
+  t += 11 * M; assert.equal(say(t, quietL(5)), null); t += 6 * M; assert.equal(say(t, quietL(11)), "Nessuna notizia da Luca da 11 minuti"); t += M; assert.equal(say(t, quietL(12)), null);
+  t += M; assert.equal(say(t, [me(top, [-1, 20], t), { ...S(8, null, t), la: 46.5, k: -1 }, L(3, [40, 60], t - 13 * M)]), "Sei in cima. Nessuna notizia da Sara e Luca.");
+  say = run(); t = T0; say(t, sit()); t += 20 * M; assert.equal(say(t, sit(), { heard: t - 4 * M }), "Qui non c'è segnale: non vedo il gruppetto"); t += M; assert.equal(say(t, sit(), { heard: t - 5 * M }), null);
+  // where everybody is: a minute after the start, then every five; together it is said once
+  const ride = (now, spread) => { const d = (now - T0) / M * 0.25, r = (g, m, n) => ({ ...f(m, n, 5 + d + g, [Math.round(30 - d * 4 - g * 4), 50], now) }); return [r(0, "a", "Rick"), r(spread, "b", "Sara"), r(-spread / 2, "c", "Luca")]; };
+  for (const [lang, spread, want] of [["it", 1.6, "Sara 7 minuti davanti. Luca 3 minuti dietro"], ["en", 1.6, "Sara 7 minutes ahead. Luca 3 minutes behind"], ["es", 1.6, "Sara 7 minutos por delante. Luca 3 minutos por detrás"], ["it", 0.1, "Siete tutti insieme"]]) {
+    say = run({ every: 5 * M }, lang); const heard = []; for (let m = 0; m <= 7; m++) heard.push(say(T0 + m * M, ride(T0 + m * M, spread)));
+    assert.deepEqual(heard.map((x) => (x ? 1 : 0)).join(""), spread > 1 ? "01000010" : "01000000", lang + JSON.stringify(heard)); assert.equal(heard[1], want);
+  }
+  // alone: silence; many: the two ends
+  say = run(); say(T0, [me(5, [30, 50], T0)]); assert.equal(say(T0 + M, [me(top, [-1, 20], T0 + M)]), null);
+  assert.equal(groupWords({ k: "where", l: [3, 1, -1, -7.2].map((d, i) => ({ n: "ABCD"[i], see: { d, min: null } })) }), "A 3 chilometri davanti. D 7 chilometri dietro. Gli altri in mezzo");
+  assert.equal(groupWords({ k: "where", l: [{ n: "Ugo", see: { far: 0.8, off: true } }, { n: "Sara", see: { d: 0.1, min: 1 } }, { n: "Ada", see: { d: 0, min: 0 } }] }), "Ugo fuori traccia, a 800 metri da te. Sara e Ada con te");
+  assert.equal(groupWords({ k: "top", n: ["a", "b", "c", "d"], end: false }), "In 4 sono in cima"); assert.equal(groupWords({ k: "top", n: ["Ana", "Leo"], end: true }, "es"), "Ana y Leo están en la llegada");
+  assert.equal(groupWords({ k: "me", end: true, now: 0, mute: [], wait: [{ n: "A", at: M }, { n: "B", at: 12 * M }] }, "en"), "You're at the finish. 2 still to come, the last one in 12 minutes.");
+  const v = viaStops(meta.track, meta.cum); assert.equal(v.length, 7); assert.ok(Math.abs(v[6].lat - track[300][0]) < 1e-4); assert.equal(v[0].lat, 46);
+});
+test("the turns of a Giro travel with the group, on the shorter track too", () => {
+  const long = Array.from({ length: 5001 }, (_, i) => [46 + i * 0.0001, 10, 500]), h = [[1000, 2, 0, 50, -90.4], [4000, 13, 3, 20, 12], [9999, 2, 0, 0, 0]];
+  const m = readMeta(JSON.parse(JSON.stringify(groupMeta({ name: "x", track: long, on: [], hints: h })))), t = maneuvers(m.hints, m.track.length);
+  assert.equal(t.length, 2); assert.ok(Math.abs(m.track[t[0].i][0] - long[1000][0]) < 2e-4); assert.equal(t[0].k, maneuvers(h, 5001)[0].k); assert.equal(t[1].exit, 3);
+  assert.deepEqual(readMeta(groupMeta({ name: "x", track, on: [] })).hints, []); assert.deepEqual(readMeta({ ...groupMeta({ name: "x", track, on: [] }), h: [["a"], [1, 2, 0, 0, null], [999, 2, 0, 0, 0]] }).hints, []);
 });

@@ -551,8 +551,15 @@ if (chromium) {
       await w.page.goto(BASE_URL + hash); await w.page.waitForFunction(() => document.querySelectorAll(".grl [data-gw]").length === 2, null, { timeout: 45000 }); assert.match(await w.page.locator("#mapCard").innerText(), /live, until[\s\S]*Join/i, "who only watches, in English");
       // elsewhere in the app I am still in it, and a reload does not throw me out
       await b.page.click("#toPage"); await b.page.waitForSelector(".grbar"); await b.page.reload(); await b.page.waitForSelector(".grbar", { timeout: 45000 }); await b.page.click(".grbar"); await b.page.waitForSelector("[data-gr=leave]", { timeout: 20000 });
+      // the Radio: the friend navigates the same track and hears who is missing when she gets there
+      await b.page.evaluate(() => { window.__said = []; speechSynthesis.speak = (u) => window.__said.push(u.text); });
+      await b.page.click("[data-gr=nav]"); await b.page.waitForSelector("#navGr"); assert.equal(await b.page.isChecked("#navGr"), false, "the turns are a tick"); await b.page.click("[data-radio=gruppetto]"); assert.match(await b.page.locator(".navpocket small").first().innerText(), /Radio Gruppetto/);
+      await b.page.waitForTimeout(16000); await b.ctx.setGeolocation({ accuracy: 5, ...at(247) }); await b.page.waitForTimeout(1500); await b.ctx.setGeolocation({ accuracy: 5, ...at(249.9) });
+      await b.page.waitForFunction(() => window.__said.some((x) => /^Sei all'arrivo\. Manca Rick, tra \d+ minuti\.$/.test(x)), null, { timeout: 30000 }).catch(async () => assert.fail("heard: " + JSON.stringify(await b.page.evaluate(() => window.__said))));
+      assert.ok(!(await b.page.evaluate(() => window.__said)).some((x) => /svolta|gira|percorso giusto/i.test(x)), "no turns"); assert.deepEqual(await b.page.locator(".grpin span").allInnerTexts(), ["Rick"], "the friend on the navigator's map, not me"); assert.match(await b.page.locator(".pkt").innerText(), /Manca Rick/);
+      await b.page.keyboard.press("Escape"); await b.page.click("#navX"); assert.equal(await b.page.locator(".grpin").count(), 0); await b.page.click(".grbar"); await b.page.waitForSelector("[data-gr=leave]", { timeout: 20000 });
       // the friend rides past the organiser; the watcher sees it
-      await b.page.waitForTimeout(16000); await b.ctx.setGeolocation({ accuracy: 5, ...at(249) });
+      await b.page.waitForTimeout(1000); await b.ctx.setGeolocation({ accuracy: 5, ...at(249) });
       await w.page.waitForFunction(() => /arrived/.test(document.querySelector(".grl").innerText), null, { timeout: 50000 });
       await b.page.click("[data-gr=leave]"); await b.page.waitForFunction(() => document.querySelectorAll(".grl [data-gw]").length === 1); assert.equal(await b.page.locator(".grbar").count(), 0);
       await a.page.click("[data-gr=leave]"); await a.page.click("#geAll"); await a.page.waitForFunction(() => /Gruppo finito/i.test(document.querySelector("#mapCard").innerText));
