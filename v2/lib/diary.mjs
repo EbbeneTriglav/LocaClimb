@@ -222,3 +222,32 @@ export async function reviewProposal(id, approve, note, reviewer) {
   await x.db.collection("proposals").doc(id).update(approve ? { status: "approved", reviewedAt: Date.now(), reviewedBy: reviewer.uid }
     : { status: "rejected", reviewNote: String(note || "").slice(0, 300), reviewedAt: Date.now(), reviewedBy: reviewer.uid });
 }
+
+/* ---------------------------------------------------------------- the public profile (lib/people.mjs, firestore.rules people) */
+export async function getPerson(name) { const x = init(); if (!x) return null; const d = await x.db.collection("people").doc(name).get(); return d.exists ? d.data() : null; }
+/* my username, or "" while the profile is private */
+export async function myPersonName(user) { const x = init(); if (!x || !user) return ""; const d = await x.db.collection("users").doc(user.uid).get(); return (d.exists && d.data().uname) || ""; }
+/* open, change, rename: all or nothing. old = the name before ("" the first time) */
+export async function savePerson(user, name, doc, old = "") {
+  const x = init(); if (!x || !user) throw new Error("Accedi per aprire il profilo");
+  if (name !== old) { const d = await getPerson(name); if (d && d.uid !== user.uid) throw new Error("Questo nome è già preso: provane un altro."); }
+  const b = x.db.batch(), P = x.db.collection("people");
+  if (old && old !== name) b.delete(P.doc(old));
+  b.set(P.doc(name), doc); if (old !== name) b.set(x.db.collection("users").doc(user.uid), { uname: name }, { merge: true });
+  await b.commit();
+}
+/* private again: the document and the public copies of the rides go, the name is free */
+export async function closePerson(user, name, rides = []) {
+  const x = init(); if (!x || !user || !name) return;
+  const b = x.db.batch(); b.delete(x.db.collection("people").doc(name)); b.set(x.db.collection("users").doc(user.uid), { uname: "" }, { merge: true });
+  for (const r of rides) b.delete(x.db.collection("shared").doc(r.s));
+  await b.commit();
+}
+export async function shareRide(user, author, doc) { const x = init(); if (!x || !user) throw new Error("Accedi"); return (await x.db.collection("shared").add({ owner: user.uid, author, ...doc, createdAt: Date.now() })).id; }
+export async function unshareRide(id) { const x = init(); if (x) await x.db.collection("shared").doc(id).delete(); }
+export async function getShared(id) { const x = init(); if (!x) return null; const d = await x.db.collection("shared").doc(id).get(); return d.exists ? d.data() : null; }
+export async function approvedOf(uid) {
+  const x = init(); if (!x) return [];
+  const qs = await x.db.collection("proposals").where("uid", "==", uid).where("status", "==", "approved").limit(100).get();
+  const out = []; qs.forEach((d) => out.push({ ...d.data(), id: d.id })); return out;
+}

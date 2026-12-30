@@ -3,9 +3,9 @@
  * to the next summit. The gruppetto is the group of riders who climb together at their own pace and get to the top anyway.
  * Pure helpers, tested in test/v2-group.test.mjs; encryption is live.mjs, the server is cf/group.js, the screen is app.mjs.
  */
-import { havKm } from "./climb.mjs?v=118";
-import { cumKm, asSide, etaMinutes } from "./route.mjs?v=118";
-import { follow, pace, spokenDist } from "./nav.mjs?v=118";
+import { havKm } from "./climb.mjs?v=119";
+import { cumKm, asSide, etaMinutes } from "./route.mjs?v=119";
+import { follow, pace, spokenDist } from "./nav.mjs?v=119";
 
 export const MAX_RIDERS = 10, HOURS = [6, 12], EARLY = 36e5, TICK_MS = 15000, OLD_MS = 150000, OFF_M = 300, THERE_KM = 0.15;
 /* ten colours that read on the dark and on the light map, with dark letters on them */
@@ -190,7 +190,7 @@ const SAY = {
 };
 /* the words for groupCue; a long list of names is a number, and of many riders only the two ends are said */
 export function groupWords(c, lang = "it") {
-  const L = SAY[lang] || SAY.it, p = L.at(c.end), mins = (at) => L.in(Math.max(1, Math.round((at - c.now) / 60000)));
+  const L = SAY[lang] || SAY.it, p = L.at(c.end && !c.name), mins = (at) => L.in(Math.max(1, Math.round((at - c.now) / 60000)));
   const names = (n) => (n.length > 3 ? L.many(n.length) : n.length > 1 ? n.slice(0, -1).join(", ") + L.and + n[n.length - 1] : n[0]);
   const dist = (km) => spokenDist(km >= 5 ? Math.round(km) * 1000 : km * 1000, lang);
   const here = (s) => s.far == null && Math.abs(s.d) < 0.15;

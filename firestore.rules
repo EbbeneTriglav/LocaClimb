@@ -5,6 +5,7 @@
 // Last published: 30/10/2026 (reports added, users/{uid} self-admin hole closed).
 // 01/11/2026 (to publish): ratings/votes/shared validated - any verified user could overwrite or
 // delete the aggregate ratings of a climb, and votes/shared took any field of any size.
+// 30/12/2026 (to publish): people/{username}, the public profile (off until the rider opens it).
 
 rules_version = '2';
 service cloud.firestore {
@@ -30,20 +31,50 @@ service cloud.firestore {
       return hasProfile() && profile().canPropose == true;
     }
 
+    // --------------------------------------------------- profilo pubblico (v2/lib/people.mjs)
+    // people/{nome utente} esiste solo se l'utente apre il profilo, e contiene solo le voci che ha acceso.
+    // Un nome a testa: users/{uid}.uname e people/{uname} cambiano insieme (una sola scrittura batch), e il nome
+    // vecchio deve sparire nella stessa scrittura, altrimenti uno potrebbe prendersi cento nomi.
+    function nameOk(n) {
+      return n.matches('^[a-z0-9][a-z0-9._-]{2,19}$')
+        && !(n in ['admin', 'administrator', 'locaride', 'locaclimb', 'support', 'supporto', 'staff', 'official', 'ufficiale', 'privacy', 'security', 'sicurezza', 'moderator', 'anonimo', 'null', 'undefined']);
+    }
+    function person(n) { return /databases/$(database)/documents/people/$(n); }
+    // dopo questa scrittura il nome n non e' (piu') di chi scrive
+    function nameLeft(n) { return n == '' || !existsAfter(person(n)) || getAfter(person(n)).data.uid != request.auth.uid; }
+    function textOk(d, k, max) { return !(k in d) || (d[k] is string && d[k].size() <= max); }
+    function personOk(d) {
+      return d.keys().hasAll(['uid', 't', 'props'])
+        && d.keys().hasOnly(['uid', 't', 'props', 'area', 'done', 'rides', 'bike'])
+        && d.uid == request.auth.uid && d.t is number && d.props is bool
+        && textOk(d, 'area', 40) && textOk(d, 'done', 24000) && textOk(d, 'rides', 6000) && textOk(d, 'bike', 80);
+    }
+    match /people/{name} {
+      allow get: if true;          // chi conosce il nome o il link
+      allow list: if false;        // nessuno puo' scaricare l'elenco degli utenti
+      allow create: if verified() && nameOk(name) && personOk(request.resource.data)
+                    && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.uname == name;
+      allow update: if verified() && resource.data.uid == request.auth.uid && personOk(request.resource.data);
+      allow delete: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+    }
+
     // ------------------------------------------- dati personali dell'utente
     // I campi 'role' e 'canPropose' decidono chi amministra e chi puo' proporre:
     // l'utente NON deve poterli toccare, altrimenti si nomina admin da solo.
     // Li imposti solo tu dalla console (la console ignora le regole).
     match /users/{uid} {
       allow read:   if signedIn() && request.auth.uid == uid;
-      allow delete: if signedIn() && request.auth.uid == uid;
+      allow delete: if signedIn() && request.auth.uid == uid
+                    && nameLeft(resource.data.get('uname', ''));
 
       allow create: if signedIn() && request.auth.uid == uid
                     && !request.resource.data.keys().hasAny(['role', 'canPropose']);
 
       allow update: if signedIn() && request.auth.uid == uid
                     && !request.resource.data.diff(resource.data)
-                          .affectedKeys().hasAny(['role', 'canPropose']);
+                          .affectedKeys().hasAny(['role', 'canPropose'])
+                    && (request.resource.data.get('uname', '') == resource.data.get('uname', '')
+                        || nameLeft(resource.data.get('uname', '')));
 
       // sottocollezioni (routes, reviews, climbs): private, senza altre restrizioni.
       // ATTENZIONE: deve essere /{coll}/{document=**} e NON /{document=**}: in

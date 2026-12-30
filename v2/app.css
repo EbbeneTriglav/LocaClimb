@@ -974,3 +974,9 @@ body.home .top, body.home .chips, body.home .legend { display: none; }
 @media (max-width: 899px) { .grl { max-height: 27vh; } body.ingiro .livebar { top: calc(12px + env(safe-area-inset-top)); bottom: auto; } body.ingiro .grbar.two { transform: translateY(48px); } }
 .grbar.two { transform: translateY(-48px); }
 @media (min-width: 900px) { .grm { margin: 12px -22px 0; padding: 0 22px; } }
+/* profilo pubblico (30/12/2026, lib/people.mjs) */
+.pdlg h3 { margin: 18px 0 0; font-size: 16px; } .pdlg .psw { font-weight: 400; cursor: pointer; } .pdlg .psw > span { min-width: 0; overflow-wrap: anywhere; } .pdlg .psw input { width: 26px; height: 26px; padding: 0; margin: 0; flex: none; accent-color: var(--acc); }
+.pdlg > .btn { width: 100%; margin-top: 10px; } #pUrl:empty { display: none; }
+#pubp .ptb, .pro .hero .ptb { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } #pubp .ptb .btn, .pro .hero .ptb .btn { flex: 0 1 auto; text-decoration: none; } #pubp > .btn { margin-top: 12px; } #pubp:empty { display: none; }
+.pro .hero .ptb .btn { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .35); } .pro .hrow.pr { grid-template-columns: minmax(0, 1fr) auto; }
+.pbk { margin: 6px 0 0; font-family: var(--cond); font-weight: 800; font-size: 28px; }

@@ -119,6 +119,7 @@ test("Radio Gruppetto: who has stopped, who is off the route, who is at the top,
   assert.equal(groupWords({ k: "where", l: [3, 1, -1, -7.2].map((d, i) => ({ n: "ABCD"[i], see: { d, min: null } })) }), "A 3 chilometri davanti. D 7 chilometri dietro. Gli altri in mezzo");
   assert.equal(groupWords({ k: "where", l: [{ n: "Ugo", see: { far: 0.8, off: true } }, { n: "Sara", see: { d: 0.1, min: 1 } }, { n: "Ada", see: { d: 0, min: 0 } }] }), "Ugo fuori traccia, a 800 metri da te. Sara e Ada con te");
   assert.equal(groupWords({ k: "top", n: ["a", "b", "c", "d"], end: false }), "In 4 sono in cima"); assert.equal(groupWords({ k: "top", n: ["Ana", "Leo"], end: true }, "es"), "Ana y Leo están en la llegada");
+  assert.equal(groupWords({ k: "top", n: ["Sara"], end: true, name: "Passo dello Stelvio" }), "Sara è in cima", "the ride ends on the pass");
   assert.equal(groupWords({ k: "me", end: true, now: 0, mute: [], wait: [{ n: "A", at: M }, { n: "B", at: 12 * M }] }, "en"), "You're at the finish. 2 still to come, the last one in 12 minutes.");
   const v = viaStops(meta.track, meta.cum); assert.equal(v.length, 7); assert.ok(Math.abs(v[6].lat - track[300][0]) < 1e-4); assert.equal(v[0].lat, 46);
 });
