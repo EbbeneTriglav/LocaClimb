@@ -186,11 +186,12 @@ async function motisPlan(q) {
   if (got.every((g) => g.status === "rejected")) throw got[0].reason;
   return longOnes(got.filter((g) => g.status === "fulfilled").map((g) => g.value));
 }
+/* patient: when Transitous makes us queue, giving up and asking again only makes the queue longer */
 async function motisAsk(q, n, more) {
   const p = new URLSearchParams({ fromPlace: q.get("from"), toPlace: q.get("to"), time: new Date(Date.parse(q.get("time"))).toISOString(), numItineraries: String(n),
     transitModes: MOTIS_MODES + more + (q.get("bus") === "1" ? MOTIS_BUS : ""), preTransitModes: "BIKE", maxPreTransitTime: RIDE_S,
     postTransitModes: q.get("post") === "bike" ? "BIKE" : "WALK", maxPostTransitTime: q.get("post") === "bike" ? RIDE_S : "900" });
-  const r = await fetch(MOTIS + "/v1/plan?" + p, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(more ? 10000 : 7000) });
+  const r = await fetch(MOTIS + "/v1/plan?" + p, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(more ? 20000 : 12000) });
   if (r.status === 400) {   // "... is outside of loaded timetable window [2026-11-30 00:00, 2027-03-21 00:00["
     const m = /timetable window \[[^,]*, (\d{4}-\d{2}-\d{2})/.exec(await r.text());
     if (m) throw Object.assign(new Error("window"), { until: m[1] });
