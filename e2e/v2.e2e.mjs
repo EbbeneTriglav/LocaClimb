@@ -259,7 +259,7 @@ if (chromium) {
       await page.goto(BASE_URL + "#/mappa");
       await page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot"), null, { timeout: 45000 });
       const cam = () => page.evaluate(() => { const c = window.__map.getCenter(); return [c.lng, c.lat, window.__map.getZoom(), window.__map.getPitch()].map((x) => +x.toFixed(2)); });
-      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=125", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
+      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=126", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
       const dot = async (other) => {   // a dot with nothing of the app on top of it
         const at = await page.waitForFunction((other) => { const m = window.__map, k = m.getCanvas().getBoundingClientRect(); if (m.isMoving()) return null;
           for (const f of m.queryRenderedFeatures({ layers: ["c-dot"] })) { const q = m.project(f.geometry.coordinates), p = { x: q.x + k.left, y: q.y + k.top };
@@ -708,6 +708,30 @@ if (chromium) {
         assert.ok(await p.evaluate(() => document.querySelector("#panel").scrollWidth <= innerWidth), "no sideways scroll");
         if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/guida-${lang}.png` });
         await p.click("#guGroup"); await p.waitForSelector("#grForm"); await p.click("dialog [data-close]"); await p.click('.hrow.gu[href="#/oggi"]'); await p.waitForFunction(() => location.hash === "#/oggi" && !document.querySelector(".guide"));
+        assert.deepEqual(errors, []); await ctx.close();
+      }
+    } finally { await browser.close(); }
+  });
+}
+
+/* "Bici + treno" (31/12/2026): a link opens the trip, the clock runs along it, getting off earlier changes the next stretch */
+if (chromium) {
+  test("bike + train: a trip from its link, off the train earlier, a night, three languages", { timeout: 120000 }, async () => {
+    const browser = await chromium.launch(), at = (h, m = 0) => new Date(2027, 1, 6, h, m).toISOString();
+    const ride = { cat: "regional", mode: "REGIONAL_RAIL", name: "RE8", agency: "Trenord", from: { name: "Lecco", lat: 45.856, lon: 9.393 }, to: { name: "Tirano", lat: 46.2157, lon: 10.1667 }, dep: at(9, 2), arr: at(10, 52), geom: [[45.856, 9.393], [46.137, 9.57], [46.2157, 10.1667]], stops: [{ name: "Morbegno", lat: 46.137, lon: 9.57, arr: at(9, 59) }, { name: "Sondrio", lat: 46.168, lon: 9.87, arr: at(10, 19) }] };
+    try {
+      for (const [lang, off, sleep] of [["it", /Scendi prima/, /Dormi qui/], ["en", /Get off earlier/, /Sleep here/], ["es", /Bajar antes/, /Dormir aquí/]]) {
+        const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }), errors = [];
+        await ctx.addInitScript((l) => localStorage.setItem("locaride_lang", l), lang);
+        await ctx.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+        await ctx.route(/\/api\/transit\/plan/, (r) => r.fulfill({ json: { source: "transitous", itineraries: [{ dep: ride.dep, arr: ride.arr, legs: [ride] }] } }));
+        const p = await ctx.newPage(); p.on("pageerror", (e) => errors.push(e.message));
+        await p.goto(BASE_URL + "#/viaggio?d=2027-02-06&h=0800&p=45.85600,9.39300,Lecco;46.21570,10.16670,Tirano,s;46.46800,10.37200,Bormio&m=tb"); await p.waitForSelector(".trides", { timeout: 45000 });
+        assert.match(await p.locator("#tMain").innerText(), /09:02 → 10:52/); assert.match(await p.locator("[data-off]").innerText(), off);
+        assert.ok(await p.evaluate(() => document.querySelector("#panel").scrollWidth <= innerWidth), "no sideways scroll");
+        await p.click("[data-pt='1']"); await p.click("[data-do=night]"); await p.waitForSelector(".tnight"); assert.match(await p.locator(".tnight").innerText(), sleep);
+        await p.click("[data-wake]"); await p.selectOption("[data-off]", "0"); await p.waitForFunction(() => /Morbegno,s;46\.46800/.test(location.hash));
+        if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/viaggio-${lang}.png` });
         assert.deepEqual(errors, []); await ctx.close();
       }
     } finally { await browser.close(); }

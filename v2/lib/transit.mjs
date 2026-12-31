@@ -4,7 +4,7 @@
  * Transitous, HERE as the fallback), already in one shape; whether a bike may ride along comes from
  * data/rail_bike_rules.json, because no timetable says it (Italian feeds leave bikes_allowed empty).
  */
-import { havKm } from "./climb.mjs?v=125";
+import { havKm } from "./climb.mjs?v=126";
 
 export const TRANSIT = "/api/transit";
 export const MIN_KM = 25;          // shorter than this from home to the first stop: no train offered
@@ -12,8 +12,8 @@ const RANK = { no: 3, reserve: 2, check: 1, yes: 0 };
 
 export function stopsUrl(lat, lon, km = 45) { return `${TRANSIT}/stops?lat=${(+lat).toFixed(4)}&lon=${(+lon).toFixed(4)}&km=${Math.round(km)}`; }
 /* rideHome: the trip back, the last stretch from the station is ridden (the Worker's post=bike) */
-export function planUrl(from, to, iso, n = 3, rideHome = false) {
-  return `${TRANSIT}/plan?from=${(+from.lat).toFixed(5)},${(+from.lon).toFixed(5)}&to=${(+to.lat).toFixed(5)},${(+to.lon).toFixed(5)}&time=${encodeURIComponent(iso)}&n=${n}${rideHome ? "&post=bike" : ""}`;
+export function planUrl(from, to, iso, n = 3, rideHome = false, bus = false) {
+  return `${TRANSIT}/plan?from=${(+from.lat).toFixed(5)},${(+from.lon).toFixed(5)}&to=${(+to.lat).toFixed(5)},${(+to.lon).toFixed(5)}&time=${encodeURIComponent(iso)}&n=${n}${rideHome ? "&post=bike" : ""}${bus ? "&bus=1" : ""}`;
 }
 
 /* the moment the rider leaves home: day offset (0 today) + "HH:MM", local time -> ISO (UTC). It may be past: trainFrom */
@@ -24,6 +24,13 @@ export function departIso(day, hhmm, now = new Date()) {
 }
 /* trains are searched from there, never from a time already gone (today at 08:00, asked at 15:00) */
 export function trainFrom(iso, now = new Date()) { return Date.parse(iso) < +now - 60000 ? { iso: new Date(now).toISOString(), past: true } : { iso, past: false }; }
+/* today's hour is gone: are today's trains still a day out? Only if one gets to the first stop before `lastHour` of the same
+   day; otherwise the Giro searches tomorrow at the hour asked (Rick 31/12/2026: in the evening every train was thrown away
+   with "you get there later than by bike") */
+export function stillToday(etas, now = new Date(), lastHour = 18) {
+  const end = new Date(now); end.setHours(lastHour, 0, 0, 0);
+  return (etas || []).some((t) => t <= +end);
+}
 /* minutes after local midnight of an ISO time (the Giro counts its clock that way) */
 export function minuteOfDay(iso) { const d = new Date(iso); return d.getHours() * 60 + d.getMinutes(); }
 export function hm(iso) { const d = new Date(iso); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
@@ -63,17 +70,26 @@ export function missingLines(rules, home, target, maxKm = 45) {
 }
 
 const inBox = (p, b) => !!(p && b) && p.lat >= b[0] && p.lon >= b[1] && p.lat <= b[2] && p.lon <= b[3];
+export const isBus = (l) => /^(bus|coach)$/i.test((l && l.mode) || "");
+const NO_BUS = { bike: "no", price: "", note: "Nel viaggio c'è un autobus: la bici di solito non sale." };
 /* the operator rule for one train leg; unknown operators and kinds: "check" */
 export function bikeRule(leg, rules) {
   const cat = leg && leg.cat;
   for (const o of (rules && rules.operators) || []) {
     let re; try { re = new RegExp(o.match, "i"); } catch { continue; }
     if (!re.test((leg && leg.agency) || "")) continue;
+    if (isBus(leg)) {   // only the lines known to have a rack ("lines": all when it is missing)
+      const u = o.bus && (!o.bus.lines || o.bus.lines.includes(String(leg.name || "").replace(/^\D+/, ""))) ? o.bus : null;
+      const mo = leg.dep ? new Date(leg.dep).getMonth() + 1 : 0, off = u && u.months && mo && (mo < u.months[0] || mo > u.months[1]);
+      return u ? { ...u, ...(off ? { bike: "check", price: "", note: "Fuori stagione il portabici può mancare: chiedi all'operatore prima di partire." } : {}), op: o.name, ticket: u.ticket || o.ticket, source: u.source || o.source, checked: o.checked } : { ...NO_BUS, op: o.name, ticket: "" };
+    }
     const r = cat === "long" ? o.long || { bike: "no", price: "", note: "" } : cat === "regional" ? o.regional : null;
     const at = r && cat === "regional" && (o.areas || []).find((x) => inBox(leg.from, x.box) && inBox(leg.to, x.box));
     if (at) return { ...r, price: at.price, note: at.note, op: o.name, ticket: o.ticket, source: at.source, checked: o.checked };
     if (r) return { ...r, op: o.name, ticket: o.ticket, source: o.source, checked: o.checked };
   }
+  if (isBus(leg)) return { ...NO_BUS, op: (leg && leg.agency) || "", ticket: "", ask: true };
+  if (/^ferry$/i.test((leg && leg.mode) || "")) return { bike: "check", price: "", note: "Sui battelli di solito la bici sale con un biglietto: chiedi al molo.", op: leg.agency || "", ticket: "" };
   if (cat === "long") return { bike: "check", price: "", note: "Treno a lunga percorrenza: di solito la bici montata non sale o va prenotata.", op: (leg && leg.agency) || "", ticket: "" };
   return { bike: "check", price: "", note: "Controlla sull'orario se il treno porta bici montate.", op: (leg && leg.agency) || "", ticket: "" };
 }
@@ -82,15 +98,18 @@ export const rides = (it) => ((it && it.legs) || []).filter((l) => l.cat !== "se
 /* an itinerary as the Giro shows it: the worst bike rule of its trains decides; a bus in the middle = no bike */
 export function itinView(it, rules) {
   const rs = rides(it), trains = rs.filter((l) => l.cat === "regional" || l.cat === "long");
-  const bus = rs.some((l) => l.cat === "other");
-  const per = trains.map((l) => bikeRule(l, rules));
+  const other = rs.filter((l) => l.cat === "other"), bus = other.some((l) => bikeRule(l, rules).bike === "no" || !l.mode);
+  const per = trains.concat(other.filter((l) => l.mode)).map((l) => bikeRule(l, rules));
   let worst = per.reduce((w, r) => (RANK[r.bike] > RANK[w.bike] ? r : w), per[0] || { bike: "check" });
   if (bus) worst = { ...worst, bike: "no", note: "Nel viaggio c'è un autobus: la bici di solito non sale." };
-  const first = trains[0] || rs[0], last = trains[trains.length - 1] || rs[rs.length - 1];
+  const first = rs[0], last = rs[rs.length - 1];
+  // the stretch pedalled to the first station: when to leave home and how long it takes (under 5 minutes: not worth a line)
+  const b = it.legs && it.legs[0], ride = b && /^(BIKE|bicycle)$/i.test(b.mode || "") ? Math.round((Date.parse(b.arr) - Date.parse(b.dep)) / 60000) : 0;
   return {
-    dep: first ? first.dep : it.dep, arr: last ? last.arr : it.arr, from: first ? first.from.name : "", to: last ? last.to.name : "",
-    names: trains.map((l) => [l.name, l.agency].filter(Boolean).join(" ")).filter((x, i, a) => a.indexOf(x) === i).join(" + "),
-    changes: Math.max(0, rs.length - 1), bike: worst.bike, rule: worst,
+    ride: ride >= 5 ? ride : 0, leave: it.dep, home: it.arr,
+    dep: first ? first.dep : it.dep, arr: last ? last.arr : it.arr, from: first && first.from ? first.from.name : "", to: last && last.to ? last.to.name : "",
+    names: rs.map((l) => [l.name, l.agency].filter(Boolean).join(" ")).filter((x, i, a) => a.indexOf(x) === i).join(" + "),
+    changes: Math.max(0, rs.length - 1), bike: worst.bike, rule: worst, askBus: bus && other.every((l) => bikeRule(l, rules).ask || bikeRule(l, rules).bike !== "no"),
     prices: per.map((r) => r.price).filter((x, i, a) => x && a.indexOf(x) === i),
     tickets: per.filter((r) => r.ticket).map((r) => ({ op: r.op, url: r.ticket })).filter((x, i, a) => a.findIndex((y) => y.url === x.url) === i)
   };
@@ -144,5 +163,5 @@ export function dayTrip(readyMs, backs, rules) {
     .sort((a, b) => Date.parse(a.dep) - Date.parse(b.dep));
   if (!vs.length) return { state: "none" };
   const v = vs[0], day = (x) => new Date(x).toDateString(), today = day(readyMs);
-  return { state: day(v.arr) === today ? "ok" : day(v.dep) === today ? "late" : "next", dep: v.dep, arr: v.arr, names: v.names, wait: Math.round((Date.parse(v.dep) - readyMs) / 60000) };
+  return { state: day(v.home || v.arr) === today ? "ok" : day(v.dep) === today ? "late" : "next", dep: v.dep, arr: v.home || v.arr, names: v.names, wait: Math.round((Date.parse(v.dep) - readyMs) / 60000) };
 }

@@ -1,0 +1,113 @@
+/* "Bici + treno" (#/viaggio): the chain of places, the clock along it, the link (v2/lib/trip.mjs) */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, viaLine, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
+import { itinView, bikeRule, planUrl } from "../v2/lib/transit.mjs";
+
+const RULES = JSON.parse(readFileSync(new URL("../data/rail_bike_rules.json", import.meta.url), "utf8"));
+const BG = { lat: 45.6983, lon: 9.6773, name: "Bergamo" }, TIR = { lat: 46.2155, lon: 10.1665, name: "Tirano" }, STE = { lat: 46.5286, lon: 10.453, name: "Passo dello Stelvio" }, BOR = { lat: 46.468, lon: 10.372, name: "Bormio" };
+const D = "2027-06-12", T = (h, n = 0) => new Date(at(D, h, n)).toISOString();
+const train = (dep, arr, x = {}) => ({ dep: T(dep), arr: T(arr), legs: [
+  { cat: "self", mode: "BIKE", from: BG, to: { name: "Ponte S.Pietro" }, dep: T(dep), arr: T("09:15"), geom: [[45.7, 9.67], [45.7, 9.59]] },
+  { cat: "regional", mode: "REGIONAL_RAIL", agency: "Trenord", name: "RE8", from: { name: "Ponte S.Pietro", lat: 45.7, lon: 9.59 }, to: TIR, dep: T("09:15"), arr: T(arr), geom: [[45.7, 9.59], [46.2, 10.16]],
+    stops: [{ name: "Morbegno", lat: 46.137, lon: 9.57, arr: T("10:55") }, { name: "Sondrio", lat: 46.168, lon: 9.87, arr: T("11:20") }], ...x }] });
+
+test("the chain: places in, out and moved, a night, the way back", () => {
+  let t = newTrip([BG, STE], D);
+  assert.deepEqual(t.legs, [{ m: "bike" }]);
+  t = viaStations(t, 0, BG, TIR);
+  assert.deepEqual(t.pts.map((p) => p.name), ["Bergamo", "Tirano", "Passo dello Stelvio"], "Bergamo is the station already");
+  assert.deepEqual(t.legs.map((l) => l.m), ["train", "bike"]);
+  assert.equal(t.pts[1].st, true);
+  assert.deepEqual(viaStations(newTrip([STE, BG], D), 0, TIR, { lat: 45.7, lon: 9.59, name: "Ponte S.Pietro" }).legs.map((l) => l.m), ["bike", "train", "bike"]);
+  const home = wayBack(t);
+  assert.deepEqual(home.pts.map((p) => p.name), ["Bergamo", "Tirano", "Passo dello Stelvio", "Tirano", "Bergamo"]);
+  assert.deepEqual(home.legs.map((l) => l.m), ["train", "bike", "bike", "train"]);
+  assert.deepEqual(wayBack(newTrip([BG, STE], D)).pts.length, 3, "all by bike: straight home");
+  assert.deepEqual(insertPt(t, 1, BOR).legs.map((l) => l.m), ["train", "bike", "bike"]);
+  assert.deepEqual(insertPt(t, 0, BOR).legs.map((l) => l.m), ["train", "bike", "bike"], "off the train earlier: the rest is ridden");
+  assert.deepEqual(removePt(home, 2).legs.map((l) => l.m), ["train", "bike", "train"]);
+  assert.deepEqual(removePt(t, 1).legs, [{ m: "bike" }]);
+  assert.equal(removePt(newTrip([BG, STE], D), 0).pts.length, 2, "never less than two places");
+  t.legs[0].pick = T("08:42"); t.pts[1].night = true;
+  const mv = movePt(t, 1, BOR);
+  assert.equal(mv.legs[0].pick, undefined); assert.equal(mv.pts[1].night, true); assert.equal(mv.pts[1].name, "Bormio");
+  assert.equal(addPt(t, BOR).legs.length, 3);
+});
+
+test("the link gives the same trip back, and a broken one gives nothing", () => {
+  const t = { date: D, start: "07:30", pts: [BG, { ...TIR, st: true }, { ...BOR, name: "Bormio, centro; 1", night: true }, STE], legs: [{ m: "train", pick: T("08:42") }, { m: "own", dep: "12:30", arr: "13:40", what: "Bus Perego" }, { m: "bike" }] };
+  assert.deepEqual(decodeTrip(encodeTrip(t)), t);
+  assert.equal(decodeTrip("#/viaggio"), null);
+  assert.equal(decodeTrip("#/viaggio?p=45,9"), null);
+  assert.equal(decodeTrip("#/viaggio?p=45,9;999,9"), null);
+  assert.equal(decodeTrip("#/viaggio?p=45,9,a;46,9,b&m=zz&d=x&h=9999").start, "08:00");
+  assert.equal(decodeTrip("#/viaggio?p=45,9,%E0%A4;46,9").pts[0].name, "");
+});
+
+test("the clock: train, ride, a night; the train missed; an hour written too early", () => {
+  const t = addPt(viaStations(newTrip([BG, STE], D), 0, BG, TIR), BOR), its = [train("08:42", "11:52"), train("10:42", "13:52")];
+  const got = (i, ready) => (i === 0 ? { its } : i === 1 ? { min: 240, km: 60, gain: 2300 } : { min: 45, km: 20, gain: 10 });
+  let ck = clock(t, got);
+  assert.deepEqual(ck.legs.map((e) => e.state), ["ok", "ok", "ok"]);
+  assert.equal(ck.legs[1].arr, at(D, "15:52")); assert.equal(ck.end, at(D, "16:37"));
+  const d = dayTotals(t, ck);
+  assert.equal(d.length, 1); assert.equal(d[0].km, 80); assert.equal(d[0].ride, 285 + 33, "the 33 minutes to the first station count");
+  t.pts[2].night = true; ck = clock(t, got);
+  assert.equal(ck.legs[2].dep, at(D, "08:00", 1)); assert.equal(ck.legs[2].day, 1);
+  assert.equal(dayTotals(t, ck).length, 2);
+  t.legs[0].pick = its[1].dep;
+  assert.equal(clock(t, got).legs[0].arr, at(D, "13:52"));
+  t.start = "09:00"; t.legs[0].pick = its[0].dep;
+  assert.equal(clock(t, got).legs[0].arr, at(D, "13:52"), "the chosen one is gone: the next");
+  t.start = "11:00";
+  ck = clock(t, got); assert.deepEqual(ck.legs.map((e) => e.state), ["none", "wait", "wait"]); assert.equal(ck.end, null);
+  assert.equal(clock(t, () => null).legs[0].state, "wait");
+  const o = newTrip([BG, TIR, BOR], D); o.legs[1] = { m: "own", dep: "09:00", arr: "10:00" };
+  assert.equal(clock(o, () => ({ min: 120 })).legs[1].state, "late");
+  o.legs[1] = { m: "own" }; assert.equal(clock(o, () => ({ min: 120 })).legs[1].state, "edit");
+});
+
+test("after a ride the rider is on the platform ten minutes early, from home not", () => {
+  const seen = [], t = newTrip([TIR, BOR, TIR, BG], D); t.legs[0].m = "bus"; t.legs[2].m = "train";
+  clock(t, (i, r) => { seen.push([i, r]); return i === 1 ? { min: 60 } : { its: [train("08:42", "11:52")] }; });
+  assert.deepEqual(seen, [[0, at(D, "08:00")], [1, at(D, "11:52")], [2, at(D, "13:02")]]);
+});
+
+test("journeys: with the bike first, a bus without a rule only when nothing else goes", () => {
+  const ok = train("08:42", "11:52"), bus = (agency, name) => ({ ...ok, arr: T("11:00"), legs: [{ cat: "other", mode: "BUS", agency, name, from: TIR, to: BOR, dep: T("10:00"), arr: T("11:00") }] });
+  assert.deepEqual(goodIts([bus("Autolinee Rossi", "12"), ok], RULES), [ok]);
+  assert.equal(goodIts([bus("Autolinee Rossi", "12")], RULES).length, 1);
+  assert.equal(itinView(bus("Autolinee Rossi", "12"), RULES).bike, "no");
+  assert.equal(itinView(bus("PostAuto AG", "811"), RULES).bike, "reserve");
+  assert.equal(bikeRule({ cat: "other", mode: "BUS", agency: "PostAuto AG", name: "811", dep: "2027-01-09T08:10:00Z" }, RULES).bike, "check", "in winter the rack may be off");
+  assert.equal(bikeRule({ cat: "other", mode: "BUS", agency: "Südtirolmobil - Altoadigemobilità", name: "273" }, RULES).bike, "check");
+  assert.equal(bikeRule({ cat: "other", mode: "BUS", agency: "Südtirolmobil - Altoadigemobilità", name: "B250" }, RULES).bike, "no");
+  assert.equal(goodIts([bus("Südtirolmobil - Altoadigemobilità", "250")], RULES).length, 0, "the operator says no: never offered");
+  assert.match(planUrl(BG, TIR, T("08:00"), 4, false, true), /&n=4&bus=1$/);
+});
+
+test("getting off earlier, the lines on the map, a line out of the timetables", () => {
+  const it = train("08:42", "11:52");
+  assert.deepEqual(getOff(it).map((s) => s.name), ["Morbegno", "Sondrio"]);
+  assert.equal(getOff({ legs: [] }).length, 0);
+  const t = viaStations(newTrip([BG, STE], D), 0, BG, TIR), ck = clock(t, (i) => (i ? { min: 9 } : { its: [it] }));
+  assert.deepEqual(tripFeatures(t, ck, () => [[46.2, 10.1], [46.5, 10.4]]).map((f) => f.properties.k), ["b", "t", "b"]);
+  assert.deepEqual(lineBetween(RULES, TIR, BOR).map((x) => [x.line.id, x.a.name, x.b.name]), [["perego", "Tirano", "Bormio"]]);
+  assert.equal(lineBetween(RULES, BG, BOR).length, 0);
+  const [x] = lineBetween(RULES, TIR, STE), v = viaLine(newTrip([TIR, STE], D), 0, x);
+  assert.deepEqual(v.pts.map((p) => p.name), ["Tirano", "Bormio", "Passo dello Stelvio"], "up to Bormio by bus, the climb is ridden");
+  assert.deepEqual(v.legs, [{ m: "own", what: "Bus Perego" }, { m: "bike" }]);
+  const [y] = lineBetween(RULES, STE, TIR); assert.deepEqual(viaLine(newTrip([STE, TIR], D), 0, y).legs.map((l) => l.m), ["bike", "own"]);
+});
+
+test("beyond the timetables: the same weekday inside them, carried to the day asked", () => {
+  const x = likeDay(T("08:00"), "2027-03-21"), d = new Date(x.iso);
+  assert.equal(d.getDay(), new Date(T("08:00")).getDay()); assert.ok(+d < at("2027-03-21", "00:00")); assert.equal(d.getHours(), 8);
+  assert.equal(x.days % 7, 0);
+  const [it] = shiftIts([{ dep: x.iso, arr: x.iso, legs: [{ dep: x.iso, arr: x.iso, stops: [{ name: "a", arr: x.iso }] }] }], x.days);
+  assert.equal(it.dep, T("08:00")); assert.equal(it.legs[0].stops[0].arr, T("08:00"));
+  assert.equal(firstDate(new Date(at(D, "07:00"))), D);
+  assert.equal(firstDate(new Date(at(D, "21:00"))), dayStr(new Date(at(D, "12:00", 1))));
+});
