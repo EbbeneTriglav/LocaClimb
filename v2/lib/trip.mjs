@@ -10,8 +10,8 @@
  *   est = minutes guessed for a train that is in no timetable of ours, until the rider writes its hours.
  *   st: the place is a station (the journey ends on its platform, nobody rides the last kilometres).
  */
-import { havKm } from "./climb.mjs?v=128";
-import { itinView, rides, worth, known, BUFFER_MIN } from "./transit.mjs?v=128";
+import { havKm } from "./climb.mjs?v=129";
+import { itinView, rides, worth, known, BUFFER_MIN } from "./transit.mjs?v=129";
 
 export const MODES = ["bike", "train", "bus", "own"];
 const CODE = { bike: "b", train: "t", bus: "u", own: "o" }, MODE = { b: "bike", t: "train", u: "bus", o: "own" };
@@ -221,4 +221,22 @@ export function viaLine(t, i, x) {
   const close = (p, q) => Math.abs(p.lat - q.lat) < 0.03 && Math.abs(p.lon - q.lon) < 0.04;
   const n = viaStations(t, i, x.a, x.b, "own", close), what = x.line.name.replace(/ \(.*/, "");
   return { ...n, pts: n.pts.map((p) => (p.st && !t.pts.includes(p) ? { ...p, st: undefined } : p)), legs: n.legs.map((l) => (l.m === "own" && !l.what && !l.dep ? { ...l, what } : l)) };
+}
+
+/* ---------------------------------------------------------------- the trips in the profile (Rick 31/12/2026)
+   users/{uid}/trips/{id} = { name, hash, date, days, km, up, moves, savedAt }. The link holds the whole trip, so saving it is
+   saving the trip, and opening it again is editing it; the rest is what the list in the profile says. */
+export function farthest(t) { const a = t.pts[0], d = (p) => havKm(a.lat, a.lon, p.lat, p.lon); return t.pts.reduce((m, p) => (d(p) > d(m) ? p : m), a); }
+const ptName = (p) => p.name || (+p.lat).toFixed(3) + ", " + (+p.lon).toFixed(3);
+export function tripTitle(t) { return (ptName(t.pts[0]) + " → " + ptName(farthest(t))).slice(0, 80); }
+export function tripDoc(t, ck, name, now = Date.now()) {
+  const days = ck ? dayTotals(t, ck) : [], sum = (k) => days.reduce((a, d) => a + (d[k] || 0), 0);
+  const moves = t.legs.reduce((a, l, i) => a + (l.m === "own" ? 1 : isTransit(l.m) ? (ck && ck.legs[i] && ck.legs[i].it ? rides(ck.legs[i].it).length : 1) : 0), 0);
+  return { name: String(name || "").trim().slice(0, 80) || tripTitle(t), hash: encodeTrip(t), date: t.date, days: days.length ? days[days.length - 1].day + 1 : 1, km: Math.round(sum("km") * 10) / 10, up: Math.round(sum("up")), moves, savedAt: now };
+}
+/* a saved trip to go on with. Its day is gone: the first good day, and the trains are chosen again (moved: said to the rider) */
+export function reopenTrip(doc, now = new Date()) {
+  const t = decodeTrip(doc && doc.hash); if (!t) return null;
+  if (t.date && at(t.date, "23:59") >= +now) return { t, moved: false };
+  return { t: { ...t, date: firstDate(now, t.start), legs: t.legs.map((l) => ({ ...l, pick: undefined })) }, moved: true };
 }

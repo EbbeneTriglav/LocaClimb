@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, viaLine, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, gapOn, gapVia, viaGap, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
+import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, viaLine, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, gapOn, gapVia, viaGap, tripTitle, tripDoc, reopenTrip, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
 import { itinView, bikeRule, planUrl, nice, spreadOut } from "../v2/lib/transit.mjs";
 
 const RULES = JSON.parse(readFileSync(new URL("../data/rail_bike_rules.json", import.meta.url), "utf8"));
@@ -145,4 +145,16 @@ test("Trenitalia Tper, the way by Modena and Mantova: only from the west of the 
   assert.equal(gapVia(RULES, BO, ME), null); assert.equal(gapVia(RULES, RE, RN), null); assert.equal(gapVia({}, RE, ME), null);
   const t = viaGap(newTrip([{ ...RE, name: "Reggio Emilia" }, { ...ME, name: "Merano" }], "2027-01-04", "07:30"), 0, x);
   assert.equal(t.pts.length, 3); assert.equal(decodeTrip(encodeTrip(t)).legs[0].what, "Regionali Tper via Modena e Mantova");
+});
+
+test("a trip in the profile: what is saved, and what comes back", () => {
+  let t = newTrip([{ ...BG }, { ...TIR }, { ...STE }, { ...TIR }, { ...BG }], "2027-06-12", "07:00");
+  t = { ...t, legs: [{ m: "train", pick: "2027-06-12T06:10:00.000Z" }, { m: "bike" }, { m: "bike" }, { m: "own", what: "Treno", dep: "17:00", arr: "19:00" }] };
+  assert.equal(tripTitle(t), "Bergamo → Passo dello Stelvio", "to the farthest place, not back home");
+  const ck = clock(t, (i) => (t.legs[i].m === "bike" ? { min: 120, km: 45.25, gain: 1200.4 } : { its: [train("08:10", "10:00")] })), d = tripDoc(t, ck, "  ", 5);
+  assert.deepEqual({ ...d, hash: 0 }, { name: "Bergamo → Passo dello Stelvio", hash: 0, date: "2027-06-12", days: 1, km: 90.5, up: 2401, moves: 2, savedAt: 5 });
+  assert.equal(tripDoc(t, null, "x".repeat(200)).name.length, 80); assert.equal(tripDoc(t, null, "Mio").km, 0, "saved before the hours are known");
+  const r = reopenTrip(d, new Date(2027, 5, 1)); assert.equal(r.moved, false); assert.equal(encodeTrip(r.t), d.hash, "opened again it is the same link: nothing to save yet"); assert.ok(r.t.legs[0].pick);
+  const late = reopenTrip(d, new Date(2027, 6, 1, 12)); assert.equal(late.moved, true); assert.equal(late.t.date, "2027-07-02"); assert.equal(late.t.legs[0].pick, undefined, "the trains of another day are not kept");
+  assert.equal(late.t.pts.length, 5); assert.equal(reopenTrip({ hash: "#/giro" }), null); assert.equal(reopenTrip(null), null);
 });

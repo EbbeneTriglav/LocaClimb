@@ -5,9 +5,9 @@
  * the navigator. The three languages live here and not in the dictionary: whole sentences, used on this page only.
  * A new function of the app gets a line here. Pure, tested in test/v2-guide.test.mjs.
  */
-import { voiceText } from "./nav.mjs?v=128";
-import { turnLine } from "./radiolocal.mjs?v=128";
-import { groupWords } from "./group.mjs?v=128";
+import { voiceText } from "./nav.mjs?v=129";
+import { turnLine } from "./radiolocal.mjs?v=129";
+import { groupWords } from "./group.mjs?v=129";
 
 const T = {
   it: {
@@ -28,7 +28,7 @@ const T = {
       ["Costruisci il giro", [
         ["route", "Crea il tuo giro", "Aggiungi le tappe e trascina la linea per cambiare strada. Anche gravel, a piedi e di corsa.", "#/giro"],
         ["star", "Giri consigliati", "Percorsi pronti, per zona e stagione.", "#/giri"],
-        ["clock", "Crea il tuo CicloViaggio", "Scegli cosa pedalare e cosa fare in treno o in bus: da che stazione parti, dove scendi, dove dormi. Con il road book da stampare.", "#/cicloviaggio"],
+        ["clock", "Crea il tuo CicloViaggio", "Scegli cosa pedalare e cosa fare in treno o in bus: da che stazione parti, dove scendi, dove dormi. Lo salvi nel profilo, lo cambi quando vuoi e stampi il road book.", "#/cicloviaggio"],
         ["device", "Sul ciclocomputer", "Manda la traccia a Garmin, Wahoo, Karoo e altri, scarica il GPX o stampa il road book.", "#/giro"]]],
       ["Dopo, e a casa", [
         ["check", "Le tue salite", "Carica i giri da Strava, da Garmin o in GPX: trovi le salite fatte, con i tuoi tempi.", "#/profilo"],
@@ -54,7 +54,7 @@ const T = {
       ["Build the ride", [
         ["route", "Create your ride", "Add the stops and drag the line to change road. Gravel, hiking and running too.", "#/giro"],
         ["star", "Suggested rides", "Ready-made routes, by area and season.", "#/giri"],
-        ["clock", "Create your bike trip", "Choose what you ride and what you do by train or bus: which station you leave from, where you get off, where you sleep. With a road book to print.", "#/cicloviaggio"],
+        ["clock", "Create your bike trip", "Choose what you ride and what you do by train or bus: which station you leave from, where you get off, where you sleep. Save it in your profile, change it whenever you like and print the road book.", "#/cicloviaggio"],
         ["device", "On your bike computer", "Send the track to Garmin, Wahoo, Karoo and others, download the GPX or print the road book.", "#/giro"]]],
       ["Afterwards, and at home", [
         ["check", "Your climbs", "Upload rides from Strava, Garmin or GPX: you find the climbs you did, with your times.", "#/profilo"],
@@ -80,7 +80,7 @@ const T = {
       ["Prepara la ruta", [
         ["route", "Crea tu ruta", "Añade las paradas y arrastra la línea para cambiar de carretera. También gravel, a pie y corriendo.", "#/giro"],
         ["star", "Rutas recomendadas", "Recorridos listos, por zona y temporada.", "#/giri"],
-        ["clock", "Crea tu cicloviaje", "Elige qué pedaleas y qué haces en tren o en bus: de qué estación sales, dónde bajas, dónde duermes. Con el road book para imprimir.", "#/cicloviaggio"],
+        ["clock", "Crea tu cicloviaje", "Elige qué pedaleas y qué haces en tren o en bus: de qué estación sales, dónde bajas, dónde duermes. Lo guardas en tu perfil, lo cambias cuando quieras e imprimes el road book.", "#/cicloviaggio"],
         ["device", "En el ciclocomputador", "Manda el track a Garmin, Wahoo, Karoo y otros, descarga el GPX o imprime el road book.", "#/giro"]]],
       ["Después, y en casa", [
         ["check", "Tus subidas", "Sube tus salidas de Strava, Garmin o GPX: encuentras las subidas hechas, con tus tiempos.", "#/profilo"],

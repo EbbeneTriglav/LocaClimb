@@ -182,6 +182,22 @@ export async function listRoutes(uid) {
 }
 export async function deleteRoute(uid, id) { const x = init(); if (x) await x.db.collection("users").doc(uid).collection("routes").doc(id).delete(); }
 
+/* ---------------------------------------------------------------- saved trips (users/{uid}/trips: tripDoc in lib/trip.mjs).
+   Private like the rides: the rules' users/{uid}/{coll}. With an id the same trip is written again */
+const tripsOf = (x, uid) => x.db.collection("users").doc(uid).collection("trips");
+export async function saveTrip(user, doc, id = null) {
+  const x = init(); if (!x || !user) throw new Error("Accedi per salvare il CicloViaggio");
+  if (id) { await tripsOf(x, user.uid).doc(id).set(doc); return id; }
+  return (await tripsOf(x, user.uid).add(doc)).id;
+}
+export async function listTrips(uid) {
+  const x = init(); if (!x) return [];
+  const qs = await tripsOf(x, uid).orderBy("savedAt", "desc").limit(100).get(), out = [];
+  qs.forEach((d) => out.push({ ...d.data(), id: d.id }));
+  return out;
+}
+export async function deleteTrip(uid, id) { const x = init(); if (x) await tripsOf(x, uid).doc(id).delete(); }
+
 /* ---------------------------------------------------------------- climb proposals (as js/contribute.js) */
 export async function whoAmI(user) {
   const x = init(); if (!x || !user) return null;

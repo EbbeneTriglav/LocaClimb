@@ -7,8 +7,8 @@
  *      days: [{ label, km, up, ride, from, to, night, rows: [{ kind: "bike" | "train" | "bus" | "own", dep, arr, from, to, info, est }] }],
  *      todo: [{ op, price, note, url }], places: [name, ...] (the numbers on the map), rides: [road book data of rideout.mjs] }
  */
-import { logoSvg } from "./logo.mjs?v=128";
-import { esc, hm, n0, rbPage, roadbookBody } from "./rideout.mjs?v=128";
+import { logoSvg } from "./logo.mjs?v=129";
+import { esc, hm, n0, rbPage, roadbookBody } from "./rideout.mjs?v=129";
 
 const TXT = {
   it: { book: "Road book del CicloViaggio", days: ["giorno", "giorni"], km: "km in bici", m: "metri", ride: "in sella", trains: "treni e bus", plan: "Il programma", when: "Ora", how: "Come", where: "Da dove a dove", info: "Dettagli",
