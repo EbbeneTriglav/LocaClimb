@@ -1035,8 +1035,9 @@ body:has(.mapbox.big) .tabs { visibility: hidden; } body:has(.mapbox.big) .panel
 .tn b { font-size: 18px; font-weight: 600; } .tpt .ib { width: 44px; height: 44px; background: none; border: 0; color: var(--tx); }
 .tleg { margin: 0 0 0 65px; padding: 6px 0 14px 14px; border-left: 6px solid #7FA32E; } li.tleg.train, li.tleg.bus { border-left: 6px dashed #3565C9; } li.tleg.own { border-left: 6px dotted #6B7682; }
 .tleg p { margin: 8px 0 0; } .trip .note.small { font-size: 15px; line-height: 1.4; } .tleg .note.bad { color: var(--badtx); }
-.tline .tway { gap: 4px; margin: 0; flex-wrap: nowrap; } .tline .tway button { height: 44px; padding: 0 9px; white-space: nowrap; border-radius: 20px; font-size: 15px; background: none; }
+.tline .tway { gap: 4px; margin: 0; } .tline .tway button { height: 44px; padding: 0 9px; white-space: nowrap; border-radius: 20px; font-size: 15px; background: none; }
 .tline .tway button[aria-pressed="true"] { background: #10151B; color: #FFFFFF; border-color: #10151B; }
+@media (max-width: 384px) { .tline .tway button { padding: 0 6px; font-size: 14px; } }
 .tbigl { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tacts { display: flex; flex-wrap: wrap; column-gap: 18px; } .tacts .linkbtn, .tmore .linkbtn, .tleg .linkbtn { min-height: 44px; font-size: 15px; display: inline-flex; align-items: center; }
 .trides { list-style: none; margin: 8px 0 0; padding: 0; } .trides li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 5px 0; font-variant-numeric: tabular-nums; } .trides b { display: block; font-weight: 600; } .trides small { color: var(--mu); font-size: 14px; }

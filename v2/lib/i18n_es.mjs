@@ -4,6 +4,8 @@
  * Cycling words as Spanish riders use them: puerto / subida, vertiente, desnivel, pendiente, cima, ruta.
  */
 export const DICT_ES = {
+  // "Bici + treno": buses
+  "Fuori stagione il portabici può mancare: chiedi all'operatore prima di partire.": "Fuera de temporada puede faltar el portabicis: pregunta al operador antes de salir.",
   // bike rules of the operators (data/rail_bike_rules.json)
   "Gratis in Lombardia": "Gratis en Lombardía", "Solo sui treni col simbolo della bici, una bici a testa. Se il treno è pieno il capotreno può dire di no.": "Solo en los trenes con el símbolo de la bici, una bici por persona. Si el tren va lleno, el revisor puede negarse.", "Supplemento bici 3,50 € al giorno (gratis in alcune regioni)": "Suplemento de bici 3,50 € al día (gratis en algunas regiones)", "Solo sui regionali col simbolo della bici nell'orario.": "Solo en los regionales con el símbolo de la bici en el horario.",
   "Dentro l'Alto Adige vale il biglietto bici provinciale, senza posto garantito.": "Dentro del Alto Adigio vale el billete de bici provincial, sin plaza garantizada.", "Frecciarossa, Frecciargento, Frecciabianca: solo bici piegata o in sacca. Intercity: dove il servizio c'è, con prenotazione e 3,50 €.": "Frecciarossa, Frecciargento, Frecciabianca: solo bici plegada o en bolsa. Intercity: donde existe el servicio, con reserva y 3,50 €.", "Vale fino a Trento, senza posto garantito. Sui bus sostitutivi la bici non sale.": "Vale hasta Trento, sin plaza garantizada. En los buses sustitutorios no se admite la bici.", "Di solito 2 € a viaggio: chiedi conferma prima di partire.": "Normalmente 2 € por viaje: confírmalo antes de salir.",

@@ -80,7 +80,8 @@ export function bikeRule(leg, rules) {
     if (!re.test((leg && leg.agency) || "")) continue;
     if (isBus(leg)) {   // only the lines known to have a rack ("lines": all when it is missing)
       const u = o.bus && (!o.bus.lines || o.bus.lines.includes(String(leg.name || "").replace(/^\D+/, ""))) ? o.bus : null;
-      return u ? { ...u, op: o.name, ticket: u.ticket || o.ticket, source: u.source || o.source, checked: o.checked } : { ...NO_BUS, op: o.name, ticket: "" };
+      const mo = leg.dep ? new Date(leg.dep).getMonth() + 1 : 0, off = u && u.months && mo && (mo < u.months[0] || mo > u.months[1]);
+      return u ? { ...u, ...(off ? { bike: "check", price: "", note: "Fuori stagione il portabici può mancare: chiedi all'operatore prima di partire." } : {}), op: o.name, ticket: u.ticket || o.ticket, source: u.source || o.source, checked: o.checked } : { ...NO_BUS, op: o.name, ticket: "" };
     }
     const r = cat === "long" ? o.long || { bike: "no", price: "", note: "" } : cat === "regional" ? o.regional : null;
     const at = r && cat === "regional" && (o.areas || []).find((x) => inBox(leg.from, x.box) && inBox(leg.to, x.box));

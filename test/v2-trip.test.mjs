@@ -81,6 +81,7 @@ test("journeys: with the bike first, a bus without a rule only when nothing else
   assert.equal(goodIts([bus("Autolinee Rossi", "12")], RULES).length, 1);
   assert.equal(itinView(bus("Autolinee Rossi", "12"), RULES).bike, "no");
   assert.equal(itinView(bus("PostAuto AG", "811"), RULES).bike, "reserve");
+  assert.equal(bikeRule({ cat: "other", mode: "BUS", agency: "PostAuto AG", name: "811", dep: "2027-01-09T08:10:00Z" }, RULES).bike, "check", "in winter the rack may be off");
   assert.equal(bikeRule({ cat: "other", mode: "BUS", agency: "Südtirolmobil - Altoadigemobilità", name: "273" }, RULES).bike, "check");
   assert.equal(bikeRule({ cat: "other", mode: "BUS", agency: "Südtirolmobil - Altoadigemobilità", name: "B250" }, RULES).bike, "no");
   assert.equal(goodIts([bus("Südtirolmobil - Altoadigemobilità", "250")], RULES).length, 0, "the operator says no: never offered");

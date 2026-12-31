@@ -15,6 +15,8 @@ export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
 
 export const DICT = {
+  // "Bici + treno": buses
+  "Fuori stagione il portabici può mancare: chiedi all'operatore prima di partire.": "Out of season the bike rack may be missing: ask the operator before you leave.",
   // bike rules of the operators (data/rail_bike_rules.json)
   "Gratis in Lombardia": "Free in Lombardy", "Solo sui treni col simbolo della bici, una bici a testa. Se il treno è pieno il capotreno può dire di no.": "Only on trains with the bike symbol, one bike each. If the train is full the conductor can say no.", "Supplemento bici 3,50 € al giorno (gratis in alcune regioni)": "Bike supplement €3.50 a day (free in some regions)", "Solo sui regionali col simbolo della bici nell'orario.": "Only on regional trains with the bike symbol in the timetable.",
   "Dentro l'Alto Adige vale il biglietto bici provinciale, senza posto garantito.": "Inside South Tyrol the provincial bike ticket is valid, with no guaranteed space.", "Frecciarossa, Frecciargento, Frecciabianca: solo bici piegata o in sacca. Intercity: dove il servizio c'è, con prenotazione e 3,50 €.": "Frecciarossa, Frecciargento, Frecciabianca: folded or bagged bikes only. Intercity: where the service exists, with a booking and €3.50.", "Vale fino a Trento, senza posto garantito. Sui bus sostitutivi la bici non sale.": "Valid as far as Trento, with no guaranteed space. No bikes on replacement buses.", "Di solito 2 € a viaggio: chiedi conferma prima di partire.": "Usually €2 a trip: ask before you leave.",
