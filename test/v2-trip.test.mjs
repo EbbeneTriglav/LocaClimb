@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, viaLine, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, gapOn, gapVia, viaGap, tripTitle, tripDoc, reopenTrip, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
+import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, viaLine, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, gapOn, gapVia, viaGap, noBooking, dayNo, tripDays, namePt, legNear, tripTitle, tripDoc, reopenTrip, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
 import { itinView, bikeRule, planUrl, nice, spreadOut } from "../v2/lib/transit.mjs";
 
 const RULES = JSON.parse(readFileSync(new URL("../data/rail_bike_rules.json", import.meta.url), "utf8"));
@@ -157,4 +157,28 @@ test("a trip in the profile: what is saved, and what comes back", () => {
   const r = reopenTrip(d, new Date(2027, 5, 1)); assert.equal(r.moved, false); assert.equal(encodeTrip(r.t), d.hash, "opened again it is the same link: nothing to save yet"); assert.ok(r.t.legs[0].pick);
   const late = reopenTrip(d, new Date(2027, 6, 1, 12)); assert.equal(late.moved, true); assert.equal(late.t.date, "2027-07-02"); assert.equal(late.t.legs[0].pick, undefined, "the trains of another day are not kept");
   assert.equal(late.t.pts.length, 5); assert.equal(reopenTrip({ hash: "#/giro" }), null); assert.equal(reopenTrip(null), null);
+});
+
+test("a stretch that ends days later: the day of the arrival is known, the last one too (Rick 31/12/2026)", () => {
+  const t = newTrip([BG, STE, TIR], D), ck = clock(t, (i) => ({ min: i ? 60 * 50 : 90, km: 10, gain: 0 })), day = (n) => at(D, "12:00", n);
+  assert.deepEqual([dayNo(t, at(D, "23:59")), dayNo(t, at(D, "00:01", 1)), dayNo(t, day(3))], [0, 1, 3]);
+  assert.equal(dayNo(t, ck.end), 2); assert.equal(tripDays(t, ck), 3); assert.equal(tripDoc(t, ck).days, 3); assert.equal(dayTotals(t, ck).length, 1, "both start on the first day");
+  assert.equal(tripDays(t, clock(t, () => null)), 1); assert.equal(tripDays(t, null), 1);
+  const w = newTrip([BG, STE], "2027-03-27"); assert.equal(dayNo(w, at("2027-03-27", "12:00", 2)), 2, "the night the clocks change");
+});
+test("a point tapped on the map goes in the stretch it is near, by its road when we know it", () => {
+  const A = { lat: 45, lon: 9 }, B = { lat: 45, lon: 10 }, C = { lat: 46, lon: 10 }, t = newTrip([A, B, C], D), p = { lat: 45.05, lon: 9.4, name: "" };
+  assert.equal(legNear(t, p), 0); assert.equal(legNear(t, { lat: 45.6, lon: 10.1 }), 1);
+  assert.equal(legNear(t, p, (i) => (i ? [[45, 10], [45.05, 9.4], [46, 10]] : [[45, 9], [44.5, 9.5], [45, 10]])), 1, "the road of the second one passes there");
+  const n = insertPt(t, 0, p); assert.deepEqual(namePt(n, 1, "Lodi").pts.map((q) => q.name), [undefined, "Lodi", undefined, undefined]); assert.equal(n.pts[1].name, "", "the first one is not touched");
+});
+test("Reggio Emilia - Bolzano: the regional to Bologna comes before the Intercity whose bike place must be booked", () => {
+  const BO = { name: "Bologna C.le", lat: 44.5057, lon: 11.3432 }, BZ = { name: "Bolzano", lat: 46.4966, lon: 11.3583 }, RE = { name: "Reggio Emilia", lat: 44.698, lon: 10.631 };
+  const leg = (cat, name, from, to, dep, arr) => ({ cat, mode: cat === "long" ? "HIGHSPEED_RAIL" : "REGIONAL_RAIL", agency: "Trenitalia", name, from, to, dep: T(dep), arr: T(arr) }), it = (...legs) => ({ dep: legs[0].dep, arr: legs[legs.length - 1].arr, legs });
+  const rv = leg("regional", "RV 3840", BO, BZ, "10:10", "13:30"), ic = it(leg("long", "IC 605", RE, BO, "09:11", "09:56"), rv), opt = (x, eta) => ({ st: BZ, its: [x], eta: at(D, eta) });
+  assert.equal(itinView(ic, RULES).bike, "reserve"); const top = opt(ic, "13:31");
+  assert.equal(noBooking(top, [opt(it(rv), "13:31")], RULES).i, 0, "the same train from Bologna, nothing to book");
+  assert.equal(noBooking(top, [opt(it(rv), "14:50")], RULES).i, 0); assert.equal(noBooking(top, [opt(it(rv), "16:00")], RULES).i, 1, "much later: under the Intercity"); assert.equal(noBooking(top, [opt(it(rv), "18:00")], RULES), null);
+  assert.equal(noBooking(opt(it(rv), "13:31"), [opt(it(rv), "13:31")], RULES), null, "the best needs no booking either"); assert.equal(noBooking(null, [opt(it(rv), "13:31")], RULES).i, 0); assert.equal(noBooking(top, [], RULES), null);
+  const two = { st: BZ, its: [ic, it(rv)], eta: at(D, "13:00") }; assert.deepEqual(noBooking(top, [two], RULES).opt.its.map((x) => x.legs.length), [1, 2], "of its trains the first without a booking");
 });

@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=129";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=130";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -36,6 +36,25 @@ export const DICT = {
   "treni e bus": "trains and buses",
   "giorno": "day",
   "giorni": "days",
+  // the trip on the map, rough figures (v130)
+  "Circa": "About",
+  "misuro le salite…": "measuring the climbs…",
+  "Il servizio dei percorsi non risponde: strada e metri sono indicativi.": "The routing service is not answering: road and metres are approximate.",
+  "Metri indicativi: quelli precisi arrivano tra poco.": "Approximate metres: the exact ones are on their way.",
+  "Tappa spostata": "Stop moved",
+  "Tappa aggiunta": "Stop added",
+  "Tocca il punto sulla mappa": "Tap the point on the map",
+  "Tocca il punto da cui parti": "Tap where you start from",
+  "Partenza e arrivo scelti": "Start and finish chosen",
+  "Usa questo punto": "Use this point",
+  "Passa di qui": "Ride through here",
+  "Vacci dopo l'ultima tappa": "Go there after the last stop",
+  "Parti da qui": "Start here",
+  "Arrivi qui": "Finish here",
+  "Scegli e sposta sulla mappa": "Choose and move on the map",
+  "Scegli sulla mappa": "Choose on the map",
+  "Tocca la mappa per aggiungere un posto, trascina un numero per spostarlo.": "Tap the map to add a place, drag a number to move it.",
+  "Senza prenotare: regionale Tper": "No booking: Tper regional train",
   // "Crea il tuo CicloViaggio": names and road book
   "Crea il tuo giro": "Create your ride", "Crea il tuo CicloViaggio": "Create your bike trip", "CicloViaggio": "Bike trip", "Scegli cosa pedalare e cosa fare in treno, o in bus dove la bici sale. Anche in più giorni, col road book da stampare.": "Choose what you ride and what you do by train, or by bus where bikes are allowed. Over several days too, with a road book to print.",
   "Bici, treno e bus insieme, anche in più giorni. Col road book da stampare.": "Bike, train and bus together, over several days too. With a road book to print.", "Prima scegli un treno o scrivi un orario per ogni tratto": "First choose a train or enter the times of every stretch", "Road book non riuscito: riprova": "Road book failed: try again", "Scrivi l'orario vero: qui è una stima se non l'hai già fatto.": "Enter the real time: here it is a guess unless you already did.",
