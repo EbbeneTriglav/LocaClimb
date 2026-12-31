@@ -13,9 +13,9 @@
  *   r/<f>-<k>.json   the region files cut into small pieces (shardOf)
  * Without data/app/ (local server, GitHub Pages) everything works as before from the full files.
  */
-import { sameOrigin, newSidesFor } from "./climb.mjs?v=119";
-import { cleanSide } from "./profilefix.mjs?v=119";
-import { passDifficulty } from "./difficulty.mjs?v=119";
+import { sameOrigin, newSidesFor } from "./climb.mjs?v=120";
+import { cleanSide } from "./profilefix.mjs?v=120";
+import { passDifficulty } from "./difficulty.mjs?v=120";
 
 const DATA = new URL("../../data/", import.meta.url).href;   // from this file, not the page: the page moved from /v2/ to /
 const cache = new Map();          // region file -> Promise<Map(id -> record)>

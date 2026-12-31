@@ -1,7 +1,7 @@
 /* Turn-by-turn navigation along the Giro (Rick 11/11/2026: "come Google Maps, ma per bici").
    BRouter gives the turns with &timode=2: voicehints = [[track index, command, roundabout exit, distance, angle], ...].
    Pure helpers, tested in test/v2-nav.test.mjs; the screen, the GPS and the camera live in app.mjs. */
-import { havKm } from "./climb.mjs?v=119";
+import { havKm } from "./climb.mjs?v=120";
 
 /* BRouter VoiceHint commands */
 const CMD = {
@@ -121,6 +121,43 @@ export function stopsAhead(t, c, stops, along) {
     }
     if (at != null && at > along + 0.05) out.push(s);
   });
+  return out;
+}
+
+/* A ride with its own track (a group, a saved ride, a GPX) is never replaced when the rider is off it: a short way leads back to
+   it and the rest stays as it was (Rick 30/12/2026: a kilometre from the start of the group's ride the new route skipped the
+   start and went to a point 5 km further on). Where it leads:
+   - never been on the track yet: the start; only if the start is far (> 5 km) and the track passes three times closer, the
+     nearest point of it;
+   - been on it: the nearest point ahead, a little against skipping kilometres (0.15 km of detour for each one skipped)
+   -> index on the track */
+export function joinAt(t, c, p, { on = false, along = 0, look = 15 } = {}) {
+  const d = (i) => havKm(p.lat, p.lon, t[i][0], t[i][1]); let best = 0, cost = Infinity;
+  for (let i = 0; i < t.length; i++) { if (on && (c[i] < along || c[i] > along + look)) continue; const x = d(i) + (on ? 0.15 * (c[i] - along) : 0); if (x < cost) { cost = x; best = i; } }
+  if (on) return cost < Infinity ? best : t.length - 1;
+  return d(0) <= 5 || cost > d(0) / 3 ? 0 : best;
+}
+/* the way to the track + the track from index i on, turns included */
+export function joinLine(way, base, i) {
+  const k = way.track.length, track = [...way.track, ...base.track.slice(i)];
+  return { track, hints: [...(way.hints || []).filter((h) => h[0] < k - 1), ...(base.hints || []).filter((h) => h[0] >= i).map((h) => [h[0] - i + k, ...h.slice(1)])] };
+}
+/* turns for a track that has none (a GPX, a ride saved before 31/12/2026): those of a route through points of it, kept only
+   where the route runs on the track the same way: 40 m before and 40 m after the turn they are in the same place. A road ridden
+   out and back passes the same corner twice, right one way and left the other: what comes before and after tells which of the
+   two it is. If more than one fits, the one closest to the kilometre expected (start = where the route begins on the track) */
+export function hintsOnTrack(t, c, route, hints, start = 0, near = 0.02) {
+  const rc = cumKm(route), out = []; let off = start;
+  const at = (l, cum, km) => { let a = 0, b = cum.length - 1; if (km <= 0) return l[0]; if (km >= cum[b]) return l[b]; while (b - a > 1) { const m = (a + b) >> 1; if (cum[m] <= km) a = m; else b = m; } const f = (km - cum[a]) / ((cum[b] - cum[a]) || 1); return [l[a][0] + (l[b][0] - l[a][0]) * f, l[a][1] + (l[b][1] - l[a][1]) * f]; };
+  for (const h of hints || []) {
+    const q = route[h[0]]; if (!q || (h[1] >= 10 && h[1] <= 12) || h[1] === 15) continue;
+    const km = off + rc[h[0]], last = out.length ? out[out.length - 1][0] : -1, all = []; let one = null;
+    for (let i = last + 1; i < t.length; i++) { const x = havKm(q[0], q[1], t[i][0], t[i][1]); if (x < near) { if (!one || i > one.i + 6) all.push(one = { i, x, b: i }); else if (x < one.x) { one.b = i; one.x = x; } one.i = i; } }
+    const same = (b) => [-0.04, 0.04].every((d) => { const r = at(route, rc, rc[h[0]] + d), u = at(t, c, c[b] + d); return havKm(r[0], r[1], u[0], u[1]) <= 0.025; });
+    const got = all.sort((x, y) => Math.abs(c[x.b] - km) - Math.abs(c[y.b] - km)).find((x) => same(x.b)); if (!got) continue;
+    const b = got.b;
+    off = c[b] - rc[h[0]]; out.push([b, ...h.slice(1)]);
+  }
   return out;
 }
 

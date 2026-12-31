@@ -557,7 +557,9 @@ if (chromium) {
       await b.page.waitForTimeout(16000); await b.ctx.setGeolocation({ accuracy: 5, ...at(247) }); await b.page.waitForTimeout(1500); await b.ctx.setGeolocation({ accuracy: 5, ...at(249.9) });
       await b.page.waitForFunction(() => window.__said.some((x) => /^Sei all'arrivo\. Manca Rick, tra \d+ minuti\.$/.test(x)), null, { timeout: 30000 }).catch(async () => assert.fail("heard: " + JSON.stringify(await b.page.evaluate(() => window.__said))));
       assert.ok(!(await b.page.evaluate(() => window.__said)).some((x) => /svolta|gira|percorso giusto/i.test(x)), "no turns"); assert.deepEqual(await b.page.locator(".grpin span").allInnerTexts(), ["Rick"], "the friend on the navigator's map, not me"); assert.match(await b.page.locator(".pkt").innerText(), /Manca Rick/);
-      await b.page.keyboard.press("Escape"); await b.page.click("#navX"); assert.equal(await b.page.locator(".grpin").count(), 0); await b.page.click(".grbar"); await b.page.waitForSelector("[data-gr=leave]", { timeout: 20000 });
+      await b.page.keyboard.press("Escape"); await b.page.click("#navX"); assert.match(b.page.url(), /#\/gruppo\//, "back on the card of the group"); await b.page.waitForSelector("[data-gr=leave]", { timeout: 20000 });
+      // a finger on the map moves the map, nothing else: no climb opens, no point, the route stays
+      { const h = b.page.url(); await b.page.evaluate(() => { const c = document.querySelector("#map canvas"), r = c.getBoundingClientRect(), at = { clientX: r.width / 2, clientY: 200, bubbles: true }; c.dispatchEvent(new MouseEvent("contextmenu", at)); c.dispatchEvent(new MouseEvent("mousedown", at)); c.dispatchEvent(new MouseEvent("mouseup", at)); c.dispatchEvent(new MouseEvent("click", at)); }); await b.page.waitForTimeout(800); assert.equal(b.page.url(), h); assert.equal(await b.page.locator(".ptm").count(), 0); }
       // the friend rides past the organiser; the watcher sees it
       await b.page.waitForTimeout(1000); await b.ctx.setGeolocation({ accuracy: 5, ...at(249) });
       await w.page.waitForFunction(() => /arrived/.test(document.querySelector(".grl").innerText), null, { timeout: 50000 });
@@ -606,6 +608,36 @@ if (chromium) {
       now = await p.evaluate(() => window.__db); assert.deepEqual(Object.keys(now["people/mario.rossi"]).sort(), ["props", "t", "uid"]);
       await p.waitForSelector("#pbShare"); await p.click("#pbEdit"); await p.waitForSelector("#pClose"); await p.click("#pClose"); await p.click("#pClose"); await p.waitForFunction(() => /Adesso è privato/.test(document.querySelector("#pubp").innerText), null, { timeout: 15000 });
       now = await p.evaluate(() => window.__db); assert.ok(!("people/mario.rossi" in now)); assert.equal(now["users/u1"].uname, ""); assert.deepEqual([a.errors, b.errors, c.errors], [[], [], []]);
+    } finally { await browser.close(); }
+  });
+}
+
+/* the link of a group on a phone outside the app, and a rider near the start (Rick's test, 30/12/2026) */
+if (chromium) {
+  test("group: from a browser into the app, a pasted link, and the way to the start instead of a new route", { timeout: 150000 }, async () => {
+    const browser = await chromium.launch(), UA = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36";
+    try {
+      const asked = [], phone = async (geo, { ua = UA, app = false } = {}) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true, userAgent: ua, geolocation: { accuracy: 5, ...geo }, permissions: ["geolocation"] }), errors = [];
+        await ctx.addInitScript((app) => { localStorage.setItem("locaride_lang", "it"); localStorage.setItem("lr_tip_dots", "1"); navigator.share = async (d) => { window.__shared = d.url; }; window.__said = []; speechSynthesis.speak = (u) => window.__said.push(u.text);
+          if (app || localStorage.getItem("test_app")) { const m = window.matchMedia; window.matchMedia = (q) => (/standalone/.test(q) ? { matches: true, addEventListener() {}, addListener() {} } : m.call(window, q)); } }, app);
+        await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org|gstatic/, (r) => r.abort());
+        await ctx.route(/brouter\.de/, (r) => { const q = new URL(r.request().url()).searchParams.get("lonlats"); if (!q) return r.abort(); const ll = q.split("|").map((x) => x.split(",").map(Number)); asked.push(ll); const c = []; for (let k = 1; k < ll.length; k++) for (let i = 0; i < 20; i++) c.push([ll[k - 1][0] + (ll[k][0] - ll[k - 1][0]) * i / 20, ll[k - 1][1] + (ll[k][1] - ll[k - 1][1]) * i / 20, 600]); c.push([...ll[ll.length - 1].slice(0, 2), 600]); r.fulfill({ json: { features: [{ geometry: { coordinates: c }, properties: { voicehints: [] } }] }, headers: { "access-control-allow-origin": "*" } }); });
+        const page = await ctx.newPage(); page.on("pageerror", (e) => errors.push(e.message)); return { ctx, page, errors }; };
+      const gpx = `<gpx><trk><trkseg>${Array.from({ length: 251 }, (_, i) => `<trkpt lat="${(46.3 + i * 0.0009).toFixed(5)}" lon="10.3"><ele>${600 + i * 5}</ele></trkpt>`).join("")}</trkseg></trk></gpx>`;
+      // a kilometre west of the start, in the app
+      const a = await phone({ latitude: 46.301, longitude: 10.287 }, { app: true }), p = a.page; await p.goto(BASE_URL + "#/giro"); await p.waitForSelector("#ghave", { timeout: 45000 }); await p.click("#ghave"); await p.waitForSelector("#grPaste");
+      await p.setInputFiles("#grFile", { name: "g.gpx", mimeType: "application/gpx+xml", buffer: Buffer.from(gpx) }); await p.waitForFunction(() => /km/.test(document.querySelector("#grTrk").innerText)); await p.click("#grGo"); await p.waitForSelector("#giSend", { timeout: 40000 }); await p.click("#giSend");
+      const url = await p.evaluate(() => window.__shared), hash = new URL(url).hash; await p.click("dialog [data-close]"); await p.waitForSelector("#grJoin"); assert.equal(await p.locator(".grin").count(), 0, "in the app: no invitation to install it"); await p.fill("#grMe", "Rick"); await p.click("#grJoin button"); await p.waitForSelector("[data-gr=nav]", { timeout: 25000 });
+      assert.match(await p.locator(".grl").innerText(), /verso la partenza/); asked.length = 0; await p.click("[data-gr=nav]"); await p.waitForSelector("#navGr"); await p.click("dialog [data-close]");
+      for (let i = 0; i < 15 && !(await p.evaluate(() => window.__said.some((x) => /^La partenza è a/.test(x)))); i++) { await p.waitForTimeout(1200); await a.ctx.setGeolocation({ accuracy: 5, latitude: 46.301 + i * 1e-6, longitude: 10.287 }); }
+      assert.ok(await p.evaluate(() => window.__said.some((x) => /^La partenza è a/.test(x))), "heard: " + JSON.stringify([await p.evaluate(() => window.__said), asked.length])); const way = asked.find((l) => l.length === 2 && Math.abs(l[0][0] - 10.287) < 1e-3); assert.ok(way && Math.abs(way[1][1] - 46.3) < 1e-4 && Math.abs(way[1][0] - 10.3) < 1e-4, "to the start: " + JSON.stringify(asked)); assert.ok(Math.abs(+(await p.locator(".nvk").innerText()) - 26) <= 1, "one kilometre, then the whole route");
+      // the friend: Chrome without the app, then the app opened from its icon
+      const b = await phone({ latitude: 46.301, longitude: 10.287 }), q = b.page; await q.goto(url); await q.waitForSelector(".grin", { timeout: 45000 }); assert.match(await q.locator(".grin").innerText(), /Installa l'app/i); assert.ok(await q.locator("#grMe").isVisible(), "the browser stays possible");
+      await q.evaluate(() => localStorage.setItem("test_app", "1")); await q.goto(BASE_URL + "privacy.html"); await q.goto(BASE_URL); await q.waitForSelector("#grJoin", { timeout: 45000 }); assert.equal(new URL(q.url()).hash, hash); assert.equal(await q.locator(".grin").count(), 0);
+      // an installed app with its own memory: the link is pasted; and Telegram: out of there first
+      await q.evaluate(() => { location.hash = "#/giro"; }); await q.waitForSelector("#ghave"); await q.click("#ghave"); await q.fill("#grPaste", "Segui il Gruppetto: Sabato\n" + url); await q.waitForSelector("#grJoin", { timeout: 20000 });
+      const t = await phone({ latitude: 46.301, longitude: 10.287 }, { ua: UA + " Telegram-Android/12.1" }); await t.page.goto(url); await t.page.waitForSelector(".grin a", { timeout: 45000 }); assert.equal(await t.page.getAttribute(".grin a", "href"), `intent://${url.replace(/^https?:\/\//, "")}#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`);
+      assert.deepEqual([a.errors, b.errors, t.errors], [[], [], []]);
     } finally { await browser.close(); }
   });
 }

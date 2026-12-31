@@ -37,7 +37,7 @@ test("progress: minutes to each point, passed ones, off the route", () => {
   const a = at(50), b = at(150), c = at(250);
   assert.ok(a.k > 4.9 && a.k < 5.1 && a.e[0] > b.e[0] && b.e[0] > 5 && a.e[1] > a.e[0], JSON.stringify([a, b]));
   assert.equal(c.e[0], -1); assert.ok(c.e[1] > 0);
-  assert.deepEqual(progress({}, meta, { lat: 46.1, lon: 10.02, acc: 5 }, T0), { k: -1 }, "1.5 km away");
+  assert.deepEqual(progress({}, meta, { lat: 46.1, lon: 10.02, acc: 5 }, T0), { k: -1, w: 1 }, "1.5 km away, never been on it");
   assert.deepEqual(progress({}, readMeta({ v: 1, n: "x" }), { lat: 46, lon: 10 }, T0), {}, "a group without a route");
   for (const bad of [null, {}, { v: 2, n: "x" }, { v: 1 }]) assert.equal(readMeta(bad), null);
 });
@@ -128,4 +128,12 @@ test("the turns of a Giro travel with the group, on the shorter track too", () =
   const m = readMeta(JSON.parse(JSON.stringify(groupMeta({ name: "x", track: long, on: [], hints: h })))), t = maneuvers(m.hints, m.track.length);
   assert.equal(t.length, 2); assert.ok(Math.abs(m.track[t[0].i][0] - long[1000][0]) < 2e-4); assert.equal(t[0].k, maneuvers(h, 5001)[0].k); assert.equal(t[1].exit, 3);
   assert.deepEqual(readMeta(groupMeta({ name: "x", track, on: [] })).hints, []); assert.deepEqual(readMeta({ ...groupMeta({ name: "x", track, on: [] }), h: [["a"], [1, 2, 0, 0, null], [999, 2, 0, 0, 0]] }).hints, []);
+});
+
+test("on the way to the start is not off the route", () => {
+  const meta = readMeta(groupMeta({ name: "x", track, on: [climb("Passo", 12)] })), st = {}, M = 60000, far = { lat: 46.0, lon: 10.02, speed: 3 };
+  assert.deepEqual(progress(st, meta, far, T0), { k: -1, w: 1 }); assert.ok(progress(st, meta, { lat: 46.01, lon: 10, speed: 3 }, T0 + M).k > 0.8); assert.deepEqual(progress(st, meta, far, T0 + 2 * M), { k: -1 });
+  const cue = {}, l = (t) => [{ m: "a", n: "Rick", la: 46.0, lo: 10, k: 0.1, e: [30, 50], t }, { m: "b", n: "Sara", la: 46, lo: 10.02, k: -1, w: 1, t }]; let heard = [];
+  for (let i = 0; i < 8; i++) { const c = groupCue(cue, { list: l(T0 + i * M), meta, mine: "a", now: T0 + i * M, every: 5 * M }); if (c) heard.push(groupWords(c)); }
+  assert.ok(heard.length && heard.every((x) => /^Sara a 1,5 chilometri da te$/.test(x)), JSON.stringify(heard)); assert.equal(groupRows(l(T0), meta, 0, T0, "a").find((r) => r.m === "b").state, "start");
 });
