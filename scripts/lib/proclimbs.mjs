@@ -12,7 +12,7 @@ const STOP = new Set(("col cols cote coll colle collet passo pass pas monte mont
 export function words(s) {
   return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\(.*?\)/g, " ").split(/[^a-z0-9]+/).filter((t) => t.length > 2 && !STOP.has(t));
 }
-const HOME = { giro: [36, 6, 47.6, 19], tour: [41.2, -5.5, 51.6, 10], vuelta: [35.8, -9.6, 43.9, 4.5] };   // lat, lon, lat, lon
+export const HOME = { giro: [36, 6, 47.6, 19], tour: [41.2, -5.5, 51.6, 10], vuelta: [35.8, -9.6, 43.9, 4.5] };   // lat, lon, lat, lon
 const WEIGHT = { HC: 30, "1": 15, "2": 6, "3": 2, "4": 1 };
 const km = (a, b, c, d) => 111.2 * Math.hypot(a - c, (b - d) * Math.cos(a * Math.PI / 180));
 export const yearOf = (r) => +((/\d{4}/.exec(r) || [0])[0]);

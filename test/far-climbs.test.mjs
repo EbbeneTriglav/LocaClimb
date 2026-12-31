@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { chain, sideOf, catOf } from "../scripts/build_far_climbs.mjs";
+import { chain, sideOf, catOf, publishedId } from "../scripts/build_far_climbs.mjs";
 
 const read = (f) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
 
@@ -22,7 +22,16 @@ test("a side: length, gradients, exposure and category from the line and its hei
 
 test("every climb of far_climbs.json is in its region file; Willunga matches the race's own numbers", () => {
   const out = read("osm_passes_zz_far.json");
-  assert.deepEqual(out.map((c) => c.id), read("far_climbs.json").map((c) => "x-" + c.id));
+  assert.deepEqual(out.map((c) => c.id), read("far_climbs.json").map(publishedId));
   const v = out.find((c) => c.id === "x-willunga-hill").versanti[0];       // Tour Down Under 2027, stage 5: 3.0 km, 7.4%, 224 m, max 11%
   assert.ok(Math.abs(v.distance_km - 3) <= 0.1 && Math.abs(v.avgGradient - 7.4) <= 0.2 && Math.abs(v.endElevation - v.startElevation - 224) <= 5);
+});
+
+test("the famous walls: our numbers next to the races' own, one record each in the index (Rick 31/12/2026)", () => {
+  const out = read("osm_passes_zz_far.json"), index = read("osm_index.json"), far = read("osm_regions.json").indexOf("osm_passes_zz_far.json");
+  for (const [id, km, pct] of [["osm-5494813423", 1.1, 7.2], ["osm-280343288", 0.6, 11.6], ["x-paterberg", 0.36, 12.9], ["x-oude-kwaremont", 2.2, 4], ["x-mur-de-huy", 1.3, 9.6], ["x-bola-del-mundo", 11.4, 8.6]]) {
+    const v = out.find((c) => c.id === id).versanti[0];
+    assert.ok(Math.abs(v.distance_km - km) <= 0.15 && Math.abs(v.avgGradient - pct) <= 1.5, `${id}: ${v.distance_km} km ${v.avgGradient}%, official ${km} km ${pct}%`);
+    assert.deepEqual(index.filter((p) => p.id === id).map((p) => p.f), [far], id + ": only the hand-traced record");
+  }
 });
