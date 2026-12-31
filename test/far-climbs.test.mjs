@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { kmTable } from "../v2/lib/climb.mjs";
 import { mergeIndex } from "../v2/lib/data.mjs";
+import { compare } from "../scripts/lib/official.mjs";
 import { chain, cutLine, onCliff, sideOf, catOf, publishedId } from "../scripts/build_far_climbs.mjs";
 
 const read = (f) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
@@ -91,4 +92,20 @@ test("the bars km by km follow the real distance, not the points of the track", 
 test("a harder side added by hand gives the climb its difficulty and category", () => {
   const [c] = mergeIndex(read("osm_index.json").filter((p) => p.id === "osm-4644273077"), []);
   assert.deepEqual([c.difficulty, c.cat], [7, "1"]);
+});
+
+test("famous race climbs, first group (Rick 31/12/2026): each one agrees with the race's own figures", () => {
+  const refs = read("../scripts/ref/official_climbs.json"), out = read("osm_passes_zz_far.json"), index = read("osm_index.json");
+  for (const [id, name, km] of [["osm-262903346", "M\u00e9ribel - Col de la Loze", 21.5], ["osm-343488940", "Plateau de Solaison - Brison", 11.3], ["osm-503039093", "Hofmahdjoch", 8.6],
+    ["osm-1444385382", "Forcella di Pala Barzana", 9.2], ["x-ca-del-poggio", "Muro di Ca' del Poggio", 1.1], ["x-moncalvillo", "Alto de Moncalvillo", 8.3], ["osm-1685207532", "Col de la Biche - Croix de Famban", 10.5],
+    ["x-gt-mur-d-aurec-sur-loire", "Mur d'Aurec-sur-Loire", 3.2], ["x-ezaro", "Mirador de \u00c9zaro", 1.8], ["x-gt-chateau-de-montjuic", "Ch\u00e2teau de Montju\u00efc", 0.9], ["x-montmartre", "C\u00f4te de la Butte Montmartre", 1.1]]) {
+    const c = out.find((x) => x.id === id), m = refs.find((x) => x.name === name).m.find((x) => x.km === km), r = compare(m, c.versanti);
+    assert.equal(r.state, "ok", `${name}: ours ${r.km} km ${r.pct}%, race ${m.km} km ${m.pct}%`);
+    assert.ok(index.some((p) => p.id === id && p.hasV), id);
+  }
+  for (const id of ["osm-343488940", "osm-1685207532"]) assert.ok(index.filter((p) => p.id === id).length > 1, id + ": the sides it already had stay");
+  const loze = out.find((c) => c.id === "osm-262903346");   // both long sides start in Brides: only one record that has them all shows both (sameOrigin joins files)
+  assert.deepEqual(loze.versanti.map((v) => v.side), ["Da Brides-les-Bains per M\u00e9ribel", "Da Brides-les-Bains per Courchevel", "Da M\u00e9ribel", "Da Courchevel"]);
+  assert.equal(compare({ km: 26.4, pct: 6.5 }, [loze.versanti[1]]).state, "ok", "Tour 2025");
+  assert.ok(out.find((c) => c.id === "osm-1444385382").versanti[0].shut, "Pala Barzana: closed for OpenStreetMap");
 });
