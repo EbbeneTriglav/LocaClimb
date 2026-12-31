@@ -99,6 +99,14 @@ export function nice(s) {
   const t = String(s || ""); if (t !== t.toUpperCase() || !/[A-ZÀ-Ý]{3}/.test(t) || (t.length < 5 && !/ /.test(t))) return t;
   return t.toLowerCase().replace(/(^|[\s.'’/-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\.Le\b/g, ".le").replace(/ (Di|Del|Della|Dei|Delle|In|Al|A|E|Sul) /g, (m) => m.toLowerCase());
 }
+/* the stations to ask the trains of: the best guesses, but not neighbours on one line (Reggio Emilia -> Passo Resia, 31/12/2026:
+   Scuol, Ardez, Sagliains and Zernez took every place and Merano, three hours earlier, was never asked). list is ranked */
+export function spreadOut(list, max, km = 15) {
+  const out = [];
+  for (const s of list) if (out.length < max && !out.some((o) => havKm(o.lat, o.lon, s.lat, s.lon) < km)) out.push(s);
+  for (const s of list) if (out.length < max && !out.includes(s)) out.push(s);
+  return out;
+}
 export const rides = (it) => ((it && it.legs) || []).filter((l) => l.cat !== "self");
 /* an itinerary as the Giro shows it: the worst bike rule of its trains decides; a bus in the middle = no bike */
 export function itinView(it, rules) {

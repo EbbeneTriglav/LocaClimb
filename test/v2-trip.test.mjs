@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, viaLine, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, gapOn, viaGap, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
-import { itinView, bikeRule, planUrl, nice } from "../v2/lib/transit.mjs";
+import { itinView, bikeRule, planUrl, nice, spreadOut } from "../v2/lib/transit.mjs";
 
 const RULES = JSON.parse(readFileSync(new URL("../data/rail_bike_rules.json", import.meta.url), "utf8"));
 const BG = { lat: 45.6983, lon: 9.6773, name: "Bergamo" }, TIR = { lat: 46.2155, lon: 10.1665, name: "Tirano" }, STE = { lat: 46.5286, lon: 10.453, name: "Passo dello Stelvio" }, BOR = { lat: 46.468, lon: 10.372, name: "Bormio" };
@@ -129,4 +129,10 @@ test("Emilia-Romagna: the Tper trains are in no timetable, the page says so and 
 test("station names in capitals are written as on the signs", () => {
   assert.equal(nice("REGGIO EMILIA"), "Reggio Emilia"); assert.equal(nice("BOLOGNA C.LE"), "Bologna C.le"); assert.equal(nice("S.BENEDETTO DEL TRONTO"), "S.Benedetto del Tronto");
   assert.equal(nice("Ponte S.Pietro"), "Ponte S.Pietro"); assert.equal(nice("OEBB"), "OEBB"); assert.equal(nice(""), "");
+});
+
+test("the stations asked are not all on the same line", () => {
+  const s = (name, lat, lon) => ({ name, lat, lon }), l = [s("Scuol", 46.796, 10.281), s("Ardez", 46.774, 10.202), s("Sagliains", 46.763, 10.09), s("Landeck", 47.148, 10.565), s("Merano", 46.6727, 11.1498)];
+  assert.deepEqual(spreadOut(l, 3).map((x) => x.name), ["Scuol", "Landeck", "Merano"]);
+  assert.deepEqual(spreadOut(l.slice(0, 2), 3).map((x) => x.name), ["Scuol", "Ardez"], "nothing else: the neighbours are better than nothing");
 });

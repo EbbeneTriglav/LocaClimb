@@ -47,7 +47,7 @@ import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/sh
 import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance, joinAt, joinLine, hintsOnTrack, spokenDist } from "./lib/nav.mjs?v=127";
 import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=127";
 import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, mateSpot, spread, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=127";
-import { nice, rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=127";
+import { nice, spreadOut, rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=127";
 import { MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine, gapOn, viaGap, EST_WAIT } from "./lib/trip.mjs?v=127";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
@@ -3759,7 +3759,8 @@ async function trainOptions(a, b, iso, max) {
   const cand = pickStations((st && st.stations) || [], a, b, 15);
   if (!cand.length) return { st, opts: [], none: true };
   const rk = roadKm(await fetch(roadTableUrl([...cand, a], b)).then((r) => r.json()).catch(() => null), cand.length + 1);   // the last one: the ride all the way from home
-  const best = cand.map((s, i) => ({ ...s, road: rk[i] })).sort((x, y) => guessHours(x) - guessHours(y)).slice(0, max);
+  const ranked = cand.map((s, i) => ({ ...s, road: rk[i] })).sort((x, y) => guessHours(x) - guessHours(y));
+  const best = spreadOut(ranked, max);
   if (!TRIP.until && Date.parse(iso) > Date.now() + 45 * 864e5) await askPlan(a, best[0], iso, { n: 3 });   // far away: first learn where the timetables end, one question instead of five
   const opts = await Promise.all(best.map(async (s) => { const r = await askPlan(a, s, iso, { n: 3 }); return { st: s, src: r.src, its: bikeable(r.its, TRULES), pick: 0 }; }));
   return { st, home: rk[cand.length], opts: opts.filter((o) => o.its.length).map((o) => ({ ...o, eta: Date.parse(o.its[0].arr) + (o.st.road != null ? o.st.road : o.st.toT * 1.4) / 18 * 3600000 })).sort((x, y) => x.eta - y.eta) };
