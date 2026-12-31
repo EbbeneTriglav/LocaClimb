@@ -1,11 +1,52 @@
 {
- "_comment": "Creato in automatico da promote_discover.mjs: si pubblicano i gruppi in 'publish'. Per togliere una salita aggiungi il suo id in 'no'.",
- "publish": [
-  "nuova",
-  "doppione"
+ "_comment": "31/12/2026: searched again with the low-hill thresholds; the climbs already published stay (ok), the new ones wait until they have been measured. Then: publish = nuova, doppione, piccola. Per togliere una salita aggiungi il suo id in 'no'.",
+ "publish": [],
+ "ok": [
+  "osm-rt4985913x483999",
+  "osm-rt5005039x538753",
+  "osm-rt5024885x573330",
+  "osm-rt5035337x595279",
+  "osm-rt5039625x589624",
+  "osm-rt5056541x619531",
+  "osm-rt5056561x561569"
  ],
- "ok": [],
  "no": [],
  "noAt": [],
- "okAt": []
+ "okAt": [
+  {
+   "id": "osm-rt4985913x483999",
+   "lat": 49.85913,
+   "lon": 4.83999
+  },
+  {
+   "id": "osm-rt5005039x538753",
+   "lat": 50.05039,
+   "lon": 5.38753
+  },
+  {
+   "id": "osm-rt5024885x573330",
+   "lat": 50.24885,
+   "lon": 5.7333
+  },
+  {
+   "id": "osm-rt5035337x595279",
+   "lat": 50.35337,
+   "lon": 5.95279
+  },
+  {
+   "id": "osm-rt5039625x589624",
+   "lat": 50.39625,
+   "lon": 5.89624
+  },
+  {
+   "id": "osm-rt5056541x619531",
+   "lat": 50.56541,
+   "lon": 6.19531
+  },
+  {
+   "id": "osm-rt5056561x561569",
+   "lat": 50.56561,
+   "lon": 5.61569
+  }
+ ]
 }

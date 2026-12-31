@@ -76,6 +76,7 @@ test("nameTop: peak, then place, then road, then nearest town", () => {
   assert.equal(nameTop(t, [], [{ lat: 44.005, lon: 11.0, name: "Montepiano" }], null, null), "Montepiano");
   assert.equal(nameTop(t, [], [], "Via di San Luca", "Bologna"), "Via di San Luca");
   assert.equal(nameTop(t, [], [], "SP 24", "Loiano"), "Salita presso Loiano");
+  assert.equal(nameTop(t, [{ lat: 44.001, lon: 11.0, name: "365.5" }], [], null, "Loiano"), "Salita presso Loiano", "a spot height is not a name");
 });
 
 test("every region is well formed and the masks work both ways", () => {
@@ -122,4 +123,10 @@ test("a short flat start (under flatKm) is kept", () => {
   const cum = [], el = [];
   for (let k = 0; k <= 80; k++) { const km = k * 0.1; cum.push(km); el.push(300 + (km <= 1.5 ? km * 10 : 15 + (km - 1.5) * 60)); }
   assert.equal(flatCutBase(cum, el, 0, cum.length - 1, 2.0, 2.5), 0);
+});
+
+test("low hills: a 60 m hill is a top with their thresholds and not with the others", () => {
+  const up = Array.from({ length: 14 }, (_, i) => 30 + i * 5), down = up.slice(0, -1).reverse(), g = road([...up, ...down]);
+  assert.equal(findRoadTops(g, DISCOVER_REGIONS.denmark).length, 1);
+  assert.equal(findRoadTops(g, DISCOVER_REGIONS.er).length, 0);
 });

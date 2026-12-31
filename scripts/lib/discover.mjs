@@ -24,6 +24,13 @@ import { ZONES } from "./zones.mjs";
 const GF = "https://download.geofabrik.de/europe/italy/";
 const HILLS = { prom: 120, minEle: 150, domKm: 1.0, minSepKm: 1.5, knownKm: 1.5, flatKm: 2.0, flatPct: 2.5 };   // Appennino, colline
 const ALPS = { prom: 150, minEle: 300, domKm: 1.0, minSepKm: 1.5, knownKm: 1.5, flatKm: 2.0, flatPct: 2.5 };    // Alpi e prealpi
+/* Low hills (Rick 31/12/2026: Denmark, Netherlands, Luxembourg, Belgium): there 50 m of climbing are a climb people ride to,
+   and tops are close to each other. A zone gets these with "low": "<date>" in zones.json; the date also makes
+   discover_next.mjs search it again when its last run is older (the thresholds changed that day).
+   saddleM / capKm: buildSide and buildVersanti of the builder. With 80 m of tolerance a side would go down one hill, over the
+   next one and down again; 12 km of road are more than any climb there. */
+const LOW = { low: true, prom: 50, minEle: 20, domKm: 0.5, minSepKm: 1.0, knownKm: 0.8, flatKm: 0.5, flatPct: 2.5, saddleM: 25, capKm: 12 };
+const thresholds = (z) => (z.low ? { ...LOW, since: z.low } : z.terrain === "alps" ? ALPS : HILLS);
 export const DISCOVER_REGIONS = {
   er: { ...HILLS,
     label: "Emilia-Romagna (Appennino, con i bordi toscani e marchigiani)",
@@ -50,7 +57,7 @@ export const ITALY_REGIONS = Object.keys(DISCOVER_REGIONS);
    thresholds by terrain, the zone's own extracts, its discoverBbox (or bbox) as the clip. */
 for (const z of ZONES) {
   if (!z.discover || DISCOVER_REGIONS[z.id]) continue;
-  DISCOVER_REGIONS[z.id] = { ...(z.terrain === "alps" ? ALPS : HILLS), label: z.label || z.id, pbf: z.pbf.slice(), bbox: z.discoverBbox || z.bbox || "", zone: true };
+  DISCOVER_REGIONS[z.id] = { ...thresholds(z), label: z.label || z.id, pbf: z.pbf.slice(), bbox: z.discoverBbox || z.bbox || "", zone: true };
 }
 /* A zone whose discover output is too big for one file (Cloudflare: 25 MiB per file, see
    test/asset-size.test.mjs) is searched in parts: discover:false + discoverParts [{ id, label,
@@ -60,7 +67,7 @@ for (const z of ZONES) {
 for (const z of ZONES) {
   for (const p of (z.discoverParts || [])) {
     if (DISCOVER_REGIONS[p.id]) continue;
-    DISCOVER_REGIONS[p.id] = { ...(z.terrain === "alps" ? ALPS : HILLS), label: p.label || p.id, pbf: z.pbf.slice(), bbox: p.bbox, zone: true, partOf: z.id };
+    DISCOVER_REGIONS[p.id] = { ...thresholds(z), label: p.label || p.id, pbf: z.pbf.slice(), bbox: p.bbox, zone: true, partOf: z.id };
   }
 }
 /* Regions: bbox = osmium "minlon,minlat,maxlon,maxlat". Optional masks to leave out a plain:
@@ -203,7 +210,8 @@ export function dropKnown(tops, known, km) {
    rare at a summit, refs are not) are skipped. */
 export function nameTop(t, peaks, places, roadName, nearTown) {
   let best = null, bd = 0.6;
-  for (const p of peaks) { const d = havKm(t.lat, t.lon, p.lat, p.lon); if (d < bd) { bd = d; best = p.name; } }
+  for (const p of peaks) { if (!/\p{L}/u.test(p.name)) continue;   // spot heights mapped as a name ("365.5", Luxembourg)
+    const d = havKm(t.lat, t.lon, p.lat, p.lon); if (d < bd) { bd = d; best = p.name; } }
   if (best) return best;
   bd = 0.8;
   for (const p of places) { const d = havKm(t.lat, t.lon, p.lat, p.lon); if (d < bd) { bd = d; best = p.name; } }
