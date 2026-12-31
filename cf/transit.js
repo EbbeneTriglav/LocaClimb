@@ -217,11 +217,11 @@ export async function handleTransit(request, env, ctx) {
   const key = new Request(isPlan ? planKey(url.origin, q) : stopsKey(url.origin, q));
   const hit = cache && (await cache.match(key));
   if (hit) return hit;
-  let body = null, until = null;
+  let body = null, until = null, down = false;
   try {
     const list = isPlan ? await motisPlan(q) : await motisStops(lat, lon, km);
     if (list.length) body = isPlan ? { source: "transitous", itineraries: list } : { source: "transitous", stations: list };
-  } catch (e) { until = (e && e.until) || null; }   // fall back
+  } catch (e) { until = (e && e.until) || null; down = !until; }   // fall back
   if (!body && here) {
     try {
       const list = isPlan ? await herePlan(q, here) : await hereStops(lat, lon, km, here);
@@ -229,7 +229,7 @@ export async function handleTransit(request, env, ctx) {
     } catch { /* both down */ }
   }
   if (!body) body = isPlan ? { source: null, itineraries: [], ...(until ? { until } : {}) } : { source: null, stations: [] };
-  const res = json(body, 200);
+  const res = json(body, 200, body.source ? null : { "Cache-Control": "no-store", ...(down ? { "X-Down": "1" } : {}) });   // X-Down: no answer, not "no trains"
   if (cache && body.source) {
     const h = new Headers(res.headers); h.set("Cache-Control", "public, max-age=" + (isPlan ? TTL_PLAN : TTL_STOPS));
     const put = cache.put(key, new Response(JSON.stringify(body), { status: 200, headers: h }));

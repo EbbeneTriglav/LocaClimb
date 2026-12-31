@@ -132,6 +132,9 @@ test("the page \"Bici + treno\": buses on request, the stops on the way, and the
     await ask(""); assert.doesNotMatch(decodeURIComponent(seen[1]), /BUS/);
     globalThis.fetch = async () => new Response(JSON.stringify({ error: "query time 2027-06-12 is outside of loaded timetable window [2026-11-30 00:00, 2027-03-21 00:00[" }), { status: 400 });
     assert.deepEqual(await ask(""), { source: null, itineraries: [], until: "2027-03-21" });
+    globalThis.fetch = async () => new Response("busy", { status: 503 });
+    const r = await handleTransit(new Request("https://locaride.app/api/transit/plan?from=45.7,9.6&to=46.2,10.17&time=2027-01-02T08:00:00Z"), {}, null);
+    assert.equal(r.headers.get("X-Down"), "1", "no answer is not \"no trains\""); assert.equal(r.headers.get("Cache-Control"), "no-store");
   } finally { globalThis.fetch = real; }
   assert.notEqual(planKey("x", new URLSearchParams("from=1,2&to=3,4&time=2027-01-02T08:00:00Z&bus=1")), planKey("x", new URLSearchParams("from=1,2&to=3,4&time=2027-01-02T08:00:00Z")));
 });

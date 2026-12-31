@@ -3760,6 +3760,7 @@ async function trainOptions(a, b, iso, max) {
   if (!cand.length) return { st, opts: [], none: true };
   const rk = roadKm(await fetch(roadTableUrl([...cand, a], b)).then((r) => r.json()).catch(() => null), cand.length + 1);   // the last one: the ride all the way from home
   const best = cand.map((s, i) => ({ ...s, road: rk[i] })).sort((x, y) => guessHours(x) - guessHours(y)).slice(0, max);
+  if (!TRIP.until && Date.parse(iso) > Date.now() + 45 * 864e5) await askPlan(a, best[0], iso, { n: 3 });   // far away: first learn where the timetables end, one question instead of five
   const opts = await Promise.all(best.map(async (s) => { const r = await askPlan(a, s, iso, { n: 3 }); return { st: s, src: r.src, its: bikeable(r.its, TRULES), pick: 0 }; }));
   return { st, home: rk[cand.length], opts: opts.filter((o) => o.its.length).map((o) => ({ ...o, eta: Date.parse(o.its[0].arr) + (o.st.road != null ? o.st.road : o.st.toT * 1.4) / 18 * 3600000 })).sort((x, y) => x.eta - y.eta) };
 }
@@ -3807,8 +3808,8 @@ function trainHtml() {
     card = `<div class="trcard"><div class="trh"><span class="tri" aria-hidden="true">${ICON.train}</span><div><b data-noi18n>Andata · ${esc(v.names || "Treno")}</b>
         <span class="mu" data-noi18n>${esc(v.from)} ${hm(v.dep)} → ${esc(v.to)} ${hm(v.arr)} · ${trDur((Date.parse(v.arr) - Date.parse(v.dep)) / 60000)}${v.changes ? " · " + v.changes + (v.changes === 1 ? " cambio" : " cambi") : ""}</span></div></div>
       ${v.ride ? `<p class="note small" data-noi18n>${esc(tr("Parti da casa alle"))} <b>${hm(v.leave)}</b>: ${v.ride} min ${esc(tr("in bici fino a"))} ${esc(v.from)}</p>` : ""}
-      <p class="trb"><span class="pill ${tone}"${v.prices[0] ? " data-noi18n" : ""}>${esc(v.prices[0] || { yes: "Bici a bordo", check: "Bici: da verificare", reserve: "Bici con prenotazione", no: "Bici non ammessa" }[v.bike])}</span></p>
-      <p class="note small mu" data-noi18n>${esc(v.rule.note || "")}</p>
+      <p class="trb"><span class="pill ${tone}"${v.prices[0] ? " data-noi18n" : ""}>${v.prices[0] ? esc(tr(v.prices[0])) : esc({ yes: "Bici a bordo", check: "Bici: da verificare", reserve: "Bici con prenotazione", no: "Bici non ammessa" }[v.bike])}</span></p>
+      <p class="note small mu" data-noi18n>${esc(tr(v.rule.note || ""))}</p>
       ${G.eta && !G.busy ? `<p class="note small" data-noi18n>${esc(tr("In bici dalla stazione: all'arrivo verso le"))} <b>${hm(new Date(Date.parse(v.arr) + (G.eta[G.eta.length - 1] + 5) * 60000).toISOString())}</b></p>` : ""}
       ${dayHtml()}
       <div class="actions"><button type="button" class="btn" id="trMore">Altri orari e ritorno</button>${v.tickets.map((x) => `<a class="btn pri" href="${esc(x.url)}" target="_blank" rel="noopener" data-noi18n>Biglietto ${esc(x.op)}</a>`).join("")}</div></div>`;
@@ -3881,10 +3882,11 @@ const TRIP = { t: null, a: null, b: null, date: "", start: "08:00", prop: null, 
 const tripBike = () => (FOOT_PROFILES.has(G.profile) ? "fastbike" : G.profile || "fastbike");
 /* one timetable question; beyond the last day of the timetables the same weekday inside them stands for it (said on the card) */
 async function askPlan(from, to, iso, { n = 4, home = false, bus = false } = {}) {
-  const get = async (x) => fetch(planUrl(from, to, x, n, home, bus)).then((r) => r.json()).catch(() => null);
+  const one = (x) => fetch(planUrl(from, to, x, n, home, bus)).then(async (r) => { const j = await r.json(); return r.headers.get("X-Down") ? { ...j, down: true } : j; }).catch(() => null);
+  const get = async (x) => { let j = await one(x); if (!j || j.down) { await later(800); j = await one(x); } return j; };   // no answer: once more
   let day = TRIP.until ? likeDay(iso, TRIP.until) : { iso, days: 0 }, j = await get(day.iso);
   if (j && j.until && !day.days) { TRIP.until = j.until; day = likeDay(iso, j.until); if (day.days) j = await get(day.iso); }
-  return { src: j && j.source, down: !j, like: day.days ? day.iso : null, its: day.days ? shiftIts(j && j.itineraries, day.days) : (j && j.itineraries) || [] };
+  return { src: j && j.source, down: !j || !!j.down, like: day.days ? day.iso : null, its: day.days ? shiftIts(j && j.itineraries, day.days) : (j && j.itineraries) || [] };
 }
 /* a ridden stretch: km, metres, minutes. An end BRouter cannot reach moves to OSRM's road; no BRouter at all: OSRM's line, 18 km/h */
 async function askRide(a, b) {
