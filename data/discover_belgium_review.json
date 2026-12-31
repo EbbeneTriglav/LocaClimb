@@ -1,6 +1,10 @@
 {
- "_comment": "31/12/2026: searched again with the low-hill thresholds; the climbs already published stay (ok), the new ones wait until they have been measured. Then: publish = nuova, doppione, piccola. Per togliere una salita aggiungi il suo id in 'no'.",
- "publish": [],
+ "_comment": "31/12/2026: low hills measured and published (Rick: procedi con le colline). Per togliere una salita aggiungi il suo id in 'no'.",
+ "publish": [
+  "nuova",
+  "doppione",
+  "piccola"
+ ],
  "ok": [
   "osm-rt4985913x483999",
   "osm-rt5005039x538753",
