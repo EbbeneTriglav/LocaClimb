@@ -3,7 +3,8 @@
  * build_far_climbs.mjs - famous climbs where no region is built (Rick 29/12/2026: Willunga Hill for the Tour Down Under;
  * far zones are not searched any more since 24/12). By hand, one climb at a time:
  *
- *   node scripts/build_far_climbs.mjs            (needs network and pngjs: npm install pngjs --no-save)
+ *   node scripts/build_far_climbs.mjs [id ...]   (needs network and pngjs: npm install pngjs --no-save)
+ *   with ids only those (and the new ones) are traced, the others stay as they are in the output file
  *
  * data/far_climbs.json (human-owned) says which OSM ways make each side, from the bottom to the top. This script takes
  * their geometry (Overpass) and the Terrarium heights of the main build, and writes data/osm_passes_zz_far.json: a region
@@ -13,6 +14,8 @@
  * hand-traced climb wins over a region file with the same id (build_osm_index.mjs). "as": keeps the id the climb already had,
  * so links, favourites and events go on working; without it the id is "x-" + id. "plus": true only adds the side to the climb of
  * the region file, whose other sides stay. A side can start and end in the middle of a way: "from" and "to", [lat, lon].
+ * "dz": metres added to every height, where the terrain model sits above sea level as the maps give it (Finland: 13-27 m, measured
+ * against Copernicus on 30 points of each climb, 31/12/2026); gradients and gain do not change.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -81,16 +84,21 @@ async function main() {
     }
     return s;
   };
+  const only = new Set(process.argv.slice(2)), old = new Map(only.size ? JSON.parse(await readFile(dataPath(OUT), "utf8")).map((p) => [p.id, p]) : []);
+  const todo = src.filter((c) => !old.has(publishedId(c)) || only.has(c.id)), ids = [...new Set(todo.flatMap((c) => c.sides.flatMap((s) => s.ways)))], g = new Map();
+  if (ids.length) {                                                  // one request for all of them: the public server allows few
+    const r = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "LocaRide (locaride.app)" },
+      body: "data=" + encodeURIComponent(`[out:json][timeout:120];way(id:${ids.join(",")});out geom;`) });
+    if (!r.ok) throw new Error("Overpass " + r.status);
+    for (const w of (await r.json()).elements) g.set(w.id, w.geometry.map((q) => [q.lat, q.lon]));
+  }
   const out = [];
   for (const c of src) {
-    const ids = c.sides.flatMap((s) => s.ways), r = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "LocaRide (locaride.app)" },
-      body: "data=" + encodeURIComponent(`[out:json][timeout:60];way(id:${ids.join(",")});out geom;`) });
-    if (!r.ok) throw new Error("Overpass " + r.status);
-    const g = new Map((await r.json()).elements.map((w) => [w.id, w.geometry.map((q) => [q.lat, q.lon])]));
+    if (!todo.includes(c)) { out.push(old.get(publishedId(c))); continue; }
     const versanti = [];
     for (const s of c.sides) {
       const line = cutLine(chain(s.ways.map((id) => { if (!g.has(id)) throw new Error(c.id + ": way " + id + " not found"); return g.get(id); })), s.from, s.to), el = [];
-      for (const q of line) el.push(await height(q));
+      for (const q of line) el.push(await height(q) + (c.dz || 0));
       const v = sideOf(s.name, line, el); versanti.push({ ...v, cat: catOf(v) });
     }
     const top = versanti[0].track.at(-1), ele = Math.max(...versanti.map((v) => v.endElevation));
