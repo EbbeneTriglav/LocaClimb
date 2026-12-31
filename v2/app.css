@@ -425,8 +425,8 @@ a { color: var(--lnk); }
 .warnbox p { margin: 0; font-size: 14px; color: var(--tx); }
 .warnbox .btn { justify-self: start; height: 40px; font-size: 15px; }
 /* winter closure of the pass (lib/closures.mjs): red when closed, amber in the closing/reopening window */
-.warnbox.wc.bad { border-color: var(--g4); background: rgba(232,67,74,.10); } .warnbox.wc.bad b { color: var(--badtx); }
-.warnbox.wc p.small { font-size: 13px; } .warnbox.wc .mu, .wcline .mu { color: var(--mu); }
+.warnbox.wc.bad, .shutbox { border-color: var(--g4); background: rgba(232,67,74,.10); } .warnbox.wc.bad b, .shutbox b { color: var(--badtx); }
+.warnbox.wc p.small, .shutbox p.small { font-size: 13px; } .shutbox { margin: 16px 0; } .shutbox .mu { color: var(--mu); } .sides .shut { font-style: normal; opacity: .75; } .warnbox.wc .mu, .wcline .mu { color: var(--mu); }
 .wcline { margin: 10px 0 0; } .wcline b { font-family: var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--mu); }
 .wcshut { margin: 12px 0 0; }
 .wck { color: var(--badtx); }
