@@ -133,6 +133,6 @@ test("station names in capitals are written as on the signs", () => {
 
 test("the stations asked are not all on the same line", () => {
   const s = (name, lat, lon) => ({ name, lat, lon }), l = [s("Scuol", 46.796, 10.281), s("Ardez", 46.774, 10.202), s("Sagliains", 46.763, 10.09), s("Landeck", 47.148, 10.565), s("Merano", 46.6727, 11.1498)];
-  assert.deepEqual(spreadOut(l, 3).map((x) => x.name), ["Scuol", "Landeck", "Merano"]);
+  assert.deepEqual(spreadOut(l, 4).map((x) => x.name), ["Scuol", "Ardez", "Landeck", "Merano"]);
   assert.deepEqual(spreadOut(l.slice(0, 2), 3).map((x) => x.name), ["Scuol", "Ardez"], "nothing else: the neighbours are better than nothing");
 });

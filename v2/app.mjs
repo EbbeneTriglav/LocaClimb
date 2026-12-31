@@ -3999,7 +3999,7 @@ async function tripPropose() {
   const t0 = at(TRIP.date, TRIP.start), { opts } = await trainOptions(a, b, new Date(t0).toISOString(), 4), x = gapOn(TRULES, a, b);
   // from an area whose trains we do not have (Emilia-Romagna): also with one of them to the hub, its hours guessed and said
   if (x && x.side === "from") {
-    const far = await trainOptions(x.hub, b, new Date(t0 + (EST_WAIT + x.est + BUFFER_MIN) * 60000).toISOString(), 3), best = far.opts[0];
+    const far = await trainOptions(x.hub, b, new Date(t0 + (EST_WAIT + x.est + BUFFER_MIN) * 60000).toISOString(), 4), best = far.opts[0];
     if (best && (!opts.length || best.eta < opts[0].eta - 15 * 60000)) opts.unshift({ ...best, gap: x });
   }
   if (TRIP.prop !== P) return;
