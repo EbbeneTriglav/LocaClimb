@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { chain, sideOf, catOf, publishedId } from "../scripts/build_far_climbs.mjs";
+import { chain, cutLine, sideOf, catOf, publishedId } from "../scripts/build_far_climbs.mjs";
 
 const read = (f) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
 
@@ -29,9 +29,28 @@ test("every climb of far_climbs.json is in its region file; Willunga matches the
 
 test("the famous walls: our numbers next to the races' own, one record each in the index (Rick 31/12/2026)", () => {
   const out = read("osm_passes_zz_far.json"), index = read("osm_index.json"), far = read("osm_regions.json").indexOf("osm_passes_zz_far.json");
-  for (const [id, km, pct] of [["osm-5494813423", 1.1, 7.2], ["osm-280343288", 0.6, 11.6], ["x-paterberg", 0.36, 12.9], ["x-oude-kwaremont", 2.2, 4], ["x-mur-de-huy", 1.3, 9.6], ["x-bola-del-mundo", 11.4, 8.6]]) {
+  for (const [id, km, pct] of [["osm-5494813423", 1.1, 7.2], ["osm-280343288", 0.6, 11.6], ["x-paterberg", 0.36, 12.9], ["x-oude-kwaremont", 2.2, 4], ["x-mur-de-huy", 1.3, 9.6], ["x-bola-del-mundo", 11.4, 8.6],
+    ["x-gt-cote-de-domancy", 2.5, 9.4], ["x-laguna-negra", 8.6, 5.8], ["x-gt-bardonecchia-jafferau", 7.2, 9], ["x-orcieres-merlette", 7.1, 6.7], ["x-molenberg", 0.46, 7], ["x-kanarieberg", 1, 7.7]]) {
     const v = out.find((c) => c.id === id).versanti[0];
     assert.ok(Math.abs(v.distance_km - km) <= 0.15 && Math.abs(v.avgGradient - pct) <= 1.5, `${id}: ${v.distance_km} km ${v.avgGradient}%, official ${km} km ${pct}%`);
     assert.deepEqual(index.filter((p) => p.id === id).map((p) => p.f), [far], id + ": only the hand-traced record");
+  }
+});
+
+test("a way can be left in its middle, a roundabout is ridden from entrance to exit, a side can start inside a way", () => {
+  const p = (i, j = 0) => [45 + i * 0.001, 9 + j * 0.001], long = [p(0), p(1), p(2), p(3)];
+  assert.deepEqual(chain([long, [p(2), p(2, 1)]]), [p(0), p(1), p(2), p(2, 1)], "left at the junction");
+  const ring = [p(1), p(2, 1), p(3), p(2, -1), p(1)];
+  assert.deepEqual(chain([[p(0), p(1)], ring, [p(3), p(4)]]), [p(0), p(1), p(2, 1), p(3), p(4)]);
+  assert.deepEqual(cutLine(long, p(1), p(2)), [p(1), p(2)]);
+  assert.deepEqual(cutLine(long), long);
+  assert.throws(() => cutLine(long, p(2), p(1)), /riding order/);
+});
+
+test("plus: the hand-traced side joins the climb of the region file, whose other sides stay", () => {
+  const index = read("osm_index.json"), files = read("osm_regions.json"), far = files.indexOf("osm_passes_zz_far.json");
+  for (const id of ["osm-392484", "osm-30839972", "osm-4230019180"]) {
+    const fs = index.filter((p) => p.id === id).map((p) => p.f);
+    assert.ok(fs.includes(far) && fs.length > 1, id);
   }
 });

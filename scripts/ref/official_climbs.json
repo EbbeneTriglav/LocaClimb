@@ -2,7 +2,7 @@
 {"name":"Cathédrale de Monreale","lat":38.0819,"lon":13.2921,"race":"giro","m":[{"km":1.2,"pct":3.7,"src":["giro2020-1"]}]},
 {"name":"Santa Ninfa","lat":37.7667,"lon":12.8833,"race":"giro","m":[{"km":4.3,"pct":4.1,"src":["giro2020-2"]}]},
 {"name":"Agrigente","lat":37.3125,"lon":13.575,"race":"giro","m":[{"km":3.7,"pct":5.3,"src":["giro2020-2"]}]},
-{"name":"Etna","lat":37.7508,"lon":14.9932,"race":"giro","m":[{"km":18.6,"pct":6.7,"src":["giro2020-3"]},{"km":22.8,"pct":5.9,"src":["giro2022-4"]}]},
+{"name":"Etna","lat":37.7508,"lon":14.9932,"race":"giro","m":[{"km":18.6,"pct":6.7,"src":["giro2020-3"]},{"km":22.8,"pct":5.9,"src":["giro2022-4"]}],"visto":"il 2020 arrivava a Piano Provenzana e il 2022 al Rifugio Sapienza partendo piu' in basso: tracciata a mano da Nicolosi, Zafferana e Ragalna (31/12/2026)"},
 {"name":"Portella Mandrazzi","lat":null,"lon":null,"race":"giro","m":[{"km":12.4,"pct":5.2,"src":["giro2020-4"]},{"km":19.6,"pct":4,"src":["giro2022-5"]}]},
 {"name":"Catanzaro","lat":38.9,"lon":16.6,"race":"giro","m":[{"km":3.5,"pct":5.3,"src":["giro2020-5"]}]},
 {"name":"Triolo","lat":50.6167,"lon":3.1411,"race":"giro","m":[{"km":10.1,"pct":5.3,"src":["giro2020-5"]}]},
@@ -351,7 +351,7 @@
 {"name":"Col de Bluffy","lat":45.8732,"lon":6.2123,"race":"tour","m":[{"km":1.5,"pct":5.6,"src":["tour2018-10"]}]},
 {"name":"Col de la Croix Fry","lat":45.8767,"lon":6.4047,"race":"tour","m":[{"km":11.3,"pct":7,"src":["tour2018-10"]}]},
 {"name":"Montée du Plateau des Glières","lat":null,"lon":null,"race":"tour","m":[{"km":6,"pct":11.2,"src":["tour2018-10","tour2020-18"]}]},
-{"name":"Col de Romme","lat":46.03,"lon":6.5739,"race":"tour","m":[{"km":8.8,"pct":8.9,"src":["tour2018-10"]}]},
+{"name":"Col de Romme","lat":46.03,"lon":6.5739,"race":"tour","m":[{"km":8.8,"pct":8.9,"src":["tour2018-10"]}],"visto":"da Cluses la D119 risulta chiusa per lavori su OpenStreetMap (31/12/2026): il versante della corsa manca apposta, da rimettere alla riapertura"},
 {"name":"Col de la Colombière","lat":45.9922,"lon":6.4756,"race":"tour","m":[{"km":7.5,"pct":8.5,"src":["tour2018-10"]},{"km":11.7,"pct":5.8,"src":["tour2016-20"]}]},
 {"name":"Montée de Bisanne","lat":45.7471,"lon":6.5057,"race":"tour","m":[{"km":12.4,"pct":8.2,"src":["tour2018-11","tour2016-19"]}]},
 {"name":"Col du Pré","lat":45.6903,"lon":6.5978,"race":"tour","m":[{"km":12.6,"pct":7.7,"src":["tour2018-11","tour2025-19"]}]},
@@ -900,7 +900,7 @@
 {"name":"Port del Cantó","lat":null,"lon":null,"race":"vuelta","m":[{"km":24.9,"pct":4.4,"src":["vuelta2025-7"]}]},
 {"name":"Puerto de la Creu de Perves","lat":null,"lon":null,"race":"vuelta","m":[{"km":5.7,"pct":6.3,"src":["vuelta2025-7"]}]},
 {"name":"Coll de L'Espina","lat":null,"lon":null,"race":"vuelta","m":[{"km":7.2,"pct":5.7,"src":["vuelta2025-7"]}]},
-{"name":"Cerler","lat":42.5947,"lon":0.5392,"race":"vuelta","m":[{"km":12.1,"pct":5.9,"src":["vuelta2025-7"]}]},
+{"name":"Cerler","lat":42.5947,"lon":0.5392,"race":"vuelta","m":[{"km":12.1,"pct":5.9,"src":["vuelta2025-7"]}],"visto":"la Vuelta arriva all'Ampriu, che da noi e' «Carretera de Ampriu»: 12,9 km al 5,8% (31/12/2026)"},
 {"name":"Valdezcaray","lat":42.2546,"lon":-2.9689,"race":"vuelta","m":[{"km":4.1,"pct":7.5,"src":["vuelta2025-9"]}]},
 {"name":"Alto de las Coronas","lat":null,"lon":null,"race":"vuelta","m":[{"km":7.5,"pct":4.4,"src":["vuelta2025-10"]}]},
 {"name":"Larra-Belagua","lat":42.955,"lon":-0.8,"race":"vuelta","m":[{"km":9.4,"pct":6.1,"src":["vuelta2025-10"]}]},
@@ -939,5 +939,9 @@
 {"name":"Paterberg","lat":50.7821,"lon":3.549,"race":"fiandre","m":[{"km":0.36,"pct":12.9,"src":["fiandre2026"]}]},
 {"name":"Oude Kwaremont","lat":50.7687,"lon":3.5307,"race":"fiandre","m":[{"km":2.2,"pct":4,"src":["fiandre2026"]}]},
 {"name":"Mur de Huy","lat":50.5143,"lon":5.2487,"race":"freccia","m":[{"km":1.3,"pct":9.6,"src":["freccia-vallone"]}]},
-{"name":"Bola del Mundo","lat":40.785,"lon":-3.98,"race":"vuelta","m":[{"km":11.4,"pct":8.6,"src":["vuelta2012"]}]}
+{"name":"Bola del Mundo","lat":40.785,"lon":-3.98,"race":"vuelta","m":[{"km":11.4,"pct":8.6,"src":["vuelta2012"]}]},
+{"name":"Côte de Domancy","lat":45.9059,"lon":6.6419,"race":"tour","m":[{"km":2.5,"pct":9.4,"src":["tour2023-16"]}]},
+{"name":"Molenberg","lat":50.8607,"lon":3.7043,"race":"fiandre","m":[{"km":0.46,"pct":7,"src":["fiandre"]}]},
+{"name":"Kanarieberg","lat":50.766,"lon":3.6484,"race":"fiandre","m":[{"km":1.0,"pct":7.7,"src":["fiandre"]}]},
+{"name":"Bardonecchia (Jafferau)","lat":45.0805,"lon":6.7315,"race":"giro","m":[{"km":7.2,"pct":9,"src":["giro2018-19"]}]}
 ]
