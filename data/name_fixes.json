@@ -87,5 +87,10 @@
  "osm-6033763793": {"name": "Tre Cime di Lavaredo (Rifugio Auronzo)", "why": "the toll road to Rifugio Auronzo; Forcella Longeres is the OSM saddle beside it, nobody looks for it by that name (check on Google, 31/12/2026)"},
  "osm-21835110": {"name": "Grossglockner (Hochtor)", "why": "Hochtor is the top of the Grossglockner road, the name cyclists use (31/12/2026)"},
  "osm-1123226364": {"name": "Sa Calobra (Coll dels Reis)", "why": "the climb from the port of Sa Calobra (31/12/2026)"},
- "osm-285398742": {"sides": {"Da Sainte-Marie-de-Campan": "Da Campan"}, "why": "the side starts at 43.0150, 0.1787, 666 m = Campan; Sainte-Marie is 6 km further up (31/12/2026)"}
+ "osm-285398742": {"sides": {"Da Sainte-Marie-de-Campan": "Da Campan"}, "why": "the side starts at 43.0150, 0.1787, 666 m = Campan; Sainte-Marie is 6 km further up (31/12/2026)"},
+ "osm-5105155120": { "name": "Cima Gallisterna (Monte del Ballo)", "why": "the wall of the 2020 Worlds in Imola: from Isola, 2,7 km 6,4% (31/12/2026)" },
+ "osm-rt4295229x-196686": { "name": "San Miguel de Aralar (Artxueta)", "why": "Vuelta 2020: the road to the sanctuary of San Miguel from Uharte Arakil (31/12/2026)" },
+ "osm-rt4327185x-602896": { "name": "Alto de la Cruz de Linares", "why": "Vuelta 2023 finish above Proaza, 8,3 km 8,6%; OSM has the name of the hamlet (31/12/2026)" },
+ "osm-12822764529": { "name": "Col de la Biche (Golet des Faies)", "why": "Tour 2017 and 2020; 600 m from the Croix de Famban, the app shows the two as one climb under this one (31/12/2026)" },
+ "osm-1685207532": { "name": "Col de la Biche (Croix de Famban)", "why": "Tour 2017 and 2020; OSM has the name of the cross at the top (31/12/2026)" }
 }
