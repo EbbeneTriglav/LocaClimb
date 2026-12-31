@@ -3763,6 +3763,9 @@ async function trainOptions(a, b, iso, max) {
   const best = spreadOut(ranked, max);
   if (!TRIP.until && Date.parse(iso) > Date.now() + 45 * 864e5) await askPlan(a, best[0], iso, { n: 3 });   // far away: first learn where the timetables end, one question instead of five
   const opts = await Promise.all(best.map(async (s) => { const r = await askPlan(a, s, iso, { n: 3 }); return { st: s, src: r.src, its: bikeable(r.its, TRULES), pick: 0 }; }));
+  // Intercity and Railjet: asked for the best station only (for the first two when no regional train gets anywhere), Transitous slows down whoever asks a lot
+  const soon = (o) => Date.parse(o.its[0].arr) + (o.st.road != null ? o.st.road : o.st.toT * 1.4) / 18 * 3600000, some = opts.filter((o) => o.its.length).sort((x, y) => soon(x) - soon(y));
+  await Promise.all((some.length ? some.slice(0, 1) : opts.slice(0, 2)).map(async (o) => { const r = await askPlan(a, o.st, iso, { wide: true }); o.its = bikeable(o.its.concat(r.its), TRULES); o.src = o.src || r.src; }));
   return { st, home: rk[cand.length], opts: opts.filter((o) => o.its.length).map((o) => ({ ...o, eta: Date.parse(o.its[0].arr) + (o.st.road != null ? o.st.road : o.st.toT * 1.4) / 18 * 3600000 })).sort((x, y) => x.eta - y.eta) };
 }
 /* moved: asked again for tomorrow, because today it is too late */
@@ -3882,12 +3885,17 @@ const TRIP_KEY = "lr_viaggio";
 const TRIP = { t: null, a: null, b: null, date: "", start: "08:00", prop: null, got: new Map(), ck: null, on: false, open: new Set(), fit: "", until: null };
 const tripBike = () => (FOOT_PROFILES.has(G.profile) ? "fastbike" : G.profile || "fastbike");
 /* one timetable question; beyond the last day of the timetables the same weekday inside them stands for it (said on the card) */
-async function askPlan(from, to, iso, { n = 4, home = false, bus = false } = {}) {
-  const one = (x) => fetch(planUrl(from, to, x, n, home, bus)).then(async (r) => { const j = await r.json(); return r.headers.get("X-Down") ? { ...j, down: true } : j; }).catch(() => null);
-  const get = async (x) => { let j = await one(x); if (!j || j.down) { await later(800); j = await one(x); } return j; };   // no answer: once more
+async function askPlan(from, to, iso, { n = 4, home = false, bus = false, wide = false } = {}) {
+  const one = (x) => fetch(planUrl(from, to, x, n, home, bus, wide)).then(async (r) => { const j = await r.json(); return r.headers.get("X-Down") ? { ...j, down: true } : j; }).catch(() => null);
+  const get = async (x) => { let j = await one(x); if ((!j || j.down) && !wide) { await later(800); j = await one(x); } return j; };   // no answer: once more
   let day = TRIP.until ? likeDay(iso, TRIP.until) : { iso, days: 0 }, j = await get(day.iso);
   if (j && j.until && !day.days) { TRIP.until = j.until; day = likeDay(iso, j.until); if (day.days) j = await get(day.iso); }
   return { src: j && j.source, down: !j || !!j.down, like: day.days ? day.iso : null, its: day.days ? shiftIts(j && j.itineraries, day.days) : (j && j.itineraries) || [] };
+}
+/* the regional trains, then the Intercity and Railjet that take a bike (wide), one after the other */
+async function askTrains(from, to, iso, opt) {
+  const r = await askPlan(from, to, iso, opt), w = distKm(from.lat, from.lon, to.lat, to.lon) < 50 || r.down ? null : await askPlan(from, to, iso, { ...opt, wide: true });
+  return w ? { ...r, src: r.src || w.src, its: r.its.concat(w.its) } : r;
 }
 /* a ridden stretch: km, metres, minutes. An end BRouter cannot reach moves to OSRM's road; no BRouter at all: OSRM's line, 18 km/h */
 async function askRide(a, b) {
@@ -3908,10 +3916,10 @@ async function askLeg(i, ready) {
   if (l.m === "bike") return askRide(a, b);
   const opt = { home: !b.st, bus: l.m === "bus" }, from = Math.ceil(ready / 300000) * 300000;
   TRULES = await loadBikeRules();
-  let r = await askPlan(a, b, new Date(from).toISOString(), opt), its = goodIts(r.its, TRULES);
+  let r = await askTrains(a, b, new Date(from).toISOString(), opt), its = goodIts(r.its, TRULES);
   const last = r.its.length ? Math.max(...r.its.map((x) => Date.parse(x.dep))) : 0;
-  if (!its.length && last) { r = await askPlan(a, b, new Date(last + 60000).toISOString(), opt); its = goodIts(r.its, TRULES); }   // only trains without bikes: the next ones
-  if (l.pick && Date.parse(l.pick) > from && its.length && !its.some((x) => Math.abs(Date.parse(x.dep) - Date.parse(l.pick)) < 60000)) its = mergeIts(its, goodIts((await askPlan(a, b, new Date(Date.parse(l.pick) - 60000).toISOString(), opt)).its, TRULES));
+  if (!its.length && last) { r = await askTrains(a, b, new Date(last + 60000).toISOString(), opt); its = goodIts(r.its, TRULES); }   // only trains without bikes: the next ones
+  if (l.pick && Date.parse(l.pick) > from && its.length && !its.some((x) => Math.abs(Date.parse(x.dep) - Date.parse(l.pick)) < 60000)) its = mergeIts(its, goodIts((await askTrains(a, b, new Date(Date.parse(l.pick) - 60000).toISOString(), opt)).its, TRULES));
   return its.length ? { its, src: r.src, like: r.like } : { err: true, down: r.down, empty: !r.its.length };
 }
 const mergeIts = (a, b) => [...a, ...b.filter((x) => !a.some((y) => y.dep === x.dep && y.arr === x.arr))].sort((x, y) => Date.parse(x.dep) - Date.parse(y.dep) || Date.parse(x.arr) - Date.parse(y.arr));
@@ -4084,7 +4092,7 @@ function wireTimeline(el) {
   on("own", (i) => { if (t.pts.length + 2 > MAX_PTS) return tripFull(true); tripSet(viaLine(t, i, lineBetween(TRULES, t.pts[i], t.pts[i + 1])[0])); });
   on("later", async (i, _, b) => {
     const e = TRIP.ck.legs[i], g = TRIP.got.get(tripKey(i, e.ready)), lastDep = Math.max(...e.can.map((x) => Date.parse(x.dep))); b.disabled = true;
-    const r = await askPlan(t.pts[i], t.pts[i + 1], new Date(lastDep + 60000).toISOString(), { home: !t.pts[i + 1].st, bus: t.legs[i].m === "bus" }), n = g.its.length;
+    const r = await askTrains(t.pts[i], t.pts[i + 1], new Date(lastDep + 60000).toISOString(), { home: !t.pts[i + 1].st, bus: t.legs[i].m === "bus" }), n = g.its.length;
     g.its = mergeIts(g.its, goodIts(r.its, TRULES)); if (g.its.length === n) toast("Nessun'altra corsa con la bici"); if (TRIP.on && TRIP.t === t) tripStep();
   });
   el.querySelectorAll("[data-off]").forEach((x) => x.addEventListener("change", () => {
