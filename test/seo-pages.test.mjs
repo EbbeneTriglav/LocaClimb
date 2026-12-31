@@ -208,6 +208,9 @@ test("the real data: unique slugs, a sane number of pages, the famous climbs are
   assert.equal(page("osm-6033763793").slug, "tre-cime-di-lavaredo-rifugio-auronzo");
   assert.ok(page("osm-285398742").rows.some((r) => r.side === "Da Campan"));
   assert.match(climbPage(page("osm-428627679").c, "f", page("osm-428627679").rows, [], [], null, "", FAMOUS.get("osm-428627679")), /ultimi 8 km sono sterrati/);
+  const gh = page("osm-853678264"), gp = climbPage(gh.c, gh.slug, gh.rows, [], [], JSON.parse(read("data/climb_stories.json"))["osm-853678264"]);
+  assert.match(gp, /<title>Madonna del Ghisallo in bici: /); assert.match(gp, /Colle del Ghisallo, o Madonna del Ghisallo, ha 2 versanti/);
+  assert.equal(gh.slug, "colle-del-ghisallo", "the address does not change");
   const romme = page("osm-4644273077"), shown = climbPage(romme.c, "r", romme.rows);   // a closed side is on the page, and the page says so
   assert.ok(romme.rows.some((r) => r.side === "Da Cluses"));
   assert.match(shown, /Da Cluses: strada chiusa per OpenStreetMap\.<\/strong> Motivo: .*Verifica prima di partire, o chiedi a chi è del posto/);

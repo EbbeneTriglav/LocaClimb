@@ -135,7 +135,7 @@ export function build() {
 }
 
 /* the climb pages now on disk, read before they are rewritten: slug -> { id, lat, lon, html } */
-function publishedPages(dir) {
+export function publishedPages(dir) {
   const old = new Map();
   for (const slug of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
     const f = path.join(dir, slug, "index.html");

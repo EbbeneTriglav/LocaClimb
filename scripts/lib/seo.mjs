@@ -8,17 +8,12 @@
  * (only the JSON-LD data block): the app is one tap away.
  */
 import { fiets } from "../../v2/lib/difficulty.mjs";
-import { implausible, eleAt, hardKm } from "../../v2/lib/climb.mjs";
+import { implausible, eleAt, hardKm, slugify } from "../../v2/lib/climb.mjs";
+export { slugify };
 
 export const SITE = "https://locaride.app";
 
 /* "Passo dello Stelvio / Stilfser Joch" -> "passo-dello-stelvio-stilfser-joch" */
-export function slugify(s) {
-  const out = String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .replace(/ß/g, "ss").replace(/æ/g, "ae").replace(/ø/g, "o").replace(/œ/g, "oe").replace(/ł/g, "l").replace(/đ/g, "d")
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "");
-  return out || "salita";
-}
 
 /* one slug per climb, stable: the name; same name -> name + top height; still the same -> + id.
    Climbs are taken in a fixed order (curated first, then by id) so a new climb never steals a slug. */
@@ -239,14 +234,15 @@ export function climbPage(c, slug, rows, near = [], famous = [], story = null, w
   const url = `${SITE}/salite/${slug}/`, main = rows[0];
   const images = sideImages(c, slug, rows);
   const sidesTxt = rows.length === 1 ? "un versante" : `${rows.length} versanti`;
-  const title = main && story ? `${c.name} in bici: ${story.title} | LocaRide` : main ? `${c.name} in bici: ${lowerDa(main.side)} ${it1(main.km)} km ${alPct(main.avg)} | LocaRide` : `${c.name} in bici | LocaRide`;
+  const aka = (story && story.aka) || "";   // the name people search for (Madonna del Ghisallo): the address and the h1 keep ours
+  const title = main && story ? `${aka || c.name} in bici: ${story.title} | LocaRide` : main ? `${c.name} in bici: ${lowerDa(main.side)} ${it1(main.km)} km ${alPct(main.avg)} | LocaRide` : `${c.name} in bici | LocaRide`;
   const description = main && story
-    ? `${c.name} in bici: ${rows.slice(0, 2).map((r) => `${lowerDa(r.side)} ${it1(r.km)} km ${alPct(r.avg)}`).join(", ")}. ${story.promise}`
+    ? `${aka ? `${aka} (${c.name})` : c.name} in bici: ${rows.slice(0, 2).map((r) => `${lowerDa(r.side)} ${it1(r.km)} km ${alPct(r.avg)}`).join(", ")}. ${story.promise}`
     : main ? `${c.name}${c.elevation ? ` (${intIt(c.elevation)} m)` : ""} in bici: ${sidesTxt}. ${main.side} ${it1(main.km)} km, +${intIt(main.gain)} m, ${it1(main.avg)}% di media. Profilo, meteo in cima e GPX su LocaRide.`
     : `${c.name} in bici: profilo, meteo in cima e GPX su LocaRide.`;
   const kick = [c.difficulty ? `Difficoltà ${c.difficulty}/10` : "", c.cat ? `cat. ${c.cat}` : "", c.country || "", c.elevation ? `${intIt(c.elevation)} m` : ""].filter(Boolean).join(" · ");
   const lead = main
-    ? `${esc(c.name)} ha ${rows.length === 1 ? `un solo versante${/^da /i.test(main.side) ? `, ${esc(lowerDa(main.side))}` : ""}` : `${sidesTxt}. Il più impegnativo parte ${esc(lowerDa(main.side))}`}: ${esc(it1(main.km))} km con ${esc(intIt(main.gain))} m di dislivello, pendenza media del ${esc(it1(main.avg))}%${main.hard ? `, con il chilometro più duro ${esc(alPct(main.hard))}` : ""}.`
+    ? `${esc(c.name)}${aka ? `, o ${esc(aka)},` : ""} ha ${rows.length === 1 ? `un solo versante${/^da /i.test(main.side) ? `, ${esc(lowerDa(main.side))}` : ""}` : `${sidesTxt}. Il più impegnativo parte ${esc(lowerDa(main.side))}`}: ${esc(it1(main.km))} km con ${esc(intIt(main.gain))} m di dislivello, pendenza media del ${esc(it1(main.avg))}%${main.hard ? `, con il chilometro più duro ${esc(alPct(main.hard))}` : ""}.`
     : "";
   const table = rows.length ? `<h2>Altimetria e versanti</h2>
 <table><thead><tr><th>Versante</th><th>Km</th><th>Dislivello</th><th>Media</th><th>Km più duro</th></tr></thead><tbody>
