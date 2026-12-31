@@ -9,12 +9,35 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=125";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=126";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
 
 export const DICT = {
+  // "Bici + treno" (#/viaggio)
+  "Torna al Giro": "Back to the ride", "Bici + treno": "Bike + train", "Scegli cosa pedalare e cosa fare in treno, o in bus dove la bici sale. Anche in più giorni.": "Choose what you ride and what you do by train, or by bus where bikes are allowed. Over several days too.", "Ingrandisci la mappa": "Enlarge the map",
+  "Chiudi la mappa": "Close the map", "In bici": "By bike", "In treno o in bus": "By train or bus", "La mia posizione": "My position",
+  "Parti da": "From", "Arrivi a": "To", "Da dove parti?": "Where do you start?", "Salita, paese o stazione": "Climb, town or station",
+  "Partenza ogni giorno": "Start every day", "Nuovo viaggio": "New trip", "Trova come arrivarci": "Find how to get there", "Dove vuoi arrivare?": "Where do you want to get to?",
+  "Come funziona": "How it works", "Scegli da dove parti e dove vuoi arrivare: una salita, un paese, una stazione.": "Choose where you start and where you want to get to: a climb, a town, a station.", "Ti proponiamo le stazioni da cui conviene pedalare.": "We suggest the best stations to start riding from.", "Poi cambi tu, tratto per tratto: scendi prima, prendi il treno dopo, dormi in un paese, torna da un'altra stazione.": "Then you change it, stretch by stretch: get off earlier, take the next train, sleep in a town, go back from another station.",
+  "Treno fino a": "Train to", "in bici": "by bike", "A destinazione verso le": "There around", "Nessun treno con la bici trovato per quell'ora. Puoi comporre il viaggio a mano.": "No train with bikes found for that time. You can build the trip by hand.",
+  "Poi puoi tagliare un pezzo in treno": "You can cut a piece by train later", "Treno": "Train", "Treno + bus": "Train + bus", "Bici: chiedi prima": "Bike: ask first",
+  "Cambia la tappa": "Change the stop", "Dormi qui": "Sleep here", "Togli la notte": "Remove the night", "Aggiungi una tappa": "Add a stop",
+  "Aggiungi il ritorno": "Add the way back", "Condividi il viaggio": "Share the trip", "Il viaggio in breve": "The trip at a glance", "Più di otto ore in sella: aggiungi una notte o taglia un pezzo in treno.": "More than eight hours in the saddle: add a night or cut a piece by train.",
+  "Come fai questo tratto": "How you do this stretch", "Scrivi tu l'orario": "Enter the times yourself", "Scegli le stazioni": "Choose the stations", "Tappa in mezzo": "Stop in between",
+  "Calcolo la strada…": "Working out the road…", "Taglia un pezzo in treno": "Cut a piece by train", "Mezzo": "What", "Es.: bus, navetta, auto": "E.g. bus, shuttle, car",
+  "Parte": "Leaves", "Arriva": "Arrives", "A quell'ora non sei ancora arrivato qui: scegli una partenza più tardi.": "You are not here yet at that time: choose a later departure.", "Scrivi gli orari: il resto del viaggio si aggiorna.": "Enter the times: the rest of the trip follows.",
+  "Aspetto l'orario del tratto prima.": "Waiting for the time of the stretch before.", "Cerco gli orari…": "Looking for times…", "Gli orari non rispondono.": "The timetables are not answering.", "Nessun treno che porta la bici da qui a quell'ora. Prova «Treno + bus» o un'altra stazione.": "No train that takes bikes from here at that time. Try “Train + bus” or another station.",
+  "Nessun treno o bus trovato da qui a quell'ora.": "No train or bus found from here at that time.", "Orario indicativo: per quel giorno gli orari non sono ancora usciti.": "Approximate times: the timetable for that day is not out yet.", "Parti alle": "Leave at", "Poi": "Then",
+  "in bici dalla stazione": "by bike from the station", "Scendi prima:": "Get off earlier:", "Altri orari": "Other times", "Biglietto": "Ticket",
+  "cambio": "change", "cambi": "changes", "Più tardi": "Later", "Nessun'altra corsa con la bici": "No other departure with bikes",
+  "Dove passi?": "Where do you go through?", "Dove vai dopo?": "Where do you go next?", "Il viaggio ha già troppe tappe": "The trip has too many stops already", "Cambia posto": "Change the place",
+  "Togli la tappa": "Remove the stop", "Cerca un posto": "Search a place", "Stazioni vicino a": "Stations near", "Posizione non disponibile": "Position not available",
+  "Cerco le stazioni…": "Looking for stations…", "Nessuna stazione vicina a uno dei due posti: aggiungi una tappa più vicina alla ferrovia.": "No station near one of the two places: add a stop closer to the railway.", "Sali a": "Get on at", "Scendi a": "Get off at",
+  "Fino alla prima stazione e dopo la seconda si va in bici.": "You ride to the first station and from the second one.", "Usa queste stazioni": "Use these stations", "Scegli due stazioni diverse": "Choose two different stations", "Componi il viaggio tratto per tratto": "Build the trip stretch by stretch",
+  "Sui battelli di solito la bici sale con un biglietto: chiedi al molo.": "Boats usually take bikes with a ticket: ask at the pier.", "Biglietto bici 7,50 € al giorno": "Bike ticket €7.50 a day", "Dalla primavera all'autunno, sulle corse col simbolo della bici: al massimo 5-6 bici, senza prenotazione.": "From spring to autumn, on departures with the bike symbol: 5-6 bikes at most, no booking.", "Carta giornaliera bici CHF 16 + prenotazione CHF 2": "Bike day pass CHF 16 + booking CHF 2",
+  "Da maggio a ottobre, sulle linee turistiche col portabici: il posto si prenota sull'app FFS. Non su tutte le corse e non a tutte le fermate.": "From May to October, on tourist lines with a bike rack: book the space in the SBB app. Not on every departure, nor at every stop.", "Controlla sull'orario se la corsa porta le bici.": "Check the timetable to see if the departure takes bikes.",
   // shell, map, filters
   "Cerca salita, passo o località": "Search a climb, pass or place", "Mappa delle salite": "Climbs map",
   "Filtri": "Filters", "Tutte": "All", "Dure 8+": "Hard 8+", "Scoperte": "Discovered", "Solo asfalto": "Paved only",

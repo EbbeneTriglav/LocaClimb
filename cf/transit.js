@@ -3,6 +3,7 @@
  *
  *   GET /api/transit/stops?lat=..&lon=..&km=40          rail stations around a point
  *   GET /api/transit/plan?from=lat,lon&to=lat,lon&time=ISO&n=3[&post=bike]   regional-train journeys
+ *     (bus=1: buses and boats too, for the page "Bici + treno"; "until" in the answer = the day the timetables end)
  *     (post=bike: the last stretch from the station is ridden - the trip back home; else walked: to the station)
  *
  * 1) Transitous (MOTIS 2, https://transitous.org/api/): Europe-wide, free, NOT for commercial use; it asks for
@@ -21,6 +22,7 @@ const HERE_STATIONS = "https://transit.hereapi.com/v8/stations";
 const UA = "LocaRide/1.0 (+https://locaride.app; info@locaride.app)";
 const MOTIS_MODES = "REGIONAL_RAIL,REGIONAL_FAST_RAIL,SUBURBAN";
 const HERE_MODES = "regionalTrain,interRegionalTrain,cityTrain";
+const MOTIS_BUS = ",BUS,FERRY", HERE_BUS = ",bus,ferry";
 /* how long a rider pedals to a station (and home from it): an hour. With 30 minutes Bergamo -> Tirano went through Milano,
    because the good station (Ponte San Pietro: the line to Bergamo is closed until 2027) is 33 minutes away (Rick 31/12/2026) */
 export const RIDE_S = "3600";
@@ -86,6 +88,8 @@ export function thin(pts, max = 150) {
 
 const place = (name, lat, lon) => ({ name: String(name || ""), lat: +(+lat).toFixed(5), lon: +(+lon).toFixed(5) });
 
+/* the stops a ride passes (get off earlier: Morbegno on the way to Tirano), with the time there */
+const calls = (l) => (legCat(l.mode) === "self" ? [] : (l.intermediateStops || []).filter((s) => s && s.arrival).slice(0, 40).map((s) => ({ ...place(s.name, s.lat, s.lon), arr: s.arrival })));
 /* one MOTIS itinerary -> our shape */
 export function normMotis(it) {
   const legs = (it.legs || []).filter((l) => l.mode !== "WALK" || (l.distance || 0) > 300).map((l) => {
@@ -95,7 +99,7 @@ export function normMotis(it) {
     return {
       mode: l.mode, cat: legCat(l.mode), name: l.routeShortName || l.displayName || "", agency: l.agencyName || "",
       from: place(l.from && l.from.name, l.from && l.from.lat, l.from && l.from.lon), to: place(l.to && l.to.name, l.to && l.to.lat, l.to && l.to.lon),
-      dep: l.startTime, arr: l.endTime, geom
+      dep: l.startTime, arr: l.endTime, geom, ...(calls(l).length ? { stops: calls(l) } : {})
     };
   });
   const rides = legs.filter((l) => l.cat !== "self");
@@ -144,7 +148,7 @@ const r3 = (v) => (Math.round(+v * 200) / 200).toFixed(3);
 export function planKey(origin, q) {
   const ll = (s) => String(s || "").split(",").map(r3).join(",");
   const t = Date.parse(q.get("time") || "") || 0, quarter = new Date(Math.floor(t / 9e5) * 9e5).toISOString();
-  return origin + "/api/transit/plan?v=2&from=" + ll(q.get("from")) + "&to=" + ll(q.get("to")) + "&time=" + quarter + "&n=" + (q.get("n") || 3) + (q.get("post") === "bike" ? "&post=bike" : "");
+  return origin + "/api/transit/plan?v=3&from=" + ll(q.get("from")) + "&to=" + ll(q.get("to")) + "&time=" + quarter + "&n=" + (q.get("n") || 3) + (q.get("post") === "bike" ? "&post=bike" : "") + (q.get("bus") === "1" ? "&bus=1" : "");
 }
 export function stopsKey(origin, q) {
   return origin + "/api/transit/stops?v=2&lat=" + (+q.get("lat")).toFixed(2) + "&lon=" + (+q.get("lon")).toFixed(2) + "&km=" + Math.round(+q.get("km") || 40);
@@ -159,9 +163,13 @@ const json = (body, status, extra) => new Response(JSON.stringify(body), { statu
 async function motisPlan(q) {
   const n = Math.min(4, Math.max(1, +(q.get("n") || 3)));
   const p = new URLSearchParams({ fromPlace: q.get("from"), toPlace: q.get("to"), time: new Date(Date.parse(q.get("time"))).toISOString(), numItineraries: String(n),
-    transitModes: MOTIS_MODES, preTransitModes: "BIKE", maxPreTransitTime: RIDE_S,
+    transitModes: MOTIS_MODES + (q.get("bus") === "1" ? MOTIS_BUS : ""), preTransitModes: "BIKE", maxPreTransitTime: RIDE_S,
     postTransitModes: q.get("post") === "bike" ? "BIKE" : "WALK", maxPostTransitTime: q.get("post") === "bike" ? RIDE_S : "900" });
   const r = await fetch(MOTIS + "/v1/plan?" + p, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(7000) });
+  if (r.status === 400) {   // "... is outside of loaded timetable window [2026-11-30 00:00, 2027-03-21 00:00["
+    const m = /timetable window \[[^,]*, (\d{4}-\d{2}-\d{2})/.exec(await r.text());
+    if (m) throw Object.assign(new Error("window"), { until: m[1] });
+  }
   if (!r.ok) throw new Error("transitous " + r.status);
   const j = await r.json();
   return (j.itineraries || []).slice(0, n).map(normMotis);
@@ -169,7 +177,7 @@ async function motisPlan(q) {
 async function herePlan(q, key) {
   const n = Math.min(4, Math.max(1, +(q.get("n") || 3)));
   const p = new URLSearchParams({ origin: q.get("from"), destination: q.get("to"), departureTime: new Date(Date.parse(q.get("time"))).toISOString(),
-    alternatives: String(n - 1), modes: HERE_MODES, return: "polyline", "pedestrian[maxDistance]": "4000", apiKey: key });
+    alternatives: String(n - 1), modes: HERE_MODES + (q.get("bus") === "1" ? HERE_BUS : ""), return: "polyline", "pedestrian[maxDistance]": "4000", apiKey: key });
   const r = await fetch(HERE_ROUTES + "?" + p, { signal: AbortSignal.timeout(7000) });
   if (!r.ok) throw new Error("here " + r.status);
   const j = await r.json();
@@ -209,18 +217,18 @@ export async function handleTransit(request, env, ctx) {
   const key = new Request(isPlan ? planKey(url.origin, q) : stopsKey(url.origin, q));
   const hit = cache && (await cache.match(key));
   if (hit) return hit;
-  let body = null;
+  let body = null, until = null;
   try {
     const list = isPlan ? await motisPlan(q) : await motisStops(lat, lon, km);
     if (list.length) body = isPlan ? { source: "transitous", itineraries: list } : { source: "transitous", stations: list };
-  } catch { /* fall back */ }
+  } catch (e) { until = (e && e.until) || null; }   // fall back
   if (!body && here) {
     try {
       const list = isPlan ? await herePlan(q, here) : await hereStops(lat, lon, km, here);
       body = isPlan ? { source: "here", itineraries: list } : { source: "here", stations: list };
     } catch { /* both down */ }
   }
-  if (!body) body = isPlan ? { source: null, itineraries: [] } : { source: null, stations: [] };
+  if (!body) body = isPlan ? { source: null, itineraries: [], ...(until ? { until } : {}) } : { source: null, stations: [] };
   const res = json(body, 200);
   if (cache && body.source) {
     const h = new Headers(res.headers); h.set("Cache-Control", "public, max-age=" + (isPlan ? TTL_PLAN : TTL_STOPS));

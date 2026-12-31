@@ -118,3 +118,20 @@ test("an hour by bike to the station, and home from it (Bergamo -> Ponte San Pie
   } finally { globalThis.fetch = was; }
   assert.deepEqual(asked.map((p) => [p.get("maxPreTransitTime"), p.get("maxPostTransitTime")]), [["3600", "900"], ["3600", "3600"]]);
 });
+
+test("the page \"Bici + treno\": buses on request, the stops on the way, and the day the timetables end", async () => {
+  const real = globalThis.fetch, seen = [];
+  const leg = { mode: "REGIONAL_RAIL", routeShortName: "RE8", agencyName: "Trenord", startTime: "2027-01-02T08:15:00Z", endTime: "2027-01-02T10:52:00Z", from: { name: "A", lat: 45.7, lon: 9.6 }, to: { name: "Tirano", lat: 46.2, lon: 10.17 },
+    intermediateStops: [{ name: "Morbegno", lat: 46.137, lon: 9.57, arrival: "2027-01-02T09:55:00Z" }, { name: "no time", lat: 46, lon: 9 }] };
+  try {
+    globalThis.fetch = async (u) => { seen.push(String(u)); return new Response(JSON.stringify({ itineraries: [{ startTime: leg.startTime, endTime: leg.endTime, duration: 9420, legs: [leg] }] })); };
+    const ask = async (x) => (await handleTransit(new Request("https://locaride.app/api/transit/plan?from=45.7,9.6&to=46.2,10.17&time=2027-01-02T08:00:00Z" + x), {}, null)).json();
+    const j = await ask("&bus=1");
+    assert.match(decodeURIComponent(seen[0]), /transitModes=[^&]*,BUS,FERRY/);
+    assert.deepEqual(j.itineraries[0].legs[0].stops, [{ name: "Morbegno", lat: 46.137, lon: 9.57, arr: "2027-01-02T09:55:00Z" }]);
+    await ask(""); assert.doesNotMatch(decodeURIComponent(seen[1]), /BUS/);
+    globalThis.fetch = async () => new Response(JSON.stringify({ error: "query time 2027-06-12 is outside of loaded timetable window [2026-11-30 00:00, 2027-03-21 00:00[" }), { status: 400 });
+    assert.deepEqual(await ask(""), { source: null, itineraries: [], until: "2027-03-21" });
+  } finally { globalThis.fetch = real; }
+  assert.notEqual(planKey("x", new URLSearchParams("from=1,2&to=3,4&time=2027-01-02T08:00:00Z&bus=1")), planKey("x", new URLSearchParams("from=1,2&to=3,4&time=2027-01-02T08:00:00Z")));
+});

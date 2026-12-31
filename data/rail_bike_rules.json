@@ -1,5 +1,5 @@
 {
- "_note": "Bikes on trains, per operator, for the Giro 'Treno + bici' (v2/lib/transit.mjs bikeRule). Human-curated: every rule cites the operator page (or the article) it comes from and the day it was checked. 'match' is a case-insensitive regular expression on the agency name of the timetable (Transitous/HERE). 'regional' = regional and suburban trains, 'long' = high-speed and long-distance. bike: yes = an assembled bike rides with you (possibly with a ticket), reserve = only with a reservation, no = only folded or in a bag, check = depends on the train: look at the timetable. 'missing' = lines (also buses with a bike rack) that run but are not in the timetables we read: the Giro says so and links the operator, to riders who start inside 'home' [south, west, north, east]. 'areas' = another price when the train stays inside the box.",
+ "_note": "Bikes on trains, per operator, for the Giro 'Treno + bici' (v2/lib/transit.mjs bikeRule). Human-curated: every rule cites the operator page (or the article) it comes from and the day it was checked. 'match' is a case-insensitive regular expression on the agency name of the timetable (Transitous/HERE). 'regional' = regional and suburban trains, 'long' = high-speed and long-distance. bike: yes = an assembled bike rides with you (possibly with a ticket), reserve = only with a reservation, no = only folded or in a bag, check = depends on the train: look at the timetable. 'missing' = lines (also buses with a bike rack) that run but are not in the timetables we read: the Giro says so and links the operator, to riders who start inside 'home' [south, west, north, east]. 'bus' = the operator's buses ('lines': only those have a rack; an operator without 'bus' or a line not listed = no). 'areas' = another price when the train stays inside the box.",
  "operators": [
   { "id": "trenord", "name": "Trenord", "match": "trenord",
     "regional": { "bike": "yes", "price": "Gratis in Lombardia", "note": "Solo sui treni col simbolo della bici, una bici a testa. Se il treno è pieno il capotreno può dire di no." },
@@ -11,7 +11,8 @@
     "ticket": "https://www.trenitalia.com/", "source": "https://www.trenitalia.com/it/servizi/bici-al-seguito.html", "checked": "2026-12-30" },
   { "id": "altoadige", "name": "altoadigemobilità", "match": "altoadigemobilit|südtirolmobil|suedtirolmobil",
     "regional": { "bike": "yes", "price": "Biglietto bici 7,50 € al giorno", "note": "Vale fino a Trento, senza posto garantito. Sui bus sostitutivi la bici non sale." },
-    "ticket": "https://www.altoadigemobilita.info/", "source": "https://altoadigemobilita.info/it/ticket/sistema-ticketing-e-convalida-dei-biglietti/trasporto-biciclette", "checked": "2026-12-30" },
+    "bus": { "bike": "check", "lines": ["184", "189", "245", "273", "321", "445"], "price": "Biglietto bici 7,50 € al giorno", "note": "Dalla primavera all'autunno, sulle corse col simbolo della bici: al massimo 5-6 bici, senza prenotazione.", "source": "https://www.altoadigemobilita.info/it/notizie/details/bikebus" },
+    "ticket": "https://www.altoadigemobilita.info/", "source": "https://altoadigemobilita.info/it/ticket/sistema-ticketing-e-convalida-dei-biglietti/trasporto-biciclette", "checked": "2026-12-31" },
   { "id": "trentino", "name": "Trentino trasporti", "match": "trentino trasporti",
     "regional": { "bike": "check", "price": "", "note": "Di solito 2 € a viaggio: chiedi conferma prima di partire." },
     "ticket": "https://www.trentinotrasporti.it/", "source": "https://citynext.it/2026/10/26/trasporto-bici-in-treno-in-italia-non-esiste-una-tariffa-unica-ecco-quanto-costa-regione-per-regione/", "checked": "2026-12-30" },
@@ -35,6 +36,10 @@
     "regional": { "bike": "yes", "price": "Gratis su gran parte dei TER", "note": "Alcune regioni chiedono la prenotazione: controlla la pagina TER della regione." },
     "long": { "bike": "reserve", "price": "TGV INOUI e Intercités: prenotazione 10 € (5 € su alcune linee)", "note": "Bici smontata in sacca: gratis." },
     "ticket": "https://www.sncf-connect.com/", "source": "https://www.sncf-voyageurs.com/fr/voyagez-avec-nous/train-et-velo/votre-velo-a-bord/", "checked": "2026-11-18" },
+  { "id": "postauto", "name": "AutoPostale", "match": "postauto|autopostale|carpostal|postbus schweiz",
+    "regional": { "bike": "check", "price": "", "note": "Controlla sull'orario se la corsa porta le bici." },
+    "bus": { "bike": "reserve", "price": "Carta giornaliera bici CHF 16 + prenotazione CHF 2", "note": "Da maggio a ottobre, sulle linee turistiche col portabici: il posto si prenota sull'app FFS. Non su tutte le corse e non a tutte le fermate." },
+    "ticket": "https://www.sbb.ch/", "source": "https://www.postauto.ch/en/leisure-offers/excursion-tips/engadin-meran-route", "checked": "2026-12-31" },
   { "id": "ch", "name": "Ferrovie svizzere", "match": "(^|\\W)(sbb|cff|ffs|bls|rhb|rhätische|ferrovia retica|sob|thurbo|zentralbahn|tilo|matterhorn gotthard|mgb|regionalps|travys|tpf)(\\W|$)",
     "regional": { "bike": "yes", "price": "Carta giornaliera bici CHF 16", "note": "Vale fino alle 5 del giorno dopo. Posti limitati con il bel tempo." },
     "long": { "bike": "reserve", "price": "Carta giornaliera bici CHF 16", "note": "Dal 21 marzo al 31 ottobre sugli InterCity serve anche la prenotazione: CHF 2." },
@@ -47,6 +52,7 @@
     "url": "https://www.altoadigemobilita.info/", "source": "https://www.altoadigemobilita.info/it/notizie/chiusure/translate-to-italian-faq-vinschgau", "checked": "2026-12-30" },
   { "id": "perego", "name": "Bus Perego (Tirano-Bormio).", "note": "Porta le bici: il posto si prenota alle biglietterie di Tirano e Bormio. Portabici da maggio a ottobre. Non è nei nostri orari: guarda quelli ufficiali.",
     "stations": [["Bormio", 46.468, 10.372]],
+    "stops": [["Tirano", 46.2155, 10.1665], ["Grosio", 46.2955, 10.2725], ["Sondalo", 46.3305, 10.3265], ["Bormio", 46.468, 10.372]],
     "home": [44.5, 8.0, 46.6, 10.9],
     "url": "https://www.busperego.com/", "source": "https://www.busperego.com/en/info-and-rules", "checked": "2026-12-31" }
  ]
