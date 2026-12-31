@@ -35,7 +35,7 @@ catch { regions = ["osm_passes.json"]; }
 
 const NOT = await loadNotClimbs();                                   // data/not_climbs.json: never in the app
 const FAR = "osm_passes_zz_far.json";
-const byHand = new Set(await readFile(dataPath(FAR), "utf8").then((t) => JSON.parse(t).map((p) => p.id), (e) => { if (e.code === "ENOENT") return []; throw e; }));   // traced by hand (build_far_climbs.mjs): they win over the same id in a region file
+const byHand = new Set(await readFile(dataPath(FAR), "utf8").then((t) => JSON.parse(t).filter((p) => !p.plus).map((p) => p.id), (e) => { if (e.code === "ENOENT") return []; throw e; }));   // traced by hand (build_far_climbs.mjs): they win over the same id in a region file, but "plus" only adds a side
 const out = [];
 let hidden = 0;
 for (const [fi, f] of regions.entries()) {
