@@ -2,7 +2,8 @@
  * official.mjs - our climbs against the races' own numbers (Rick, 31/12/2026: "un'automazione che controlla i dati delle
  * salite nostre con quelli ufficiali"). No network: discover_quality.mjs runs it every Monday and lists what does not agree.
  *
- * scripts/ref/official_climbs.json (human-owned): { name, lat, lon, race, m: [{ km, pct, src }] }, length and average gradient as
+ * scripts/ref/official_climbs.json (human-owned): { name, lat, lon, race, m: [{ km, pct, src }], visto }. "visto": checked by hand and
+ * ours is right, with the reason: it leaves the list. Length and average gradient as
  * given by Giro, Tour and Vuelta 2016-2026 (stage articles of fr.wikipedia) and by the classics. A figure is a fact with its
  * source, never a text or a profile taken from another climbing site.
  *
@@ -47,15 +48,17 @@ export function finder(index) {
     return here.length && here.every((p) => dist(p.lat, p.lon, here[0].lat, here[0].lon) < 2) ? here[0] : null;
   };
 }
+/* the race climbs more metres than our top is high: another place with the same name (Alto de Vio, 635 m up; ours tops at 281 m) */
+const other = (m, p) => p.elevation > 0 && m.km * m.pct * 10 > p.elevation + 50;
 /* refs + the app's climbs + sidesFor(the climbs found) -> (climb) => sides: the comparison, the biggest differences first */
 export function officialCheck(refs, climbs, sidesFor) {
-  const find = finder(climbs), pairs = refs.map((r) => [r, find(r)]), got = pairs.filter((x) => x[1]), rows = [];
+  const find = finder(climbs), open = refs.filter((r) => !r.visto), pairs = open.map((r) => [r, find(r)]), got = pairs.filter((x) => x[1]), rows = [];
   const sidesOf = sidesFor([...new Set(got.map((x) => x[1]))]);
   for (const [r, p] of got) {
     const vs = sidesOf(p);
-    for (const m of r.m) { const c = compare(m, vs); if (c) rows.push({ id: p.id, name: p.name, ref: r.name, km0: m.km, pct0: m.pct, src: m.src, ...c }); }
+    for (const m of r.m) { const c = other(m, p) ? null : compare(m, vs); if (c) rows.push({ id: p.id, name: p.name, ref: r.name, km0: m.km, pct0: m.pct, src: m.src, ...c }); }
   }
-  const n = (s) => rows.filter((x) => x.state === s).length, all = refs.reduce((t, r) => t + r.m.length, 0);
+  const n = (s) => rows.filter((x) => x.state === s).length, all = open.reduce((t, r) => t + r.m.length, 0);
   const off = (x) => (x.state === "corta" ? 100 * (1 - x.km / x.km0) : 10 * Math.abs(x.pct - x.pct0)) * Math.sqrt(x.km0 * x.pct0);   // the harder the climb, the sooner we look
   return { compared: rows.length, ok: n("ok"), diverse: n("diversa"), corte: n("corta"), notFound: all - rows.length, rows: rows.filter((x) => x.state !== "ok").sort((a, b) => off(b) - off(a)) };
 }

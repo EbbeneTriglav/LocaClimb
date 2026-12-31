@@ -36,6 +36,13 @@ test("the result reaches the weekly report", () => {
   assert.match(md, /- Prova: giro2021-1: 5 km al 4%; da noi 8% \(Da Valle\) - https:\/\/locaride\.app\/#\/s\/x-p/);
 });
 
+test("out of the list: a climb already checked (visto) and a namesake lower than the race's own gain", () => {
+  const ref = (o) => ({ name: "Prova", race: "giro", lat: 45, lon: 9, m: [{ km: 5, pct: 4, src: ["giro2021-1"] }], ...o }), at = (elevation) => [{ id: "x-p", name: "Prova", lat: 45, lon: 9, hasV: 1, elevation }];
+  assert.equal(officialCheck([ref({})], at(1000), () => () => [side]).diverse, 1);
+  assert.equal(officialCheck([ref({ visto: "motivo" })], at(1000), () => () => [side]).compared, 0);
+  assert.equal(officialCheck([ref({})], at(100), () => () => [side]).compared, 0, "200 m of climbing cannot end at 100 m");
+});
+
 test("official_climbs.json: plausible figures, each with its race", () => {
   const refs = JSON.parse(readFileSync(new URL("../scripts/ref/official_climbs.json", import.meta.url), "utf8"));
   assert.ok(refs.length > 900);
