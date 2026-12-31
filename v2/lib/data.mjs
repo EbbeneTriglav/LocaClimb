@@ -13,9 +13,9 @@
  *   r/<f>-<k>.json   the region files cut into small pieces (shardOf)
  * Without data/app/ (local server, GitHub Pages) everything works as before from the full files.
  */
-import { sameOrigin, newSidesFor, slugify, climbName, idInName, setClimbNames } from "./climb.mjs?v=124";
-import { cleanSide } from "./profilefix.mjs?v=124";
-import { passDifficulty } from "./difficulty.mjs?v=124";
+import { sameOrigin, newSidesFor, slugify, climbName, idInName, setClimbNames } from "./climb.mjs?v=125";
+import { cleanSide } from "./profilefix.mjs?v=125";
+import { passDifficulty } from "./difficulty.mjs?v=125";
 
 const DATA = new URL("../../data/", import.meta.url).href;   // from this file, not the page: the page moved from /v2/ to /
 const cache = new Map();          // region file -> Promise<Map(id -> record)>
@@ -166,6 +166,7 @@ export function mergeIndex(idx, curated) {
     }
     return null;
   };
+  const same = [];                                       // the same climb under the name of a point on its road (name_fixes.json, "same")
   const place = new Map(idx.map((p, i) => [p.id, i]));   // the forced climbs first (they host), then back in the order of the index
   for (const p0 of idx.filter(isForced).concat(idx.filter((p) => !isForced(p)))) {
     if (!p0.hasV) continue;
@@ -177,6 +178,7 @@ export function mergeIndex(idx, curated) {
     }
     const p = { ...p0, fs: p0.f != null ? [p0.f] : [], co: [] };
     byId.set(p.id, p);
+    if (FIXES[p.id]?.same) { same.push(p); continue; }
     // a curated twin: within ~800 m (as v1), or the same name within ~2 km - OSM's pass node can sit
     // away from the road summit (Mortirolo: 900 m east, shown twice in v1)
     const cur = curated.find((c) => near(c, p, 0.008) || (near(c, p, 0.02) && baseName(c.name) === baseName(p.name)));
@@ -185,6 +187,11 @@ export function mergeIndex(idx, curated) {
     if (host) { host.co.push(p); if (!isForced(host) && (p.elevation || 0) > (host.elevation || 0)) host.elevation = p.elevation; continue; }
     out.push(p);
     const k = cell(p.lat, p.lon); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(p);
+  }
+  for (const p of same) {
+    const to = FIXES[p.id].same, cur = curated.find((c) => c.id === to), host = !cur && out.find((c) => c.id === to || c.co.some((o) => o.id === to));
+    const only = { id: p.id, fs: null };                  // its id leads there; its sides are the same road, not one more
+    if (cur) cur.twins.push(only); else if (host) host.co.push(only); else out.push(p);
   }
   return out.sort((a, b) => place.get(a.id) - place.get(b.id));
 }
@@ -256,6 +263,7 @@ export function fixSides(vs, fx) {
 
 /* full record of one index entry, from its region file(s) */
 async function fullRecord(p) {
+  if (p.fs === null) return null;                  // a duplicate ("same"): only its id counts
   let full = null;
   for (const f of (p.fs || [])) {
     const r = state.regions[f] && (await regionRecord(f, p.id));

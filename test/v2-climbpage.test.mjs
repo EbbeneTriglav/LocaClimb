@@ -1,7 +1,7 @@
 // The climb as a page (Rick 24/12/2026): its address, the profile km by km, the day at the top in one look.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { climbNames, packClimbs, unpackClimbs } from "../v2/lib/data.mjs";
+import { climbIds, climbNames, mergeIndex, packClimbs, setNameFixes, unpackClimbs } from "../v2/lib/data.mjs";
 import { parseClimbHash, climbHash, climbName, setClimbNames, mapViewFrom, kmShapes, kmTable, gradeColor } from "../v2/lib/climb.mjs";
 import { dayTemps, rideDay, verdictText, dayVerdict } from "../v2/lib/weather.mjs";
 
@@ -81,4 +81,16 @@ test("the address of a climb has its name, and the links by id already shared st
   const back = unpackClimbs(packClimbs(climbs.slice(0, 5)));
   assert.deepEqual(back.map((x) => x.slug), ["mont-ventoux", "monte-croce-746", undefined, undefined, undefined]);
   assert.deepEqual(back.map(climbName), climbs.slice(0, 5).map(climbName));
+});
+
+test("the same climb under the name of a point on its road: one climb, its link leads there, no side twice", () => {
+  setNameFixes({ "osm-2": { same: "osm-1" }, "osm-3": { same: "stelvio" }, "osm-4": { same: "osm-99" } });
+  try {
+    const p = (id, lat) => ({ id, name: id, lat, lon: 9, hasV: 1, f: 0 }), cur = { id: "stelvio", name: "Passo dello Stelvio", lat: 46.5, lon: 10.4, twins: [] };
+    const out = mergeIndex([p("osm-2", 45.1), p("osm-1", 45), p("osm-3", 46), p("osm-4", 47)], [cur]);
+    assert.deepEqual(out.map((c) => c.id), ["osm-1", "osm-4"], "without the real one the climb stays");
+    assert.deepEqual(out[0].co, [{ id: "osm-2", fs: null }], "no file to read: its sides are the same road");
+    const by = climbIds([cur, ...unpackClimbs(packClimbs(out))]);
+    assert.equal(by.get("osm-2").id, "osm-1"); assert.equal(by.get("osm-3").id, "stelvio");
+  } finally { setNameFixes({}); }
 });
