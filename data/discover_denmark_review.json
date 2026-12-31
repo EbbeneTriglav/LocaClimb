@@ -2,5 +2,7 @@
  "_comment": "First run with the low-hill thresholds (31/12/2026): nothing is published until the climbs found have been measured. Then: publish = nuova, doppione, piccola. Per togliere una salita aggiungi il suo id in 'no'.",
  "publish": [],
  "ok": [],
- "no": []
+ "no": [],
+ "noAt": [],
+ "okAt": []
 }
