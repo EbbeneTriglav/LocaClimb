@@ -16,6 +16,12 @@
  * the region file, whose other sides stay. A side can start and end in the middle of a way: "from" and "to", [lat, lon].
  * "dz": metres added to every height, where the terrain model sits above sea level as the maps give it (Finland: 13-27 m, measured
  * against Copernicus on 30 points of each climb, 31/12/2026); gradients and gain do not change.
+ *
+ * "cliff" on a side: [km from, km to] where the road is cut into a cliff and the terrain model gives the height of the edge
+ * above it (Romme, km 0.76-3.5: 40 m up and down). There the heights go straight from one end to the other.
+ *
+ * "shut" on a side: the road is closed, the side is published all the same with a notice (Rick 31/12/2026, Col de Romme from
+ * Cluses): { why, reopens: "YYYY-MM", source, checked }. Without "source" only OpenStreetMap says so: why and reopens are left out.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -55,6 +61,14 @@ export function cutLine(line, from, to) {
   return line.slice(a, z + 1);
 }
 /* a side from its line and heights: the numbers of the main build (30 heights, max over 300 m) */
+export function onCliff(line, el, cliff) {
+  if (!cliff) return el;
+  const cum = [0]; for (let i = 1; i < line.length; i++) cum.push(cum[i - 1] + km(line[i - 1], line[i]));
+  const a = cum.findIndex((d) => d >= cliff[0]), z = cum.findLastIndex((d) => d <= cliff[1]);
+  return el.map((h, i) => (i > a && i < z ? el[a] + (el[z] - el[a]) * (cum[i] - cum[a]) / (cum[z] - cum[a]) : h));
+}
+/* elevSource tells the app that the profile is evenly spaced: without it the samples are read at the track's own points and the
+   bars km by km come out wrong (up to 6 points until 31/12/2026) */
 export function sideOf(name, line, el) {
   const cum = [0]; for (let i = 1; i < line.length; i++) cum.push(cum[i - 1] + km(line[i - 1], line[i]));
   const L = cum[cum.length - 1], at = (d) => { let i = 1; while (i < cum.length - 1 && cum[i] < d) i++; return el[i - 1] + (el[i] - el[i - 1]) * (d - cum[i - 1]) / (cum[i] - cum[i - 1] || 1); };
@@ -63,7 +77,7 @@ export function sideOf(name, line, el) {
   const dir = (Math.atan2(Math.sin((line[0][1] - b[1]) * P) * Math.cos(line[0][0] * P), Math.cos(b[0] * P) * Math.sin(line[0][0] * P) - Math.sin(b[0] * P) * Math.cos(line[0][0] * P) * Math.cos((line[0][1] - b[1]) * P)) / P + 360) % 360;
   return { side: name, startLat: +line[0][0].toFixed(5), startLon: +line[0][1].toFixed(5), startElevation: a, endElevation: z, distance_km: +L.toFixed(1), avgGradient: +avg.toFixed(1),
     maxGradient: +Math.max(max, avg).toFixed(1), traffic: "n/d", exposure: ["Nord", "Nord-Est", "Est", "Sud-Est", "Sud", "Sud-Ovest", "Ovest", "Nord-Ovest"][Math.round(dir / 45) % 8],
-    elevationProfile: Array.from({ length: 30 }, (_, i) => Math.round(at(L * i / 29))), track: line.map((q) => [+q[0].toFixed(5), +q[1].toFixed(5)]) };
+    elevSource: "terrarium", elevationProfile: Array.from({ length: 30 }, (_, i) => Math.round(at(L * i / 29))), track: line.map((q) => [+q[0].toFixed(5), +q[1].toFixed(5)]) };
 }
 
 /* category: same thresholds as the main build */
@@ -99,7 +113,7 @@ async function main() {
     for (const s of c.sides) {
       const line = cutLine(chain(s.ways.map((id) => { if (!g.has(id)) throw new Error(c.id + ": way " + id + " not found"); return g.get(id); })), s.from, s.to), el = [];
       for (const q of line) el.push(await height(q) + (c.dz || 0));
-      const v = sideOf(s.name, line, el); versanti.push({ ...v, cat: catOf(v) });
+      const v = sideOf(s.name, line, onCliff(line, el, s.cliff)); versanti.push({ ...v, cat: catOf(v), ...(s.shut ? { shut: s.shut } : {}) });
     }
     const top = versanti[0].track.at(-1), ele = Math.max(...versanti.map((v) => v.endElevation));
     out.push({ id: publishedId(c), name: c.name, lat: top[0], lon: top[1], elevation: ele, snapped: true, surfaceLabel: c.surface, cat: ["HC", "1", "2", "3", "4"].find((k) => versanti.some((v) => v.cat === k)), difficulty: Math.max(...versanti.map((v) => difficultyOf(v.distance_km, v.endElevation - v.startElevation, v.endElevation))),

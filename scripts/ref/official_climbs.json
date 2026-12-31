@@ -351,7 +351,7 @@
 {"name":"Col de Bluffy","lat":45.8732,"lon":6.2123,"race":"tour","m":[{"km":1.5,"pct":5.6,"src":["tour2018-10"]}]},
 {"name":"Col de la Croix Fry","lat":45.8767,"lon":6.4047,"race":"tour","m":[{"km":11.3,"pct":7,"src":["tour2018-10"]}]},
 {"name":"Montée du Plateau des Glières","lat":null,"lon":null,"race":"tour","m":[{"km":6,"pct":11.2,"src":["tour2018-10","tour2020-18"]}]},
-{"name":"Col de Romme","lat":46.03,"lon":6.5739,"race":"tour","m":[{"km":8.8,"pct":8.9,"src":["tour2018-10"]}],"visto":"da Cluses la D119 risulta chiusa per lavori su OpenStreetMap (31/12/2026): il versante della corsa manca apposta, da rimettere alla riapertura"},
+{"name":"Col de Romme","lat":46.03,"lon":6.5739,"race":"tour","m":[{"km":8.8,"pct":8.9,"src":["tour2018-10"]}]},
 {"name":"Col de la Colombière","lat":45.9922,"lon":6.4756,"race":"tour","m":[{"km":7.5,"pct":8.5,"src":["tour2018-10"]},{"km":11.7,"pct":5.8,"src":["tour2016-20"]}]},
 {"name":"Montée de Bisanne","lat":45.7471,"lon":6.5057,"race":"tour","m":[{"km":12.4,"pct":8.2,"src":["tour2018-11","tour2016-19"]}]},
 {"name":"Col du Pré","lat":45.6903,"lon":6.5978,"race":"tour","m":[{"km":12.6,"pct":7.7,"src":["tour2018-11","tour2025-19"]}]},
