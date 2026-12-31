@@ -107,6 +107,17 @@ export function gapOn(rules, a, b) {
   }
   return null;
 }
+/* the operator's other way out of its area, when there is one (Reggio Emilia -> Merano: Modena - Mantova - Verona, regional trains
+   only, Rick 31/12/2026). min = minutes from `start` to the hub; to `start` a guess and ten minutes to change */
+export function gapVia(rules, a, b) {
+  const inside = (p, x) => p.lat >= x[0] && p.lon >= x[1] && p.lat <= x[2] && p.lon <= x[3];
+  for (const gap of (rules && rules.gaps) || []) for (const v of gap.via || []) {
+    if (!inside(a, v.from) || !inside(b, v.to)) continue;
+    const s = { lat: v.start[1], lon: v.start[2] }, [name, lat, lon] = v.hub;
+    return { gap: { ...gap, what: v.what }, side: "from", hub: { name, lat, lon, st: true }, est: v.min + (havKm(a.lat, a.lon, s.lat, s.lon) > 5 ? estMin(a, s) + 10 : 0) };
+  }
+  return null;
+}
 /* that stretch with the operator's train in it; the rest keeps its way */
 export function viaGap(t, i, x) {
   const own = { m: "own", what: x.gap.what, est: x.est }, m = isTransit(t.legs[i].m) ? t.legs[i].m : "train";

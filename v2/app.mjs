@@ -31,7 +31,6 @@ import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc
 import { loadRegions, regionAt } from "./lib/regions.mjs?v=128";
 import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS, linkDoor, androidLink, doorHash } from "./lib/install.mjs?v=128";
 import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=128";
-import { tripBookHtml, legRows } from "./lib/tripbook.mjs?v=128";
 import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=128";
 import { HOURS as LIVE_HOURS, POLL_MS, OLD_MS, secret, seal, unseal, liveHash, parseLiveHash, packFix, goodFix, dueToSend, ageOf } from "./lib/live.mjs?v=128";
 import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace } from "./lib/place.mjs?v=128";
@@ -48,8 +47,10 @@ import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/sh
 import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance, joinAt, joinLine, hintsOnTrack, spokenDist } from "./lib/nav.mjs?v=128";
 import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=128";
 import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, mateSpot, spread, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=128";
-import { nice, isBus, bikeRule, spreadOut, rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=128";
-import { MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine, gapOn, viaGap, EST_WAIT } from "./lib/trip.mjs?v=128";
+import { nice, spreadOut, rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=128";
+import { tripBookHtml, legRows } from "./lib/tripbook.mjs?v=128";
+/* the road book of the whole trip (lib/tripbook.mjs): a cover with the map, the plan day by day and what to do before leaving, then a
+import { MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine, gapOn, gapVia, viaGap, EST_WAIT } from "./lib/trip.mjs?v=128";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -4012,6 +4013,15 @@ async function tripPropose() {
   if (x && x.side === "from") {
     const far = await trainOptions(x.hub, b, new Date(t0 + (EST_WAIT + x.est + BUFFER_MIN) * 60000).toISOString(), 4), best = far.opts[0];
     if (best && (!opts.length || best.eta < opts[0].eta - 15 * 60000)) opts.unshift({ ...best, gap: x });
+  }
+  // the other way out of that area (Modena - Mantova - Verona), asked for the best station only: shown when it is sooner or, unlike the best, needs no booking
+  const y = gapVia(TRULES, a, b), top = opts[0];
+  if (y && top) {
+    const r = await askTrains(y.hub, top.st, new Date(t0 + (EST_WAIT + y.est + BUFFER_MIN) * 60000).toISOString(), { n: 3 }), its = bikeable(r.its, TRULES).filter((it) => itinView(it, TRULES).bike !== "reserve");
+    if (its.length) {
+      const o = { ...top, src: r.src, its, pick: 0, gap: y, eta: top.eta + Date.parse(its[0].arr) - Date.parse(top.its[0].arr) }, sooner = o.eta < top.eta - 15 * 60000;
+      if (sooner) opts.unshift(o); else if (itinView(top.its[0], TRULES).bike === "reserve" && o.eta < top.eta + 4 * 3600000) opts.splice(1, 0, o);
+    }
   }
   if (TRIP.prop !== P) return;
   Object.assign(P, { busy: false, down, opts: opts.slice(0, 4) }); paintTimeline();
