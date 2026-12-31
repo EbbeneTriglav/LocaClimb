@@ -15,6 +15,8 @@ export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
 
 export const DICT = {
+  // "Bici + treno", more
+  "Scendi prima": "Get off earlier", "Scendi prima…": "Get off earlier…", "Usalo": "Use it",
   // "Bici + treno" (#/viaggio)
   "Torna al Giro": "Back to the ride", "Bici + treno": "Bike + train", "Scegli cosa pedalare e cosa fare in treno, o in bus dove la bici sale. Anche in più giorni.": "Choose what you ride and what you do by train, or by bus where bikes are allowed. Over several days too.", "Ingrandisci la mappa": "Enlarge the map",
   "Chiudi la mappa": "Close the map", "In bici": "By bike", "In treno o in bus": "By train or bus", "La mia posizione": "My position",
@@ -25,12 +27,12 @@ export const DICT = {
   "Poi puoi tagliare un pezzo in treno": "You can cut a piece by train later", "Treno": "Train", "Treno + bus": "Train + bus", "Bici: chiedi prima": "Bike: ask first",
   "Cambia la tappa": "Change the stop", "Dormi qui": "Sleep here", "Togli la notte": "Remove the night", "Aggiungi una tappa": "Add a stop",
   "Aggiungi il ritorno": "Add the way back", "Condividi il viaggio": "Share the trip", "Il viaggio in breve": "The trip at a glance", "Più di otto ore in sella: aggiungi una notte o taglia un pezzo in treno.": "More than eight hours in the saddle: add a night or cut a piece by train.",
-  "Come fai questo tratto": "How you do this stretch", "Scrivi tu l'orario": "Enter the times yourself", "Scegli le stazioni": "Choose the stations", "Tappa in mezzo": "Stop in between",
+  "Come fai questo tratto": "How you do this stretch", "Scegli le stazioni": "Choose the stations", "Tappa in mezzo": "Stop in between",
   "Calcolo la strada…": "Working out the road…", "Taglia un pezzo in treno": "Cut a piece by train", "Mezzo": "What", "Es.: bus, navetta, auto": "E.g. bus, shuttle, car",
   "Parte": "Leaves", "Arriva": "Arrives", "A quell'ora non sei ancora arrivato qui: scegli una partenza più tardi.": "You are not here yet at that time: choose a later departure.", "Scrivi gli orari: il resto del viaggio si aggiorna.": "Enter the times: the rest of the trip follows.",
   "Aspetto l'orario del tratto prima.": "Waiting for the time of the stretch before.", "Cerco gli orari…": "Looking for times…", "Gli orari non rispondono.": "The timetables are not answering.", "Nessun treno che porta la bici da qui a quell'ora. Prova «Treno + bus» o un'altra stazione.": "No train that takes bikes from here at that time. Try “Train + bus” or another station.",
   "Nessun treno o bus trovato da qui a quell'ora.": "No train or bus found from here at that time.", "Orario indicativo: per quel giorno gli orari non sono ancora usciti.": "Approximate times: the timetable for that day is not out yet.", "Parti alle": "Leave at", "Poi": "Then",
-  "in bici dalla stazione": "by bike from the station", "Scendi prima:": "Get off earlier:", "Altri orari": "Other times", "Biglietto": "Ticket",
+  "in bici dalla stazione": "by bike from the station", "Altri orari": "Other times", "Biglietto": "Ticket",
   "cambio": "change", "cambi": "changes", "Più tardi": "Later", "Nessun'altra corsa con la bici": "No other departure with bikes",
   "Dove passi?": "Where do you go through?", "Dove vai dopo?": "Where do you go next?", "Il viaggio ha già troppe tappe": "The trip has too many stops already", "Cambia posto": "Change the place",
   "Togli la tappa": "Remove the stop", "Cerca un posto": "Search a place", "Stazioni vicino a": "Stations near", "Posizione non disponibile": "Position not available",

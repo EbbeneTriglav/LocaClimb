@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
+import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, viaLine, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
 import { itinView, bikeRule, planUrl } from "../v2/lib/transit.mjs";
 
 const RULES = JSON.parse(readFileSync(new URL("../data/rail_bike_rules.json", import.meta.url), "utf8"));
@@ -93,8 +93,12 @@ test("getting off earlier, the lines on the map, a line out of the timetables", 
   assert.equal(getOff({ legs: [] }).length, 0);
   const t = viaStations(newTrip([BG, STE], D), 0, BG, TIR), ck = clock(t, (i) => (i ? { min: 9 } : { its: [it] }));
   assert.deepEqual(tripFeatures(t, ck, () => [[46.2, 10.1], [46.5, 10.4]]).map((f) => f.properties.k), ["b", "t", "b"]);
-  assert.deepEqual(lineBetween(RULES, TIR, BOR).map((m) => m.id), ["perego"]);
+  assert.deepEqual(lineBetween(RULES, TIR, BOR).map((x) => [x.line.id, x.a.name, x.b.name]), [["perego", "Tirano", "Bormio"]]);
   assert.equal(lineBetween(RULES, BG, BOR).length, 0);
+  const [x] = lineBetween(RULES, TIR, STE), v = viaLine(newTrip([TIR, STE], D), 0, x);
+  assert.deepEqual(v.pts.map((p) => p.name), ["Tirano", "Bormio", "Passo dello Stelvio"], "up to Bormio by bus, the climb is ridden");
+  assert.deepEqual(v.legs, [{ m: "own", what: "Bus Perego" }, { m: "bike" }]);
+  const [y] = lineBetween(RULES, STE, TIR); assert.deepEqual(viaLine(newTrip([STE, TIR], D), 0, y).legs.map((l) => l.m), ["bike", "own"]);
 });
 
 test("beyond the timetables: the same weekday inside them, carried to the day asked", () => {

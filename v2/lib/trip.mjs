@@ -143,16 +143,15 @@ export function tripFeatures(t, ck, tracks) {
   return out;
 }
 /* from station a to station b on stretch i: ride to a, the train, ride on from b; an end that is already the station stays */
-export function viaStations(t, i, a, b, m = "train") {
-  const A = { ...bare(a), st: true }, B = { ...bare(b), st: true }, p = t.pts[i], q = t.pts[i + 1], sa = near(p, a), sb = near(q, b);
+export function viaStations(t, i, a, b, m = "train", close = near) {
+  const A = { ...bare(a), st: true }, B = { ...bare(b), st: true }, p = t.pts[i], q = t.pts[i + 1], sa = close(p, a), sb = close(q, b);
   return { ...t, pts: [...t.pts.slice(0, i + 1), ...(sa ? [] : [A]), ...(sb ? [] : [B]), ...t.pts.slice(i + 1)],
     legs: [...t.legs.slice(0, i), ...(sa ? [] : [{ m: "bike" }]), { m }, ...(sb ? [] : [{ m: "bike" }]), ...t.legs.slice(i + 1)] };
 }
-/* where the rider can get off earlier: the stops of the last ride before its end, those worth a card (min apart) */
-export function getOff(it, max = 6) {
+/* where the rider can get off earlier: the stops of the last ride before its end */
+export function getOff(it) {
   const rs = rides(it), l = rs[rs.length - 1]; if (!l || !l.stops) return [];
-  const all = l.stops.filter((s) => !near(s, l.to) && !near(s, l.from)), step = Math.max(1, Math.ceil(all.length / max));
-  return all.filter((_, i) => (all.length - 1 - i) % step === 0);
+  return l.stops.filter((s) => !near(s, l.to) && !near(s, l.from));
 }
 /* beyond the timetables: the same weekday inside them (the last one), and the journeys carried back to the day asked */
 export function likeDay(iso, until) {
@@ -165,8 +164,20 @@ export function shiftIts(its, days) {
   const f = (iso) => { if (!iso) return iso; const d = new Date(iso); d.setDate(d.getDate() + days); return d.toISOString(); };
   return (its || []).map((it) => ({ ...it, dep: f(it.dep), arr: f(it.arr), legs: (it.legs || []).map((l) => ({ ...l, dep: f(l.dep), arr: f(l.arr), ...(l.stops ? { stops: l.stops.map((s) => ({ ...s, arr: f(s.arr) })) } : {}) })) }));
 }
-/* lines with a bike rack that are in no timetable, when they touch both ends of the stretch */
-export function lineBetween(rules, a, b, km = 0.05) {
-  const hit = (m, p) => (m.stops || m.stations || []).some(([, la, lo]) => Math.abs(la - p.lat) < km && Math.abs(lo - p.lon) < km * 1.4);
-  return ((rules && rules.missing) || []).filter((m) => hit(m, a) && hit(m, b));
+/* lines with a bike rack that are in no timetable, when they start by one end of the stretch (~4 km) and go towards the
+   other (a stop within ~25 km of it, closer than the first): -> [{ line, a, b }], the stops to get on and off */
+export function lineBetween(rules, a, b) {
+  const best = (m, p) => (m.stops || []).map(([name, lat, lon]) => ({ name, lat, lon, d: Math.hypot(lat - p.lat, (lon - p.lon) * 0.7) })).sort((x, y) => x.d - y.d)[0];
+  const at4 = (p) => p.d < 0.04, out = [];
+  for (const line of (rules && rules.missing) || []) {
+    const x = best(line, a), y = best(line, b);
+    if (x && y && x.name !== y.name && ((at4(x) && y.d < 0.25) || (at4(y) && x.d < 0.25))) out.push({ line, a: x, b: y });
+  }
+  return out;
+}
+/* the stretch with that line in it: an own ride whose hours the rider writes; ends in the same town are not moved */
+export function viaLine(t, i, x) {
+  const close = (p, q) => Math.abs(p.lat - q.lat) < 0.03 && Math.abs(p.lon - q.lon) < 0.04;
+  const n = viaStations(t, i, x.a, x.b, "own", close), what = x.line.name.replace(/ \(.*/, "");
+  return { ...n, pts: n.pts.map((p) => (p.st && !t.pts.includes(p) ? { ...p, st: undefined } : p)), legs: n.legs.map((l) => (l.m === "own" && !l.what && !l.dep ? { ...l, what } : l)) };
 }

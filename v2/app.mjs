@@ -48,7 +48,7 @@ import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhe
 import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=126";
 import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, mateSpot, spread, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=126";
 import { rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=126";
-import { MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween } from "./lib/trip.mjs?v=126";
+import { MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine } from "./lib/trip.mjs?v=126";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -3934,6 +3934,7 @@ function tripSet(t) {
 /* the page's own lines on the map: lime what is ridden, dashed blue what is carried */
 function tripPaint() {
   const s = map.getSource && map.getSource("trip"), p = map.getSource && map.getSource("trip-pt"); if (!s || !p) return;
+  for (const id of ["c-glow", "c-dot", "c-lab"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", TRIP.on ? "none" : "visible");   // the trip alone
   const t = TRIP.on ? TRIP.t : null, pts = t ? t.pts : TRIP.on ? [TRIP.a, TRIP.b].filter(Boolean) : [];
   const fs = t && TRIP.ck ? tripFeatures(t, TRIP.ck, (i) => { const g = TRIP.got.get(tripKey(i, 0)); return g && g.track; }) : [];
   s.setData({ type: "FeatureCollection", features: fs });
@@ -4003,7 +4004,7 @@ function propHtml() {
   return `<h2>Come ci arrivi</h2>${P.opts.length ? "" : `<p class="note">Nessun treno con la bici trovato per quell'ora. Puoi comporre il viaggio a mano.</p>`}${P.opts.map(card).join("")}
     <button type="button" class="topt" data-prop="-1"><span class="tri b" aria-hidden="true">${icon("route", 22)}</span><span class="tot"><b>Tutto in bici</b><small>Poi puoi tagliare un pezzo in treno</small></span><span class="go" aria-hidden="true">›</span></button>`;
 }
-const WAYS = [["bike", "In bici"], ["train", "Treno"], ["bus", "Treno + bus"], ["own", "Altro"]];
+const WAYS = [["bike", "Bici"], ["train", "Treno"], ["bus", "Treno + bus"], ["own", "Altro"]];
 const PILL = { yes: ["good", "Bici a bordo"], check: ["warn", "Bici: da verificare"], reserve: ["warn", "Bici con prenotazione"], no: ["bad", "Bici: chiedi prima"] };
 function paintTimeline() {
   const el = $("#tMain"); if (!el) return;
@@ -4017,11 +4018,11 @@ function paintTimeline() {
     return;
   }
   const days = dayTotals(t, ck), many = days.length > 1 || t.pts.some((p) => p.night), last = t.pts.length - 1;
-  const rows = []; let dayShown = -1;
+  const rows = []; let dayShown = 0;
   t.pts.forEach((p, i) => {
     const inn = i ? ck.legs[i - 1] : null, out = ck.legs[i], day = out && out.day != null ? out.day : null;
     const wc = closureFor(WC, p.lat, p.lon), shut = wc && blocked(wc, dayStr(new Date((inn && inn.arr) || at(t.date, t.start))));
-    if (many && i === 0) { rows.push(`<li class="tday" data-noi18n>${esc(tr("Giorno"))} 1 · ${esc(dayWord(at(t.date, "12:00")))}</li>`); dayShown = 0; }
+    if (many && i === 0) rows.push(`<li class="tday" data-noi18n>${esc(tr("Giorno"))} 1 · ${esc(dayWord(at(t.date, "12:00")))}</li>`);
     rows.push(`<li class="tpt${i === 0 ? " a" : i === last ? " z" : ""}"><span class="tt" data-noi18n>${inn ? (inn.arr != null ? clk(inn.arr) : "–:–") : out && out.dep != null ? clk(out.dep) : esc(t.start)}</span><i class="dot" aria-hidden="true"></i>
       <span class="tn"><b data-noi18n>${esc(p.name || coordText(p.lat, p.lon))}</b>${shut ? ` <span class="wck">chiuso d'inverno</span>` : ""}</span><button type="button" class="ib" data-pt="${i}" aria-label="Cambia la tappa">${ICON.more}</button></li>`);
     if (p.night && i && i < last) rows.push(`<li class="tnight"><span>Dormi qui</span><button type="button" class="linkbtn" data-wake="${i}">Togli la notte</button></li>`);
@@ -4040,7 +4041,7 @@ function rideRun(i) { const t = TRIP.t; let j = i; while (j + 1 < t.legs.length 
 function legCard(i) {
   const t = TRIP.t, l = t.legs[i], e = TRIP.ck.legs[i], g = l.m === "own" ? null : e.ready != null || l.m === "bike" ? TRIP.got.get(tripKey(i, e.ready)) : null;
   const seg = `<div class="sides tway" role="group" aria-label="Come fai questo tratto">${WAYS.map(([k, n]) => `<button type="button" data-way="${i}.${k}" aria-pressed="${l.m === k}">${n}</button>`).join("")}</div>`;
-  const known = lineBetween(TRULES, t.pts[i], t.pts[i + 1]).map((m) => `<p class="note small trmiss"><b data-noi18n>${esc(m.name)}</b> <span>${esc(m.note)}</span> <a href="${esc(m.url)}" target="_blank" rel="noopener">Orari ufficiali</a>${l.m === "own" ? "" : ` <button type="button" class="linkbtn" data-own="${i}">Scrivi tu l'orario</button>`}</p>`).join("");
+  const known = lineBetween(TRULES, t.pts[i], t.pts[i + 1]).map(({ line: m, a, b }) => `<div class="tline2"><p class="note small"><b data-noi18n>${esc(m.name)}</b> <span>${esc(m.note)}</span></p><div class="tacts"><a class="linkbtn" href="${esc(m.url)}" target="_blank" rel="noopener">Orari ufficiali</a>${l.m === "own" ? "" : `<button type="button" class="linkbtn" data-own="${i}" data-noi18n>${esc(tr("Usalo"))} ${esc(a.name)} → ${esc(b.name)}</button>`}</div></div>`).join("");
   const cut = `<button type="button" class="linkbtn" data-cut="${i}">Scegli le stazioni</button>`, ins = `<button type="button" class="linkbtn" data-ins="${i}">Tappa in mezzo</button>`;
   if (l.m === "bike") {
     const first = !i || t.legs[i - 1].m !== "bike" || t.pts[i].night;
@@ -4058,7 +4059,7 @@ function legCard(i) {
   return `${seg}${g.like ? `<p class="note small">Orario indicativo: per quel giorno gli orari non sono ancora usciti.</p>` : ""}${v.ride ? `<p class="note small" data-noi18n>${esc(tr("Parti alle"))} <b>${hm(v.leave)}</b>: ${v.ride} min ${esc(tr("in bici fino a"))} ${esc(v.from)}</p>` : ""}
     <ul class="trides">${rides(e.it).map(rideRow).join("")}</ul>${home >= 5 ? `<p class="note small" data-noi18n>${esc(tr("Poi"))} ${home} min ${esc(tr("in bici dalla stazione"))}</p>` : ""}
     <p class="trb"><span class="pill ${tone}">${word}</span>${v.prices.length ? ` <small data-noi18n>${esc(v.prices.map((x) => tr(x)).join(" + "))}</small>` : ""}</p>${v.rule.note ? `<p class="note small mu">${esc(v.rule.note)}</p>` : ""}
-    ${off.length ? `<div class="toff"><span>Scendi prima:</span>${off.map((s, k) => `<button type="button" class="chip" data-off="${i}.${k}" data-noi18n>${esc(s.name)} ${hm(s.arr)}</button>`).join("")}</div>` : ""}
+    ${off.length ? `<select class="toff" data-off="${i}" aria-label="Scendi prima"><option value="">Scendi prima…</option>${off.map((s, k) => `<option value="${k}" data-noi18n>${hm(s.arr)} ${esc(s.name)}</option>`).join("")}</select>` : ""}
     <div class="tacts"><button type="button" class="linkbtn" data-more="${i}" aria-expanded="${open}">Altri orari</button>${cut}${v.tickets.map((x) => `<a class="linkbtn" href="${esc(x.url)}" target="_blank" rel="noopener" data-noi18n>${esc(tr("Biglietto"))} ${esc(x.op)}</a>`).join("")}</div>
     ${open ? `<div class="tmore">${e.can.map((it, k) => { const w = itinView(it, TRULES); return `<button type="button" data-pick="${i}.${k}" aria-pressed="${it === e.it}" data-noi18n><b>${hm(w.dep)} → ${hm(w.arr)}</b><small>${esc(w.from)} → ${esc(w.to)}${w.changes ? " · " + w.changes + " " + esc(tr(w.changes === 1 ? "cambio" : "cambi")) : ""}</small></button>`; }).join("")}<button type="button" class="linkbtn" data-later="${i}">Più tardi</button></div>` : ""}${known}`;
 }
@@ -4069,16 +4070,17 @@ function wireTimeline(el) {
   on("again", (i) => { TRIP.got.delete(tripKey(i, TRIP.ck.legs[i].ready)); tripStep(); });
   on("more", (i) => { if (!TRIP.open.delete(i)) TRIP.open.add(i); paintTimeline(); });
   on("pick", (i, k) => legSet(i, { pick: TRIP.ck.legs[i].can[+k].dep }));
-  on("own", (i) => tripSet({ ...t, legs: t.legs.map((l, n) => (n === i ? { m: "own", what: lineBetween(TRULES, t.pts[i], t.pts[i + 1])[0].name.replace(/ \(.*/, "") } : l)) }));
+  on("own", (i) => { if (t.pts.length + 2 > MAX_PTS) return tripFull(true); tripSet(viaLine(t, i, lineBetween(TRULES, t.pts[i], t.pts[i + 1])[0])); });
   on("later", async (i, _, b) => {
     const e = TRIP.ck.legs[i], g = TRIP.got.get(tripKey(i, e.ready)), lastDep = Math.max(...e.can.map((x) => Date.parse(x.dep))); b.disabled = true;
     const r = await askPlan(t.pts[i], t.pts[i + 1], new Date(lastDep + 60000).toISOString(), { home: !t.pts[i + 1].st, bus: t.legs[i].m === "bus" }), n = g.its.length;
     g.its = mergeIts(g.its, goodIts(r.its, TRULES)); if (g.its.length === n) toast("Nessun'altra corsa con la bici"); if (TRIP.on && TRIP.t === t) tripStep();
   });
-  on("off", (i, k) => {
-    const s = getOff(TRIP.ck.legs[i].it)[+k], p = { lat: s.lat, lon: s.lon, name: s.name, st: true }, q = t.pts[i + 1];
+  el.querySelectorAll("[data-off]").forEach((x) => x.addEventListener("change", () => {
+    if (x.value === "") return;
+    const i = +x.dataset.off, s = getOff(TRIP.ck.legs[i].it)[+x.value], p = { lat: s.lat, lon: s.lon, name: s.name, st: true }, q = t.pts[i + 1];
     tripSet(q.st && !q.night && t.legs[i + 1] && t.legs[i + 1].m === "bike" ? movePt(t, i + 1, p) : insertPt(t, i, p));
-  });
+  }));
   on("wake", (i) => tripSet({ ...t, pts: t.pts.map((p, k) => (k === i ? { ...p, night: undefined } : p)) }));
   on("ins", (i) => { if (tripFull()) return; tripPlace("Dove passi?", [t.pts[i], t.pts[i + 1]], (p) => tripSet(insertPt(t, i, p))); });
   on("cut", (i) => tripStations(i));
@@ -4130,7 +4132,7 @@ function tripPlace(title, around, done) {
     places = []; paint(); clearTimeout(timer); const txt = q.value.trim(); if (txt.length < 3) return;
     timer = setTimeout(async () => {
       const j = await fetch("https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q: txt, format: "jsonv2", limit: "5", "accept-language": LANG })).then((r) => r.json()).catch(() => null);
-      if (q.value.trim() === txt) { places = placeHits(j, 5); asked = txt; paint(); }
+      if (q.value.trim() === txt) { const l = placeHits(j, 5); places = l.filter((x) => !x.area || !l.some((y) => !y.area && y.name === x.name)); asked = txt; paint(); }
     }, 450);
   });
   q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); const b = ul.querySelector("[data-h]"); if (b) b.click(); } });

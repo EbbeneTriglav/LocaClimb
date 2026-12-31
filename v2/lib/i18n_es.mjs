@@ -4,6 +4,8 @@
  * Cycling words as Spanish riders use them: puerto / subida, vertiente, desnivel, pendiente, cima, ruta.
  */
 export const DICT_ES = {
+  // "Bici + treno", more
+  "Scendi prima": "Bajar antes", "Scendi prima…": "Bajar antes…", "Usalo": "Usarlo",
   // "Bici + treno" (#/viaggio)
   "Torna al Giro": "Volver a la ruta", "Bici + treno": "Bici + tren", "Scegli cosa pedalare e cosa fare in treno, o in bus dove la bici sale. Anche in più giorni.": "Elige qué pedaleas y qué haces en tren, o en bus donde se admite la bici. También en varios días.", "Ingrandisci la mappa": "Ampliar el mapa",
   "Chiudi la mappa": "Cerrar el mapa", "In bici": "En bici", "In treno o in bus": "En tren o en bus", "La mia posizione": "Mi posición",
@@ -14,12 +16,12 @@ export const DICT_ES = {
   "Poi puoi tagliare un pezzo in treno": "Luego puedes hacer un trozo en tren", "Treno": "Tren", "Treno + bus": "Tren + bus", "Bici: chiedi prima": "Bici: pregunta antes",
   "Cambia la tappa": "Cambiar la parada", "Dormi qui": "Dormir aquí", "Togli la notte": "Quitar la noche", "Aggiungi una tappa": "Añadir una parada",
   "Aggiungi il ritorno": "Añadir la vuelta", "Condividi il viaggio": "Compartir el viaje", "Il viaggio in breve": "El viaje en resumen", "Più di otto ore in sella: aggiungi una notte o taglia un pezzo in treno.": "Más de ocho horas en la bici: añade una noche o haz un trozo en tren.",
-  "Come fai questo tratto": "Cómo haces este tramo", "Scrivi tu l'orario": "Escribe tú el horario", "Scegli le stazioni": "Elegir las estaciones", "Tappa in mezzo": "Parada en medio",
+  "Come fai questo tratto": "Cómo haces este tramo", "Scegli le stazioni": "Elegir las estaciones", "Tappa in mezzo": "Parada en medio",
   "Calcolo la strada…": "Calculando la carretera…", "Taglia un pezzo in treno": "Hacer un trozo en tren", "Mezzo": "Medio", "Es.: bus, navetta, auto": "Ej.: bus, lanzadera, coche",
   "Parte": "Sale", "Arriva": "Llega", "A quell'ora non sei ancora arrivato qui: scegli una partenza più tardi.": "A esa hora aún no has llegado aquí: elige una salida más tarde.", "Scrivi gli orari: il resto del viaggio si aggiorna.": "Escribe los horarios: el resto del viaje se actualiza.",
   "Aspetto l'orario del tratto prima.": "Espero el horario del tramo anterior.", "Cerco gli orari…": "Buscando horarios…", "Gli orari non rispondono.": "Los horarios no responden.", "Nessun treno che porta la bici da qui a quell'ora. Prova «Treno + bus» o un'altra stazione.": "Ningún tren con bici desde aquí a esa hora. Prueba «Tren + bus» u otra estación.",
   "Nessun treno o bus trovato da qui a quell'ora.": "Ningún tren o bus desde aquí a esa hora.", "Orario indicativo: per quel giorno gli orari non sono ancora usciti.": "Horario orientativo: los horarios de ese día aún no han salido.", "Parti alle": "Sales a las", "Poi": "Luego",
-  "in bici dalla stazione": "en bici desde la estación", "Scendi prima:": "Baja antes:", "Altri orari": "Otros horarios", "Biglietto": "Billete",
+  "in bici dalla stazione": "en bici desde la estación", "Altri orari": "Otros horarios", "Biglietto": "Billete",
   "cambio": "transbordo", "cambi": "transbordos", "Più tardi": "Más tarde", "Nessun'altra corsa con la bici": "No hay más salidas con bici",
   "Dove passi?": "¿Por dónde pasas?", "Dove vai dopo?": "¿Adónde vas después?", "Il viaggio ha già troppe tappe": "El viaje ya tiene demasiadas paradas", "Cambia posto": "Cambiar el lugar",
   "Togli la tappa": "Quitar la parada", "Cerca un posto": "Buscar un lugar", "Stazioni vicino a": "Estaciones cerca de", "Posizione non disponibile": "Posición no disponible",

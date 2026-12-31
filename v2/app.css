@@ -1033,15 +1033,16 @@ body:has(.mapbox.big) .tabs { visibility: hidden; } body:has(.mapbox.big) .panel
 .tpt { display: grid; grid-template-columns: 50px 16px minmax(0, 1fr) 44px; gap: 10px; align-items: center; min-height: 48px; }
 .tt { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 16px; text-align: right; } .tpt .dot { width: 16px; height: 16px; border-radius: 50%; border: 4px solid #10151B; background: #FFFFFF; } .tpt.a .dot { background: #C8F560; } .tpt.z .dot { background: #10151B; }
 .tn b { font-size: 18px; font-weight: 600; } .tpt .ib { width: 44px; height: 44px; background: none; border: 0; color: var(--tx); }
-.tleg { margin: 0 0 0 66px; padding: 6px 0 14px 20px; border-left: 6px solid #7FA32E; } li.tleg.train, li.tleg.bus { border-left: 6px dashed #3565C9; } li.tleg.own { border-left: 6px dotted #6B7682; }
+.tleg { margin: 0 0 0 65px; padding: 6px 0 14px 14px; border-left: 6px solid #7FA32E; } li.tleg.train, li.tleg.bus { border-left: 6px dashed #3565C9; } li.tleg.own { border-left: 6px dotted #6B7682; }
 .tleg p { margin: 8px 0 0; } .tleg .note.bad { color: var(--badtx); }
-.tline .tway { gap: 6px; margin: 0; } .tline .tway button { height: 40px; padding: 0 12px; border-radius: 20px; font-size: 15px; background: none; }
+.tline .tway { gap: 4px; margin: 0; flex-wrap: nowrap; } .tline .tway button { height: 44px; padding: 0 9px; white-space: nowrap; border-radius: 20px; font-size: 15px; background: none; }
 .tline .tway button[aria-pressed="true"] { background: #10151B; color: #FFFFFF; border-color: #10151B; }
 .tbigl { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tacts { display: flex; flex-wrap: wrap; column-gap: 18px; } .tacts .linkbtn, .tmore .linkbtn, .tleg .linkbtn { min-height: 44px; font-size: 15px; display: inline-flex; align-items: center; }
 .trides { list-style: none; margin: 8px 0 0; padding: 0; } .trides li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 5px 0; font-variant-numeric: tabular-nums; } .trides b { display: block; font-weight: 600; } .trides small { color: var(--mu); font-size: 14px; }
 .tleg .trb small { font-size: 14px; }
-.toff { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 15px; } .toff .chip { min-height: 40px; background: none; font-size: 15px; }
+.toff { max-width: 100%; height: 44px; margin-top: 10px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--tx); font: 400 16px var(--body); }
+.tline2 { margin-top: 10px; padding-top: 4px; border-top: 1px solid var(--line); }
 .tmore { display: grid; gap: 6px; justify-items: start; } .tmore > button[data-pick] { display: grid; gap: 1px; width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--tx); text-align: left; font-variant-numeric: tabular-nums; } .tmore > button[aria-pressed="true"] { border: 2px solid #10151B; } .tmore small { color: var(--mu); font-size: 14px; }
 .town { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .town label { display: grid; gap: 3px; min-width: 0; } .town label:first-child { grid-column: 1 / -1; } .town small { color: var(--mu); font-size: 14px; } .town input { width: 100%; min-width: 0; height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--tx); font: 400 16px var(--body); }
 .tday { margin: 18px 0 6px; padding: 8px 14px; border-radius: 10px; background: #10151B; color: #FFFFFF; font-weight: 600; } .tday:first-child { margin-top: 0; }
