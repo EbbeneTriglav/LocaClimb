@@ -40,6 +40,7 @@ export function inFocus(id, region) {
    only after MAX_AGE_DAYS, and only in Europe while FAR_PAUSED. Nothing due = an empty line, and the workflow stops there. */
 export const MAX_AGE_DAYS = 180;
 export function due(id, region, last, now) {
+  if (region && region.since && last < Date.parse(region.since)) return true;   // its thresholds changed after the last search
   return !last || (inFocus(id, region) && now - last > MAX_AGE_DAYS * 864e5);
 }
 
