@@ -226,8 +226,9 @@ ${g.wins.map(([y, t, from, who]) => `<tr><td>${esc(y)}</td>${stage ? `<td>${esc(
 }
 
 /* one climb's page. c: the climb (name, id, lat, lon, elevation, difficulty, cat, country);
-   rows: sideRows(); near: [{name, slug, km}] other pages close by; story: its entry in climb_stories.json, winter: the closure note */
-export function climbPage(c, slug, rows, near = [], famous = [], story = null, winter = "") {
+   rows: sideRows(); near: [{name, slug, km}] other pages close by; story: its entry in climb_stories.json, winter: the closure note;
+   note: a sentence for a climb the reader must know something about (FAMOUS in build_seo_pages.mjs) */
+export function climbPage(c, slug, rows, near = [], famous = [], story = null, winter = "", note = "") {
   const url = `${SITE}/salite/${slug}/`, main = rows[0];
   const images = sideImages(c, slug, rows);
   const sidesTxt = rows.length === 1 ? "un versante" : `${rows.length} versanti`;
@@ -251,7 +252,7 @@ ${rows.map((r, i) => `<h3>${esc(r.side)}</h3>\n${images[i] ? `<a href="${esc(app
   const body = `<nav class="crumbs"><a href="/">LocaRide</a> › <a href="/salite/">Salite</a> › ${esc(c.name)}</nav>
 <p class="kick">${esc(kick)}</p>
 <h1>${esc(c.name)}</h1>
-${lead ? `<p class="lead">${lead}</p>` : ""}
+${lead ? `<p class="lead">${lead}${note ? " " + esc(note) : ""}</p>` : ""}
 <a class="cta" href="${esc(appLink(c, main))}">Apri in LocaRide: meteo in cima, mappa 3D, GPX e navigatore</a>
 ${table}${story ? "\n" + kmTableHtml(rows) + "\n" + storyHtml(story, winter) : ""}
 ${nearHtml}`;
@@ -271,18 +272,19 @@ export function initialOf(name) {
 }
 
 /* /salite/: the hardest, then the A-Z pages */
-export function hubPage(entries, letters) {
+export function hubPage(entries, letters, known = new Map()) {
   const top = entries.slice().sort((a, b) => (b.difficulty || 0) - (a.difficulty || 0) || (b.elevation || 0) - (a.elevation || 0)).slice(0, 60);
-  const famous = entries.filter((e) => e.curated && e.country === "Italia").sort((a, b) => a.name.localeCompare(b.name, "it"));
+  const famous = entries.filter((e) => e.curated || known.has(e.id)).sort((a, b) => a.name.localeCompare(b.name, "it"));
+  const list = (title, l) => l.length ? `<h2>${title}</h2>
+<ul class="list">${l.map((e) => `<li><a href="/salite/${esc(e.slug)}/">${esc(e.name)}</a> <small>${[e.elevation ? esc(intIt(e.elevation)) + " m" : "", e.country === "Italia" ? "" : esc(e.country)].filter(Boolean).join(" · ")}</small></li>`).join("")}</ul>
+` : "";
   const body = `<nav class="crumbs"><a href="/">LocaRide</a> › Salite</nav>
 <h1>Salite e passi in bici</h1>
-<p class="lead">${esc(intIt(entries.length))} salite su strada asfaltata, con i numeri di ogni versante: chilometri, dislivello, pendenza media e massima. Il meteo in cima, la mappa 3D, il GPX e il navigatore sono nell'app.</p>
+<p class="lead">${esc(intIt(entries.length))} salite su strada, con i numeri di ogni versante: chilometri, dislivello, pendenza media e massima. Il meteo in cima, la mappa 3D, il GPX e il navigatore sono nell'app.</p>
 <a class="cta" href="/">Apri la mappa delle salite</a>
 <h2>Dalla A alla Z</h2>
 <p>${letters.map((l) => `<a href="/salite/indice/${esc(l)}/">${esc(l.toUpperCase())}</a>`).join(" · ")}</p>
-${famous.length ? `<h2>Le più famose in Italia</h2>
-<ul class="list">${famous.map((e) => `<li><a href="/salite/${esc(e.slug)}/">${esc(e.name)}</a> <small>${e.elevation ? esc(intIt(e.elevation)) + " m" : ""}</small></li>`).join("")}</ul>
-` : ""}<h2>Le più dure</h2>
+${list("Le più famose in Italia", famous.filter((e) => e.country === "Italia"))}${list("Le più famose in Europa", famous.filter((e) => e.country !== "Italia"))}<h2>Le più dure</h2>
 <ul class="list">${top.map((e) => `<li><a href="/salite/${esc(e.slug)}/">${esc(e.name)}</a> <small>${e.difficulty ? esc(e.difficulty) + "/10" : ""}${e.country ? " · " + esc(e.country) : ""}</small></li>`).join("")}</ul>`;
   return shell({ title: "Salite e passi in bici: elenco completo | LocaRide", description: `Elenco di ${intIt(entries.length)} salite e passi in bici con chilometri, dislivello e pendenza di ogni versante.`, canonical: `${SITE}/salite/`, body });
 }
@@ -294,6 +296,19 @@ export function letterPage(letter, entries) {
 <ul class="list">${list.map((e) => `<li><a href="/salite/${esc(e.slug)}/">${esc(e.name)}</a> <small>${e.elevation ? esc(intIt(e.elevation)) + " m" : ""}${e.country ? " · " + esc(e.country) : ""}</small></li>`).join("")}</ul>`;
   return shell({ title: `Salite in bici con la ${L} | LocaRide`, description: `Salite e passi in bici che iniziano con la ${L}: numeri di ogni versante su LocaRide.`, canonical: `${SITE}/salite/indice/${letter}/`, body });
 }
+
+/* <lastmod>: the day the page itself last changed. Until 31/12/2026 it was the day of the climb's data: the Ventoux said
+   28/11 although its text was new, so Google did not come back. Compared: title, description and body without the links to
+   the neighbours; every page did change on 26/12/2026 (pictures, right profiles), so no date is older. */
+const PAGES_FROM = "2026-12-26";
+const substance = (html) => html.replace(/<h2>Salite (vicine|famose in zona)<\/h2>\n<ul[\s\S]*?<\/ul>/g, "").replace(/<footer>[\s\S]*?<\/footer>/, "").trim().replace(/\s+/g, " ");
+export function pageDate(before, now, dated, today) {
+  if (!before || substance(before) !== substance(now)) return today;
+  return dated && dated > PAGES_FROM ? dated : PAGES_FROM;
+}
+
+/* sitemap.xml as published: address -> date */
+export const sitemapDates = (xml) => new Map([...xml.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)].map((m) => [m[1], m[2]]));
 
 export function sitemapXml(urls) {
   const img = urls.some((u) => u.images?.length) ? ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' : "";

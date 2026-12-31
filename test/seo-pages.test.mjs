@@ -3,8 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { slugify, assignSlugs, esc, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest, profileSvg, SITE, pageKey, movedPages, parseRedirects, redirectsTxt, sideImages, evenProfile } from "../scripts/lib/seo.mjs";
-import { wanted, STREET, build } from "../scripts/build_seo_pages.mjs";
+import { slugify, assignSlugs, esc, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest, profileSvg, pageDate, SITE, pageKey, movedPages, parseRedirects, redirectsTxt, sideImages, evenProfile } from "../scripts/lib/seo.mjs";
+import { wanted, STREET, build, FAMOUS } from "../scripts/build_seo_pages.mjs";
 
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const SIDE = { side: "Da Prato allo Stelvio", distance_km: 24.4, startElevation: 915, endElevation: 2757, avgGradient: 7.6, maxGradient: 12, elevationProfile: [915, 1300, 1800, 2300, 2757] };
@@ -168,8 +168,23 @@ test("which climbs get a page: curated always; no gravel, flagged or street name
   assert.equal(wanted({ cc: "IT", difficulty: 8, name: "Colle", q: 1 }), false);
   assert.equal(wanted({ cc: "IT", difficulty: 8, name: "Colle", surfaceLabel: "sterrato" }), false);
   assert.equal(wanted({ cc: "US", difficulty: 9, name: "Mount" }), false);
+  assert.equal(wanted({ id: "osm-285398742", cc: "FR", difficulty: 6, name: "Col d'Aspin" }), true, "a famous climb below the floor");
+  assert.equal(wanted({ id: "osm-428627679", cc: "IT", difficulty: 10, name: "Colle delle Finestre", surfaceLabel: "sterrato" }), true, "famous although unpaved");
+  assert.equal(wanted({ id: "x-cauberg", cc: "NLLU", difficulty: 2, name: "Cauberg", q: 1 }), false, "doubtful numbers never, famous or not");
   for (const n of ["Via Roma", "Salita presso Bellagio", "SP 583", "Località Pian"]) assert.ok(STREET.test(n), n);
   assert.ok(!STREET.test("Passo Vivione"));
+});
+
+test("sitemap date: the day the page last changed, not the day of the data (31/12/2026)", () => {
+  const c = { id: "x", name: "Mont Ventoux", lat: 44.17, lon: 5.28 }, rows = sideRows([SIDE]);
+  const a = climbPage(c, "x", rows, [{ name: "Altra", slug: "altra", km: 3 }]), b = climbPage(c, "x", rows, [{ name: "Nuova vicina", slug: "nuova", km: 2 }]);
+  const richer = climbPage(c, "x", rows, [], [], { title: "altimetria", promise: "Tutto.", checked: "2026-12-25" });
+  assert.equal(pageDate(a, a, "2027-01-05", "2027-02-01"), "2027-01-05", "same page: the date stays");
+  assert.equal(pageDate(a, b, "2027-01-05", "2027-02-01"), "2027-01-05", "only the links to the neighbours changed: not a new page");
+  assert.equal(pageDate(a, richer, "2027-01-05", "2027-02-01"), "2027-02-01");
+  assert.equal(pageDate(null, a, null, "2027-02-01"), "2027-02-01", "a new page");
+  assert.equal(pageDate(a, a, "2026-11-28", "2027-02-01"), "2026-12-26", "the old dates were the data's: every page changed on 26/12/2026");
+  assert.equal(pageDate(a, a, null, "2027-02-01"), "2026-12-26");
 });
 
 test("_headers: the climb pages have their own strict policy", () => {
@@ -188,6 +203,13 @@ test("the real data: unique slugs, a sane number of pages, the famous climbs are
   assert.ok(entries.length > 1000 && entries.length < 15000, `${entries.length} pages (Cloudflare: 20,000 files per deploy)`);
   assert.equal(new Set(entries.map((e) => e.slug)).size, entries.length);
   for (const e of entries) assert.match(e.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+  for (const id of FAMOUS.keys()) assert.ok(entries.some((x) => x.id === id), `famous climb without a page: ${id}`);
+  const page = (id) => entries.find((x) => x.id === id);
+  assert.equal(page("osm-6033763793").slug, "tre-cime-di-lavaredo-rifugio-auronzo");
+  assert.ok(page("osm-285398742").rows.some((r) => r.side === "Da Campan"));
+  assert.match(climbPage(page("osm-428627679").c, "f", page("osm-428627679").rows, [], [], null, "", FAMOUS.get("osm-428627679")), /ultimi 8 km sono sterrati/);
+  const hub = hubPage(entries, ["a"], FAMOUS);
+  for (const id of ["osm-1334330072", "osm-428627679"]) assert.ok(hub.includes(`/salite/${page(id).slug}/`), id);
   for (const id of ["stelvio", "gavia", "mortirolo"]) {
     const e = entries.find((x) => x.id === id);
     assert.ok(e, id);

@@ -10,10 +10,10 @@
  *   _redirects               301 from the old address of a renamed climb to its page of today
  * The climbs are the app's own (v2/lib/data.mjs: the same merge of curated passes, index and
  * region files), so a page never shows numbers the app does not. Which climbs get a page:
- * every curated pass; paved Italian climbs of difficulty >= 3; paved European climbs of
+ * every curated pass; the FAMOUS ones below; paved Italian climbs of difficulty >= 3; paved European climbs of
  * difficulty >= 7. Not: gravel, implausible gradients (flag "q"), names that are a street or a
- * placeholder ("Via ...", "Salita presso ..."). The output is deterministic (no dates of the
- * run), so a rebuild with the same data changes no file.
+ * placeholder ("Via ...", "Salita presso ..."). A rebuild with the same data changes no file: the
+ * day of the run enters the sitemap only for a page that changed.
  *   node scripts/build_seo_pages.mjs            write
  *   node scripts/build_seo_pages.mjs --check    count only, write nothing
  */
@@ -28,7 +28,7 @@ import { passDifficulty } from "../v2/lib/difficulty.mjs";
 import { sameOrigin, newSidesFor } from "../v2/lib/climb.mjs";
 import { cleanSide } from "../v2/lib/profilefix.mjs";
 import { pageGiri, giroPage, giriHub } from "./lib/seo-giri.mjs";
-import { SITE, CSS, assignSlugs, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest, pageKey, movedPages, parseRedirects, redirectsTxt, sideImages, evenProfile } from "./lib/seo.mjs";
+import { SITE, CSS, assignSlugs, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest, pageKey, movedPages, parseRedirects, redirectsTxt, sideImages, evenProfile, pageDate, sitemapDates } from "./lib/seo.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const D = path.join(ROOT, "data");
@@ -37,8 +37,29 @@ const readJson = (f, dflt) => { try { return JSON.parse(fs.readFileSync(path.joi
 
 export const STREET = /^(via|strada|str[aá]da|viale|vicolo|localit[aà]|frazione|salita presso|salita a \d+|salita senza|sp\s?\d+|ss\s?\d+)(?![\p{L}\p{N}])/iu;
 const EUROPE = new Set(["FR", "CH", "AT", "SI", "ES", "DE", "AD", "HR", "PT", "BE", "NLLU", "GB", "GR", "NO", "CZ", "SK", "PL", "BA", "BAL", "RS", "BG", "RO", "HU", "IE"]);
+/* Climbs people look for by name although they are not in passes_data.js (check of 81 famous climbs on Google, 31/12/2026):
+   they get a page below the difficulty floor or when unpaved, a place in the lists of /salite/ and links from the pages
+   around them. id -> a sentence the page must say, or "". Not here until their track is right: Muur van Geraardsbergen,
+   Koppenberg (both start far from the wall: 4-5% on average), Bola del Mundo. */
+export const FAMOUS = new Map([
+  ["osm-428627679", "Da Susa gli ultimi 8 km sono sterrati."],   // Colle delle Finestre
+  ["osm-853678264", ""], ["x-blockhaus", ""], ["osm-6033763793", ""], ["x-gt-etna", ""],   // Ghisallo, Blockhaus, Tre Cime di Lavaredo, Etna
+  ["x-oropa", ""], ["x-sanluca", ""], ["osm-277908783", ""], ["osm-412129180", ""],   // Oropa, San Luca, Monte Bondone, Agnello
+  ["osm-303971106", ""], ["osm-268079492", ""], ["osm-1826357031", ""], ["osm-354969806", ""],   // Nivolet, Sestriere, Valparola, Lombarda
+  ["osm-2001818936", ""], ["osm-6126335144", ""], ["osm-285398742", ""], ["osm-60726578", ""],   // Gran San Bernardo, Piccolo San Bernardo, Aspin, Télégraphe
+  ["osm-rt4777047x677705", ""], ["x-alpe-dhuez", ""], ["osm-1334330072", ""], ["osm-261767485", ""],   // Planche des Belles Filles, Alpe d'Huez, Ventoux, Tourmalet
+  ["osm-5541498001", ""], ["osm-82606041", ""], ["osm-327042930", ""], ["osm-239981829", ""],   // Galibier, Croix de Fer, Glandon, Madeleine
+  ["osm-355946949", ""], ["osm-240917310", ""], ["osm-2082655718", ""], ["osm-308005311", ""],   // Izoard, Iseran, Bonette, Aubisque
+  ["x-col-de-peyresourde", ""], ["x-luz-ardiden", ""], ["x-hautacam", ""], ["osm-262903346", ""],   // Peyresourde, Luz Ardiden, Hautacam, Loze
+  ["osm-11048486878", ""], ["osm-291336109", ""], ["osm-565646958", ""], ["osm-454117813", ""],   // Grand Colombier, Joux Plane, Granon, Vars
+  ["x-lagos-de-covadonga", ""], ["osm-1123226364", ""], ["osm-2052976081", ""], ["osm-2551475287", ""],   // Covadonga, Sa Calobra, Angliru, Veleta
+  ["x-la-pandera", ""], ["osm-1457531552", ""], ["osm-1456026791", ""], ["osm-1435921493", ""],   // La Pandera, Furka, Grimsel, Susten
+  ["osm-1604293771", ""], ["osm-1479101970", ""], ["osm-1845679597", ""], ["osm-4936977615", ""],   // Klausen, Nufenen, San Bernardino, Gottardo
+  ["osm-21835110", ""], ["osm-256041849", ""], ["osm-rt4692440x1094453", ""], ["osm-16521909", ""],   // Grossglockner, Kitzbüheler Horn, Sölden, Vršič
+  ["osm-435247999", ""], ["x-la-redoute", ""], ["x-cauberg", ""]   // Transfăgărășan, La Redoute, Cauberg
+]);
 export function wanted(c) {
-  if (c.curated) return true;
+  if (c.curated || (FAMOUS.has(c.id) && !c.q)) return true;
   if (isGravel(c) || c.q || STREET.test(c.name || "")) return false;
   const d = c.difficulty || 0;
   return (c.cc === "IT" && d >= 3) || (EUROPE.has(c.cc) && d >= 7);
@@ -105,13 +126,13 @@ export function build() {
   return entries;
 }
 
-/* the climb pages now on disk, read before they are rewritten: slug -> { id, lat, lon } */
+/* the climb pages now on disk, read before they are rewritten: slug -> { id, lat, lon, html } */
 function publishedPages(dir) {
   const old = new Map();
   for (const slug of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
     const f = path.join(dir, slug, "index.html");
-    const k = fs.existsSync(f) && pageKey(fs.readFileSync(f, "utf8"));
-    if (k) old.set(slug, k);
+    const html = fs.existsSync(f) && fs.readFileSync(f, "utf8"), k = html && pageKey(html);
+    if (k) old.set(slug, { ...k, html });
   }
   return old;
 }
@@ -119,16 +140,19 @@ function publishedPages(dir) {
 function writeAll(entries) {
   const out = path.join(ROOT, "salite"), redir = path.join(ROOT, "_redirects");
   const past = fs.existsSync(redir) ? parseRedirects(fs.readFileSync(redir, "utf8")) : new Map();
-  const moved = movedPages(publishedPages(out), past, entries);
+  const old = publishedPages(out), moved = movedPages(old, past, entries), map = path.join(ROOT, "sitemap.xml");
+  const dates = fs.existsSync(map) ? sitemapDates(fs.readFileSync(map, "utf8")) : new Map(), today = new Date().toISOString().slice(0, 10);
   fs.rmSync(out, { recursive: true, force: true });
   const put = (rel, text) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
-  const famous = entries.filter((e) => e.curated);
+  const famous = entries.filter((e) => e.curated || FAMOUS.has(e.id));
   // written texts of the famous climbs, checked by hand; the winter note is the one the app shows
   const stories = readJson("climb_stories.json", {}), winter = normalizeClosures(readJson("winter_closures.json", {}));
   for (const e of entries) {
     const c = { ...e.c, name: e.name, country: e.country }, near = nearest(e, entries, 8, 40);
     const top = nearest(e, famous, 4, 80).filter((x) => !near.some((n) => n.slug === x.slug));
-    put(`salite/${e.slug}/index.html`, climbPage(c, e.slug, e.rows, near, top, stories[e.id], stories[e.id] ? closureFor(winter, e.lat, e.lon)?.note : ""));
+    const html = climbPage(c, e.slug, e.rows, near, top, stories[e.id], stories[e.id] ? closureFor(winter, e.lat, e.lon)?.note : "", FAMOUS.get(e.id));
+    put(`salite/${e.slug}/index.html`, html);
+    e.date = pageDate(old.get(e.slug)?.html, html, dates.get(`${SITE}/salite/${e.slug}/`), today);
     e.images = sideImages(c, e.slug, e.rows).filter(Boolean);
     for (const x of e.images) put(`salite/${e.slug}/${x.file}`, x.svg());
   }
@@ -138,10 +162,10 @@ function writeAll(entries) {
   put("salite/salite.css", CSS + "\n");
   // the climbs as short rows (numbers + little profile) for the app's start page (v2/lib/home.mjs), one per line
   put("salite/schede.json", "[\n" + entries.map((e) => JSON.stringify(cardRow({ ...e.c, name: e.name }, e.rows[0]))).join(",\n") + "\n]\n");
-  put("salite/index.html", hubPage(entries, letters));
+  put("salite/index.html", hubPage(entries, letters, FAMOUS));
   for (const l of letters) put(`salite/indice/${l}/index.html`, letterPage(l, byLetter.get(l)));
   const urls = [{ loc: `${SITE}/` }, { loc: `${SITE}/salite/` }, ...letters.map((l) => ({ loc: `${SITE}/salite/indice/${l}/` })),
-    ...entries.map((e) => ({ loc: `${SITE}/salite/${e.slug}/`, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(e.c.updatedAt || "") ? e.c.updatedAt : null, images: e.images.map((x) => SITE + x.url) }))];
+    ...entries.map((e) => ({ loc: `${SITE}/salite/${e.slug}/`, lastmod: e.date, images: e.images.map((x) => SITE + x.url) }))];
   // the recommended rides (data/giri): the ones the app shows, with the profile of our own track
   const giri = pageGiri(readJson("giri/giri.json", { giri: [] }));
   fs.rmSync(path.join(ROOT, "giri"), { recursive: true, force: true });

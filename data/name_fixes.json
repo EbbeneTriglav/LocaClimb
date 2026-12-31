@@ -83,5 +83,9 @@
  "osm-rt4676426x1223379": {"name": "Franadega (Dobbiaco)", "why": "top at Franadega / Frondeigen (OSM, 300 m), Valle San Silvestro; was 'Toblacher Höhenweg' (12/11/2026)"},
  "osm-rt4670200x1119938": {"name": "Verdines (Scena)", "why": "top on Via Verdins, Scena (Nominatim); was 'Verdinserstraße - Via Verdins' (12/11/2026)"},
  "osm-rt4652076x1151985": {"name": "Laghetto di Fiè", "why": "Via Laghetto / Weiherstraße up to the Laghetto di Fiè (Völser Weiher, 490 m); was 'Weiherstraße - Via Laghetto' (12/11/2026)"},
- "osm-rt4663667x1176118": {"name": "Zannes (Val di Funes)", "why": "top at Zannes / Zans (OSM, 360 m), Val di Funes; was 'Zanser Straße - Via Zanser' (12/11/2026)"}
+ "osm-rt4663667x1176118": {"name": "Zannes (Val di Funes)", "why": "top at Zannes / Zans (OSM, 360 m), Val di Funes; was 'Zanser Straße - Via Zanser' (12/11/2026)"},
+ "osm-6033763793": {"name": "Tre Cime di Lavaredo (Rifugio Auronzo)", "why": "the toll road to Rifugio Auronzo; Forcella Longeres is the OSM saddle beside it, nobody looks for it by that name (check on Google, 31/12/2026)"},
+ "osm-21835110": {"name": "Grossglockner (Hochtor)", "why": "Hochtor is the top of the Grossglockner road, the name cyclists use (31/12/2026)"},
+ "osm-1123226364": {"name": "Sa Calobra (Coll dels Reis)", "why": "the climb from the port of Sa Calobra (31/12/2026)"},
+ "osm-285398742": {"sides": {"Da Sainte-Marie-de-Campan": "Da Campan"}, "why": "the side starts at 43.0150, 0.1787, 666 m = Campan; Sainte-Marie is 6 km further up (31/12/2026)"}
 }
