@@ -9,12 +9,33 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=128";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=129";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
 
 export const DICT = {
+  // the trips saved in the profile
+  "Nome o copia": "Name or copy",
+  "Salva il CicloViaggio": "Save your bike trip",
+  "Lo ritrovi nel profilo: lo riapri e lo cambi quando vuoi.": "You find it in your profile: open it again and change it whenever you like.",
+  "Salva come nuovo": "Save as new",
+  "Modifiche da salvare": "Changes to save",
+  "Salvato nel profilo": "Saved in your profile",
+  "Salva le modifiche": "Save the changes",
+  "Modifiche salvate": "Changes saved",
+  "CicloViaggio salvato nel profilo": "Bike trip saved in your profile",
+  "Viaggio non leggibile": "This trip cannot be read",
+  "La data era passata: ho messo il primo giorno utile": "The date had passed: it is now the first day possible",
+  "I tuoi CicloViaggi": "Your bike trips",
+  "Non riesco a leggere i tuoi CicloViaggi ora.": "I cannot read your bike trips right now.",
+  "Nessun CicloViaggio salvato. Crealo e premi «Salva».": "No bike trip saved. Create one and tap “Save”.",
+  "Apri e modifica": "Open and edit",
+  "Accedi per salvare il CicloViaggio": "Sign in to save your bike trip",
+  "treno o bus": "train or bus",
+  "treni e bus": "trains and buses",
+  "giorno": "day",
+  "giorni": "days",
   // "Crea il tuo CicloViaggio": names and road book
   "Crea il tuo giro": "Create your ride", "Crea il tuo CicloViaggio": "Create your bike trip", "CicloViaggio": "Bike trip", "Scegli cosa pedalare e cosa fare in treno, o in bus dove la bici sale. Anche in più giorni, col road book da stampare.": "Choose what you ride and what you do by train, or by bus where bikes are allowed. Over several days too, with a road book to print.",
   "Bici, treno e bus insieme, anche in più giorni. Col road book da stampare.": "Bike, train and bus together, over several days too. With a road book to print.", "Prima scegli un treno o scrivi un orario per ogni tratto": "First choose a train or enter the times of every stretch", "Road book non riuscito: riprova": "Road book failed: try again", "Scrivi l'orario vero: qui è una stima se non l'hai già fatto.": "Enter the real time: here it is a guess unless you already did.",

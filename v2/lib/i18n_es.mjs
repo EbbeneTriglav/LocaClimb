@@ -4,6 +4,27 @@
  * Cycling words as Spanish riders use them: puerto / subida, vertiente, desnivel, pendiente, cima, ruta.
  */
 export const DICT_ES = {
+  // the trips saved in the profile
+  "Nome o copia": "Nombre o copia",
+  "Salva il CicloViaggio": "Guarda el cicloviaje",
+  "Lo ritrovi nel profilo: lo riapri e lo cambi quando vuoi.": "Lo encuentras en tu perfil: lo abres y lo cambias cuando quieras.",
+  "Salva come nuovo": "Guardar como nuevo",
+  "Modifiche da salvare": "Cambios sin guardar",
+  "Salvato nel profilo": "Guardado en tu perfil",
+  "Salva le modifiche": "Guardar los cambios",
+  "Modifiche salvate": "Cambios guardados",
+  "CicloViaggio salvato nel profilo": "Cicloviaje guardado en tu perfil",
+  "Viaggio non leggibile": "No se puede leer el viaje",
+  "La data era passata: ho messo il primo giorno utile": "La fecha ya pasó: he puesto el primer día posible",
+  "I tuoi CicloViaggi": "Tus cicloviajes",
+  "Non riesco a leggere i tuoi CicloViaggi ora.": "Ahora no puedo leer tus cicloviajes.",
+  "Nessun CicloViaggio salvato. Crealo e premi «Salva».": "Ningún cicloviaje guardado. Créalo y pulsa «Guardar».",
+  "Apri e modifica": "Abrir y editar",
+  "Accedi per salvare il CicloViaggio": "Inicia sesión para guardar el cicloviaje",
+  "treno o bus": "tren o bus",
+  "treni e bus": "trenes y buses",
+  "giorno": "día",
+  "giorni": "días",
   // "Crea il tuo CicloViaggio": names and road book
   "Crea il tuo giro": "Crea tu ruta", "Crea il tuo CicloViaggio": "Crea tu cicloviaje", "CicloViaggio": "Cicloviaje", "Scegli cosa pedalare e cosa fare in treno, o in bus dove la bici sale. Anche in più giorni, col road book da stampare.": "Elige qué pedaleas y qué haces en tren, o en bus donde se admite la bici. También en varios días, con el road book para imprimir.",
   "Bici, treno e bus insieme, anche in più giorni. Col road book da stampare.": "Bici, tren y bus juntos, también en varios días. Con el road book para imprimir.", "Prima scegli un treno o scrivi un orario per ogni tratto": "Primero elige un tren o escribe un horario para cada tramo", "Road book non riuscito: riprova": "Road book fallido: inténtalo de nuevo", "Scrivi l'orario vero: qui è una stima se non l'hai già fatto.": "Escribe el horario real: aquí es una estimación si aún no lo has hecho.",

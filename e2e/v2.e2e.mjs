@@ -259,7 +259,7 @@ if (chromium) {
       await page.goto(BASE_URL + "#/mappa");
       await page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot"), null, { timeout: 45000 });
       const cam = () => page.evaluate(() => { const c = window.__map.getCenter(); return [c.lng, c.lat, window.__map.getZoom(), window.__map.getPitch()].map((x) => +x.toFixed(2)); });
-      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=128", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
+      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=129", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
       const dot = async (other) => {   // a dot with nothing of the app on top of it
         const at = await page.waitForFunction((other) => { const m = window.__map, k = m.getCanvas().getBoundingClientRect(); if (m.isMoving()) return null;
           for (const f of m.queryRenderedFeatures({ layers: ["c-dot"] })) { const q = m.project(f.geometry.coordinates), p = { x: q.x + k.left, y: q.y + k.top };
@@ -732,6 +732,38 @@ if (chromium) {
         await p.click("[data-pt='1']"); await p.click("[data-do=night]"); await p.waitForSelector(".tnight"); assert.match(await p.locator(".tnight").innerText(), sleep);
         await p.click("[data-wake]"); await p.selectOption("[data-off]", "0"); await p.waitForFunction(() => /Morbegno,s;46\.46800/.test(location.hash));
         if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/viaggio-${lang}.png` });
+        assert.deepEqual(errors, []); await ctx.close();
+      }
+    } finally { await browser.close(); }
+  });
+}
+
+/* the trips in the profile (Rick 31/12/2026): saved, changed later in the same place, copied, still the same after a reload */
+if (chromium) {
+  test("a bike trip saved in the profile, opened again, changed, copied and removed", { timeout: 150000 }, async () => {
+    const browser = await chromium.launch(), LINK = "#/cicloviaggio?d=2027-02-06&h=0800&p=45.85600,9.39300,Lecco;46.21570,10.16670,Tirano,s;46.46800,10.37200,Bormio&m=oo&o=0.0900.1050.Treno;1.1100.1230.Bus";
+    try {
+      for (const [lang, saved, dirty, count] of [["it", /Salvato nel profilo/, /Modifiche da salvare/, /treni e bus/], ["en", /Saved in your profile/, /Changes to save/, /trains and buses/], ["es", /Guardado en tu perfil/, /Cambios sin guardar/, /trenes y buses/]]) {
+        const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }), errors = [], shot = async (n) => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/salvati-${n}-${lang}.png` }); };
+        await ctx.addInitScript((l) => { localStorage.setItem("locaride_lang", l); localStorage.setItem("lr_tip_dots", "1"); }, lang);
+        await ctx.addInitScript(fakeFirebase, [{ "users/u1": {} }, { uid: "u1", email: "m@example.com", displayName: "Mario", emailVerified: true }]);
+        await ctx.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+        const p = await ctx.newPage(); p.on("pageerror", (e) => errors.push(e.message)); const trips = () => p.evaluate(() => Object.entries(window.__db).filter(([k]) => k.startsWith("users/u1/trips/")).map(([k, v]) => ({ k, ...v })));
+        const fits = async (w) => assert.ok(await p.evaluate(() => document.querySelector("#panel").scrollWidth <= innerWidth), "no sideways scroll: " + w);
+        await p.goto(BASE_URL + LINK); await p.waitForSelector("#tSave", { timeout: 45000 }); assert.equal(await p.locator(".tsaved").count(), 0, "a link is nobody's trip yet");
+        await p.click("#tSave"); await p.waitForSelector("#tripName"); assert.equal(await p.inputValue("#tripName"), "Lecco → Bormio"); await p.fill("#tripName", "Valtellina"); await p.click("#tSaveF [value=save]");
+        await p.waitForSelector(".tsaved"); assert.match(await p.locator(".tsaved").innerText(), saved); assert.equal(await p.locator("#tSaveNow").count(), 0); let l = await trips(); assert.equal(l.length, 1); assert.equal(l[0].name, "Valtellina"); assert.equal(l[0].moves, 2);
+        // in the profile, and back to the page to change it: the same trip, not a second one
+        await p.evaluate(() => { location.hash = "#/profilo"; }); await p.waitForSelector("[data-topen]", { timeout: 30000 }); assert.match(await p.locator("#trips").innerText(), /Valtellina/); assert.match(await p.locator("#trips").innerText(), count); await p.locator("#trips").scrollIntoViewIfNeeded(); await fits("profile"); await shot("profilo");
+        await p.click("[data-topen='0']"); await p.waitForSelector(".tsaved"); assert.equal(await p.locator("#tSaveNow").count(), 0);
+        await p.click("[data-pt='1']"); await p.click("[data-do=night]"); await p.waitForSelector("#tSaveNow"); assert.match(await p.locator(".tsaved").innerText(), dirty); await fits("trip"); await shot("modifica");
+        const now = l;
+        await p.click("#tSaveNow"); await p.waitForFunction(() => !document.querySelector("#tSaveNow") && document.querySelector(".tsaved")); l = await trips(); assert.equal(l.length, 1); assert.equal(l[0].k, now[0].k); assert.notEqual(l[0].hash, now[0].hash); assert.equal(l[0].name, "Valtellina");
+        // the page reloaded: still that trip; another link: not that trip
+        await p.reload(); await p.waitForSelector(".tsaved", { timeout: 45000 }); await p.evaluate((h) => { location.hash = h; }, LINK.replace("h=0800", "h=0730")); await p.waitForFunction(() => document.querySelector("#tSave") && !document.querySelector(".tsaved"), null, { timeout: 15000 });
+        // a copy, then one of them removed with two taps
+        await p.click("#tSave"); await p.fill("#tripName", "Uno"); await p.click("#tSaveF [value=save]"); await p.waitForSelector(".tsaved"); await p.click("#tSave"); await p.waitForSelector("#tSaveF [value=new]"); await p.fill("#tripName", "Due"); await p.click("#tSaveF [value=new]"); await p.waitForFunction(() => /Due/.test(document.querySelector(".tsaved").innerText)); assert.deepEqual((await trips()).map((x) => x.name).sort(), ["Due", "Uno"]);
+        await p.evaluate(() => { location.hash = "#/profilo"; }); await p.waitForSelector("[data-tdel='1']"); await p.click("[data-tdel='0']"); assert.equal((await trips()).length, 2, "one tap is not enough"); await p.click("[data-tdel='0']"); await p.waitForFunction(() => document.querySelectorAll("[data-tdel]").length === 1); assert.equal((await trips()).length, 1);
         assert.deepEqual(errors, []); await ctx.close();
       }
     } finally { await browser.close(); }

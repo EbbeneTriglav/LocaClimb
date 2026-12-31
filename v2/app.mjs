@@ -5,51 +5,51 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=128";
-import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=128";
-import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=128";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=128";
-import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=128";
-import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=128";
-import { guide, radioSamples } from "./lib/guide.mjs?v=128";
-import { icon } from "./lib/icons.mjs?v=128";
-import { poisNear } from "./lib/poi.mjs?v=128";
-import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=128";
-import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=128";
-import { PROFILES, MAX_STOPS, legKey, joinLegs, isLong, cutPoints, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, ascent, encodeTrack, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap, readHints } from "./lib/route.mjs?v=128";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=128";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=128";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=128";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_SOURCE, trafficLayers, roadSigns } from "./lib/maps.mjs?v=128";
-import { watchBasemap } from "./lib/basewatch.mjs?v=128";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud, getPerson, myPersonName, savePerson, closePerson, shareRide, unshareRide, getShared, approvedOf } from "./lib/diary.mjs?v=128";
-import { cleanName, nameProblem, personHash, parsePersonHash, personDoc, packClimbs, readPerson, trimRide, MAX as PERSON_MAX } from "./lib/people.mjs?v=128";
-import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=128";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=128";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=128";
-import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=128";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=128";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS, linkDoor, androidLink, doorHash } from "./lib/install.mjs?v=128";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=128";
-import { tripBookHtml, legRows } from "./lib/tripbook.mjs?v=128";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=128";
-import { HOURS as LIVE_HOURS, POLL_MS, OLD_MS, secret, seal, unseal, liveHash, parseLiveHash, packFix, goodFix, dueToSend, ageOf } from "./lib/live.mjs?v=128";
-import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace } from "./lib/place.mjs?v=128";
-import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=128";
-import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=128";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=128";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=128";
-import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=128";
-import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=128";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=128";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=128";
-import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=128";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=128";
-import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance, joinAt, joinLine, hintsOnTrack, spokenDist } from "./lib/nav.mjs?v=128";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=128";
-import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, mateSpot, spread, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=128";
-import { nice, isBus, bikeRule, spreadOut, rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=128";
-import { MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine, gapOn, gapVia, viaGap, EST_WAIT } from "./lib/trip.mjs?v=128";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=129";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=129";
+import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=129";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=129";
+import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=129";
+import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=129";
+import { guide, radioSamples } from "./lib/guide.mjs?v=129";
+import { icon } from "./lib/icons.mjs?v=129";
+import { poisNear } from "./lib/poi.mjs?v=129";
+import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=129";
+import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=129";
+import { PROFILES, MAX_STOPS, legKey, joinLegs, isLong, cutPoints, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, ascent, encodeTrack, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap, readHints } from "./lib/route.mjs?v=129";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=129";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=129";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=129";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_SOURCE, trafficLayers, roadSigns } from "./lib/maps.mjs?v=129";
+import { watchBasemap } from "./lib/basewatch.mjs?v=129";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, saveTrip, listTrips, deleteTrip, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud, getPerson, myPersonName, savePerson, closePerson, shareRide, unshareRide, getShared, approvedOf } from "./lib/diary.mjs?v=129";
+import { cleanName, nameProblem, personHash, parsePersonHash, personDoc, packClimbs, readPerson, trimRide, MAX as PERSON_MAX } from "./lib/people.mjs?v=129";
+import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=129";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=129";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=129";
+import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=129";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=129";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS, linkDoor, androidLink, doorHash } from "./lib/install.mjs?v=129";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=129";
+import { tripBookHtml, legRows } from "./lib/tripbook.mjs?v=129";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=129";
+import { HOURS as LIVE_HOURS, POLL_MS, OLD_MS, secret, seal, unseal, liveHash, parseLiveHash, packFix, goodFix, dueToSend, ageOf } from "./lib/live.mjs?v=129";
+import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace } from "./lib/place.mjs?v=129";
+import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=129";
+import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=129";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=129";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=129";
+import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=129";
+import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=129";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=129";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=129";
+import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=129";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=129";
+import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance, joinAt, joinLine, hintsOnTrack, spokenDist } from "./lib/nav.mjs?v=129";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=129";
+import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, mateSpot, spread, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=129";
+import { nice, isBus, bikeRule, spreadOut, rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=129";
+import { MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine, gapOn, gapVia, viaGap, EST_WAIT, tripTitle, tripDoc, reopenTrip } from "./lib/trip.mjs?v=129";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -3078,10 +3078,11 @@ async function renderDiario() {
   paintProBike();
   who.innerHTML = `<div class="prome">${avatarHtml(u, "pav")}<div><h1>${esc(u.displayName || (u.email || "").split("@")[0])}</h1><p id="proLv"></p></div></div><div class="pronum" id="proNum"></div>`;
   body.innerHTML = `<div class="pcol"><section class="hsec" id="mine"><h2>Le tue salite</h2><p class="hsub">Carico…</p></section>
-      <section class="hsec" id="rides"><h2>I tuoi giri</h2><p class="hsub">Carico…</p></section></div>
+      <section class="hsec" id="rides"><h2>I tuoi giri</h2><p class="hsub">Carico…</p></section>
+      <section class="hsec" id="trips"><h2>I tuoi CicloViaggi</h2><p class="hsub">Carico…</p></section></div>
     <div class="pcol"><section class="hsec" id="pubp"></section>${reach}<section class="hsec prolev" id="props"><p class="hsub">Carico…</p></section>
       <section class="hsec" id="queue" hidden></section><div id="diClub"></div>${settingsHtml(u)}${installSec()}</div>`;
-  fillRides(u); fillProposals(u); const pub = fillPerson(u); wireSettings(); wireInstallSec(); paintClub("#diClub"); paintReach();
+  fillRides(u); fillTrips(u); fillProposals(u); const pub = fillPerson(u); wireSettings(); wireInstallSec(); paintClub("#diClub"); paintReach();
   let list;
   try { list = await loadClimbs(u.uid); } catch { const m = $("#mine"); if (m) m.innerHTML = `<h2>Le tue salite</h2><p class="hsub">Non riesco a leggere le tue salite ora.</p>`; return; }
   pub.then((p) => { if (p) syncPerson(u, p, list); });
@@ -3572,6 +3573,25 @@ async function fillRides(u) {
     try { await deleteRoute(u.uid, list[+b.dataset.del].id); fillRides(u); } catch { toast("Non eliminato"); }
   }));
 }
+/* the saved trips: opened, they are edited on their own page and saved again from there */
+async function fillTrips(u) {
+  const el = $("#trips"); if (!el) return;
+  let list = [];
+  try { list = await listTrips(u.uid); } catch { el.innerHTML = `<h2>I tuoi CicloViaggi</h2><p class="hsub">Non riesco a leggere i tuoi CicloViaggi ora.</p>`; return; }
+  if (!$("#trips")) return;
+  const w = (n, one, many) => `${esc(n)} ${esc(tr(n === 1 ? one : many))}`;
+  const line = (r) => [/^\d{4}-\d{2}-\d{2}$/.test(r.date || "") ? esc(new Date(at(r.date, "12:00")).toLocaleDateString(LOC, { day: "numeric", month: "short", year: "numeric" })) : "", w(+r.days || 1, "giorno", "giorni"), +r.km ? esc(upKm(+r.km, +r.up || 0)) : "", +r.moves ? w(+r.moves, "treno o bus", "treni e bus") : ""].filter(Boolean).join(" · ");
+  el.innerHTML = `<h2>I tuoi CicloViaggi</h2>${list.length ? `<ul class="rides">${list.map((r, i) => `<li><div><b data-noi18n>${esc(r.name || "CicloViaggio")}</b><span class="mu" data-noi18n>${line(r)}</span></div>
+      <div class="ra"><button type="button" class="btn" data-topen="${i}">Apri e modifica</button><button type="button" class="btn" data-tshare="${i}">Condividi</button><button type="button" class="btn" data-tdel="${i}">Elimina</button></div></li>`).join("")}</ul>`
+    : `<p class="note">Nessun CicloViaggio salvato. Crealo e premi «Salva».</p><a class="btn" href="#/cicloviaggio">Crea il tuo CicloViaggio</a>`}`;
+  el.querySelectorAll("[data-topen]").forEach((b) => b.addEventListener("click", () => openTrip(u.uid, list[+b.dataset.topen])));
+  el.querySelectorAll("[data-tshare]").forEach((b) => b.addEventListener("click", () => { const r = reopenTrip(list[+b.dataset.tshare]); if (r) shareLink("CicloViaggio · LocaRide", location.origin + location.pathname + encodeTrip(r.t)); else toast("Viaggio non leggibile"); }));
+  el.querySelectorAll("[data-tdel]").forEach((b) => b.addEventListener("click", async () => {
+    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Conferma"; b.classList.add("pri"); return; }
+    const id = list[+b.dataset.tdel].id;
+    try { await deleteTrip(u.uid, id); if (tripIs(id)) { TRIP.saved = null; try { localStorage.removeItem(TRIP_KEY + "_salvato"); } catch { /* private mode */ } } fillTrips(u); } catch { toast("Non eliminato"); }
+  }));
+}
 /* ------------------------------------------------------------------ profilo pubblico (Rick 30/12/2026, lib/people.mjs)
    Private until the rider opens it; then one switch per item. #/u/<name> is what everybody sees: only what is switched on
    ever reaches the database, so there is nothing to hide here. */
@@ -3884,7 +3904,7 @@ async function trainDialog() {
    what is ridden and what goes by train or by a bus that takes bikes, over one or more days. A stretch is asked only when
    its hour is known (the clock runs along the chain) and is kept: few calls to Transitous. */
 const TRIP_KEY = "lr_viaggio";
-const TRIP = { t: null, a: null, b: null, date: "", start: "08:00", prop: null, got: new Map(), ck: null, on: false, open: new Set(), fit: "", until: null };
+const TRIP = { t: null, a: null, b: null, date: "", start: "08:00", prop: null, got: new Map(), ck: null, on: false, open: new Set(), fit: "", until: null, saved: null };
 const tripBike = () => (FOOT_PROFILES.has(G.profile) ? "fastbike" : G.profile || "fastbike");
 /* one timetable question; beyond the last day of the timetables the same weekday inside them stands for it (said on the card) */
 async function askPlan(from, to, iso, { n = 4, home = false, bus = false, wide = false } = {}) {
@@ -3942,8 +3962,46 @@ function tripStep() {
 function tripSet(t) {
   TRIP.t = t; TRIP.prop = null;
   if (t) { try { localStorage.setItem(TRIP_KEY, encodeTrip(t)); } catch { /* private mode */ } }
+  tripKeep(t ? TRIP.saved : null);
   if (TRIP.on) { history.replaceState(history.state, "", t ? encodeTrip(t) : "#/cicloviaggio"); lastHash = TRIP.hash = location.hash; }
   if (t) tripStep(); else { try { localStorage.removeItem(TRIP_KEY); } catch { /* private mode */ } TRIP.ck = null; paintTimeline(); tripPaint(); }
+}
+/* the saved trip this one comes from: { uid, id, name, hash } as it is in the profile, cur = the link as it is now. Kept on
+   the device, so after a reload the changes still go to the same trip; another link on the page has nothing to do with it */
+function tripKeep(s) {
+  TRIP.saved = s ? { ...s, cur: encodeTrip(TRIP.t) } : null;
+  try { if (s) localStorage.setItem(TRIP_KEY + "_salvato", JSON.stringify(TRIP.saved)); else localStorage.removeItem(TRIP_KEY + "_salvato"); } catch { /* private mode */ }
+}
+function tripSavedAs(link) {
+  let s = TRIP.saved; if (!s) { try { s = JSON.parse(localStorage.getItem(TRIP_KEY + "_salvato") || "null"); } catch { s = null; } }
+  return s && s.id && s.cur === link ? s : null;
+}
+const tripIs = (id) => { let s = TRIP.saved; if (!s) try { s = JSON.parse(localStorage.getItem(TRIP_KEY + "_salvato") || "null"); } catch { s = null; } return !!s && s.id === id; };
+const tripDirty = () => !!TRIP.saved && encodeTrip(TRIP.t) !== TRIP.saved.hash;
+/* fresh: a new trip in the profile, also when this one is already there */
+async function tripStore(name, fresh = false) {
+  const u = await currentUser(); if (!u) { openAccount(() => tripSaveDialog()); return; }
+  const s = !fresh && TRIP.saved && TRIP.saved.uid === u.uid ? TRIP.saved : null, d = tripDoc(TRIP.t, TRIP.ck, name || (s && s.name));
+  try { const id = await saveTrip(u, d, s && s.id); tripKeep({ uid: u.uid, id, name: d.name, hash: d.hash }); closeDialog(); if (TRIP.on) paintTimeline(); toast(s ? "Modifiche salvate" : "CicloViaggio salvato nel profilo"); }
+  catch (err) { toast("Non salvato: " + ((err && err.message) || "errore")); }
+}
+async function tripSaveDialog() {
+  if (!TRIP.t) return;
+  const u = await currentUser(); if (!u) { openAccount(() => tripSaveDialog()); return; }
+  const s = TRIP.saved && TRIP.saved.uid === u.uid ? TRIP.saved : null;
+  const d = openDialog(`<form method="dialog" class="dform" id="tSaveF"><h2>${s ? "Nome o copia" : "Salva il CicloViaggio"}</h2>
+    <label class="k" for="tripName">Nome</label><input id="tripName" maxlength="80" value="${esc(s ? s.name : tripTitle(TRIP.t))}">
+    <p class="note small mu">Lo ritrovi nel profilo: lo riapri e lo cambi quando vuoi.</p>
+    <button type="submit" class="btn pri" value="save">Salva</button>${s ? `<button type="submit" class="btn" value="new">Salva come nuovo</button>` : ""}<button class="btn" value="x">Annulla</button></form>`);
+  $("#tSaveF").addEventListener("submit", (e) => { const v = e.submitter ? e.submitter.value : "save"; if (v === "x") return; e.preventDefault(); tripStore($("#tripName").value, v === "new"); });
+  d.querySelector("#tripName").select();
+}
+/* from the profile back to the page: every change there can go into the same trip */
+function openTrip(uid, d) {
+  const r = reopenTrip(d); if (!r) { toast("Viaggio non leggibile"); return; }
+  TRIP.t = r.t; tripKeep({ uid, id: d.id, name: d.name || tripTitle(r.t), hash: d.hash }); TRIP.on = false;
+  location.hash = encodeTrip(r.t);
+  if (r.moved) toast("La data era passata: ho messo il primo giorno utile", 4000);
 }
 /* the page's own lines on the map: lime what is ridden, dashed blue what is carried */
 function tripPaint() {
@@ -3968,11 +4026,12 @@ const upKm = (km, up) => `${num(km, km < 10 ? 1 : 0)} km${up >= 20 ? " · +" + n
 function renderTrip(h) {
   if (TRIP.on && TRIP.hash === h && panel.querySelector(".trip")) { mapToBox(); return tripPaint(); }   // drawn again when the map is ready: what the rider has chosen stays
   setMode("diario"); TRIP.on = true; TRIP.fit = ""; TRIP.hash = h;
-  let t = decodeTrip(h);
-  if (!t && /^#\/(ciclo)?viaggio$/.test(h) && !TRIP.a) { try { t = decodeTrip(localStorage.getItem(TRIP_KEY)); } catch { /* private mode */ } if (t && t.date && at(t.date, "23:59") < Date.now()) t.date = null; }
+  let t = decodeTrip(h), link = t && encodeTrip(t);
+  if (!t && /^#\/(ciclo)?viaggio$/.test(h) && !TRIP.a) { try { t = decodeTrip(localStorage.getItem(TRIP_KEY)); } catch { /* private mode */ } link = t && encodeTrip(t); if (t && t.date && at(t.date, "23:59") < Date.now()) t.date = null; }
+  if (t) TRIP.saved = tripSavedAs(link);
   if (t && !t.date) t.date = firstDate(new Date(), t.start);
   const from = /[?&]a=([^&]+)/.exec(h);              // "Come ci arrivi" of a climb or of the Giro: the arrival is known
-  if (!t && from) { const [la, lo, n] = from[1].split(","); if (isFinite(+la) && isFinite(+lo)) { TRIP.t = null; TRIP.prop = null; let nm = ""; try { nm = decodeURIComponent(n || ""); } catch { /* bad link */ } TRIP.b = { lat: +la, lon: +lo, name: nm.slice(0, 80) }; } }
+  if (!t && from) { const [la, lo, n] = from[1].split(","); if (isFinite(+la) && isFinite(+lo)) { TRIP.t = null; TRIP.prop = null; tripKeep(null); let nm = ""; try { nm = decodeURIComponent(n || ""); } catch { /* bad link */ } TRIP.b = { lat: +la, lon: +lo, name: nm.slice(0, 80) }; } }
   if (t) { TRIP.t = t; TRIP.start = t.start; TRIP.date = t.date; TRIP.a = t.pts[0]; TRIP.b = t.pts[t.pts.length - 1]; }
   if (!TRIP.date || at(TRIP.date, "23:59") < Date.now()) TRIP.date = firstDate(new Date(), TRIP.start);
   panel.innerHTML = `<div class="hm trip">
@@ -4061,8 +4120,9 @@ function paintTimeline() {
     if (i < last) rows.push(`<li class="tleg ${t.legs[i].m}">${legCard(i)}</li>`);
   });
   const src = [...TRIP.got.values()].some((g) => g && g.src === "here") ? ["https://www.here.com/", "HERE"] : ["https://transitous.org/sources/", "Transitous"];
-  el.innerHTML = `<ol class="tline">${rows.join("")}</ol>
-    <div class="tadd"><button type="button" class="btn" id="tAdd">Aggiungi una tappa</button>${near(t.pts[0], t.pts[last]) ? "" : `<button type="button" class="btn" id="tBack">Aggiungi il ritorno</button>`}<button type="button" class="btn pri" id="tBook">Road book</button><button type="button" class="btn" id="tShare">Condividi il viaggio</button></div>
+  const sv = TRIP.saved, dirty = tripDirty();
+  el.innerHTML = `${sv ? `<div class="tsaved${dirty ? " on" : ""}"><p><b data-noi18n>${esc(sv.name)}</b><span>${dirty ? "Modifiche da salvare" : "Salvato nel profilo"}</span></p>${dirty ? `<button type="button" class="btn pri" id="tSaveNow" data-savenow>Salva le modifiche</button>` : ""}</div>` : ""}<ol class="tline">${rows.join("")}</ol>
+    <div class="tadd"><button type="button" class="btn" id="tAdd">Aggiungi una tappa</button>${near(t.pts[0], t.pts[last]) ? "" : `<button type="button" class="btn" id="tBack">Aggiungi il ritorno</button>`}${dirty ? `<button type="button" class="btn" data-savenow>Salva le modifiche</button>` : ""}<button type="button" class="btn" id="tSave">${sv ? "Nome o copia" : "Salva"}</button><button type="button" class="btn pri" id="tBook">Road book</button><button type="button" class="btn" id="tShare">Condividi il viaggio</button></div>
     ${days.length ? `<h2>Il viaggio in breve</h2><ul class="tsum">${days.map((d) => `<li${d.ride > 480 ? ` class="hard"` : ""}><b data-noi18n>${many ? esc(dayWord(d.from)) + " · " : ""}${clk(d.from)} → ${clk(d.to)}</b><span data-noi18n>${d.km ? upKm(d.km, d.up) + " · " : ""}${esc(trDur(d.ride))} ${esc(tr("in sella"))}</span>${d.ride > 480 ? `<small>Più di otto ore in sella: aggiungi una notte o taglia un pezzo in treno.</small>` : ""}</li>`).join("")}</ul>` : ""}
     <p class="note small mu">Orari: <a href="${src[0]}" target="_blank" rel="noopener">${src[1]}</a> · Regole bici degli operatori: verifica sempre sull'orario ufficiale.</p>`;
   wireTimeline(el);
@@ -4123,6 +4183,8 @@ function wireTimeline(el) {
   $("#tAdd").addEventListener("click", () => { if (tripFull()) return; tripPlace("Dove vai dopo?", [t.pts[t.pts.length - 1]], (p) => tripSet(addPt(t, p))); });
   const bk = $("#tBack"); if (bk) bk.addEventListener("click", () => { if (t.pts.length + 2 > MAX_PTS) return tripFull(true); tripSet(wayBack(t)); });
   $("#tBook").addEventListener("click", printTripBook);
+  $("#tSave").addEventListener("click", tripSaveDialog);
+  el.querySelectorAll("[data-savenow]").forEach((b) => b.addEventListener("click", () => { b.disabled = true; tripStore().then(() => { b.disabled = false; }); }));
   $("#tShare").addEventListener("click", () => shareLink("CicloViaggio · LocaRide", location.origin + location.pathname + encodeTrip(t)));
 }
 function tripFull(yes = TRIP.t.pts.length >= MAX_PTS) { if (yes) toast("Il viaggio ha già troppe tappe", 2500); return yes; }
