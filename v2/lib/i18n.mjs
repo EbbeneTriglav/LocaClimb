@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=124";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=125";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -216,6 +216,7 @@ export const DICT = {
   "domani": "tomorrow", "6 ore": "6 hours", "12 ore": "12 hours",
   "Lascia": "Leave",
   "Aperto fino alle": "Open until",
+  "Per oggi è tardi: ti mostro i treni di domani.": "It's too late for today: here are tomorrow's trains.", "Parti da casa alle": "Leave home at", "in bici fino a": "by bike to", "Bus Perego (Tirano-Bormio).": "Perego bus (Tirano-Bormio).", "Porta le bici: il posto si prenota alle biglietterie di Tirano e Bormio. Portabici da maggio a ottobre. Non è nei nostri orari: guarda quelli ufficiali.": "It carries bikes: book the space at the ticket offices in Tirano and Bormio. Bike racks from May to October. It is not in our timetables: check the official ones.",
   "Come ci arrivi": "How you get there", "Tagli la pianura in treno e parti in bici più vicino alle salite.": "Skip the flat part by train and start riding closer to the climbs.", "Cerca un treno": "Find a train", "Cerco stazioni e treni…": "Looking for stations and trains…", "Riprova": "Try again", "Tutto in bici": "All by bike", "da casa": "from home", "In bici dalla stazione: all'arrivo verso le": "By bike from the station: at the finish around", "Treno + bici": "Train + bike", "Altri orari e ritorno": "Other times and return", "Andata": "Outbound", "Ritorno da": "Return from", "Cerco i treni del ritorno…": "Looking for trains back…", "Nessun treno con la bici dopo l'arrivo: valuta di tornare in bici o un'altra stazione.": "No train with bikes after you arrive: ride back or try another station.", "Dopo l'ultima tappa del giro; la strada fino alla stazione non è contata.": "After the last stop of the ride; the way back to the station is not counted.", "Nessuna stazione utile vicino alla prima tappa.": "No useful station near the first stop.", "Nessun treno regionale con la bici a quell'ora: prova un'altra partenza.": "No regional train with bikes at that time: try another start time.", "Bici a bordo": "Bike on board", "Bici: da verificare": "Bike: check the timetable", "Bici con prenotazione": "Bike with reservation", "Bici non ammessa": "No bikes", "Orari:": "Timetables:", "Regole bici degli operatori: verifica sempre sull'orario ufficiale.": "Bike rules from the operators: always check the official timetable.",
   "Con l'account salviamo solo ciò che serve alle funzioni che usi:": "With an account we only store what the features you use need:",
   "Strade trafficate": "Busy roads", "Legenda delle strade": "Roads legend", "Strade": "Roads", "autostrade": "motorways", "statali": "main roads", "provinciali": "secondary",

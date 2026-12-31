@@ -5,7 +5,7 @@
  * deletes it. It is not for seeing who is faster. Pure helpers, tested in test/v2-people.test.mjs; the database is diary.mjs,
  * who may write what is firestore.rules (people), the screen is app.mjs.
  */
-import { havKm } from "./climb.mjs?v=124";
+import { havKm } from "./climb.mjs?v=125";
 
 /* the same pattern and the same reserved words as firestore.rules nameOk() (a test compares them) */
 export const NAME_RE = /^[a-z0-9][a-z0-9._-]{2,19}$/;

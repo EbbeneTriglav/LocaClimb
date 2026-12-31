@@ -4,7 +4,7 @@
  * Transitous, HERE as the fallback), already in one shape; whether a bike may ride along comes from
  * data/rail_bike_rules.json, because no timetable says it (Italian feeds leave bikes_allowed empty).
  */
-import { havKm } from "./climb.mjs?v=124";
+import { havKm } from "./climb.mjs?v=125";
 
 export const TRANSIT = "/api/transit";
 export const MIN_KM = 25;          // shorter than this from home to the first stop: no train offered
@@ -24,6 +24,13 @@ export function departIso(day, hhmm, now = new Date()) {
 }
 /* trains are searched from there, never from a time already gone (today at 08:00, asked at 15:00) */
 export function trainFrom(iso, now = new Date()) { return Date.parse(iso) < +now - 60000 ? { iso: new Date(now).toISOString(), past: true } : { iso, past: false }; }
+/* today's hour is gone: are today's trains still a day out? Only if one gets to the first stop before `lastHour` of the same
+   day; otherwise the Giro searches tomorrow at the hour asked (Rick 31/12/2026: in the evening every train was thrown away
+   with "you get there later than by bike") */
+export function stillToday(etas, now = new Date(), lastHour = 18) {
+  const end = new Date(now); end.setHours(lastHour, 0, 0, 0);
+  return (etas || []).some((t) => t <= +end);
+}
 /* minutes after local midnight of an ISO time (the Giro counts its clock that way) */
 export function minuteOfDay(iso) { const d = new Date(iso); return d.getHours() * 60 + d.getMinutes(); }
 export function hm(iso) { const d = new Date(iso); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
@@ -87,7 +94,10 @@ export function itinView(it, rules) {
   let worst = per.reduce((w, r) => (RANK[r.bike] > RANK[w.bike] ? r : w), per[0] || { bike: "check" });
   if (bus) worst = { ...worst, bike: "no", note: "Nel viaggio c'è un autobus: la bici di solito non sale." };
   const first = trains[0] || rs[0], last = trains[trains.length - 1] || rs[rs.length - 1];
+  // the stretch pedalled to the first station: when to leave home and how long it takes (under 5 minutes: not worth a line)
+  const b = it.legs && it.legs[0], ride = b && /^(BIKE|bicycle)$/i.test(b.mode || "") ? Math.round((Date.parse(b.arr) - Date.parse(b.dep)) / 60000) : 0;
   return {
+    ride: ride >= 5 ? ride : 0, leave: it.dep, home: it.arr,
     dep: first ? first.dep : it.dep, arr: last ? last.arr : it.arr, from: first ? first.from.name : "", to: last ? last.to.name : "",
     names: trains.map((l) => [l.name, l.agency].filter(Boolean).join(" ")).filter((x, i, a) => a.indexOf(x) === i).join(" + "),
     changes: Math.max(0, rs.length - 1), bike: worst.bike, rule: worst,
@@ -144,5 +154,5 @@ export function dayTrip(readyMs, backs, rules) {
     .sort((a, b) => Date.parse(a.dep) - Date.parse(b.dep));
   if (!vs.length) return { state: "none" };
   const v = vs[0], day = (x) => new Date(x).toDateString(), today = day(readyMs);
-  return { state: day(v.arr) === today ? "ok" : day(v.dep) === today ? "late" : "next", dep: v.dep, arr: v.arr, names: v.names, wait: Math.round((Date.parse(v.dep) - readyMs) / 60000) };
+  return { state: day(v.home || v.arr) === today ? "ok" : day(v.dep) === today ? "late" : "next", dep: v.dep, arr: v.home || v.arr, names: v.names, wait: Math.round((Date.parse(v.dep) - readyMs) / 60000) };
 }

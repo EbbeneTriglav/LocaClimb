@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { pickStations, bikeRule, itinView, bikeable, departIso, minuteOfDay, hm, dur, trainFeatures, planUrl, stopsUrl, roadTableUrl, roadKm, guessHours, toStation, dayTrip, trainFrom, worthIt, missingLines } from "../v2/lib/transit.mjs";
+import { pickStations, bikeRule, itinView, bikeable, departIso, minuteOfDay, hm, dur, trainFeatures, planUrl, stopsUrl, roadTableUrl, roadKm, guessHours, toStation, dayTrip, trainFrom, stillToday, worthIt, missingLines } from "../v2/lib/transit.mjs";
 
 const RULES = JSON.parse(readFileSync(new URL("../data/rail_bike_rules.json", import.meta.url), "utf8"));
 const MILANO = { lat: 45.4642, lon: 9.19 }, STELVIO = { lat: 46.5285, lon: 10.4532 };
@@ -121,7 +121,7 @@ test("a train slower than the whole ride from home is not offered; road unknown:
 });
 test("a line missing from the timetables is named only where it helps", () => {
   assert.deepEqual(missingLines(RULES, BOLZANO, STELVIO).map((m) => m.id), ["venosta"]);
-  assert.deepEqual(missingLines(RULES, MILANO, STELVIO), [], "from Milano the way is Tirano");
+  assert.deepEqual(missingLines(RULES, MILANO, STELVIO).map((m) => m.id), ["perego"], "from Milano the way is Tirano: the bus on to Bormio, never the Venosta line");
   assert.deepEqual(missingLines(RULES, { lat: 46.69, lon: 10.55 }, STELVIO), [], "home is already there");
   assert.deepEqual(missingLines({ operators: [] }, BOLZANO, STELVIO), []);
   for (const m of RULES.missing) { assert.match(m.url, /^https:\/\//); assert.match(m.source, /^https:\/\//); assert.match(m.checked, /^\d{4}-\d{2}-\d{2}$/); assert.ok(m.stations.length); }
@@ -145,4 +145,20 @@ test("bike rules checked 30/12/2026: Renfe, Slovenia, Trentino, Alto Adige", () 
   assert.equal(b("altoadigemobilità").op, "altoadigemobilità");
   const tr = (from, to) => bikeRule({ cat: "regional", agency: "TRENITALIA", from, to }, RULES).price, MERANO = { lat: 46.6735, lon: 11.15 };
   assert.match(tr(BOLZANO, MERANO), /7,50/); assert.match(tr({ lat: 45.43, lon: 10.98 }, BOLZANO), /3,50/);
+});
+
+test("Bergamo -> Tirano (Rick 31/12/2026): the ride to the station is said, and home is home, not the last station", () => {
+  const it = { dep: "2027-01-02T06:42:00Z", arr: "2027-01-02T09:53:00Z", legs: [{ cat: "self", mode: "BIKE", dep: "2027-01-02T06:42:00Z", arr: "2027-01-02T07:15:00Z" },
+    leg({ from: { name: "Ponte S.Pietro" }, dep: "2027-01-02T07:15:00Z", arr: "2027-01-02T07:49:00Z" }), leg({ dep: "2027-01-02T08:02:00Z", arr: "2027-01-02T09:52:00Z" })] };
+  const v = itinView(it, RULES);
+  assert.deepEqual([v.ride, v.from, v.leave], [33, "Ponte S.Pietro", it.dep]);
+  assert.equal(itinView({ ...it, legs: it.legs.slice(1) }, RULES).ride, 0);
+  const back = { dep: "2026-11-21T15:08:00Z", arr: "2026-11-21T18:40:00Z", legs: [leg({ dep: "2026-11-21T15:08:00Z", arr: "2026-11-21T18:02:00Z" }), { cat: "self", mode: "BIKE", dep: "2026-11-21T18:02:00Z", arr: "2026-11-21T18:40:00Z" }] };
+  assert.equal(dayTrip(Date.parse("2026-11-21T15:00:00Z"), [back], RULES).arr, back.arr);
+});
+test("in the evening today's trains are no day out: tomorrow is asked", () => {
+  const now = new Date(2026, 11, 31, 19, 14), at = (d, h) => +new Date(2026, 11, d, h);
+  assert.equal(stillToday([at(31, 23), at(32, 9)], now), false);
+  assert.equal(stillToday([], now), false);
+  assert.equal(stillToday([at(31, 17)], new Date(2026, 11, 31, 10)), true);
 });

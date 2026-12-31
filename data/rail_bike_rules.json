@@ -1,5 +1,5 @@
 {
- "_note": "Bikes on trains, per operator, for the Giro 'Treno + bici' (v2/lib/transit.mjs bikeRule). Human-curated: every rule cites the operator page (or the article) it comes from and the day it was checked. 'match' is a case-insensitive regular expression on the agency name of the timetable (Transitous/HERE). 'regional' = regional and suburban trains, 'long' = high-speed and long-distance. bike: yes = an assembled bike rides with you (possibly with a ticket), reserve = only with a reservation, no = only folded or in a bag, check = depends on the train: look at the timetable. 'missing' = lines that run but are not in the timetables we read: the Giro says so and links the operator, to riders who start inside 'home' [south, west, north, east]. 'areas' = another price when the train stays inside the box.",
+ "_note": "Bikes on trains, per operator, for the Giro 'Treno + bici' (v2/lib/transit.mjs bikeRule). Human-curated: every rule cites the operator page (or the article) it comes from and the day it was checked. 'match' is a case-insensitive regular expression on the agency name of the timetable (Transitous/HERE). 'regional' = regional and suburban trains, 'long' = high-speed and long-distance. bike: yes = an assembled bike rides with you (possibly with a ticket), reserve = only with a reservation, no = only folded or in a bag, check = depends on the train: look at the timetable. 'missing' = lines (also buses with a bike rack) that run but are not in the timetables we read: the Giro says so and links the operator, to riders who start inside 'home' [south, west, north, east]. 'areas' = another price when the train stays inside the box.",
  "operators": [
   { "id": "trenord", "name": "Trenord", "match": "trenord",
     "regional": { "bike": "yes", "price": "Gratis in Lombardia", "note": "Solo sui treni col simbolo della bici, una bici a testa. Se il treno è pieno il capotreno può dire di no." },
@@ -44,6 +44,10 @@
   { "id": "venosta", "name": "Ferrovia della Val Venosta (Merano-Malles).", "note": "Treni ogni ora, con la bici a bordo, ma non sono nei nostri orari: guarda quelli ufficiali.",
     "stations": [["Malles", 46.687, 10.546], ["Spondigna", 46.637, 10.605], ["Silandro", 46.627, 10.776], ["Laces", 46.617, 10.862], ["Naturno", 46.649, 11.003]],
     "home": [45.0, 10.6, 47.6, 12.6],
-    "url": "https://www.altoadigemobilita.info/", "source": "https://www.altoadigemobilita.info/it/notizie/chiusure/translate-to-italian-faq-vinschgau", "checked": "2026-12-30" }
+    "url": "https://www.altoadigemobilita.info/", "source": "https://www.altoadigemobilita.info/it/notizie/chiusure/translate-to-italian-faq-vinschgau", "checked": "2026-12-30" },
+  { "id": "perego", "name": "Bus Perego (Tirano-Bormio).", "note": "Porta le bici: il posto si prenota alle biglietterie di Tirano e Bormio. Portabici da maggio a ottobre. Non è nei nostri orari: guarda quelli ufficiali.",
+    "stations": [["Bormio", 46.468, 10.372]],
+    "home": [44.5, 8.0, 46.6, 10.9],
+    "url": "https://www.busperego.com/", "source": "https://www.busperego.com/en/info-and-rules", "checked": "2026-12-31" }
  ]
 }

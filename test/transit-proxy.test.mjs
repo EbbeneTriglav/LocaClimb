@@ -108,3 +108,13 @@ test("too many stops in the box (422, Klausen): asked again in quarters, one lis
     assert.deepEqual(none, { source: null, stations: [] }); assert.ok(boxes.length <= 21, "it stops after two rounds");
   } finally { globalThis.fetch = real; }
 });
+
+test("an hour by bike to the station, and home from it (Bergamo -> Ponte San Pietro, 33 min)", async () => {
+  const was = globalThis.fetch, asked = [];
+  globalThis.fetch = async (u) => { asked.push(new URL(u).searchParams); return new Response(JSON.stringify({ itineraries: [] })); };
+  try {
+    const u = "https://locaride.app/api/transit/plan?from=45.69,9.67&to=46.2158,10.1657&time=2027-01-02T07:00:00Z&n=3";
+    await handleTransit(new Request(u), {}, null); await handleTransit(new Request(u + "&post=bike"), {}, null);
+  } finally { globalThis.fetch = was; }
+  assert.deepEqual(asked.map((p) => [p.get("maxPreTransitTime"), p.get("maxPostTransitTime")]), [["3600", "900"], ["3600", "3600"]]);
+});
