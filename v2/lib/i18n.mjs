@@ -9,12 +9,16 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=127";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=128";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
 
 export const DICT = {
+  // "Crea il tuo CicloViaggio": names and road book
+  "Crea il tuo giro": "Create your ride", "Crea il tuo CicloViaggio": "Create your bike trip", "CicloViaggio": "Bike trip", "Scegli cosa pedalare e cosa fare in treno, o in bus dove la bici sale. Anche in più giorni, col road book da stampare.": "Choose what you ride and what you do by train, or by bus where bikes are allowed. Over several days too, with a road book to print.",
+  "Bici, treno e bus insieme, anche in più giorni. Col road book da stampare.": "Bike, train and bus together, over several days too. With a road book to print.", "Prima scegli un treno o scrivi un orario per ogni tratto": "First choose a train or enter the times of every stretch", "Road book non riuscito: riprova": "Road book failed: try again", "Scrivi l'orario vero: qui è una stima se non l'hai già fatto.": "Enter the real time: here it is a guess unless you already did.",
+  "Pronto: la mappa del viaggio, il programma con treni e bus, i biglietti da fare e un road book per ogni tratto in bici. Da stampare o salvare in PDF.": "Ready: the map of the trip, the plan with trains and buses, the tickets to get and a road book for every ride. To print or save as PDF.",
   // Trenitalia Tper: trains in no open timetable (data/rail_bike_rules.json gaps)
   "poi treno fino a": "then train to", "Gli orari Tper non li abbiamo: il primo tratto è una stima": "We do not have the Tper timetable: the first stretch is a guess", "Usa un regionale Tper": "Use a Tper regional train", "Orario stimato": "Estimated times",
   "Guarda quello vero e scrivilo qui sopra: il resto del viaggio si aggiorna.": "Check the real one and enter it above: the rest of the trip follows.", "Nessun treno arriva entro un'ora di bici da questa tappa.": "No train gets within an hour's ride of this stop.", "Trova la stazione più comoda": "Find the handiest station", "Dove scendi?": "Where do you get off?",

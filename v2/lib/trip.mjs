@@ -1,5 +1,5 @@
 /*
- * trip.mjs - "Bici + treno" (#/viaggio, Rick 31/12/2026: "una sorta di local maps ma dinamico, dove gli dico cosa vorrei fare
+ * trip.mjs - "Crea il tuo CicloViaggio" (#/cicloviaggio; #/viaggio in the first links, Rick 31/12/2026: "una sorta di local maps ma dinamico, dove gli dico cosa vorrei fare
  * pedalando e cosa in treno o mezzo che porta la bici"): a chain of places, and between two of them a stretch the rider
  * chooses: ridden, by train, by train or bus, or with something of their own (a lift, a line that is in no timetable).
  * A clock runs along the chain; a night at a place starts the next day. Pure functions, tested in test/v2-trip.test.mjs;
@@ -10,8 +10,8 @@
  *   est = minutes guessed for a train that is in no timetable of ours, until the rider writes its hours.
  *   st: the place is a station (the journey ends on its platform, nobody rides the last kilometres).
  */
-import { havKm } from "./climb.mjs?v=127";
-import { itinView, rides, BUFFER_MIN } from "./transit.mjs?v=127";
+import { havKm } from "./climb.mjs?v=128";
+import { itinView, rides, BUFFER_MIN } from "./transit.mjs?v=128";
 
 export const MODES = ["bike", "train", "bus", "own"];
 const CODE = { bike: "b", train: "t", bus: "u", own: "o" }, MODE = { b: "bike", t: "train", u: "bus", o: "own" };
@@ -53,16 +53,16 @@ export function wayBack(t) {
 const bare = ({ lat, lon, name, st }) => ({ lat, lon, name, ...(st ? { st } : {}) });
 export const near = (a, b) => Math.abs(a.lat - b.lat) < 0.004 && Math.abs(a.lon - b.lon) < 0.006;
 
-/* the link: #/viaggio?d=2027-01-02&h=0800&p=lat,lon,name;...&m=tb (after the name: n = a night there, s = a station) */
+/* the link: #/cicloviaggio?d=2027-01-02&h=0800&p=lat,lon,name;...&m=tb (after the name: n = a night there, s = a station) */
 export function encodeTrip(t) {
   const p = t.pts.map((q) => (+q.lat).toFixed(5) + "," + (+q.lon).toFixed(5) + "," + encodeURIComponent(q.name || "") + (q.night || q.st ? "," + (q.night ? "n" : "") + (q.st ? "s" : "") : "")).join(";");
   const o = t.legs.map((l, i) => (l.m === "own" && l.dep && l.arr ? i + "." + l.dep.replace(":", "") + "." + l.arr.replace(":", "") + "." + encodeURIComponent(l.what || "") : "")).filter(Boolean).join(";");
   const g = t.legs.map((l, i) => (l.m === "own" && l.est && !(l.dep && l.arr) ? i + "." + l.est + "." + encodeURIComponent(l.what || "") : "")).filter(Boolean).join(";");
   const k = t.legs.map((l, i) => (isTransit(l.m) && l.pick ? i + "." + Math.round(Date.parse(l.pick) / 60000).toString(36) : "")).filter(Boolean).join(";");
-  return `#/viaggio?d=${t.date}&h=${t.start.replace(":", "")}&p=${p}&m=${t.legs.map((l) => CODE[l.m]).join("")}${o ? "&o=" + o : ""}${g ? "&e=" + g : ""}${k ? "&k=" + k : ""}`;
+  return `#/cicloviaggio?d=${t.date}&h=${t.start.replace(":", "")}&p=${p}&m=${t.legs.map((l) => CODE[l.m]).join("")}${o ? "&o=" + o : ""}${g ? "&e=" + g : ""}${k ? "&k=" + k : ""}`;
 }
 export function decodeTrip(hash) {
-  const m = /^#\/viaggio\?(.+)$/.exec(String(hash || "")); if (!m) return null;
+  const m = /^#\/(?:ciclo)?viaggio\?(.+)$/.exec(String(hash || "")); if (!m) return null;
   const q = {}; for (const kv of m[1].split("&")) { const i = kv.indexOf("="); if (i > 0) q[kv.slice(0, i)] = kv.slice(i + 1); }
   const hh = /^([01]\d|2[0-3])([0-5]\d)$/, un = (s) => { try { return decodeURIComponent(s || ""); } catch { return ""; } };
   const pts = String(q.p || "").split(";").slice(0, MAX_PTS).map((x) => {

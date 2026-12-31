@@ -11,14 +11,14 @@
  * }
  * The image does not use map tiles on purpose (as v1): no CORS-tainted canvas, nothing to download.
  */
-import { gradeColor, difficultyColor, profileShapes, profileDist, eleAt } from "./climb.mjs?v=127";
-import { logoSvg, drawLogo } from "./logo.mjs?v=127";
-import { rideColor, FLAT_COLOR, UP_STOPS, DOWN_STOPS } from "./route.mjs?v=127";
+import { gradeColor, difficultyColor, profileShapes, profileDist, eleAt } from "./climb.mjs?v=128";
+import { logoSvg, drawLogo } from "./logo.mjs?v=128";
+import { rideColor, FLAT_COLOR, UP_STOPS, DOWN_STOPS } from "./route.mjs?v=128";
 
 export const CARD_W = 1080, CARD_H = 1350;   // 4:5, the portrait size Instagram and WhatsApp show whole
 
-const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const n0 = (x, d = 0, lang = "it") => (x == null || !isFinite(x)) ? "–" : Number(x).toLocaleString({ en: "en-GB", es: "es-ES" }[lang] || "it-IT", { minimumFractionDigits: d, maximumFractionDigits: d });
+export const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+export const n0 = (x, d = 0, lang = "it") => (x == null || !isFinite(x)) ? "–" : Number(x).toLocaleString({ en: "en-GB", es: "es-ES" }[lang] || "it-IT", { minimumFractionDigits: d, maximumFractionDigits: d });
 export function hm(min) { if (min == null || !isFinite(min)) return "–"; const m = Math.round(min); return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); }
 
 const TXT = {
@@ -220,7 +220,7 @@ ${d.setup ? `<p class="mu">${esc(d.setup)}</p>` : ""}
 }
 
 /* the page around one or more road book bodies (head, style, print button, the CSP-hashed script) */
-function rbPage(d, inner) {
+export function rbPage(d, inner) {
   const T = tx(d), L = langOf(d);
   return `<!doctype html><html lang="${L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Road book · ${esc(d.title || T.ride)}</title>

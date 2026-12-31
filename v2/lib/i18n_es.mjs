@@ -4,6 +4,10 @@
  * Cycling words as Spanish riders use them: puerto / subida, vertiente, desnivel, pendiente, cima, ruta.
  */
 export const DICT_ES = {
+  // "Crea il tuo CicloViaggio": names and road book
+  "Crea il tuo giro": "Crea tu ruta", "Crea il tuo CicloViaggio": "Crea tu cicloviaje", "CicloViaggio": "Cicloviaje", "Scegli cosa pedalare e cosa fare in treno, o in bus dove la bici sale. Anche in più giorni, col road book da stampare.": "Elige qué pedaleas y qué haces en tren, o en bus donde se admite la bici. También en varios días, con el road book para imprimir.",
+  "Bici, treno e bus insieme, anche in più giorni. Col road book da stampare.": "Bici, tren y bus juntos, también en varios días. Con el road book para imprimir.", "Prima scegli un treno o scrivi un orario per ogni tratto": "Primero elige un tren o escribe un horario para cada tramo", "Road book non riuscito: riprova": "Road book fallido: inténtalo de nuevo", "Scrivi l'orario vero: qui è una stima se non l'hai già fatto.": "Escribe el horario real: aquí es una estimación si aún no lo has hecho.",
+  "Pronto: la mappa del viaggio, il programma con treni e bus, i biglietti da fare e un road book per ogni tratto in bici. Da stampare o salvare in PDF.": "Listo: el mapa del viaje, el programa con trenes y buses, los billetes y un road book para cada tramo en bici. Para imprimir o guardar en PDF.",
   // Trenitalia Tper: trains in no open timetable (data/rail_bike_rules.json gaps)
   "poi treno fino a": "luego tren hasta", "Gli orari Tper non li abbiamo: il primo tratto è una stima": "No tenemos los horarios Tper: el primer tramo es una estimación", "Usa un regionale Tper": "Usar un regional Tper", "Orario stimato": "Horario estimado",
   "Guarda quello vero e scrivilo qui sopra: il resto del viaggio si aggiorna.": "Mira el real y escríbelo arriba: el resto del viaje se actualiza.", "Nessun treno arriva entro un'ora di bici da questa tappa.": "Ningún tren llega a menos de una hora en bici de esta parada.", "Trova la stazione più comoda": "Buscar la estación más cómoda", "Dove scendi?": "¿Dónde bajas?",
