@@ -1013,7 +1013,7 @@ body.navon .wp { pointer-events: none; }
 
 @media (min-width: 1120px) { .tabs .tl { display: inline; } .tabs .ts { display: none; } }
 @media (min-width: 900px) and (max-width: 1119px) { .tabs a { padding: 0 11px; } }
-.htrip { display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; gap: 14px; align-items: center; margin-top: 26px; padding: 18px; border-radius: 16px; background: #0B0F14; color: #E8EDF2; text-decoration: none; } .htrip > svg { color: #C8F560; } .htrip b { display: block; font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 28px; line-height: 1; text-transform: uppercase; } .htrip small { display: block; margin-top: 5px; font-size: 15px; line-height: 1.35; color: #C9D2DC; } .htrip .go { font-size: 24px; }
+.htrip { display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; gap: 14px; align-items: center; margin-top: 26px; padding: 18px; border-radius: 16px; background: #0B0F14; color: #E8EDF2; text-decoration: none; } .htrip > svg { color: #C8F560; } .htrip b { display: block; font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 28px; line-height: 1; text-transform: uppercase; } .htrip small { display: block; margin-top: 5px; font-size: 15px; line-height: 1.35; color: #C9D2DC; } .htrip .go { font-size: 24px; } @media (min-width: 900px) { .hbody .htrip { grid-column: 1 / -1; margin-top: 32px; padding: 22px 28px; grid-template-columns: 52px minmax(0, 1fr) 20px; } .htrip b { font-size: 34px; } .htrip small { font-size: 17px; } }
 /* ---------- "Crea il tuo CicloViaggio" (#/cicloviaggio, Rick 31/12/2026): a line of places and stretches, the map beside it ---------- */
 .trip .hero h1 { margin: 6px 0 8px; } .trip .hero { padding-bottom: 20px; }
 .tform { display: grid; gap: 8px; }

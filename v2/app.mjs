@@ -1453,9 +1453,9 @@ function renderHome() {
     </header>
     <div class="hbody">
     <section class="hsec" id="hNear"${here ? "" : " hidden"}><h2>${day ? "Buone per domani" : "Buone per oggi"}</h2><p class="hsub">Carico il meteo…</p><div class="hlist"></div></section>
+    <a class="htrip" id="hTrip" href="#/cicloviaggio"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 13h.01M15 13h.01M8 20l1.5-4M16 20l-1.5-4M7.5 20h9"/></svg><span><b>Crea il tuo CicloViaggio</b><small>Bici, treno e bus insieme, anche in più giorni. Col road book da stampare.</small></span><span class="go" aria-hidden="true">›</span></a>
     <section class="hsec mapsec"><h2>Guardale sulla mappa</h2><div class="mapbox" id="mapBox"><a href="#/mappa" aria-label="Apri la mappa"><span class="btn pri">Apri la mappa</span></a></div></section>
     <section class="hsec" id="hFam"><h2>I passi famosi</h2><div class="hlist"></div></section>
-    <a class="htrip" id="hTrip" href="#/cicloviaggio">${icon("route", 34)}<span><b>Crea il tuo CicloViaggio</b><small>Bici, treno e bus insieme, anche in più giorni. Col road book da stampare.</small></span><span class="go" aria-hidden="true">›</span></a>
     <section class="hsec" id="hGiri" hidden><h2>Giri di stagione</h2><div class="hlist"></div>${more("#/giri", "Tutti i giri")}</section>
     <section class="hsec" id="hEv" hidden><h2>Prossimi eventi</h2><div class="hlist"></div>${more("#/eventi", "Tutti gli eventi")}</section>
     <p class="hfoot"><a href="/salite/">Tutte le salite dalla A alla Z</a><a href="/giri/">Tutti i giri consigliati</a></p>
@@ -4134,7 +4134,7 @@ async function printTripBook() {
       const snap = await snapClimb(side, 1200, 900, { base: basemap("chiara"), pitch: 0, terrain: false, pad: { top: 40, bottom: 40, left: 40, right: 40 }, marks: on.map((x, k) => ({ n: k + 1, lat: x.c.lat, lon: x.c.lon })), feats: rp ? rideFeatures(rp) : null, risk: risk.length ? riskyFeatures(rp, risk) : null }).catch(() => null);
       let mapImg = null; if (snap) try { mapImg = snap.toDataURL("image/jpeg", 0.8); } catch { /* tainted canvas: SVG route instead */ }
       const eta = full ? etaMinutes(side, myWkg() || 3) : null, e = ck.legs[i];
-      book.push({ title: (pts[0].name || "") + " → " + (pts[pts.length - 1].name || ""), date: new Date(e.dep).toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short", year: "numeric" }), start: clk(e.dep), wkg: myWkg() || 3, km: legs.reduce((a, g) => a + g.km, 0), gain: legs.reduce((a, g) => a + g.gain, 0), minutes: legs.reduce((a, g) => a + g.min, 0),
+      book.push({ title: pts.filter((p, k) => p.name && (!k || k === pts.length - 1 || (near(pts[0], pts[pts.length - 1]) && k === Math.floor(pts.length / 2)))).map((p) => p.name).join(" → "), date: new Date(e.dep).toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short", year: "numeric" }), start: clk(e.dep), wkg: myWkg() || 3, km: legs.reduce((a, g) => a + g.km, 0), gain: legs.reduce((a, g) => a + g.gain, 0), minutes: legs.reduce((a, g) => a + g.min, 0),
         side, eta, climbs: on.map((x) => ({ name: x.c.name, km: x.km, elevation: x.c.elevation, difficulty: x.c.difficulty })), water: poi ? alongTrack(dense, poi.points.filter((p) => p.kind === "water"), 100).map((x) => ({ km: x.km, name: x.p.name || x.p.label || "" })) : [],
         stops: pts, weather: null, risky: risk.map((x) => ({ fromKm: x.fromKm, toKm: x.toKm, km: x.km, avg: x.avg, max: x.max })), mapImg });
     }

@@ -25,7 +25,7 @@ const CSS = `<style>
 .plan td { padding: 6px; } .plan tr.d td { background: #0B0F14; color: #fff; font: 800 13pt "Barlow Condensed", "Arial Narrow", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .plan tr.d span { font: 400 10pt "Barlow", sans-serif; margin-left: 8px; }
 .plan .k { display: inline-block; min-width: 46px; text-align: center; padding: 1px 6px; border-radius: 5px; font: 700 9pt "Barlow", sans-serif; color: #fff; background: #56616D; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .plan .k.bike { background: #4E7A12; } .plan .k.train, .plan .k.bus { background: #3565C9; }
 .plan tr.sl td { font-weight: 600; background: #F5F7F9; } .plan .es { color: #A35A00; font-weight: 600; } .places { margin: 0; padding-left: 20px; } .places li { padding: 2px 0; } .warn { border-left: 5px solid #A35A00; padding: 2px 0 2px 12px; }
-.todo { margin: 0; padding: 0; list-style: none; } .todo li { padding: 6px 0 6px 24px; border-bottom: 1px solid #E3E7EB; position: relative; break-inside: avoid; } .todo li::before { content: ""; position: absolute; left: 0; top: 9px; width: 13px; height: 13px; border: 1.5px solid #0B0F14; border-radius: 3px; }
+.cover .fig.wide { grid-template-columns: 86mm 1fr; } .todo { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; } .todo li { padding: 6px 0 6px 24px; border-bottom: 1px solid #E3E7EB; position: relative; break-inside: avoid; } .todo li::before { content: ""; position: absolute; left: 0; top: 9px; width: 13px; height: 13px; border: 1.5px solid #0B0F14; border-radius: 3px; }
 </style>`;
 const okImg = (s) => /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(s || "");
 
@@ -33,8 +33,8 @@ export function tripBookHtml(d) {
   const L = d.lang === "en" || d.lang === "es" ? d.lang : "it", T = TXT[L], sum = (k) => d.days.reduce((a, x) => a + (x[k] || 0), 0);
   const carried = d.days.reduce((a, x) => a + x.rows.filter((r) => r.kind !== "bike").length, 0);
   const row = (r) => `<tr><td class="n">${esc(r.dep)}–${esc(r.arr)}${r.est ? ` <span class="es">${T.est}</span>` : ""}</td><td><span class="k ${r.kind}">${T.kind[r.kind]}</span></td><td><b>${esc(r.from)} → ${esc(r.to)}</b></td><td>${esc(r.info || "")}</td></tr>`;
-  const day = (x) => `<tr class="d"><td colspan="4">${esc(x.label)}<span>${x.km ? `${n0(x.km, 0, L)} km · +${n0(x.up, 0, L)} m · ` : ""}${hm(x.ride)} ${T.ride}</span></td></tr>${x.rows.map(row).join("")}${x.night ? `<tr class="sl"><td colspan="4">${T.sleep} ${esc(x.night)}</td></tr>` : ""}`;
-  const cover = `${CSS}<div class="top"><span class="brand">${logoSvg(20)}LocaRide · ${T.book}</span><span class="mu">${esc(d.date || "")}</span></div>
+  const day = (x) => `<tr class="d"><td colspan="4">${esc(x.label)}<span>${x.km ? `${n0(x.km, 0, L)} km · +${n0(x.up, 0, L)} m · ` : ""}${x.ride >= 5 ? `${hm(x.ride)} ${T.ride}` : ""}</span></td></tr>${x.rows.map(row).join("")}${x.night ? `<tr class="sl"><td colspan="4">${T.sleep} ${esc(x.night)}</td></tr>` : ""}`;
+  const cover = `${CSS}<div class="cover"><div class="top"><span class="brand">${logoSvg(20)}LocaRide · ${T.book}</span><span class="mu">${esc(d.date || "")}</span></div>
 <h1>${esc(d.title)}</h1>
 <div class="stats"><div><b>${d.days.length}</b><span>${T.days[d.days.length === 1 ? 0 : 1]}</span></div><div><b>${n0(sum("km"), 0, L)}</b><span>${T.km}</span></div><div><b>+${n0(sum("up"), 0, L)}</b><span>${T.m}</span></div><div><b>${carried}</b><span>${T.trains}</span></div></div>
 ${okImg(d.mapImg) ? `<div class="fig wide"><img class="map" src="${esc(d.mapImg)}" alt="${esc(T.mapAlt)}"><ol class="places">${(d.places || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ol></div>` : ""}
@@ -42,7 +42,7 @@ ${okImg(d.mapImg) ? `<div class="fig wide"><img class="map" src="${esc(d.mapImg)
 <table class="plan"><thead><tr><th style="text-align:right">${T.when}</th><th>${T.how}</th><th>${T.where}</th><th>${T.info}</th></tr></thead><tbody>${d.days.map(day).join("")}</tbody></table>
 ${(d.todo || []).length ? `<h2>${T.todo}</h2><p class="mu">${T.todoNote}</p><ul class="todo">${d.todo.map((x) => `<li><b>${esc(x.op)}</b>${x.price ? " · " + esc(x.price) : ""}${x.note ? `<br><span class="mu">${esc(x.note)}</span>` : ""}${x.url ? `<br><span class="mu">${esc(x.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</span>` : ""}</li>`).join("")}</ul>` : ""}
 ${(d.rides || []).length ? `<p class="mu">${T.rides}</p>` : ""}
-<footer><span>${T.src}</span><span>locaride.app/cicloviaggio</span></footer>`;
+<footer><span>${T.src}</span><span>locaride.app/cicloviaggio</span></footer></div>`;
   return rbPage({ lang: L, title: d.title }, cover + (d.rides || []).map((r) => `<section class="day">${roadbookBody({ ...r, lang: L })}</section>`).join(""));
 }
 /* the rows of one stretch: a journey is one row per train, and the way to and from the stations when it is worth a line */
