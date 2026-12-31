@@ -7,7 +7,7 @@
  * three samples. A real wall climbs without falling back (Zoncolan, Angliru) and stays as it is.
  * Pure, tested in test/v2-profilefix.test.mjs.
  */
-import { profileDist } from "./climb.mjs?v=120";
+import { profileDist } from "./climb.mjs?v=121";
 
 const STEEP = 20, BACK = 8, NEAR = 3, LINE = 15;   // %: the jump, the fall back, samples between them, the steepest line put instead
 const MIN_M = 15, MAX_PART = 0.4;                   // smaller jumps are ordinary noise; a side wrong for 40% is left as it is, with its "Dati da verificare"

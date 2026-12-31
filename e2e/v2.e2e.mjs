@@ -641,3 +641,30 @@ if (chromium) {
     } finally { await browser.close(); }
   });
 }
+
+/* "Come installarla" and "Manda al dispositivo": one thing under the other. The four-step bar of the Profile (v108)
+   shared the class name .steps and squeezed both into 64 px, text over text (Rick, 31/12/2026). */
+if (chromium) {
+  const IOS = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/143.0.0.0 Mobile/15E148 Safari/604.1", ANDROID = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36";
+  // what overlaps in the open dialog: neighbours in the form, in the list and among the device's buttons
+  const overlaps = () => { const out = [], d = document.querySelector("dialog[open] .dform"); for (const box of [d, ...d.querySelectorAll("ol, #devSteps")]) { const k = [...box.children].filter((e) => e.getBoundingClientRect().height); for (const e of k) if (e.scrollHeight > e.clientHeight + 2 && e.clientHeight) out.push("spills: " + e.className); for (let i = 1; i < k.length; i++) if (k[i].getBoundingClientRect().top < k[i - 1].getBoundingClientRect().bottom - 1) out.push(k[i].textContent.trim().slice(0, 30)); } return out; };
+  test("install steps and send-to-device: nothing over anything, iPhone and Android, three languages", { timeout: 150000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      for (const [ua, name] of [[IOS, "iphone"], [ANDROID, "android"]]) for (const lang of ["it", "en", "es"]) {
+        const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, userAgent: ua }), errors = [];
+        await ctx.addInitScript((l) => { try { localStorage.setItem("locaride_lang", l); } catch { /* ignore */ } }, lang);
+        await ctx.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+        const p = await ctx.newPage(); p.on("pageerror", (e) => errors.push(e.message));
+        await p.goto(BASE_URL + "#/profilo"); await p.waitForSelector("#instBtn", { timeout: 45000 }); await p.click("#instBtn"); await p.waitForSelector("dialog[open] .inst ol li");
+        if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${name}-${lang}.png` });
+        assert.deepEqual(await p.evaluate(overlaps), [], `install, ${name} ${lang}`);
+        assert.equal(await p.evaluate(() => new Set([...document.querySelectorAll(".inst ol li")].map((e) => Math.round(e.getBoundingClientRect().left))).size), 1, "steps in one column");
+        await p.goto(BASE_URL + "#/s/stelvio"); await p.reload(); await p.waitForSelector("#sendBtn", { state: "attached", timeout: 45000 }); await p.evaluate(() => document.querySelector("#sendBtn").click()); await p.waitForSelector("dialog[open] #devSave");
+        if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${name}-${lang}-send.png` });
+        assert.deepEqual(await p.evaluate(overlaps), [], `send to device, ${name} ${lang}`);
+        assert.deepEqual(errors, []); await ctx.close();
+      }
+    } finally { await browser.close(); }
+  });
+}

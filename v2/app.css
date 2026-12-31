@@ -437,6 +437,7 @@ a { color: var(--lnk); }
 .card .shut { align-self: flex-start; margin-top: auto; }
 .og .row .shut, .results .shut, .near .shut { margin-left: 6px; }
 .wcshut a { color: inherit; text-decoration: underline; text-decoration-color: var(--mu); }
+.send .k { margin-bottom: 8px; }
 .send .steps { display: grid; gap: 8px; margin: 4px 0 10px; padding: 12px; border-radius: 12px; background: var(--s2); }
 .send .steps .btn { display: grid; place-items: center; text-decoration: none; color: var(--tx); }
 .send .steps .btn.pri { color: var(--acc-tx); }
@@ -926,8 +927,8 @@ body.home .top, body.home .chips, body.home .legend { display: none; }
 .pro #importBtn { width: 100%; margin-top: 14px; background: #0B0F14; color: #C8F560; border: 0; } .pro #mineAll { width: 100%; text-align: left; }
 .pro .btn { font-family: var(--body); font-weight: 600; font-size: 16px; text-transform: none; letter-spacing: 0; } .pro .gw { margin-bottom: 0; }
 .prolev { padding: 24px 20px; margin-left: -20px; margin-right: -20px; background: var(--s2); } .prolev p { margin: 10px 0 0; } .prolev h3 { margin: 24px 0 6px; font-family: var(--cond); font-weight: 800; font-size: 20px; text-transform: uppercase; } .prolev .rides li { background: var(--bg); } .prolev .rides li[hidden] { display: none; } .pro .pst.approved { color: #2F5E12; } .pro .pst.pending { color: #8A4B00; } .pro .pst.rejected { color: #B42318; }
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-items: end; height: 64px; margin-top: 14px; } .steps i { height: var(--h); background: linear-gradient(90deg, var(--tx) var(--p), var(--line) var(--p)); }
-.lvg { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); } .lvg .steps { height: 38px; margin: 0; gap: 3px; } .lvg p { margin: 0; }
+.lvbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-items: end; height: 64px; margin-top: 14px; } .lvbar i { height: var(--h); background: linear-gradient(90deg, var(--tx) var(--p), var(--line) var(--p)); }
+.lvg { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); } .lvg .lvbar { height: 38px; margin: 0; gap: 3px; } .lvg p { margin: 0; }
 .pro .club h3 { margin: 26px 0 4px; font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 28px; line-height: 1; text-transform: uppercase; }
 @media (min-width: 900px) {
   .pro .hero .prome .pav { width: 104px; height: 104px; font-size: 48px; } .pro .prome h1 { font-size: clamp(52px, 5.4vw, 80px); } .prome { gap: 24px; }
