@@ -2,7 +2,7 @@
  * /api/transit/* - trains for the Giro ("Treno + bici", 18/11/2026), behind our own origin.
  *
  *   GET /api/transit/stops?lat=..&lon=..&km=40          rail stations around a point
- *   GET /api/transit/plan?from=lat,lon&to=lat,lon&time=ISO&n=3[&post=bike]   regional-train journeys
+ *   GET /api/transit/plan?from=lat,lon&to=lat,lon&time=ISO&n=3[&post=bike][&wide=1]   regional-train journeys (wide=1: only those with an Intercity, EuroCity or Railjet)
  *     (bus=1: buses and boats too, for the page "Bici + treno"; "until" in the answer = the day the timetables end)
  *     (post=bike: the last stretch from the station is ridden - the trip back home; else walked: to the station)
  *
@@ -13,14 +13,20 @@
  *    only if the Worker has the secret HERE_API_KEY (wrangler secret put HERE_API_KEY). 5,000 requests/month free.
  * Both answers are normalised to ONE shape (normPlace/normMotis/normHere), so the app never knows the source:
  *   { source, itineraries: [{ dep, arr, min, transfers, legs: [{ mode, cat, name, agency, from, to, dep, arr, geom }] }] }
- * Only regional trains are asked for: high-speed trains and buses do not carry a ridden bike (lib/transit.mjs adds
- * the bike rules per operator, data/rail_bike_rules.json). Pure helpers are exported for test/transit-proxy.test.mjs.
+ * Regional trains first; from 50 km on also the long-distance trains that take a ridden bike with a reservation (Intercity,
+ * EuroCity, Railjet: Bologna 7:45 -> Merano 11:50, Rick 31/12/2026). Never Frecce or Italo (lib/transit.mjs adds the bike rules per operator, data/rail_bike_rules.json). Pure helpers are exported for test/transit-proxy.test.mjs.
  */
 const MOTIS = "https://api.transitous.org/api";
 const HERE_ROUTES = "https://transit.router.hereapi.com/v8/routes";
 const HERE_STATIONS = "https://transit.hereapi.com/v8/stations";
 const UA = "LocaRide/1.0 (+https://locaride.app; info@locaride.app)";
 const MOTIS_MODES = "REGIONAL_RAIL,REGIONAL_FAST_RAIL,SUBURBAN";
+/* wide=1: the journeys with a long-distance train, asked apart. Two searches: with the high-speed trains in, the Frecce hide the
+   Intercity that leaves before them and arrives after. Transitous slows down after ~10 questions in a row (2 s each, 31/12/2026):
+   the app asks this only for the best station and for the stretches of the trip, never for every station */
+const MOTIS_LONG = ",LONG_DISTANCE", MOTIS_HIGH = ",LONG_DISTANCE,HIGHSPEED_RAIL", LONG_KM = 50, LONG_MAX = 5;
+/* where a high-speed train may take a bike: not inside Italy south or west of Verona (only Frecce and Italo), not in Spain (AVE) */
+const highUseful = (a, b) => ![[36, 6.6, 47.1, 18.6], [36, -9.6, 43.4, 3.3]].some((x) => [a, b].every((p) => p[0] > x[0] && p[1] > x[1] && p[0] < x[2] && p[1] < x[3])) || [a, b].some((p) => p[0] > 45.3 && p[1] > 10.6 && p[1] < 13.9);
 const HERE_MODES = "regionalTrain,interRegionalTrain,cityTrain";
 const MOTIS_BUS = ",BUS,FERRY", HERE_BUS = ",bus,ferry";
 /* how long a rider pedals to a station (and home from it): an hour. With 30 minutes Bergamo -> Tirano went through Milano,
@@ -90,6 +96,18 @@ const place = (name, lat, lon) => ({ name: String(name || ""), lat: +(+lat).toFi
 
 /* the stops a ride passes (get off earlier: Morbegno on the way to Tirano), with the time there */
 const calls = (l) => (legCat(l.mode) === "self" ? [] : (l.intermediateStops || []).filter((s) => s && s.arrival).slice(0, 40).map((s) => ({ ...place(s.name, s.lat, s.lon), arr: s.arrival })));
+/* DB's timetable calls "ICE 88" the Railjet/EuroCity of the Brenner line; on the boards in Italy it is EC or RJ */
+const trainName = (l) => {
+  const n = l.routeShortName || l.displayName || "", italy = (p) => p && ((p.lat < 47.02 && p.lon > 9.5 && p.lon < 12) || (p.lat < 46.6 && p.lon >= 12 && p.lon < 13.82));
+  return /^ICE \d/.test(n) && (italy(l.from) || italy(l.to)) ? n.replace(/^ICE/, "EC/RJ") : n;
+};
+/* trains that never take a ridden bike: left out here, so they do not fill the answer */
+const shut = (l) => legCat(l.mode) === "long" && (/italo|ntv/i.test(l.agency || "") || /^(FR|FA|FB)\b/.test(l.name || ""));
+/* of the wide searches only the journeys with a long-distance train that may take the bike, no journey twice, the soonest */
+export function longOnes(lists) {
+  const id = (it) => it.legs.filter((l) => l.cat !== "self").map((l) => l.name + l.dep).join("|"), seen = new Set();
+  return lists.flat().filter((it) => it.legs.some((l) => l.cat === "long") && !it.legs.some(shut) && !seen.has(id(it)) && seen.add(id(it))).sort((a, b) => Date.parse(a.arr) - Date.parse(b.arr)).slice(0, LONG_MAX);
+}
 /* one MOTIS itinerary -> our shape */
 export function normMotis(it) {
   const legs = (it.legs || []).filter((l) => l.mode !== "WALK" || (l.distance || 0) > 300).map((l) => {
@@ -97,7 +115,7 @@ export function normMotis(it) {
     let geom = [];
     try { geom = thin(decodePolyline(g.points || "", g.precision || 5)); } catch { geom = []; }
     return {
-      mode: l.mode, cat: legCat(l.mode), name: l.routeShortName || l.displayName || "", agency: l.agencyName || "",
+      mode: l.mode, cat: legCat(l.mode), name: trainName(l), agency: l.agencyName || "",
       from: place(l.from && l.from.name, l.from && l.from.lat, l.from && l.from.lon), to: place(l.to && l.to.name, l.to && l.to.lat, l.to && l.to.lon),
       dep: l.startTime, arr: l.endTime, geom, ...(calls(l).length ? { stops: calls(l) } : {})
     };
@@ -148,7 +166,7 @@ const r3 = (v) => (Math.round(+v * 200) / 200).toFixed(3);
 export function planKey(origin, q) {
   const ll = (s) => String(s || "").split(",").map(r3).join(",");
   const t = Date.parse(q.get("time") || "") || 0, quarter = new Date(Math.floor(t / 9e5) * 9e5).toISOString();
-  return origin + "/api/transit/plan?v=3&from=" + ll(q.get("from")) + "&to=" + ll(q.get("to")) + "&time=" + quarter + "&n=" + (q.get("n") || 3) + (q.get("post") === "bike" ? "&post=bike" : "") + (q.get("bus") === "1" ? "&bus=1" : "");
+  return origin + "/api/transit/plan?v=3&from=" + ll(q.get("from")) + "&to=" + ll(q.get("to")) + "&time=" + quarter + "&n=" + (q.get("n") || 3) + (q.get("post") === "bike" ? "&post=bike" : "") + (q.get("bus") === "1" ? "&bus=1" : "") + (q.get("wide") === "1" ? "&wide=1" : "");
 }
 export function stopsKey(origin, q) {
   return origin + "/api/transit/stops?v=2&lat=" + (+q.get("lat")).toFixed(2) + "&lon=" + (+q.get("lon")).toFixed(2) + "&km=" + Math.round(+q.get("km") || 40);
@@ -161,11 +179,19 @@ export function validPlan(q) {
 const json = (body, status, extra) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=600", ...extra } });
 
 async function motisPlan(q) {
-  const n = Math.min(4, Math.max(1, +(q.get("n") || 3)));
+  if (q.get("wide") !== "1") return motisAsk(q, Math.min(4, Math.max(1, +(q.get("n") || 3))), "");
+  const [a, b] = [q.get("from"), q.get("to")].map((x) => x.split(",").map(Number));
+  if (hav(a[0], a[1], b[0], b[1]) < LONG_KM) return [];
+  const got = await Promise.allSettled([MOTIS_LONG, ...(highUseful(a, b) ? [MOTIS_HIGH] : [])].map((m) => motisAsk(q, 8, m)));
+  if (got.every((g) => g.status === "rejected")) throw got[0].reason;
+  return longOnes(got.filter((g) => g.status === "fulfilled").map((g) => g.value));
+}
+/* patient: when Transitous makes us queue, giving up and asking again only makes the queue longer */
+async function motisAsk(q, n, more) {
   const p = new URLSearchParams({ fromPlace: q.get("from"), toPlace: q.get("to"), time: new Date(Date.parse(q.get("time"))).toISOString(), numItineraries: String(n),
-    transitModes: MOTIS_MODES + (q.get("bus") === "1" ? MOTIS_BUS : ""), preTransitModes: "BIKE", maxPreTransitTime: RIDE_S,
+    transitModes: MOTIS_MODES + more + (q.get("bus") === "1" ? MOTIS_BUS : ""), preTransitModes: "BIKE", maxPreTransitTime: RIDE_S,
     postTransitModes: q.get("post") === "bike" ? "BIKE" : "WALK", maxPostTransitTime: q.get("post") === "bike" ? RIDE_S : "900" });
-  const r = await fetch(MOTIS + "/v1/plan?" + p, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(7000) });
+  const r = await fetch(MOTIS + "/v1/plan?" + p, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(more ? 20000 : 12000) });
   if (r.status === 400) {   // "... is outside of loaded timetable window [2026-11-30 00:00, 2027-03-21 00:00["
     const m = /timetable window \[[^,]*, (\d{4}-\d{2}-\d{2})/.exec(await r.text());
     if (m) throw Object.assign(new Error("window"), { until: m[1] });
@@ -217,12 +243,12 @@ export async function handleTransit(request, env, ctx) {
   const key = new Request(isPlan ? planKey(url.origin, q) : stopsKey(url.origin, q));
   const hit = cache && (await cache.match(key));
   if (hit) return hit;
-  let body = null, until = null, down = false;
+  const wide = isPlan && q.get("wide") === "1"; let body = null, until = null, down = false;
   try {
     const list = isPlan ? await motisPlan(q) : await motisStops(lat, lon, km);
-    if (list.length) body = isPlan ? { source: "transitous", itineraries: list } : { source: "transitous", stations: list };
+    if (list.length || wide) body = isPlan ? { source: "transitous", itineraries: list } : { source: "transitous", stations: list };
   } catch (e) { until = (e && e.until) || null; down = !until; }   // fall back
-  if (!body && here) {
+  if (!body && here && !wide) {
     try {
       const list = isPlan ? await herePlan(q, here) : await hereStops(lat, lon, km, here);
       body = isPlan ? { source: "here", itineraries: list } : { source: "here", stations: list };

@@ -4,16 +4,16 @@
  * Transitous, HERE as the fallback), already in one shape; whether a bike may ride along comes from
  * data/rail_bike_rules.json, because no timetable says it (Italian feeds leave bikes_allowed empty).
  */
-import { havKm } from "./climb.mjs?v=126";
+import { havKm } from "./climb.mjs?v=128";
 
 export const TRANSIT = "/api/transit";
 export const MIN_KM = 25;          // shorter than this from home to the first stop: no train offered
 const RANK = { no: 3, reserve: 2, check: 1, yes: 0 };
 
 export function stopsUrl(lat, lon, km = 45) { return `${TRANSIT}/stops?lat=${(+lat).toFixed(4)}&lon=${(+lon).toFixed(4)}&km=${Math.round(km)}`; }
-/* rideHome: the trip back, the last stretch from the station is ridden (the Worker's post=bike) */
-export function planUrl(from, to, iso, n = 3, rideHome = false, bus = false) {
-  return `${TRANSIT}/plan?from=${(+from.lat).toFixed(5)},${(+from.lon).toFixed(5)}&to=${(+to.lat).toFixed(5)},${(+to.lon).toFixed(5)}&time=${encodeURIComponent(iso)}&n=${n}${rideHome ? "&post=bike" : ""}${bus ? "&bus=1" : ""}`;
+/* wide: only the journeys with an Intercity, EuroCity or Railjet. rideHome: the trip back, the last stretch from the station is ridden (the Worker's post=bike) */
+export function planUrl(from, to, iso, n = 3, rideHome = false, bus = false, wide = false) {
+  return `${TRANSIT}/plan?from=${(+from.lat).toFixed(5)},${(+from.lon).toFixed(5)}&to=${(+to.lat).toFixed(5)},${(+to.lon).toFixed(5)}&time=${encodeURIComponent(iso)}&n=${n}${rideHome ? "&post=bike" : ""}${bus ? "&bus=1" : ""}${wide ? "&wide=1" : ""}`;
 }
 
 /* the moment the rider leaves home: day offset (0 today) + "HH:MM", local time -> ISO (UTC). It may be past: trainFrom */
@@ -83,6 +83,8 @@ export function bikeRule(leg, rules) {
       const mo = leg.dep ? new Date(leg.dep).getMonth() + 1 : 0, off = u && u.months && mo && (mo < u.months[0] || mo > u.months[1]);
       return u ? { ...u, ...(off ? { bike: "check", price: "", note: "Fuori stagione il portabici può mancare: chiedi all'operatore prima di partire." } : {}), op: o.name, ticket: u.ticket || o.ticket, source: u.source || o.source, checked: o.checked } : { ...NO_BUS, op: o.name, ticket: "" };
     }
+    const kind = cat === "long" && ((o.kinds || []).find((x) => new RegExp(x.match, "i").test((leg && leg.name) || "")) || (o.longAreas || []).find((x) => inBox(leg.from, x.box) || inBox(leg.to, x.box)));
+    if (kind) return { bike: kind.bike, price: kind.price, note: kind.note, op: kind.op || o.name, ticket: kind.ticket || o.ticket, source: kind.source || o.source, checked: kind.checked || o.checked };
     const r = cat === "long" ? o.long || { bike: "no", price: "", note: "" } : cat === "regional" ? o.regional : null;
     const at = r && cat === "regional" && (o.areas || []).find((x) => inBox(leg.from, x.box) && inBox(leg.to, x.box));
     if (at) return { ...r, price: at.price, note: at.note, op: o.name, ticket: o.ticket, source: at.source, checked: o.checked };
@@ -90,10 +92,23 @@ export function bikeRule(leg, rules) {
   }
   if (isBus(leg)) return { ...NO_BUS, op: (leg && leg.agency) || "", ticket: "", ask: true };
   if (/^ferry$/i.test((leg && leg.mode) || "")) return { bike: "check", price: "", note: "Sui battelli di solito la bici sale con un biglietto: chiedi al molo.", op: leg.agency || "", ticket: "" };
-  if (cat === "long") return { bike: "check", price: "", note: "Treno a lunga percorrenza: di solito la bici montata non sale o va prenotata.", op: (leg && leg.agency) || "", ticket: "" };
+  if (cat === "long") return { bike: "check", price: "", note: "Treno a lunga percorrenza: di solito la bici montata non sale o va prenotata.", op: (leg && leg.agency) || "", ticket: "", blind: true };
   return { bike: "check", price: "", note: "Controlla sull'orario se il treno porta bici montate.", op: (leg && leg.agency) || "", ticket: "" };
 }
 
+/* the feeds write some stations in capitals (REGGIO EMILIA, BOLOGNA C.LE): as on the signs, "Reggio Emilia" */
+export function nice(s, stop = false) {   // stop: a station, where three letters are a name (ORA, BRA), not an acronym
+  const t = String(s || ""); if (t !== t.toUpperCase() || !/[A-ZÀ-Ý]{3}/.test(t) || (!stop && t.length < 5 && !/ /.test(t))) return t;
+  return t.toLowerCase().replace(/(^|[\s.'’/-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\.Le\b/g, ".le").replace(/ (Di|Del|Della|Dei|Delle|In|Al|A|E|Sul) /g, (m) => m.toLowerCase());
+}
+/* the stations to ask the trains of: the best guesses, but not neighbours on one line (Reggio Emilia -> Passo Resia, 31/12/2026:
+   Scuol, Ardez, Sagliains and Zernez took every place and Merano, two hours earlier, was never asked). list is ranked */
+export function spreadOut(list, max, km = 15) {
+  const out = list.slice(0, Math.ceil(max / 2));      // the best guesses as they are, the other places to stations farther apart
+  for (const s of list) if (out.length < max && !out.some((o) => havKm(o.lat, o.lon, s.lat, s.lon) < km)) out.push(s);
+  for (const s of list) if (out.length < max && !out.includes(s)) out.push(s);
+  return out;
+}
 export const rides = (it) => ((it && it.legs) || []).filter((l) => l.cat !== "self");
 /* an itinerary as the Giro shows it: the worst bike rule of its trains decides; a bus in the middle = no bike */
 export function itinView(it, rules) {
@@ -107,15 +122,19 @@ export function itinView(it, rules) {
   const b = it.legs && it.legs[0], ride = b && /^(BIKE|bicycle)$/i.test(b.mode || "") ? Math.round((Date.parse(b.arr) - Date.parse(b.dep)) / 60000) : 0;
   return {
     ride: ride >= 5 ? ride : 0, leave: it.dep, home: it.arr,
-    dep: first ? first.dep : it.dep, arr: last ? last.arr : it.arr, from: first && first.from ? first.from.name : "", to: last && last.to ? last.to.name : "",
-    names: rs.map((l) => [l.name, l.agency].filter(Boolean).join(" ")).filter((x, i, a) => a.indexOf(x) === i).join(" + "),
+    dep: first ? first.dep : it.dep, arr: last ? last.arr : it.arr, from: first && first.from ? nice(first.from.name, true) : "", to: last && last.to ? nice(last.to.name, true) : "",
+    names: rs.map((l) => [l.name, nice(l.agency)].filter(Boolean).join(" ")).filter((x, i, a) => a.indexOf(x) === i).join(" + "),
     changes: Math.max(0, rs.length - 1), bike: worst.bike, rule: worst, askBus: bus && other.every((l) => bikeRule(l, rules).ask || bikeRule(l, rules).bike !== "no"),
     prices: per.map((r) => r.price).filter((x, i, a) => x && a.indexOf(x) === i),
     tickets: per.filter((r) => r.ticket).map((r) => ({ op: r.op, url: r.ticket })).filter((x, i, a) => a.findIndex((y) => y.url === x.url) === i)
   };
 }
+/* a train with few places to book goes first only when it saves a quarter of an hour; a long-distance train nobody has a rule for is not offered */
+const BOOK_MS = 15 * 60000;
+export const worth = (it, rules) => Date.parse(it.arr) + (itinView(it, rules).bike === "reserve" ? BOOK_MS : 0);
+export const known = (it, rules) => !rides(it).some((l) => bikeRule(l, rules).blind);
 /* the itineraries a rider with a bike can take, earliest arrival first */
-export function bikeable(its, rules) { return (its || []).filter((it) => itinView(it, rules).bike !== "no").sort((a, b) => Date.parse(a.arr) - Date.parse(b.arr)); }
+export function bikeable(its, rules) { return (its || []).filter((it) => itinView(it, rules).bike !== "no" && known(it, rules)).sort((a, b) => worth(a, rules) - worth(b, rules)); }
 
 /* the train part on the map: one dashed line per ride */
 export function trainFeatures(it) {

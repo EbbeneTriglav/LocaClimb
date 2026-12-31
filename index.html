@@ -31,7 +31,7 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="fonts/barlow/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="v2/vendor/maplibre-gl-6.17.0/maplibre-gl.css">
-<link rel="stylesheet" href="v2/app.css?v=126">
+<link rel="stylesheet" href="v2/app.css?v=128">
 </head>
 <body class="home">
 <div id="map" aria-label="Mappa delle salite"></div>
@@ -93,7 +93,8 @@ if (!/^(#\/?)?$/.test(location.hash)) { document.body.className = ""; var lrp = 
   <a href="#/" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
   <a href="#/mappa" data-tab="map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mappa</a>
   <a href="#/eventi" data-tab="eventi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></svg>Eventi</a>
-  <a href="#/giro" data-tab="giro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Giro</a>
+  <a href="#/giro" data-tab="giro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span class="tl">Crea il tuo giro</span><span class="ts">Giro</span></a>
+  <a href="#/cicloviaggio" data-tab="viaggio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 13h.01M15 13h.01M8 20l1.5-4M16 20l-1.5-4M7.5 20h9"/></svg><span class="tl">Crea il tuo CicloViaggio</span><span class="ts">CicloViaggio</span></a>
   <a href="#/profilo" data-tab="profilo"><span class="tabav" id="tabav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profilo</a>
 </nav>
 
@@ -110,6 +111,6 @@ if (!/^(#\/?)?$/.test(location.hash)) { document.body.className = ""; var lrp = 
 <script src="js/gpxclimbs.js?v=1793290000" defer></script>
 <script src="js/myclimbs.js?v=1793290000" defer></script>
 <script src="js/rideimport.js?v=1793290001" defer></script>
-<script type="module" src="v2/app.mjs?v=126"></script>
+<script type="module" src="v2/app.mjs?v=128"></script>
 </body>
 </html>

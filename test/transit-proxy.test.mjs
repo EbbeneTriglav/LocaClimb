@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decodePolyline, decodeFlexPolyline, legCat, normMotis, normHere, railStations, planKey, validPlan, handleTransit } from "../cf/transit.js";
+import { decodePolyline, decodeFlexPolyline, legCat, normMotis, normHere, railStations, planKey, validPlan, handleTransit, longOnes } from "../cf/transit.js";
 
 test("polylines: Google (MOTIS) and HERE flexible, the reference examples", () => {
   assert.deepEqual(decodePolyline("_p~iF~ps|U_ulLnnqC_mqNvxq`@", 5), [[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]]);
@@ -137,4 +137,31 @@ test("the page \"Bici + treno\": buses on request, the stops on the way, and the
     assert.equal(r.headers.get("X-Down"), "1", "no answer is not \"no trains\""); assert.equal(r.headers.get("Cache-Control"), "no-store");
   } finally { globalThis.fetch = real; }
   assert.notEqual(planKey("x", new URLSearchParams("from=1,2&to=3,4&time=2027-01-02T08:00:00Z&bus=1")), planKey("x", new URLSearchParams("from=1,2&to=3,4&time=2027-01-02T08:00:00Z")));
+});
+
+/* Rick 31/12/2026: Trenitalia had Reggio Emilia -> Merano at 11:45 with the Railjet, we said 14:15: only regional trains were asked for */
+test("Intercity and Railjet come in, Frecce and Italo do not; asked only when wanted", async () => {
+  const T = (h) => `2027-01-04T${h}:00Z`, BO = { name: "Bologna Centrale", lat: 44.506, lon: 11.343 }, BZ = { name: "Bolzano", lat: 46.4966, lon: 11.3583 }, MU = { name: "München Hbf", lat: 48.14, lon: 11.558 };
+  const it = (mode, agencyName, routeShortName, d, a, from = BO, to = BZ) => ({ startTime: T(d), endTime: T(a), duration: 60, legs: [{ mode, agencyName, routeShortName, startTime: T(d), endTime: T(a), from, to }] });
+  const rv = it("REGIONAL_RAIL", "TRENITALIA", "RV 3466", "07:09", "13:20"), rj = it("HIGHSPEED_RAIL", "DB Fernverkehr AG", "ICE 88", "06:45", "10:50"), ic = it("LONG_DISTANCE", "TRENITALIA", "IC 603", "07:00", "12:00");
+  const fr = it("HIGHSPEED_RAIL", "TRENITALIA", "FR 8502", "08:16", "11:50"), ntv = it("HIGHSPEED_RAIL", "Italo", "NTV", "08:46", "12:50");
+  const real = globalThis.fetch, asked = []; let broken = false;
+  globalThis.fetch = async (u) => {
+    asked.push(u); const m = new URL(u).searchParams.get("transitModes"), high = /HIGHSPEED/.test(m), long = /LONG/.test(m);
+    if (long && broken) return new Response("busy", { status: 503 });
+    return new Response(JSON.stringify({ itineraries: high ? [rj, fr, ntv] : long ? [rv, ic] : [rv] }));
+  };
+  const ask = async (to, x = "&wide=1", from = "44.5058,11.343") => (await handleTransit(new Request(`https://locaride.app/api/transit/plan?from=${from}&to=${to}&time=2027-01-04T06:00:00Z&n=3${x}`), {}, null)).json();
+  const names = (j) => j.itineraries.map((x) => x.legs[0].name);
+  try {
+    assert.deepEqual(names(await ask("46.6733,11.1503", "")), ["RV 3466"]); assert.equal(asked.length, 1, "without wide=1 one question, as before");
+    assert.deepEqual(names(await ask("46.6733,11.1503")), ["EC/RJ 88", "IC 603"], "on the boards in Italy the 88 is an EC or a RJ, not an ICE");
+    asked.length = 0; assert.deepEqual(names(await ask("43.6076,13.4977")), ["IC 603"]); assert.equal(asked.length, 1, "Bologna -> Ancona: high-speed trains there are Frecce and Italo, not asked");
+    asked.length = 0; assert.deepEqual(names(await ask("44.6,11.4")), []); assert.equal(asked.length, 0, "under 50 km nothing is asked");
+    broken = true; const j = await ask("46.6733,11.1503"); assert.deepEqual(j, { source: null, itineraries: [] });
+  } finally { globalThis.fetch = real; }
+  assert.equal(normMotis(it("HIGHSPEED_RAIL", "DB Fernverkehr AG", "ICE 88", "06:45", "10:50", MU, MU)).legs[0].name, "ICE 88", "in Germany it stays");
+  const many = Array.from({ length: 9 }, (_, i) => normMotis(it("LONG_DISTANCE", "TRENITALIA", "IC " + i, "07:0" + i, "12:0" + i)));
+  assert.equal(longOnes([many, many]).length, 5);
+  assert.notEqual(planKey("x", new URLSearchParams("from=1,2&to=3,4&time=2027-01-02T08:00:00Z&wide=1")), planKey("x", new URLSearchParams("from=1,2&to=3,4&time=2027-01-02T08:00:00Z")));
 });
