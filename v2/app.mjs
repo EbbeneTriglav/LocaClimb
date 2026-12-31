@@ -3943,11 +3943,11 @@ function tripPaint() {
   p.setData({ type: "FeatureCollection", features: pts.map((q) => ({ type: "Feature", properties: { name: q.name || "" }, geometry: { type: "Point", coordinates: [q.lon, q.lat] } })) });
   const key = pts.map(ptKey).join(";") + "|" + fs.length;
   if (!pts.length || key === TRIP.fit) return;
-  TRIP.fit = key; tripFit();
+  TRIP.fit = key; TRIP.box = [...pts.map((q) => [q.lon, q.lat]), ...fs.flatMap((f) => f.geometry.coordinates)]; tripFit();
 }
 function tripFit() {
-  const pts = TRIP.t ? TRIP.t.pts : [TRIP.a, TRIP.b].filter(Boolean); if (!pts.length) return;
-  const la = pts.map((q) => q.lat), lo = pts.map((q) => q.lon);
+  if (!TRIP.box || !TRIP.box.length) return;
+  const lo = [], la = []; for (const [x, y] of TRIP.box) { lo.push(x); la.push(y); }
   map.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], { padding: 46, maxZoom: 12, duration: 700 });
 }
 const dayWord = (ms) => new Date(ms).toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short" });
@@ -3963,7 +3963,7 @@ function renderTrip(h) {
   if (t) { TRIP.t = t; TRIP.start = t.start; TRIP.date = t.date; TRIP.a = t.pts[0]; TRIP.b = t.pts[t.pts.length - 1]; }
   if (!TRIP.date || at(TRIP.date, "23:59") < Date.now()) TRIP.date = firstDate(new Date(), TRIP.start);
   panel.innerHTML = `<div class="hm trip">
-    <header class="hero"><div class="hsay"><a class="gback" href="#/giro">${ICON.back}<span>Torna al Giro</span></a><h1>Bici + treno</h1><p>Scegli cosa pedalare e cosa fare in treno, o in bus dove la bici sale. Anche in più giorni.</p></div><div id="tForm"></div></header>
+    <header class="hero"><div class="hsay"><a class="gback" href="#/giro">${ICON.back}<span>Torna al Giro</span></a><h1 data-noi18n>${esc(tr("Bici + treno"))}</h1><p>Scegli cosa pedalare e cosa fare in treno, o in bus dove la bici sale. Anche in più giorni.</p></div><div id="tForm"></div></header>
     <div class="tbody"><section class="tmain" id="tMain"></section><section class="tmap"><div class="mapbox" id="mapBox"><button type="button" class="tbig" id="tBig"><span class="btn">Ingrandisci la mappa</span></button><button type="button" class="ib tsmall" id="tSmall" aria-label="Chiudi la mappa">${ICON.close}</button></div>
       <p class="note small tkey"><i class="b"></i><span>In bici</span> <i class="t"></i><span>In treno o in bus</span></p></section></div></div>`;
   mapToBox();
@@ -4034,7 +4034,7 @@ function paintTimeline() {
   const src = [...TRIP.got.values()].some((g) => g && g.src === "here") ? ["https://www.here.com/", "HERE"] : ["https://transitous.org/sources/", "Transitous"];
   el.innerHTML = `<ol class="tline">${rows.join("")}</ol>
     <div class="tadd"><button type="button" class="btn" id="tAdd">Aggiungi una tappa</button>${near(t.pts[0], t.pts[last]) ? "" : `<button type="button" class="btn" id="tBack">Aggiungi il ritorno</button>`}<button type="button" class="btn pri" id="tShare">Condividi il viaggio</button></div>
-    ${days.length ? `<h2>Il viaggio in breve</h2><ul class="tsum">${days.map((d) => `<li${d.ride > 480 ? ` class="hard"` : ""}><b data-noi18n>${many ? esc(dayWord(d.from)) + " · " : ""}${clk(d.from)} → ${clk(d.to)}</b><span data-noi18n>${upKm(d.km, d.up)} · ${esc(trDur(d.ride))} ${esc(tr("in sella"))}</span>${d.ride > 480 ? `<small>Più di otto ore in sella: aggiungi una notte o taglia un pezzo in treno.</small>` : ""}</li>`).join("")}</ul>` : ""}
+    ${days.length ? `<h2>Il viaggio in breve</h2><ul class="tsum">${days.map((d) => `<li${d.ride > 480 ? ` class="hard"` : ""}><b data-noi18n>${many ? esc(dayWord(d.from)) + " · " : ""}${clk(d.from)} → ${clk(d.to)}</b><span data-noi18n>${d.km ? upKm(d.km, d.up) + " · " : ""}${esc(trDur(d.ride))} ${esc(tr("in sella"))}</span>${d.ride > 480 ? `<small>Più di otto ore in sella: aggiungi una notte o taglia un pezzo in treno.</small>` : ""}</li>`).join("")}</ul>` : ""}
     <p class="note small mu">Orari: <a href="${src[0]}" target="_blank" rel="noopener">${src[1]}</a> · Regole bici degli operatori: verifica sempre sull'orario ufficiale.</p>`;
   wireTimeline(el);
 }

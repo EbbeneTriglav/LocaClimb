@@ -37,7 +37,7 @@ const server = createServer(async (req, res) => {
     // (no cache, no HERE key: Transitous only)
     if (reqPath.startsWith("/api/transit/")) {
       const r = await handleTransit(new Request("http://localhost:" + PORT + req.url), {}, null);
-      res.writeHead(r.status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache" });
+      res.writeHead(r.status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache", ...(r.headers.get("X-Down") ? { "X-Down": "1" } : {}) });
       res.end(await r.text());
       return;
     }
