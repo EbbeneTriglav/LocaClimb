@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, viaLine, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, gapOn, viaGap, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
+import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, viaLine, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, gapOn, gapVia, viaGap, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
 import { itinView, bikeRule, planUrl, nice, spreadOut } from "../v2/lib/transit.mjs";
 
 const RULES = JSON.parse(readFileSync(new URL("../data/rail_bike_rules.json", import.meta.url), "utf8"));
@@ -135,4 +135,14 @@ test("the stations asked are not all on the same line", () => {
   const s = (name, lat, lon) => ({ name, lat, lon }), l = [s("Scuol", 46.796, 10.281), s("Ardez", 46.774, 10.202), s("Sagliains", 46.763, 10.09), s("Landeck", 47.148, 10.565), s("Merano", 46.6727, 11.1498)];
   assert.deepEqual(spreadOut(l, 4).map((x) => x.name), ["Scuol", "Ardez", "Landeck", "Merano"]);
   assert.deepEqual(spreadOut(l.slice(0, 2), 3).map((x) => x.name), ["Scuol", "Ardez"], "nothing else: the neighbours are better than nothing");
+});
+
+test("Trenitalia Tper, the way by Modena and Mantova: only from the west of the region to the north", () => {
+  const RE = { lat: 44.6977, lon: 10.6386 }, MO = { lat: 44.6545, lon: 10.9303 }, BO = { lat: 44.5058, lon: 11.343 }, ME = { lat: 46.6733, lon: 11.1503 }, RN = { lat: 44.0642, lon: 12.5743 };
+  const x = gapVia(RULES, RE, ME);
+  assert.equal(x.hub.name, "Verona Porta Nuova"); assert.ok(Math.abs(x.est - 153) <= 15, "Trenitalia: 07:44 -> 10:17, 153 minutes; here " + x.est);
+  assert.equal(gapVia(RULES, MO, ME).est, 131, "Modena 08:06 -> Verona 10:17");
+  assert.equal(gapVia(RULES, BO, ME), null); assert.equal(gapVia(RULES, RE, RN), null); assert.equal(gapVia({}, RE, ME), null);
+  const t = viaGap(newTrip([{ ...RE, name: "Reggio Emilia" }, { ...ME, name: "Merano" }], "2027-01-04", "07:30"), 0, x);
+  assert.equal(t.pts.length, 3); assert.equal(decodeTrip(encodeTrip(t)).legs[0].what, "Regionali Tper via Modena e Mantova");
 });
