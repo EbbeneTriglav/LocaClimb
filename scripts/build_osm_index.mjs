@@ -7,7 +7,7 @@
  * before the FIRST marker appears is why the map looked empty on load.
  *
  * This emits data/osm_index.json: every pass of every region file, marker fields
- * only (~0.5 MB, ~120 KB gzipped). The frontend draws from it immediately and
+ * only (16 MB for 105,000 climbs; Cloudflare refuses a file over 25). A new field here costs 100,000 times its size. The frontend draws from it immediately and
  * hydrates the tracks in the background.
  *
  * Run after any osm_passes*.json changes:  node scripts/build_osm_index.mjs
@@ -56,10 +56,9 @@ for (const [fi, f] of regions.entries()) {
     if (p.surfaceLabel) r.surfaceLabel = p.surfaceLabel;
     if (p.trucks && p.trucks !== "rari") r.tk = p.trucks;                // trucks filter in v2 ("rari" = the default, left out)
     if (hasV && implausibleClimb(p)) r.q = 1;                          // implausible gradients (scripts/lib/plausible.mjs)
-    if (p.snapped) r.snapped = 1;
+    if (p.snapped && !hasV) r.snapped = 1;                               // only what makes a top without sides worth a marker
     if (hasV) r.hasV = 1;                                                // "tracks exist, fetch them on demand"
-    if (p.algo) r.algo = p.algo;
-    if (p.updatedAt) r.updatedAt = p.updatedAt;
+    if (p.algo === "far-v1") r.algo = p.algo;                            // traced by hand (v2/lib/data.mjs mergeIndex); version and date of the others stay in the region file (31/12/2026: a third of the 22 MB)
     r.f = fi;                                                            // which region file holds the tracks (v2 fetches only that one)
     out.push(r); n++;
   }
