@@ -3764,17 +3764,17 @@ async function trainOptions(a, b, iso, max) {
   const ranked = cand.map((s, i) => ({ ...s, road: rk[i] })).sort((x, y) => guessHours(x) - guessHours(y));
   const best = spreadOut(ranked, max);
   if (!TRIP.until && Date.parse(iso) > Date.now() + 45 * 864e5) await askPlan(a, best[0], iso, { n: 3 });   // far away: first learn where the timetables end, one question instead of five
-  const opts = await Promise.all(best.map(async (s) => { const r = await askPlan(a, s, iso, { n: 3 }); return { st: s, src: r.src, its: bikeable(r.its, TRULES), pick: 0 }; }));
+  const opts = await Promise.all(best.map(async (s) => { const r = await askPlan(a, s, iso, { n: 3 }); return { st: s, src: r.src, down: r.down, its: bikeable(r.its, TRULES), pick: 0 }; }));
   // Intercity and Railjet: asked for the best station only (for the first two when no regional train gets anywhere), Transitous slows down whoever asks a lot
   const soon = (o) => Date.parse(o.its[0].arr) + (o.st.road != null ? o.st.road : o.st.toT * 1.4) / 18 * 3600000, some = opts.filter((o) => o.its.length).sort((x, y) => soon(x) - soon(y));
   await Promise.all((some.length ? some.slice(0, 1) : opts.slice(0, 2)).map(async (o) => { const r = await askPlan(a, o.st, iso, { wide: true }); o.its = bikeable(o.its.concat(r.its), TRULES); o.src = o.src || r.src; }));
-  return { st, home: rk[cand.length], opts: opts.filter((o) => o.its.length).map((o) => ({ ...o, eta: Date.parse(o.its[0].arr) + (o.st.road != null ? o.st.road : o.st.toT * 1.4) / 18 * 3600000 })).sort((x, y) => x.eta - y.eta) };
+  return { st, down: opts.some((o) => o.down), home: rk[cand.length], opts: opts.filter((o) => o.its.length).map((o) => ({ ...o, eta: Date.parse(o.its[0].arr) + (o.st.road != null ? o.st.road : o.st.toT * 1.4) / 18 * 3600000 })).sort((x, y) => x.eta - y.eta) };
 }
 /* moved: asked again for tomorrow, because today it is too late */
 async function trainSearch(moved = false) {
   const a = G.stops[0], b = G.stops[1], key = trainKey();
   G.tr = { key, busy: true, err: "", opts: [], sel: -1, src: null }; renderGiro();
-  const { iso, past } = trainFrom(departIso(G.day, G.start)), { st, opts, home, none } = await trainOptions(a, b, iso, 5);
+  const { iso, past } = trainFrom(departIso(G.day, G.start)), { st, opts, home, none, down } = await trainOptions(a, b, iso, 5);
   if (!G.tr || G.tr.key !== key) return;
   G.tr.busy = false; G.tr.past = past;
   if (none) { G.tr.err = "Nessuna stazione utile vicino alla prima tappa."; renderGiro(); return; }
@@ -3785,7 +3785,7 @@ async function trainSearch(moved = false) {
   const some = G.tr.opts.length; G.tr.moved = moved === true;
   G.tr.opts = G.tr.opts.filter((o) => worthIt(o.eta, Date.parse(iso), home)).slice(0, 2);
   G.tr.src = (G.tr.opts[0] && G.tr.opts[0].src) || (st && st.source) || null;
-  if (!G.tr.opts.length) G.tr.err = some ? "Con i treni che troviamo arrivi più tardi che in bici da casa." : "Nessun treno con la bici a quell'ora: prova un'altra partenza.";
+  if (!G.tr.opts.length) G.tr.err = !some && down ? "Gli orari non rispondono." : some ? "Con i treni che troviamo arrivi più tardi che in bici da casa." : "Nessun treno con la bici a quell'ora: prova un'altra partenza.";
   renderGiro();
 }
 function trainPick(i) { if (!G.tr) return; G.tr.sel = i; G.tr.back = null; calcSoon(); paintRoute(); renderGiro(); }
@@ -3889,7 +3889,8 @@ const tripBike = () => (FOOT_PROFILES.has(G.profile) ? "fastbike" : G.profile ||
 /* one timetable question; beyond the last day of the timetables the same weekday inside them stands for it (said on the card) */
 async function askPlan(from, to, iso, { n = 4, home = false, bus = false, wide = false } = {}) {
   const one = (x) => fetch(planUrl(from, to, x, n, home, bus, wide)).then(async (r) => { const j = await r.json(); return r.headers.get("X-Down") ? { ...j, down: true } : j; }).catch(() => null);
-  const get = async (x) => { let j = await one(x); if ((!j || j.down) && !wide) { await later(800); j = await one(x); } return j; };   // no answer: once more
+  // no answer: once more, but not after a long wait (Transitous is making us queue: asking again makes the queue longer)
+  const get = async (x) => { const t0 = Date.now(); let j = await one(x); if ((!j || j.down) && !wide && Date.now() - t0 < 4000) { await later(800); j = await one(x); } return j; };
   let day = TRIP.until ? likeDay(iso, TRIP.until) : { iso, days: 0 }, j = await get(day.iso);
   if (j && j.until && !day.days) { TRIP.until = j.until; day = likeDay(iso, j.until); if (day.days) j = await get(day.iso); }
   return { src: j && j.source, down: !j || !!j.down, like: day.days ? day.iso : null, its: day.days ? shiftIts(j && j.itineraries, day.days) : (j && j.itineraries) || [] };
@@ -4006,21 +4007,21 @@ function paintForm() {
 async function tripPropose() {
   const a = TRIP.a, b = TRIP.b, P = TRIP.prop = { busy: true, opts: [] }; paintTimeline();
   $("#tMain").scrollIntoView({ block: "start", behavior: "smooth" });
-  const t0 = at(TRIP.date, TRIP.start), { opts } = await trainOptions(a, b, new Date(t0).toISOString(), 4), x = gapOn(TRULES, a, b);
+  const t0 = at(TRIP.date, TRIP.start), { opts, down } = await trainOptions(a, b, new Date(t0).toISOString(), 4), x = gapOn(TRULES, a, b);
   // from an area whose trains we do not have (Emilia-Romagna): also with one of them to the hub, its hours guessed and said
   if (x && x.side === "from") {
     const far = await trainOptions(x.hub, b, new Date(t0 + (EST_WAIT + x.est + BUFFER_MIN) * 60000).toISOString(), 4), best = far.opts[0];
     if (best && (!opts.length || best.eta < opts[0].eta - 15 * 60000)) opts.unshift({ ...best, gap: x });
   }
   if (TRIP.prop !== P) return;
-  Object.assign(P, { busy: false, opts: opts.slice(0, 4) }); paintTimeline();
+  Object.assign(P, { busy: false, down, opts: opts.slice(0, 4) }); paintTimeline();
 }
 function propHtml() {
   const P = TRIP.prop;
   if (!P) return `<div class="tempty"><h2>Come funziona</h2><ol><li>Scegli da dove parti e dove vuoi arrivare: una salita, un paese, una stazione.</li><li>Ti proponiamo le stazioni da cui conviene pedalare.</li><li>Poi cambi tu, tratto per tratto: scendi prima, prendi il treno dopo, dormi in un paese, torna da un'altra stazione.</li></ol></div>`;
   if (P.busy) return `<h2>Come ci arrivi</h2><p class="note">Cerco stazioni e treni…</p>`;
   const card = (o, i) => { const v = itinView(o.its[0], TRULES); return `<button type="button" class="topt" data-prop="${i}"><span class="tri" aria-hidden="true">${ICON.train}</span><span class="tot" data-noi18n><b>${o.gap ? esc(o.gap.gap.what) + " " + esc(tr("fino a")) + " " + esc(o.gap.hub.name) + ", " + esc(tr("poi treno fino a")) : esc(tr("Treno fino a"))} ${esc(nice(o.st.name))}</b><small>${o.gap ? esc(tr("da")) + " " + esc(o.gap.hub.name) + " " : ""}${hm(o.gap ? v.dep : v.leave)} → ${hm(v.arr)}${o.st.road >= 1 ? ` · ${esc(tr("poi"))} ${num(o.st.road, 0)} km ${esc(tr("in bici"))}` : ""}</small>${o.gap ? `<small>${esc(tr("Gli orari Tper non li abbiamo: il primo tratto è una stima"))}</small>` : ""}${v.bike === "reserve" ? `<small>${esc(tr(PILL.reserve[1]))}</small>` : ""}<small>${esc(tr("A destinazione verso le"))} ${clk(o.eta)}</small></span><span class="go" aria-hidden="true">›</span></button>`; };
-  return `<h2>Come ci arrivi</h2>${P.opts.length ? "" : `<p class="note">Nessun treno con la bici trovato per quell'ora. Puoi comporre il viaggio a mano.</p>`}${P.opts.map(card).join("")}
+  return `<h2>Come ci arrivi</h2>${P.opts.length ? "" : P.down ? `<p class="note">Gli orari non rispondono.</p>` : `<p class="note">Nessun treno con la bici trovato per quell'ora. Puoi comporre il viaggio a mano.</p>`}${P.opts.map(card).join("")}
     <button type="button" class="topt" data-prop="-1"><span class="tri b" aria-hidden="true">${icon("route", 22)}</span><span class="tot"><b>Tutto in bici</b><small>Poi puoi tagliare un pezzo in treno</small></span><span class="go" aria-hidden="true">›</span></button>`;
 }
 const WAYS = [["bike", "Bici"], ["train", "Treno"], ["bus", "Treno + bus"], ["own", "Altro"]];
@@ -4217,9 +4218,9 @@ function tripPlace(title, around, done) {
 async function tripFind(i) {
   if (tripFull()) return;
   const t = TRIP.t, head = `<div class="dh"><h2>Dove scendi?</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div>`;
-  const d = openDialog(`<div class="dform shr" id="tFind">${head}<p class="note">Cerco stazioni e treni…</p></div>`), { opts } = await trainOptions(t.pts[i], t.pts[i + 1], new Date(TRIP.ck.legs[i].ready).toISOString(), 5), el = $("#tFind");
+  const d = openDialog(`<div class="dform shr" id="tFind">${head}<p class="note">Cerco stazioni e treni…</p></div>`), { opts, down } = await trainOptions(t.pts[i], t.pts[i + 1], new Date(TRIP.ck.legs[i].ready).toISOString(), 5), el = $("#tFind");
   if (!d.open || !el) return;
-  el.innerHTML = head + (opts.length ? opts.map((o, k) => { const v = itinView(o.its[0], TRULES); return `<button type="button" class="opt" data-st="${k}"><span data-noi18n><b>${esc(nice(o.st.name))}</b><small>${hm(v.leave)} → ${hm(v.arr)}${o.st.road != null ? ` · ${esc(tr("poi"))} ${num(o.st.road, 0)} km ${esc(tr("in bici"))}` : ""}</small></span></button>`; }).join("") : `<p class="note">Nessun treno con la bici trovato per quell'ora. Puoi comporre il viaggio a mano.</p>`);
+  el.innerHTML = head + (opts.length ? opts.map((o, k) => { const v = itinView(o.its[0], TRULES); return `<button type="button" class="opt" data-st="${k}"><span data-noi18n><b>${esc(nice(o.st.name))}</b><small>${hm(v.leave)} → ${hm(v.arr)}${o.st.road != null ? ` · ${esc(tr("poi"))} ${num(o.st.road, 0)} km ${esc(tr("in bici"))}` : ""}</small></span></button>`; }).join("") : down ? `<p class="note">Gli orari non rispondono.</p>` : `<p class="note">Nessun treno con la bici trovato per quell'ora. Puoi comporre il viaggio a mano.</p>`);
   el.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => { const s = opts[+b.dataset.st].st; closeDialog(); tripSet(insertPt(t, i, { lat: s.lat, lon: s.lon, name: nice(s.name), st: true }, ["train", "bike"])); }));
 }
 /* "from which station to which station" (Rick): the ones near the two ends of a stretch */
