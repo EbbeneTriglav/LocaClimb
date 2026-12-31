@@ -11,7 +11,7 @@
  *   st: the place is a station (the journey ends on its platform, nobody rides the last kilometres).
  */
 import { havKm } from "./climb.mjs?v=128";
-import { itinView, rides, BUFFER_MIN } from "./transit.mjs?v=128";
+import { itinView, rides, worth, known, BUFFER_MIN } from "./transit.mjs?v=128";
 
 export const MODES = ["bike", "train", "bus", "own"];
 const CODE = { bike: "b", train: "t", bus: "u", own: "o" }, MODE = { b: "bike", t: "train", u: "bus", o: "own" };
@@ -89,14 +89,14 @@ export function decodeTrip(hash) {
 
 /* journeys of a stretch a bike can take. A bus nobody has a rule for says "ask first": shown only when nothing better goes */
 export function goodIts(its, rules) {
-  const v = (its || []).map((it) => ({ it, v: itinView(it, rules) })), ok = v.filter((x) => x.v.bike !== "no");
-  return (ok.length ? ok : v.filter((x) => x.v.askBus)).map((x) => x.it).sort((a, b) => Date.parse(a.arr) - Date.parse(b.arr) || Date.parse(b.dep) - Date.parse(a.dep));
+  const v = (its || []).filter((it) => known(it, rules)).map((it) => ({ it, v: itinView(it, rules) })), ok = v.filter((x) => x.v.bike !== "no");
+  return (ok.length ? ok : v.filter((x) => x.v.askBus)).map((x) => x.it).sort((a, b) => worth(a, rules) - worth(b, rules) || Date.parse(b.dep) - Date.parse(a.dep));
 }
 /* an operator whose trains are in no open timetable (rules.gaps: Trenitalia Tper, 31/12/2026: Ravenna had no train at all).
    For a stretch that touches its area -> { gap, side, hub, est }: side "in" = both ends inside, "from" / "to" = one end, and
    then the hub where the trains we know start. est = minutes on the train, from the distance; EST_WAIT = waiting for it */
 export const EST_WAIT = 30;
-const estMin = (p, q) => Math.max(10, Math.round(havKm(p.lat, p.lon, q.lat, q.lon) * 1.15 / 65 * 60 / 5) * 5);
+const estMin = (p, q) => Math.max(10, Math.round(havKm(p.lat, p.lon, q.lat, q.lon) * 1.15 / 75 * 60 / 5) * 5);
 export function gapOn(rules, a, b) {
   for (const gap of (rules && rules.gaps) || []) {
     const inside = (p) => gap.boxes.some((x) => p.lat >= x[0] && p.lon >= x[1] && p.lat <= x[2] && p.lon <= x[3]), A = inside(a), B = inside(b);

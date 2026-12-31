@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decodePolyline, decodeFlexPolyline, legCat, normMotis, normHere, railStations, planKey, validPlan, handleTransit } from "../cf/transit.js";
+import { decodePolyline, decodeFlexPolyline, legCat, normMotis, normHere, railStations, planKey, validPlan, handleTransit , withLong } from "../cf/transit.js";
 
 test("polylines: Google (MOTIS) and HERE flexible, the reference examples", () => {
   assert.deepEqual(decodePolyline("_p~iF~ps|U_ulLnnqC_mqNvxq`@", 5), [[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]]);
@@ -116,7 +116,9 @@ test("an hour by bike to the station, and home from it (Bergamo -> Ponte San Pie
     const u = "https://locaride.app/api/transit/plan?from=45.69,9.67&to=46.2158,10.1657&time=2027-01-02T07:00:00Z&n=3";
     await handleTransit(new Request(u), {}, null); await handleTransit(new Request(u + "&post=bike"), {}, null);
   } finally { globalThis.fetch = was; }
-  assert.deepEqual(asked.map((p) => [p.get("maxPreTransitTime"), p.get("maxPostTransitTime")]), [["3600", "900"], ["3600", "3600"]]);
+  const regional = asked.filter((p) => !/LONG/.test(p.get("transitModes"))), wide = asked.filter((p) => /LONG/.test(p.get("transitModes")));
+  assert.deepEqual(regional.map((p) => [p.get("maxPreTransitTime"), p.get("maxPostTransitTime")]), [["3600", "900"], ["3600", "3600"]]);
+  assert.deepEqual(wide.map((p) => p.get("maxPostTransitTime")), ["900", "900", "3600", "3600"], "the same hour for Intercity and Railjet");
 });
 
 test("the page \"Bici + treno\": buses on request, the stops on the way, and the day the timetables end", async () => {
@@ -129,7 +131,7 @@ test("the page \"Bici + treno\": buses on request, the stops on the way, and the
     const j = await ask("&bus=1");
     assert.match(decodeURIComponent(seen[0]), /transitModes=[^&]*,BUS,FERRY/);
     assert.deepEqual(j.itineraries[0].legs[0].stops, [{ name: "Morbegno", lat: 46.137, lon: 9.57, arr: "2027-01-02T09:55:00Z" }]);
-    await ask(""); assert.doesNotMatch(decodeURIComponent(seen[1]), /BUS/);
+    seen.length = 0; await ask(""); assert.equal(seen.length, 3); for (const u of seen) assert.doesNotMatch(decodeURIComponent(u), /BUS/);
     globalThis.fetch = async () => new Response(JSON.stringify({ error: "query time 2027-06-12 is outside of loaded timetable window [2026-11-30 00:00, 2027-03-21 00:00[" }), { status: 400 });
     assert.deepEqual(await ask(""), { source: null, itineraries: [], until: "2027-03-21" });
     globalThis.fetch = async () => new Response("busy", { status: 503 });
@@ -137,4 +139,27 @@ test("the page \"Bici + treno\": buses on request, the stops on the way, and the
     assert.equal(r.headers.get("X-Down"), "1", "no answer is not \"no trains\""); assert.equal(r.headers.get("Cache-Control"), "no-store");
   } finally { globalThis.fetch = real; }
   assert.notEqual(planKey("x", new URLSearchParams("from=1,2&to=3,4&time=2027-01-02T08:00:00Z&bus=1")), planKey("x", new URLSearchParams("from=1,2&to=3,4&time=2027-01-02T08:00:00Z")));
+});
+
+/* Rick 31/12/2026: Trenitalia had Reggio Emilia -> Merano at 11:45 with the Railjet, we said 14:15: only regional trains were asked for */
+test("Intercity and Railjet come in, Frecce and Italo do not; a failure of the wide search costs nothing", async () => {
+  const T = (h) => `2027-01-04T${h}:00Z`, BO = { name: "Bologna Centrale", lat: 44.506, lon: 11.343 }, BZ = { name: "Bolzano", lat: 46.4966, lon: 11.3583 }, MU = { name: "München Hbf", lat: 48.14, lon: 11.558 };
+  const it = (mode, agencyName, routeShortName, d, a, from = BO, to = BZ) => ({ startTime: T(d), endTime: T(a), duration: 60, legs: [{ mode, agencyName, routeShortName, startTime: T(d), endTime: T(a), from, to }] });
+  const rv = it("REGIONAL_RAIL", "TRENITALIA", "RV 3466", "07:09", "13:20"), rj = it("HIGHSPEED_RAIL", "DB Fernverkehr AG", "ICE 88", "06:45", "10:50"), ic = it("LONG_DISTANCE", "TRENITALIA", "IC 603", "07:00", "12:00");
+  const fr = it("HIGHSPEED_RAIL", "TRENITALIA", "FR 8502", "08:16", "11:50"), ntv = it("HIGHSPEED_RAIL", "Italo", "NTV", "08:46", "12:50");
+  const real = globalThis.fetch; let broken = false;
+  globalThis.fetch = async (u) => {
+    const m = new URL(u).searchParams.get("transitModes"), high = /HIGHSPEED/.test(m), long = /LONG/.test(m);
+    if (long && broken) return new Response("busy", { status: 503 });
+    return new Response(JSON.stringify({ itineraries: high ? [rj, fr, ntv] : long ? [rv, ic] : [rv] }));
+  };
+  const ask = async (to) => (await (await handleTransit(new Request(`https://locaride.app/api/transit/plan?from=44.5058,11.343&to=${to}&time=2027-01-04T06:00:00Z&n=3`), {}, null)).json()).itineraries.map((x) => x.legs[0].name);
+  try {
+    assert.deepEqual(await ask("46.6733,11.1503"), ["RV 3466", "EC/RJ 88", "IC 603"], "on the boards in Italy the 88 is an EC or a RJ, not an ICE");
+    assert.deepEqual(await ask("44.6,11.4"), ["RV 3466"], "under 50 km: regional trains only");
+    broken = true; assert.deepEqual(await ask("46.6733,11.1503"), ["RV 3466"]);
+  } finally { globalThis.fetch = real; }
+  assert.equal(normMotis(it("HIGHSPEED_RAIL", "DB Fernverkehr AG", "ICE 88", "06:45", "10:50", MU, MU)).legs[0].name, "ICE 88", "in Germany it stays");
+  const many = Array.from({ length: 9 }, (_, i) => normMotis(it("LONG_DISTANCE", "TRENITALIA", "IC " + i, "07:0" + i, "12:0" + i)));
+  assert.equal(withLong([], [many]).length, 4);
 });

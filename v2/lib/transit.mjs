@@ -83,6 +83,8 @@ export function bikeRule(leg, rules) {
       const mo = leg.dep ? new Date(leg.dep).getMonth() + 1 : 0, off = u && u.months && mo && (mo < u.months[0] || mo > u.months[1]);
       return u ? { ...u, ...(off ? { bike: "check", price: "", note: "Fuori stagione il portabici può mancare: chiedi all'operatore prima di partire." } : {}), op: o.name, ticket: u.ticket || o.ticket, source: u.source || o.source, checked: o.checked } : { ...NO_BUS, op: o.name, ticket: "" };
     }
+    const kind = cat === "long" && ((o.kinds || []).find((x) => new RegExp(x.match, "i").test((leg && leg.name) || "")) || (o.longAreas || []).find((x) => inBox(leg.from, x.box) || inBox(leg.to, x.box)));
+    if (kind) return { bike: kind.bike, price: kind.price, note: kind.note, op: kind.op || o.name, ticket: kind.ticket || o.ticket, source: kind.source || o.source, checked: kind.checked || o.checked };
     const r = cat === "long" ? o.long || { bike: "no", price: "", note: "" } : cat === "regional" ? o.regional : null;
     const at = r && cat === "regional" && (o.areas || []).find((x) => inBox(leg.from, x.box) && inBox(leg.to, x.box));
     if (at) return { ...r, price: at.price, note: at.note, op: o.name, ticket: o.ticket, source: at.source, checked: o.checked };
@@ -90,7 +92,7 @@ export function bikeRule(leg, rules) {
   }
   if (isBus(leg)) return { ...NO_BUS, op: (leg && leg.agency) || "", ticket: "", ask: true };
   if (/^ferry$/i.test((leg && leg.mode) || "")) return { bike: "check", price: "", note: "Sui battelli di solito la bici sale con un biglietto: chiedi al molo.", op: leg.agency || "", ticket: "" };
-  if (cat === "long") return { bike: "check", price: "", note: "Treno a lunga percorrenza: di solito la bici montata non sale o va prenotata.", op: (leg && leg.agency) || "", ticket: "" };
+  if (cat === "long") return { bike: "check", price: "", note: "Treno a lunga percorrenza: di solito la bici montata non sale o va prenotata.", op: (leg && leg.agency) || "", ticket: "", blind: true };
   return { bike: "check", price: "", note: "Controlla sull'orario se il treno porta bici montate.", op: (leg && leg.agency) || "", ticket: "" };
 }
 
@@ -127,8 +129,12 @@ export function itinView(it, rules) {
     tickets: per.filter((r) => r.ticket).map((r) => ({ op: r.op, url: r.ticket })).filter((x, i, a) => a.findIndex((y) => y.url === x.url) === i)
   };
 }
+/* a train with few places to book goes first only when it saves a quarter of an hour; a long-distance train nobody has a rule for is not offered */
+const BOOK_MS = 15 * 60000;
+export const worth = (it, rules) => Date.parse(it.arr) + (itinView(it, rules).bike === "reserve" ? BOOK_MS : 0);
+export const known = (it, rules) => !rides(it).some((l) => bikeRule(l, rules).blind);
 /* the itineraries a rider with a bike can take, earliest arrival first */
-export function bikeable(its, rules) { return (its || []).filter((it) => itinView(it, rules).bike !== "no").sort((a, b) => Date.parse(a.arr) - Date.parse(b.arr)); }
+export function bikeable(its, rules) { return (its || []).filter((it) => itinView(it, rules).bike !== "no" && known(it, rules)).sort((a, b) => worth(a, rules) - worth(b, rules)); }
 
 /* the train part on the map: one dashed line per ride */
 export function trainFeatures(it) {

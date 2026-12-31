@@ -13,14 +13,16 @@
  *    only if the Worker has the secret HERE_API_KEY (wrangler secret put HERE_API_KEY). 5,000 requests/month free.
  * Both answers are normalised to ONE shape (normPlace/normMotis/normHere), so the app never knows the source:
  *   { source, itineraries: [{ dep, arr, min, transfers, legs: [{ mode, cat, name, agency, from, to, dep, arr, geom }] }] }
- * Only regional trains are asked for: high-speed trains and buses do not carry a ridden bike (lib/transit.mjs adds
- * the bike rules per operator, data/rail_bike_rules.json). Pure helpers are exported for test/transit-proxy.test.mjs.
+ * Regional trains first; from 50 km on also the long-distance trains that take a ridden bike with a reservation (Intercity,
+ * EuroCity, Railjet: Bologna 7:45 -> Merano 11:50, Rick 31/12/2026). Never Frecce or Italo (lib/transit.mjs adds the bike rules per operator, data/rail_bike_rules.json). Pure helpers are exported for test/transit-proxy.test.mjs.
  */
 const MOTIS = "https://api.transitous.org/api";
 const HERE_ROUTES = "https://transit.router.hereapi.com/v8/routes";
 const HERE_STATIONS = "https://transit.hereapi.com/v8/stations";
 const UA = "LocaRide/1.0 (+https://locaride.app; info@locaride.app)";
 const MOTIS_MODES = "REGIONAL_RAIL,REGIONAL_FAST_RAIL,SUBURBAN";
+/* wider searches, each on its own: Frecce would hide the Intercity that leaves before them and arrives after */
+const MOTIS_LONG = [",LONG_DISTANCE", ",LONG_DISTANCE,HIGHSPEED_RAIL"], LONG_KM = 50, LONG_MAX = 4;
 const HERE_MODES = "regionalTrain,interRegionalTrain,cityTrain";
 const MOTIS_BUS = ",BUS,FERRY", HERE_BUS = ",bus,ferry";
 /* how long a rider pedals to a station (and home from it): an hour. With 30 minutes Bergamo -> Tirano went through Milano,
@@ -90,6 +92,22 @@ const place = (name, lat, lon) => ({ name: String(name || ""), lat: +(+lat).toFi
 
 /* the stops a ride passes (get off earlier: Morbegno on the way to Tirano), with the time there */
 const calls = (l) => (legCat(l.mode) === "self" ? [] : (l.intermediateStops || []).filter((s) => s && s.arrival).slice(0, 40).map((s) => ({ ...place(s.name, s.lat, s.lon), arr: s.arrival })));
+/* DB's timetable calls "ICE 88" the Railjet/EuroCity of the Brenner line; on the boards in Italy it is EC or RJ */
+const trainName = (l) => {
+  const n = l.routeShortName || l.displayName || "", italy = (p) => p && ((p.lat < 47.02 && p.lon > 9.5 && p.lon < 12) || (p.lat < 46.6 && p.lon >= 12 && p.lon < 13.82));
+  return /^ICE \d/.test(n) && (italy(l.from) || italy(l.to)) ? n.replace(/^ICE/, "EC/RJ") : n;
+};
+/* trains that never take a ridden bike: left out here, so they do not fill the answer */
+const shut = (l) => legCat(l.mode) === "long" && (/italo|ntv/i.test(l.agency || "") || /^(FR|FA|FB)\b/.test(l.name || ""));
+/* the regional journeys + the few others with a long-distance train that may take the bike, no journey twice */
+export function withLong(base, wide) {
+  const id = (it) => it.legs.filter((l) => l.cat !== "self").map((l) => l.name + l.dep).join("|"), seen = new Set(base.map(id)), out = [];
+  for (const it of (wide || []).flat().sort((a, b) => Date.parse(a.arr) - Date.parse(b.arr))) {
+    if (out.length >= LONG_MAX || seen.has(id(it)) || !it.legs.some((l) => l.cat === "long") || it.legs.some(shut)) continue;
+    seen.add(id(it)); out.push(it);
+  }
+  return base.concat(out);
+}
 /* one MOTIS itinerary -> our shape */
 export function normMotis(it) {
   const legs = (it.legs || []).filter((l) => l.mode !== "WALK" || (l.distance || 0) > 300).map((l) => {
@@ -97,7 +115,7 @@ export function normMotis(it) {
     let geom = [];
     try { geom = thin(decodePolyline(g.points || "", g.precision || 5)); } catch { geom = []; }
     return {
-      mode: l.mode, cat: legCat(l.mode), name: l.routeShortName || l.displayName || "", agency: l.agencyName || "",
+      mode: l.mode, cat: legCat(l.mode), name: trainName(l), agency: l.agencyName || "",
       from: place(l.from && l.from.name, l.from && l.from.lat, l.from && l.from.lon), to: place(l.to && l.to.name, l.to && l.to.lat, l.to && l.to.lon),
       dep: l.startTime, arr: l.endTime, geom, ...(calls(l).length ? { stops: calls(l) } : {})
     };
@@ -148,7 +166,7 @@ const r3 = (v) => (Math.round(+v * 200) / 200).toFixed(3);
 export function planKey(origin, q) {
   const ll = (s) => String(s || "").split(",").map(r3).join(",");
   const t = Date.parse(q.get("time") || "") || 0, quarter = new Date(Math.floor(t / 9e5) * 9e5).toISOString();
-  return origin + "/api/transit/plan?v=3&from=" + ll(q.get("from")) + "&to=" + ll(q.get("to")) + "&time=" + quarter + "&n=" + (q.get("n") || 3) + (q.get("post") === "bike" ? "&post=bike" : "") + (q.get("bus") === "1" ? "&bus=1" : "");
+  return origin + "/api/transit/plan?v=4&from=" + ll(q.get("from")) + "&to=" + ll(q.get("to")) + "&time=" + quarter + "&n=" + (q.get("n") || 3) + (q.get("post") === "bike" ? "&post=bike" : "") + (q.get("bus") === "1" ? "&bus=1" : "");
 }
 export function stopsKey(origin, q) {
   return origin + "/api/transit/stops?v=2&lat=" + (+q.get("lat")).toFixed(2) + "&lon=" + (+q.get("lon")).toFixed(2) + "&km=" + Math.round(+q.get("km") || 40);
@@ -161,9 +179,14 @@ export function validPlan(q) {
 const json = (body, status, extra) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=600", ...extra } });
 
 async function motisPlan(q) {
-  const n = Math.min(4, Math.max(1, +(q.get("n") || 3)));
+  const n = Math.min(4, Math.max(1, +(q.get("n") || 3))), [a, b] = [q.get("from"), q.get("to")].map((s) => s.split(",").map(Number));
+  const far = hav(a[0], a[1], b[0], b[1]) >= LONG_KM;
+  const [base, ...wide] = await Promise.all([motisAsk(q, n, ""), ...(far ? MOTIS_LONG.map((m) => motisAsk(q, 8, m).catch(() => [])) : [])]);   // the wide ones are extra: their failure costs nothing
+  return withLong(base, wide);
+}
+async function motisAsk(q, n, more) {
   const p = new URLSearchParams({ fromPlace: q.get("from"), toPlace: q.get("to"), time: new Date(Date.parse(q.get("time"))).toISOString(), numItineraries: String(n),
-    transitModes: MOTIS_MODES + (q.get("bus") === "1" ? MOTIS_BUS : ""), preTransitModes: "BIKE", maxPreTransitTime: RIDE_S,
+    transitModes: MOTIS_MODES + more + (q.get("bus") === "1" ? MOTIS_BUS : ""), preTransitModes: "BIKE", maxPreTransitTime: RIDE_S,
     postTransitModes: q.get("post") === "bike" ? "BIKE" : "WALK", maxPostTransitTime: q.get("post") === "bike" ? RIDE_S : "900" });
   const r = await fetch(MOTIS + "/v1/plan?" + p, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(7000) });
   if (r.status === 400) {   // "... is outside of loaded timetable window [2026-11-30 00:00, 2027-03-21 00:00["
