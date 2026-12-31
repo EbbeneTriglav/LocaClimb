@@ -1153,7 +1153,7 @@ function groupSpread() {
   if (!GRP.mk.size) return;
   const l = [...GRP.mk.values()], box = (m, w, h, dx) => { const p = map.project(m.getLngLat()); return { x: p.x + dx, y: p.y, w, h }; };
   const dy = spread(l.map((m) => { const w = m.getElement().offsetWidth || 60; return box(m, w, 28, w / 2 - 13); }), NAV.on && NAV.mk ? [box(NAV.mk, 26, 30, 0)] : []);
-  l.forEach((m, i) => m.setOffset([-13, dy[i]]));
+  l.forEach((m, i) => { const e = m.getElement(); m.setOffset([-13, dy[i]]); e.classList.toggle("up", dy[i] < 0); e.classList.toggle("dn", dy[i] > 0); e.style.setProperty("--l", Math.max(0, Math.abs(dy[i]) - 14) + "px"); });   // a moved name keeps a line to where he really is
 }
 map.on("moveend", groupSpread);
 /* everybody and the route in view, above the card */
