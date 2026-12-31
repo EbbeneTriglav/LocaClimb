@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { goodIts } from "../v2/lib/trip.mjs?v=127";
 import { pickStations, bikeRule, itinView, bikeable, departIso, minuteOfDay, hm, dur, trainFeatures, planUrl, stopsUrl, roadTableUrl, roadKm, guessHours, toStation, dayTrip, trainFrom, stillToday, worthIt, missingLines } from "../v2/lib/transit.mjs";
 
 const RULES = JSON.parse(readFileSync(new URL("../data/rail_bike_rules.json", import.meta.url), "utf8"));
@@ -161,4 +162,19 @@ test("in the evening today's trains are no day out: tomorrow is asked", () => {
   assert.equal(stillToday([at(31, 23), at(32, 9)], now), false);
   assert.equal(stillToday([], now), false);
   assert.equal(stillToday([at(31, 17)], new Date(2026, 11, 31, 10)), true);
+});
+
+test("long-distance trains by their name and place: Intercity and Railjet with a booking, Frecce and Italo no, an unknown one not offered", () => {
+  const BO = { name: "Bologna", lat: 44.506, lon: 11.343 }, BZ = { name: "Bolzano", lat: 46.4966, lon: 11.3583 }, VI = { name: "Villach", lat: 46.618, lon: 13.848 }, KL = { name: "Klagenfurt", lat: 46.616, lon: 14.313 };
+  const r = (agency, name, from = BO, to = BZ) => bikeRule({ cat: "long", mode: "HIGHSPEED_RAIL", agency, name, from, to }, RULES);
+  assert.equal(r("TRENITALIA", "IC 603").bike, "reserve"); assert.match(r("TRENITALIA", "IC 603").price, /3,50/);
+  assert.equal(r("TRENITALIA", "EC 14").bike, "reserve"); assert.equal(r("TRENITALIA", "FR 8502").bike, "no"); assert.equal(r("Italo", "NTV").bike, "no");
+  assert.equal(r("DB Fernverkehr AG", "EC/RJ 88").op, "DB-ÖBB"); assert.match(r("DB Fernverkehr AG", "EC/RJ 88").ticket, /obb-italia/); assert.equal(r("DB Fernverkehr AG", "EC/RJ 88").bike, "reserve");
+  assert.doesNotMatch(r("ÖBB-Personenverkehr AG", "RJ 130", VI, KL).price, /12 €/, "inside Austria the Austrian rule");
+  const T = (h) => `2027-01-04T${h}:00Z`, it = (arr, cat, agency, name) => ({ dep: T("06:45"), arr: T(arr), legs: [{ cat, mode: "RAIL", agency, name, from: BO, to: BZ, dep: T("06:45"), arr: T(arr) }] });
+  const rj = it("10:50", "long", "DB Fernverkehr AG", "EC/RJ 88"), rv = it("13:20", "regional", "TRENITALIA", "RV 3466"), near = it("11:00", "regional", "TRENITALIA", "RV 1"), blind = it("09:00", "long", "Some Railway", "X 1");
+  for (const f of [bikeable, goodIts]) {
+    assert.deepEqual(f([rv, rj, blind], RULES), [rj, rv], "two and a half hours sooner: first, with its booking");
+    assert.deepEqual(f([near, rj], RULES), [near, rj], "ten minutes are not worth a place to book");
+  }
 });

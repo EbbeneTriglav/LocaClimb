@@ -3780,7 +3780,7 @@ async function trainSearch(moved = false) {
   const some = G.tr.opts.length; G.tr.moved = moved === true;
   G.tr.opts = G.tr.opts.filter((o) => worthIt(o.eta, Date.parse(iso), home)).slice(0, 2);
   G.tr.src = (G.tr.opts[0] && G.tr.opts[0].src) || (st && st.source) || null;
-  if (!G.tr.opts.length) G.tr.err = some ? "Con i treni che troviamo arrivi più tardi che in bici da casa." : "Nessun treno regionale con la bici a quell'ora: prova un'altra partenza.";
+  if (!G.tr.opts.length) G.tr.err = some ? "Con i treni che troviamo arrivi più tardi che in bici da casa." : "Nessun treno con la bici a quell'ora: prova un'altra partenza.";
   renderGiro();
 }
 function trainPick(i) { if (!G.tr) return; G.tr.sel = i; G.tr.back = null; calcSoon(); paintRoute(); renderGiro(); }
