@@ -333,7 +333,7 @@ export function pageKey(html) {
    slug) already in _redirects; entries: today's pages. Same climb = same id, or a summit within 150 m.
    A page that is back, or whose climb is gone, gets no redirect. */
 export function movedPages(old, past, entries) {
-  const live = new Set(entries.map((e) => e.slug)), byId = new Map(entries.map((e) => [String(e.id), e.slug]));
+  const live = new Set(entries.map((e) => e.slug)), byId = new Map(entries.flatMap((e) => [...(e.c?.co || []), ...(e.c?.twins || []), e].map((x) => [String(x.id), e.slug])));   // a duplicate leads to the climb it was merged into
   const target = (k) => byId.get(k.id) || (k.lat === null ? null : nearest(k, entries, 1, 0.15)[0]?.slug) || null;
   const now = new Map();
   for (const [slug, k] of old) if (!live.has(slug)) { const t = target(k); if (t) now.set(slug, t); }
