@@ -43,6 +43,14 @@ quello che trova. Nessun passaggio a mano.
 - Nuova zona: aggiungila a `zones.json` e il suo id al menu di `osm-expand.yml` e di `osm-discover.yml`
   (`test/zones.test.mjs` controlla che coincidano).
 
+## Colline basse (dal 31/12/2026)
+Danimarca, Paesi Bassi con Lussemburgo e Belgio hanno `"low": "<data>"` nel catalogo: li' una cima basta che stia 50 m sopra
+la strada attorno (altrove 120-150). La data fa ripartire da sola la ricerca di una zona gia' fatta con le soglie vecchie.
+Danimarca e Paesi Bassi partono solo dalla rotazione: nel menu di `osm-discover.yml` non ci sono.
+**La prima ricerca non pubblica salite nuove**: `publish` e' vuoto nei file `_review`. Dopo aver misurato
+`data/discover_<zona>.json`, si pubblica con `"publish": ["nuova", "doppione", "piccola"]`.
+Regno Unito, Germania e Francia pianeggiante si valutano solo dopo quella misura.
+
 ## Il giro di qualita' (dal 21/11/2026)
 1. **Misura**: `discover-quality.yml` ogni lunedi' lancia `scripts/discover_quality.mjs`: salite note di
    `data/climbs_extra.json` senza salita pubblicata entro 1 km, versanti sospetti per regione

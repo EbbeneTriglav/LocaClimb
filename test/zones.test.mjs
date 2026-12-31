@@ -23,7 +23,8 @@ test("every zone is well formed and ids / output files are unique", () => {
     }
     assert.ok(["alps", "hills", "flat", "border"].includes(z.terrain), z.id);
     assert.equal(typeof z.discover, "boolean", z.id);
-    if (z.terrain === "flat" || z.terrain === "border") assert.equal(z.discover, false, z.id + ": flat/border zones are not searched");
+    if (z.terrain === "border" || (z.terrain === "flat" && !z.low)) assert.equal(z.discover, false, z.id + ": flat/border zones are not searched");
+    if (z.low != null) assert.match(z.low, /^\d{4}-\d{2}-\d{2}$/, z.id + ": low = the day its thresholds changed");
   }
   assert.equal(zoneById("austria").out, "osm_passes_at.json");
   assert.equal(zoneById("nope"), null);
@@ -53,8 +54,8 @@ test("discover: every catalogue zone with discover:true is a region, with thresh
     assert.ok(r && r.zone, z.id);
     assert.deepEqual(r.pbf, z.pbf);
     assert.equal(r.bbox, z.discoverBbox || z.bbox || "");
-    assert.equal(r.prom, z.terrain === "alps" ? 150 : 120, z.id);
-    assert.equal(r.minEle, z.terrain === "alps" ? 300 : 150, z.id);
+    assert.equal(r.prom, z.low ? 50 : z.terrain === "alps" ? 150 : 120, z.id);
+    assert.equal(r.minEle, z.low ? 20 : z.terrain === "alps" ? 300 : 150, z.id);
   }
   assert.equal(DISCOVER_REGIONS.poland.bbox, "14.1,49.0,24.2,51.0", "only the southern mountain band");
 });
@@ -104,8 +105,27 @@ test("the osm-discover menu lists italia, mondo, the 11 Italian regions and ever
   const yml = await readFile(new URL("../.github/workflows/osm-discover.yml", import.meta.url), "utf8");
   const menu = [...yml.matchAll(/^ {10}- ([a-z][a-z0-9-]+)\s*$/gm)].map((m) => m[1]);
   const rest = Object.keys(DISCOVER_REGIONS).filter((k) => !ITALY_REGIONS.includes(k));
-  assert.deepEqual(menu, ["italia", "mondo", ...ITALY_REGIONS, ...rest]);
+  // the low-hill zones that were never searched before (31/12/2026) start from the rotation alone, which passes them as text
+  const rotationOnly = ["netherlands-luxembourg", "denmark"];
+  for (const id of rotationOnly) assert.ok(rest.includes(id), id);
+  assert.deepEqual(menu, ["italia", "mondo", ...ITALY_REGIONS, ...rest.filter((k) => !rotationOnly.includes(k))]);
   assert.match(yml, /type: choice/);
   const rot = await readFile(new URL("../.github/workflows/osm-discover-rotate.yml", import.meta.url), "utf8");
   assert.match(rot, /-f region="\$NEXT"/, "the rotation passes its zones as text (a choice input refuses a list)");
+});
+
+// Rick 31/12/2026: a 50 m threshold where the hills are low, these zones only until the result has been measured
+test("discover: the low-hill zones, and only those, use the 50 m thresholds", async () => {
+  const low = Object.keys(DISCOVER_REGIONS).filter((k) => DISCOVER_REGIONS[k].low);
+  assert.deepEqual(low, ["belgium", "netherlands-luxembourg", "denmark"]);
+  for (const id of low) {
+    const r = DISCOVER_REGIONS[id];
+    assert.equal(r.since, zoneById(id).low, id);
+    assert.ok(r.saddleM < r.prom, id + ": a side must not cross the next hill");
+  }
+  assert.equal(DISCOVER_REGIONS.er.saddleM, undefined, "the others keep the builder's own values");
+  for (const id of ["netherlands-luxembourg", "denmark"]) {
+    const rev = JSON.parse(await readFile(new URL("../data/discover_" + id + "_review.json", import.meta.url), "utf8"));
+    assert.ok(Array.isArray(rev.publish) && Array.isArray(rev.no), id);
+  }
 });

@@ -17,6 +17,7 @@ import { readFile, writeFile, readdir } from "node:fs/promises";
 import vm from "node:vm";
 import { dataPath, DATA_DIR, ROOT } from "./lib/paths.mjs";
 import { resolveReview, DEFAULT_REVIEW } from "./lib/discover_review.mjs";
+import { DISCOVER_REGIONS } from "./lib/discover.mjs";
 import path from "node:path";
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
@@ -61,10 +62,11 @@ try {
 } catch { /* no curated file */ }
 const grid = ctx.dvGrid(known);
 // Regions overlap (Trentino / Veneto share the Dolomites): a top already PUBLISHED by another
-// region file is the same climb, not a new one. Same 1.5 km rule the discovery itself uses.
+// region file is the same climb, not a new one. Same distance the discovery itself uses (1.5 km, less in the low hills).
 const otherTops = known.filter((p) => p && p.lat != null);
+const knownKm = (DISCOVER_REGIONS[REGION] || {}).knownKm || 1.5;
 const nearKnownTop = (p) => otherTops.some((k) => Math.abs(k.lat - p.lat) < 0.02 && Math.abs(k.lon - p.lon) < 0.03
-  && Math.hypot((k.lat - p.lat) * 111, (k.lon - p.lon) * 111 * Math.cos(p.lat * Math.PI / 180)) < 1.5);
+  && Math.hypot((k.lat - p.lat) * 111, (k.lon - p.lon) * 111 * Math.cos(p.lat * Math.PI / 180)) < knownKm);
 
 const out = [], stat = {};
 let badDem = 0;   // sides dropped for DEM no data

@@ -56,3 +56,9 @@ test("a new nation is searched once even if far; a searched zone waits 180 days 
   assert.ok(!due("er", D.er, ago(16), now));
   assert.ok(due("er", D.er, ago(181), now));
 });
+
+test("a zone whose thresholds changed after its last search is searched again, once", () => {
+  const D = DISCOVER_REGIONS, now = Date.parse("2027-01-02T00:00:00Z");
+  assert.ok(due("belgium", D.belgium, Date.parse("2026-12-05T00:00:00Z"), now));
+  assert.ok(!due("belgium", D.belgium, Date.parse("2027-01-01T02:00:00Z"), now));
+});
