@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { groupHash, parseGroupHash, packTrack, unpackTrack, meetPoints, groupMeta, readMeta, progress, nextMeet, groupRows, groupCue, groupWords, viaStops, gpxTrack, COLORS, MAX_RIDERS, HOURS, EARLY } from "../v2/lib/group.mjs";
+import { mateSpot, spread, groupHash, parseGroupHash, packTrack, unpackTrack, meetPoints, groupMeta, readMeta, progress, nextMeet, groupRows, groupCue, groupWords, viaStops, gpxTrack, COLORS, MAX_RIDERS, HOURS, EARLY } from "../v2/lib/group.mjs";
 import { secret, seal, unseal, packFix } from "../v2/lib/live.mjs";
 import { maneuvers } from "../v2/lib/nav.mjs";
 import { handleGroup, MAX_RIDERS as MAX_S, HOURS as HOURS_S, EARLY as EARLY_S } from "../cf/group.js";
@@ -136,4 +136,19 @@ test("on the way to the start is not off the route", () => {
   const cue = {}, l = (t) => [{ m: "a", n: "Rick", la: 46.0, lo: 10, k: 0.1, e: [30, 50], t }, { m: "b", n: "Sara", la: 46, lo: 10.02, k: -1, w: 1, t }]; let heard = [];
   for (let i = 0; i < 8; i++) { const c = groupCue(cue, { list: l(T0 + i * M), meta, mine: "a", now: T0 + i * M, every: 5 * M }); if (c) heard.push(groupWords(c)); }
   assert.ok(heard.length && heard.every((x) => /^Sara a 1,5 chilometri da te$/.test(x)), JSON.stringify(heard)); assert.equal(groupRows(l(T0), meta, 0, T0, "a").find((r) => r.m === "b").state, "start");
+});
+
+test("the strip over the map: one state for each friend, a distance only when it helps", () => {
+  const now = 1e12, my = { la: 46, lo: 10, k: 10 }, f = (o) => mateSpot({ la: 46.05, lo: 10, t: now, k: 15, ...o }, my, now);
+  assert.deepEqual(f({}), { k: "ahead", km: 5 }); assert.deepEqual(f({ k: 8 }), { k: "behind", km: 2 });
+  assert.deepEqual(f({ la: 46.0005, k: 10.05 }), { k: "with", km: null }); assert.equal(f({ k: 10.05 }).k, "with", "a hairpin above: same place on the route");
+  assert.equal(f({ k: -1 }).k, "off"); assert.equal(f({ k: -1, w: 1 }).k, "start"); assert.equal(f({ t: now - 200000 }).k, "old", "silent: the last place says nothing");
+  assert.equal(mateSpot({ la: 46.05, lo: 10, t: now, k: 15 }, { ...my, k: -1 }, now).k, "far", "I am off the route: as the crow flies"); assert.equal(mateSpot({ la: 46, lo: 10, t: now, k: 1 }, null, now).k, "free");
+});
+test("names on the map never sit on each other nor on my arrow; who is free does not move", () => {
+  const b = (x, y) => ({ x, y, w: 70, h: 28 }), me = { x: 100, y: 100, w: 26, h: 30 };
+  assert.deepEqual(spread([b(100, 100), b(300, 100)]), [0, 0]);
+  const at = [b(120, 100), b(120, 101), b(120, 99), b(121, 100), b(400, 100)], dy = spread(at, [me]), put = at.map((q, i) => ({ ...q, y: q.y + dy[i] })).concat(me);
+  for (let i = 0; i < put.length; i++) for (let j = 0; j < i; j++) assert.ok(Math.abs(put[i].x - put[j].x) * 2 >= put[i].w + put[j].w || Math.abs(put[i].y - put[j].y) * 2 >= put[i].h + put[j].h, `${i} on ${j}`);
+  assert.equal(dy[4], 0); assert.ok(Math.max(...dy.map(Math.abs)) < 130, "close to their place: " + dy);
 });

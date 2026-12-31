@@ -625,6 +625,14 @@ body.navon .maplibregl-ctrl-bottom-right { bottom: calc(var(--safe-b, 0px) + 96p
 .navthen[hidden] { display: none; }
 .navthen .nvs svg { width: 26px; height: 26px; }
 .navthen .nvtt { text-transform: lowercase; }
+/* the ride of a group: the friends over the map, and whole group / only me (Rick 31/12/2026) */
+.nav.quiet .navtop { display: none; } .nvm { display: flex; gap: 8px; margin: 0 -10px; padding: 0 10px; overflow-x: auto; scrollbar-width: none; } .nvm[hidden], .nvw[hidden] { display: none; } .nvm::-webkit-scrollbar { display: none; } .navtop + .nvm { margin-top: 8px; } .nav.quiet .nvm { margin-top: 0; }
+.nvm button { flex: none; display: flex; align-items: center; gap: 9px; min-height: 52px; padding: 6px 16px 6px 12px; border: 1px solid var(--line2); border-radius: 16px; background: var(--s1); color: var(--tx); text-align: left; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); cursor: pointer; }
+.nvm i { flex: none; width: 14px; height: 14px; border-radius: 50%; } .nvm button > span { display: grid; line-height: 1.2; } .nvm b { font: 700 16px/1.2 var(--body); } .nvm small { font-size: 14px; color: #C9D2DC; white-space: nowrap; }
+.nvm .bad { border-color: #FFB454; } .nvm .bad small, .nvm .old small { color: #FFB454; } .nvm p { margin: 0; padding: 14px 16px; border-radius: 16px; background: var(--s1); font-size: 15px; }
+.nvw { align-self: flex-end; display: flex; margin-top: 10px; padding: 3px; border-radius: 22px; background: var(--s1); border: 1px solid var(--line2); box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+.nvw button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 19px; background: none; color: var(--tx); font: 600 14px var(--body); cursor: pointer; } .nvw button[aria-pressed="true"] { background: var(--tx); color: var(--bg); }
+@media (min-width: 900px) { .nvm { margin: 0; padding: 0; } }
 .navbot .nvv { width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--line2); display: grid; place-items: center; color: var(--tx); }
 .navbot .nvv[aria-pressed="false"] { color: var(--mu); }
 .nav .navbot { grid-template-columns: repeat(3, 1fr) auto auto auto; }   /* + the "Mappe" button */
@@ -985,3 +993,20 @@ body.home .top, body.home .chips, body.home .legend { display: none; }
 body.navon .wp { pointer-events: none; }
 .btn.ggrp { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 10px 0 0; } .btn.ggrp svg { width: 22px; height: 22px; }
 .grin { margin: 10px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--s2); } .grin > b { font-size: 16px; } .grin .note { margin: 4px 0 10px; } .grin .btn { display: flex; align-items: center; justify-content: center; width: 100%; text-decoration: none; } .grin .btn + .btn { margin-top: 8px; } .gror { margin: 12px 0 0; }
+
+/* the guide to every function (Rick 31/12/2026): the radios speak, the rest is a quiet list */
+.hguide { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin: -6px 0 12px; color: #C8F560; font-weight: 600; font-size: 17px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } .hguide svg { flex: none; }
+.gback { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #E8EDF2; font-weight: 600; font-size: 16px; text-decoration: none; } .gback:hover span { text-decoration: underline; }
+.guide .hero h1 { margin-top: 10px; } .gvoice h2 { margin: 14px 0 6px; font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase; } .hero .gvoice > p:first-of-type { margin-bottom: 16px; }
+.gradio { padding: 18px 0 16px; border-top: 1px solid #2B3D52; } .gradio h3 { margin: 0 0 8px; font: 600 16px/1.2 var(--body); color: #C9D2DC; } .hero .gradio p { margin: 10px 0 0; font-size: 16px; }
+.gradio button { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: #E8EDF2; text-align: left; cursor: pointer; }
+.gradio button svg { box-sizing: border-box; width: 48px; height: 48px; padding: 12px; border-radius: 50%; background: #C8F560; color: #0B0F14; } .gradio q { font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 27px; line-height: 1.05; quotes: "\201C" "\201D"; }
+.gradio button:hover q, .gradio button.on q { color: #C8F560; } .gradio button:focus-visible { outline: 3px solid #C8F560; outline-offset: 4px; border-radius: 8px; }
+.gwhere { display: flex; gap: 12px; align-items: flex-start; padding-top: 16px; border-top: 1px solid #2B3D52; } .hero .gwhere { margin: 0; font-size: 15px; max-width: none; } .gwhere svg { flex: none; width: 26px; height: 26px; }
+.ggroup ol { margin: 14px 0 18px; padding: 0; list-style: none; counter-reset: g; } .ggroup li { counter-increment: g; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; min-height: 48px; font-size: 17px; border-top: 1px solid var(--line); } .ggroup li::before { content: counter(g); font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 28px; }
+.ggroup .btn { width: 100%; height: 52px; font-family: var(--body); font-weight: 600; font-size: 17px; text-transform: none; letter-spacing: 0; }
+.hrow.gu { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 14px; align-items: start; } .hrow.gu .ico { margin-top: 1px; } .hrow.gu .ht small { font-size: 15px; line-height: 1.4; } .hrow.gu .go { align-self: center; font-size: 24px; color: var(--mu); }
+@media (min-width: 900px) {
+  .guide .hero { align-items: start; } .guide .hero h1 { font-size: clamp(56px, 6vw, 88px); margin-top: 18px; } .gvoice h2 { margin-top: 0; font-size: 34px; } .gradio q { font-size: 32px; } .hguide { margin: 18px 0 0; font-size: 19px; }
+  .hrow.gu { grid-template-columns: 28px minmax(0, 1fr) auto; } .ggroup .btn { width: auto; padding: 0 28px; }
+}
