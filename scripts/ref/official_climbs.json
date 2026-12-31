@@ -2,7 +2,7 @@
 {"name":"Cathédrale de Monreale","lat":38.0819,"lon":13.2921,"race":"giro","m":[{"km":1.2,"pct":3.7,"src":["giro2020-1"]}]},
 {"name":"Santa Ninfa","lat":37.7667,"lon":12.8833,"race":"giro","m":[{"km":4.3,"pct":4.1,"src":["giro2020-2"]}]},
 {"name":"Agrigente","lat":37.3125,"lon":13.575,"race":"giro","m":[{"km":3.7,"pct":5.3,"src":["giro2020-2"]}]},
-{"name":"Etna","lat":37.7508,"lon":14.9932,"race":"giro","m":[{"km":18.6,"pct":6.7,"src":["giro2020-3"]},{"km":22.8,"pct":5.9,"src":["giro2022-4"]}]},
+{"name":"Etna","lat":37.7508,"lon":14.9932,"race":"giro","m":[{"km":18.6,"pct":6.7,"src":["giro2020-3"]},{"km":22.8,"pct":5.9,"src":["giro2022-4"]}],"visto":"il 2020 arrivava a Piano Provenzana e il 2022 al Rifugio Sapienza partendo piu' in basso: tracciata a mano da Nicolosi, Zafferana e Ragalna (31/12/2026)"},
 {"name":"Portella Mandrazzi","lat":null,"lon":null,"race":"giro","m":[{"km":12.4,"pct":5.2,"src":["giro2020-4"]},{"km":19.6,"pct":4,"src":["giro2022-5"]}]},
 {"name":"Catanzaro","lat":38.9,"lon":16.6,"race":"giro","m":[{"km":3.5,"pct":5.3,"src":["giro2020-5"]}]},
 {"name":"Triolo","lat":50.6167,"lon":3.1411,"race":"giro","m":[{"km":10.1,"pct":5.3,"src":["giro2020-5"]}]},

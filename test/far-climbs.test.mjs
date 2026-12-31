@@ -49,7 +49,7 @@ test("a way can be left in its middle, a roundabout is ridden from entrance to e
 
 test("plus: the hand-traced side joins the climb of the region file, whose other sides stay", () => {
   const index = read("osm_index.json"), files = read("osm_regions.json"), far = files.indexOf("osm_passes_zz_far.json");
-  for (const id of ["osm-392484", "osm-30839972"]) {
+  for (const id of ["osm-392484", "osm-30839972", "osm-4230019180"]) {
     const fs = index.filter((p) => p.id === id).map((p) => p.f);
     assert.ok(fs.includes(far) && fs.length > 1, id);
   }
