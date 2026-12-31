@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { slugify, assignSlugs, esc, sideRows, climbPage, hubPage, letterPage, initialOf, sitemapXml, robotsTxt, nearest, profileSvg, pageDate, SITE, pageKey, movedPages, parseRedirects, redirectsTxt, sideImages, evenProfile } from "../scripts/lib/seo.mjs";
-import { wanted, STREET, build, FAMOUS } from "../scripts/build_seo_pages.mjs";
+import { wanted, near, STREET, build, FAMOUS } from "../scripts/build_seo_pages.mjs";
 
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const SIDE = { side: "Da Prato allo Stelvio", distance_km: 24.4, startElevation: 915, endElevation: 2757, avgGradient: 7.6, maxGradient: 12, elevationProfile: [915, 1300, 1800, 2300, 2757] };
@@ -198,6 +198,15 @@ test("_headers: the climb pages have their own strict policy", () => {
   assert.ok(dir("frame-ancestors").length && dir("base-uri").length);
 });
 
+test("a new page waits for numbers near the race's", () => {
+  const side = (km, pct) => ({ side: "Da X", distance_km: km, avgGradient: pct, elevationProfile: Array.from({ length: 11 }, (_, i) => 100 + km * pct * i) });
+  assert.equal(near([{ km: 10, pct: 8 }], [side(10, 7.8)]), true);
+  assert.equal(near([{ km: 10, pct: 8 }], [side(10, 5)]), false, "another road");
+  assert.equal(near([{ km: 10, pct: 8 }], [side(7, 8.5)]), true, "the same climb from higher up");
+  assert.equal(near([{ km: 10, pct: 8 }], [side(3, 8)]), false);
+  assert.equal(near([{ km: 10, pct: 8 }, { km: 5, pct: 5 }], [side(5, 5)]), true, "one figure is enough: the race has used two sides");
+});
+
 test("the real data: unique slugs, a sane number of pages, the famous climbs are there", () => {
   const entries = build();
   assert.ok(entries.length > 1000 && entries.length < 15000, `${entries.length} pages (Cloudflare: 20,000 files per deploy)`);
@@ -215,6 +224,14 @@ test("the real data: unique slugs, a sane number of pages, the famous climbs are
   assert.ok(romme.rows.some((r) => r.side === "Da Cluses"));
   assert.match(shown, /Da Cluses: strada chiusa per OpenStreetMap\.<\/strong> Motivo: .*Verifica prima di partire, o chiedi a chi è del posto/);
   assert.equal(shown.split("strada chiusa").length, 2, "only the closed side");
+  // the climbs of the races and of the events have a page, unless our numbers are far from the race's (Rick 31/12/2026)
+  const names = new Set(entries.map((e) => e.name));
+  for (const n of ["Col du Soulor", "Col des Aravis", "Col de Marie-Blanque", "Cormet de Roselend", "Madonna di Campiglio", "Le Markstein (Trehkopf)", "Passo San Boldo", "Kirkstone Pass"]) assert.ok(names.has(n), n);
+  for (const n of ["Côte de Stockeu", "Col du Haag"]) assert.ok(!names.has(n), n + ": on another road in our data");
+  // the same climb twice: only the real one, and the old page and the old link lead to it
+  const moved = movedPages(new Map([["tete-de-la-grave", { id: "osm-2607941217", lat: 44.18, lon: 5.31 }]]), new Map(), entries);
+  assert.ok(!names.has("Tête de la Grave")); assert.equal(moved.get("tete-de-la-grave"), "mont-ventoux");
+  assert.deepEqual(page("osm-1334330072").rows.map((r) => r.side).sort(), ["Da Bédoin", "Da Malaucène", "Da Sault"], "no side twice");
   const hub = hubPage(entries, ["a"], FAMOUS);
   for (const id of ["osm-1334330072", "osm-428627679"]) assert.ok(hub.includes(`/salite/${page(id).slug}/`), id);
   for (const id of ["stelvio", "gavia", "mortirolo"]) {

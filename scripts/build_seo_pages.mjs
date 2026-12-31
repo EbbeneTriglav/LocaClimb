@@ -10,7 +10,7 @@
  *   _redirects               301 from the old address of a renamed climb to its page of today
  * The climbs are the app's own (v2/lib/data.mjs: the same merge of curated passes, index and
  * region files), so a page never shows numbers the app does not. Which climbs get a page:
- * every curated pass; the FAMOUS ones below; paved Italian climbs of difficulty >= 3; paved European climbs of
+ * every curated pass; the FAMOUS ones below; those of the races and of the app's events (namedClimbs); paved Italian climbs of difficulty >= 3; paved European climbs of
  * difficulty >= 7. Not: gravel, implausible gradients (flag "q"), names that are a street or a
  * placeholder ("Via ...", "Salita presso ..."). A rebuild with the same data changes no file: the
  * day of the run enters the sitemap only for a page that changed.
@@ -23,7 +23,8 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { mergeIndex, displayName, assignCountries, isGravel, setNameFixes, fixSides, COUNTRIES } from "../v2/lib/data.mjs";
+import { compare, finder } from "./lib/official.mjs";
+import { climbIds, mergeIndex, displayName, assignCountries, isGravel, setNameFixes, fixSides, COUNTRIES } from "../v2/lib/data.mjs";
 import { passDifficulty } from "../v2/lib/difficulty.mjs";
 import { sameOrigin, newSidesFor } from "../v2/lib/climb.mjs";
 import { cleanSide } from "../v2/lib/profilefix.mjs";
@@ -61,11 +62,35 @@ export const FAMOUS = new Map([
   ["x-gt-cote-de-domancy", ""], ["x-laguna-negra", ""], ["x-gt-bardonecchia-jafferau", ""], ["x-orcieres-merlette", ""], ["osm-4644273077", ""],   // Domancy, Laguna Negra, Jafferau, Orcières-Merlette, Col de Romme
   ["x-bola-del-mundo", "Gli ultimi 3 km, dal Puerto de Navacerrada, sono su cemento."]
 ]);
-export function wanted(c) {
+/* The climbs people know: of Giro, Tour, Vuelta and classics (scripts/ref/official_climbs.json), of the app's events
+   (data/road_events.json) and those already published, so a page does not go when its event is over (Rick 31/12/2026) */
+export function wanted(c, named = new Set()) {
   if (c.curated || (FAMOUS.has(c.id) && !c.q)) return true;
-  if (isGravel(c) || c.q || STREET.test(c.name || "")) return false;
+  if (isGravel(c) || STREET.test(c.name || "")) return false;
+  if (named.has(c.id)) return true;                    // a side with wrong gradients is left out by sideRows, the others stay
+  if (c.q) return false;
   const d = c.difficulty || 0;
   return (c.cc === "IT" && d >= 3) || (EUROPE.has(c.cc) && d >= 7);
+}
+
+/* -> { ids: Set of climb ids, figures: Map(id -> the races' own numbers) } */
+export function namedClimbs(climbs) {
+  const byId = climbIds(climbs), find = finder(climbs), figures = new Map(), ids = new Set();
+  const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")); } catch { return d; } };
+  for (const r of read("scripts/ref/official_climbs.json", [])) { const c = find(r); if (c) { ids.add(c.id); figures.set(c.id, [...(figures.get(c.id) || []), ...r.m]); } }
+  for (const id of (read("data/road_events.json", {}).events || []).flatMap((e) => e.climbs || [])) { const c = byId.get(String(id)); if (c) ids.add(c.id); }
+  for (const id of WRONG) ids.delete(id);
+  for (const p of publishedPages(path.join(ROOT, "salite")).values()) if (byId.has(p.id)) { ids.add(p.id); figures.delete(p.id); }
+  return { ids, figures };
+}
+/* on another road in our data (claude/backlog-dati.md), without an official figure that says so */
+const WRONG = new Set(["x-stockeu", "x-roche-aux-faucons"]);
+/* a new page waits until our numbers are near the race's: gradient within a quarter, or the same climb from higher up (at
+   least 60% of it, gradient within 40%: the top is steeper) */
+export function near(figures, versanti) {
+  return figures.some((m) => versanti.some((v) => {
+    const x = compare(m, [v]), off = x && Math.abs(x.pct - m.pct) / m.pct;
+    return x && (x.state === "ok" || (x.state === "corta" ? x.km >= m.km * 0.6 && off <= 0.4 : off <= 0.25)); }));
 }
 
 export function load() {
@@ -119,13 +144,13 @@ export function allSides(c, sidesOf, fixes) {
 
 export function build() {
   const { climbs, regions, fixes } = load();
-  const sel = climbs.filter(wanted);
+  const { ids, figures } = namedClimbs(climbs), sel = climbs.filter((c) => wanted(c, ids));
   const sidesOf = sidesFromFiles(sel, regions);
   const entries = [];
   for (const c of sel) {
     const vs = allSides(c, sidesOf, fixes);
     const rows = sideRows(vs);
-    if (!rows.length) continue;
+    if (!rows.length || (!wanted(c) && figures.has(c.id) && !near(figures.get(c.id), vs))) continue;
     entries.push({ c, rows, id: c.id, name: c.name, lat: c.lat, lon: c.lon, elevation: c.elevation, difficulty: c.difficulty, curated: !!c.curated, country: COUNTRIES[c.cc] || "" });
   }
   const slugs = assignSlugs(entries);
