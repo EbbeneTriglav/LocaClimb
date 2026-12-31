@@ -1,7 +1,8 @@
 // The climb as a page (Rick 24/12/2026): its address, the profile km by km, the day at the top in one look.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseClimbHash, climbHash, mapViewFrom, kmShapes, kmTable, gradeColor } from "../v2/lib/climb.mjs";
+import { climbNames, packClimbs, unpackClimbs } from "../v2/lib/data.mjs";
+import { parseClimbHash, climbHash, climbName, setClimbNames, mapViewFrom, kmShapes, kmTable, gradeColor } from "../v2/lib/climb.mjs";
 import { dayTemps, rideDay, verdictText, dayVerdict } from "../v2/lib/weather.mjs";
 
 test("climb address: id, side of the static pages, whole-screen map", () => {
@@ -60,4 +61,24 @@ test("the map view goes back to the map only when it was opened from a dot", () 
   assert.equal(mapViewFrom({ lr: 2, from: "#/mappa", peek: true }), "map");
   assert.equal(mapViewFrom({ lr: 2, from: "#/s/stelvio" }), "page");
   assert.equal(mapViewFrom(null), "page", "a link opened from outside");
+});
+
+test("the address of a climb has its name, and the links by id already shared stay good (Rick 31/12/2026)", () => {
+  const c = (id, name, slug) => ({ id, name, lat: 45, lon: 9, fs: [0], co: [], ...(slug ? { slug } : {}) });
+  const climbs = [c("osm-1334330072", "Mont Ventoux", "mont-ventoux"), c("osm-5", "Monte Croce", "monte-croce-746"), c("osm-746", "Altro"), c("osm-6", "Monte Croce"), c("osm-rt4217641x-154113", "Accés Estivella"),
+    c("x-oropa", "Santuario di Oropa"), { ...c("stelvio", "Passo dello Stelvio", "passo-dello-stelvio"), twins: [{ id: "osm-9" }] }];
+  setClimbNames(climbNames(climbs));
+  try {
+    assert.equal(climbHash("osm-1334330072"), "#/s/mont-ventoux");
+    assert.equal(climbHash("osm-6", { map: true }), "#/s/monte-croce-6?mappa", "a name shared by many keeps its number");
+    assert.equal(climbHash("x-oropa"), "#/s/x-oropa");
+    for (const x of climbs) assert.equal(parseClimbHash(climbHash(x.id)).id, x.id);
+    assert.equal(parseClimbHash("#/s/monte-croce-746").id, "osm-5", "the page's name before the number");
+    assert.deepEqual(parseClimbHash("#/s/osm-1334330072?da=Da%20Sault"), { id: "osm-1334330072", da: "Da Sault", map: false });
+    assert.equal(parseClimbHash("#/s/osm-9").id, "osm-9"); assert.equal(climbHash("osm-9"), "#/s/passo-dello-stelvio", "a merged climb leads to the one shown");
+    assert.equal(parseClimbHash("#/s/nome-mai-visto").id, "nome-mai-visto");
+  } finally { setClimbNames({ name: (id) => id, id: (n) => n }); }
+  const back = unpackClimbs(packClimbs(climbs.slice(0, 5)));
+  assert.deepEqual(back.map((x) => x.slug), ["mont-ventoux", "monte-croce-746", undefined, undefined, undefined]);
+  assert.deepEqual(back.map(climbName), climbs.slice(0, 5).map(climbName));
 });

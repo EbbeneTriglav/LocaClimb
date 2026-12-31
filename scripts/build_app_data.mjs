@@ -7,7 +7,9 @@
 import { readFile, writeFile, rm, mkdir } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import { fileURLToPath } from "node:url";
 import { dataPath } from "./lib/paths.mjs";
+import { publishedPages } from "./build_seo_pages.mjs";
 import { curatedClimbs, buildClimbs, packClimbs, inHome, zoneCounts, shardOf, setNameFixes, PACK_V } from "../v2/lib/data.mjs";
 
 const PIECE = 300e3;   // bytes before compression: 60-90 kB on the wire
@@ -18,6 +20,9 @@ export async function buildAppData(out = dataPath("app")) {
   const [idx, regions, overrides, fixes] = await Promise.all([json("osm_index.json"), json("osm_regions.json"), json("curated_overrides.json", {}), json("name_fixes.json", {})]);
   setNameFixes(fixes);
   const curated = curatedClimbs(JSON.parse(JSON.stringify(cx.P)), overrides), every = buildClimbs(idx, regions, curated), all = every.filter((c) => !c.curated);
+  // the climbs with a page have the page's name in their address (#/s/mont-ventoux)
+  const slugs = new Map([...publishedPages(fileURLToPath(new URL("../salite", import.meta.url)))].map(([slug, p]) => [p.id, slug]));
+  for (const c of every) if (slugs.has(c.id)) c.slug = slugs.get(c.id);
   const home = all.filter((c) => inHome(c.lat, c.lon)), world = all.filter((c) => !inHome(c.lat, c.lon));
 
   await rm(out, { recursive: true, force: true }); await mkdir(out + "/r", { recursive: true });
@@ -33,7 +38,7 @@ export async function buildAppData(out = dataPath("app")) {
     shards[f] = n; files += n;
   }
   const twins = Object.fromEntries(curated.filter((c) => c.twins.length).map((c) => [c.id, c.twins.map((t) => [t.id, t.fs])]));
-  await writeFile(out + "/index.json", JSON.stringify({ v: PACK_V, regions, shards, twins, zones: zoneCounts(every), total: every.length, ...packClimbs(home) }));
+  await writeFile(out + "/index.json", JSON.stringify({ v: PACK_V, regions, shards, twins, slugs: Object.fromEntries(curated.filter((c) => c.slug).map((c) => [c.id, c.slug])), zones: zoneCounts(every), total: every.length, ...packClimbs(home) }));
   await writeFile(out + "/world.json", JSON.stringify(packClimbs(world)));
   return { home: home.length, world: world.length, files };
 }

@@ -13,9 +13,9 @@
  *   r/<f>-<k>.json   the region files cut into small pieces (shardOf)
  * Without data/app/ (local server, GitHub Pages) everything works as before from the full files.
  */
-import { sameOrigin, newSidesFor } from "./climb.mjs?v=123";
-import { cleanSide } from "./profilefix.mjs?v=123";
-import { passDifficulty } from "./difficulty.mjs?v=123";
+import { sameOrigin, newSidesFor, slugify, climbName, idInName, setClimbNames } from "./climb.mjs?v=124";
+import { cleanSide } from "./profilefix.mjs?v=124";
+import { passDifficulty } from "./difficulty.mjs?v=124";
 
 const DATA = new URL("../../data/", import.meta.url).href;   // from this file, not the page: the page moved from /v2/ to /
 const cache = new Map();          // region file -> Promise<Map(id -> record)>
@@ -40,7 +40,7 @@ async function readIndex() {
     getJson("name_fixes.json", {}).then((o) => { FIXES = o || {}; })]);
   const curated = curatedClimbs(globalThis.PASSES_DATA || [], overrides);
   if (app && app.v === PACK_V) {
-    for (const c of curated) { c.cc = "IT"; c.twins = (app.twins[c.id] || []).map(([id, fs]) => ({ id, fs })); }
+    for (const c of curated) { c.cc = "IT"; c.slug = (app.slugs || {})[c.id]; c.twins = (app.twins[c.id] || []).map(([id, fs]) => ({ id, fs })); }
     state = withIds({ climbs: curated.concat(unpackClimbs(app)), regions: app.regions, shards: app.shards, zones: app.zones, total: app.total, world: false });
   } else {
     const [idx, regions] = await Promise.all([getJson("osm_index.json"), getJson("osm_regions.json", [])]);
@@ -56,7 +56,15 @@ export function climbIds(climbs) {
   for (const c of climbs) for (const o of [...(c.co || []), ...(c.twins || [])]) if (!m.has(String(o.id))) m.set(String(o.id), c);
   return m;
 }
-const withIds = (st) => { st.byId = climbIds(st.climbs); return st; };
+const withIds = (st) => { st.byId = climbIds(st.climbs); setClimbNames(climbNames(st.climbs, st.byId)); return st; };
+/* the readable addresses (lib/climb.mjs): a name nobody has stays as it is, getClimb looks for it further */
+export function climbNames(climbs, byId = climbIds(climbs)) {
+  const pages = new Map(climbs.filter((c) => c.slug).map((c) => [c.slug, String(c.id)]));
+  return {
+    name: (id) => { const c = byId.get(id); return c ? climbName(c) : id; },
+    id: (name) => { if (byId.has(name)) return name; const n = pages.get(name) || idInName(name); return byId.has(n) ? n : name; }
+  };
+}
 
 /* curated passes with everything the pipeline rebuilt (position, sides, difficulty, category), exactly as the classic app
    applies curated_overrides.json; difficulty from the sides, on the same scale as the index (lib/difficulty.mjs) */
@@ -84,16 +92,17 @@ export const inHome = (lat, lon) => (lat > 34 && lat < 72 && lon > -32 && lon < 
 export function packClimbs(climbs) {
   const words = [""], at = new Map([["", 0]]), w = (x) => { const k = x || ""; if (!at.has(k)) { at.set(k, words.length); words.push(k); } return at.get(k); };
   return { rows: climbs.map((c) => [c.id, c.name, c.lat, c.lon, c.elevation || 0, c.difficulty || 0, w(c.cat), w(c.surfaceLabel), w(c.tk), w(c.cc), c.q ? 1 : 0, c.fs,
-    ...(c.co.length ? [c.co.map((o) => [o.id, o.fs])] : [])]), words };
+    ...(c.co.length || c.slug ? [c.co.map((o) => [o.id, o.fs])] : []), ...(c.slug ? [c.slug === slugify(c.name) ? 1 : c.slug] : [])]), words };
 }
 export function unpackClimbs({ rows, words }) {
-  return rows.map(([id, name, lat, lon, elevation, difficulty, cat, surface, tk, cc, q, fs, co]) => {
+  return rows.map(([id, name, lat, lon, elevation, difficulty, cat, surface, tk, cc, q, fs, co, slug]) => {
     const c = { id, name, lat, lon, elevation, fs, co: co ? co.map((o) => ({ id: o[0], fs: o[1] })) : [], cc: words[cc] || null };
     if (difficulty) c.difficulty = difficulty;
     if (cat) c.cat = words[cat];
     if (surface) c.surfaceLabel = words[surface];
     if (tk) c.tk = words[tk];
     if (q) c.q = 1;
+    if (slug) c.slug = slug === 1 ? slugify(name) : slug;          // it has a page: its address is the page's name
     return c;
   });
 }
@@ -268,10 +277,18 @@ async function fullRecord(p) {
   return full;
 }
 
+/* a link with a name we do not have: the climb was renamed, and its old page (301, _redirects) still knows which one it is */
+async function idOfPage(name) {
+  if (!/^[a-z0-9-]+$/.test(name) || /^(osm|x|usr)-/.test(name)) return "";
+  const html = await fetch(new URL(`../../salite/${name}/`, import.meta.url)).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  const m = /href="\/#\/s\/([^"?]+)/.exec(html);
+  return m ? decodeURIComponent(m[1]) : "";
+}
 /* full record (with sides and tracks) of a climb */
 export async function getClimb(id) {
   let c = state && state.byId.get(String(id));
   if (!c && state && !state.world && await loadWorld()) c = state.byId.get(String(id));   // a link to a climb outside Europe
+  if (!c && state) c = state.byId.get(await idOfPage(String(id)));
   if (!c) return null;
   if (c._full) return c;
   if (c.curated) {

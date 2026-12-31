@@ -68,6 +68,19 @@ if (chromium) {
    consigliati filters stay one line each (a .days rule stacked them in a column on 28/11). Routing is off:
    the list must work without a route. */
 if (chromium) {
+  test("a climb link by id, already shared, opens the climb and the address gets its name", { timeout: 60000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await (await browser.newContext()).newPage();
+      await page.addInitScript(() => localStorage.setItem("locaride_lang", "it"));
+      await page.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org/, (r) => r.abort());
+      await page.goto(BASE_URL + "#/s/osm-1334330072?da=Da%20Sault");
+      await page.waitForSelector("#panel .cl h1", { timeout: 45000 });
+      assert.match(await page.locator("#panel h1").innerText(), /ventoux/i);
+      assert.match(await page.evaluate(() => location.hash), /^#\/s\/mont-ventoux(-1334330072)?\?da=Da%20Sault$/);   // the number only without data/app/
+      assert.equal(await page.locator('[data-side][aria-pressed="true"]').innerText(), "Da Sault");
+    } finally { await browser.close(); }
+  });
   test("Giro: drag a stop in the list, arrow keys on the grip; Giri filters in one row", { timeout: 90000 }, async () => {
     const browser = await chromium.launch();
     try {
@@ -246,6 +259,7 @@ if (chromium) {
       await page.goto(BASE_URL + "#/mappa");
       await page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot"), null, { timeout: 45000 });
       const cam = () => page.evaluate(() => { const c = window.__map.getCenter(); return [c.lng, c.lat, window.__map.getZoom(), window.__map.getPitch()].map((x) => +x.toFixed(2)); });
+      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=124", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
       const dot = async (other) => {   // a dot with nothing of the app on top of it
         const at = await page.waitForFunction((other) => { const m = window.__map, k = m.getCanvas().getBoundingClientRect(); if (m.isMoving()) return null;
           for (const f of m.queryRenderedFeatures({ layers: ["c-dot"] })) { const q = m.project(f.geometry.coordinates), p = { x: q.x + k.left, y: q.y + k.top };
@@ -261,10 +275,11 @@ if (chromium) {
       assert.equal(await page.evaluate(() => document.querySelector("#map").parentElement.tagName), "BODY", "the map stays");
       await page.evaluate(() => window.__map.jumpTo({ zoom: 9.5, pitch: 0, bearing: 0 }));
       const b = await dot(a);
-      await page.waitForFunction((b) => location.hash.includes(encodeURIComponent(b)) && document.querySelector("#mapCard #openPage"), b, { timeout: 20000 });
+      const bHash = await named(b); if (b.startsWith("osm-")) assert.ok(!bHash.includes("osm-") && /^#\/s\/[a-z0-9]/.test(bHash), bHash);
+      await page.waitForFunction((h) => location.hash === h + "?mappa" && document.querySelector("#mapCard #openPage"), bHash, { timeout: 20000 });
       await page.click("#openPage");
       await page.waitForSelector("#mapBox #map", { timeout: 20000 });
-      assert.equal(await page.evaluate(() => location.hash), "#/s/" + encodeURIComponent(b));
+      assert.equal(await page.evaluate(() => location.hash), bHash);
       await page.click("#clBack");
       await page.waitForSelector("#mapCard #openPage");
       await page.click("#toPage");
