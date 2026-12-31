@@ -64,7 +64,7 @@ export function sideRows(versanti) {
     if (!(km > 0.3) || !(b > a) || implausible(v)) continue;
     const avg = +v.avgGradient > 0 ? +v.avgGradient : (b - a) / (km * 10);
     rows.push({ side: String(v.side || "").trim() || "Versante", km, gain: b - a, start: a, top: b, avg,
-      hard: null, profile: evenProfile(v) });
+      hard: null, profile: evenProfile(v), ...(v.shut ? { shut: v.shut } : {}) });
     const r = rows.at(-1); r.hard = hardKm({ distance_km: km, elevationProfile: r.profile });
   }
   const hardness = (r) => fiets(r.km, r.gain, r.top);
@@ -225,6 +225,13 @@ ${g.wins.map(([y, t, from, who]) => `<tr><td>${esc(y)}</td>${stage ? `<td>${esc(
     st.sources ? `<p><small>Fonti: ${st.sources.map(([n, u]) => `<a href="${esc(u)}" rel="nofollow">${esc(n)}</a>`).join(", ")}. Verificato il ${esc(st.checked.split("-").reverse().map(Number).join("/"))}.</small></p>` : ""].filter(Boolean).join("\n");
 }
 
+/* a side whose road is closed (shut in data/far_climbs.json): said before the numbers */
+const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+export function shutHtml(r) {
+  const x = r.shut, when = x.reopens && `${MONTHS[+x.reopens.slice(5) - 1]} ${x.reopens.slice(0, 4)}`;
+  return `<p><strong>${esc(r.side)}: strada chiusa per OpenStreetMap.</strong> ${x.why ? `Motivo: ${esc(x.why)}${x.source ? ` (<a href="${esc(x.source)}" rel="nofollow">fonte</a>)` : ""}. ` : ""}${when ? `Prima riapertura prevista: ${esc(when)}. ` : ""}Verifica prima di partire, o chiedi a chi è del posto. <small>Verificato il ${esc(x.checked.split("-").reverse().map(Number).join("/"))}.</small></p>`;
+}
+
 /* one climb's page. c: the climb (name, id, lat, lon, elevation, difficulty, cat, country);
    rows: sideRows(); near: [{name, slug, km}] other pages close by; story: its entry in climb_stories.json, winter: the closure note;
    note: a sentence for a climb the reader must know something about (FAMOUS in build_seo_pages.mjs) */
@@ -253,7 +260,7 @@ ${rows.map((r, i) => `<h3>${esc(r.side)}</h3>\n${images[i] ? `<a href="${esc(app
 <p class="kick">${esc(kick)}</p>
 <h1>${esc(c.name)}</h1>
 ${lead ? `<p class="lead">${lead}${note ? " " + esc(note) : ""}</p>` : ""}
-<a class="cta" href="${esc(appLink(c, main))}">Apri in LocaRide: meteo in cima, mappa 3D, GPX e navigatore</a>
+${rows.filter((r) => r.shut).map((r) => shutHtml(r) + "\n").join("")}<a class="cta" href="${esc(appLink(c, main))}">Apri in LocaRide: meteo in cima, mappa 3D, GPX e navigatore</a>
 ${table}${story ? "\n" + kmTableHtml(rows) + "\n" + storyHtml(story, winter) : ""}
 ${nearHtml}`;
   const jsonld = {

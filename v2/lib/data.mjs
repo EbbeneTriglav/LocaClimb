@@ -13,9 +13,9 @@
  *   r/<f>-<k>.json   the region files cut into small pieces (shardOf)
  * Without data/app/ (local server, GitHub Pages) everything works as before from the full files.
  */
-import { sameOrigin, newSidesFor } from "./climb.mjs?v=121";
-import { cleanSide } from "./profilefix.mjs?v=121";
-import { passDifficulty } from "./difficulty.mjs?v=121";
+import { sameOrigin, newSidesFor } from "./climb.mjs?v=122";
+import { cleanSide } from "./profilefix.mjs?v=122";
+import { passDifficulty } from "./difficulty.mjs?v=122";
 
 const DATA = new URL("../../data/", import.meta.url).href;   // from this file, not the page: the page moved from /v2/ to /
 const cache = new Map();          // region file -> Promise<Map(id -> record)>
@@ -161,7 +161,11 @@ export function mergeIndex(idx, curated) {
   for (const p0 of idx.filter(isForced).concat(idx.filter((p) => !isForced(p)))) {
     if (!p0.hasV) continue;
     const seen = byId.get(p0.id);
-    if (seen) { if (p0.f != null && !seen.fs.includes(p0.f)) seen.fs.push(p0.f); continue; }
+    if (seen) {
+      if (p0.f != null && !seen.fs.includes(p0.f)) seen.fs.push(p0.f);
+      if (p0.algo === "far-v1" && p0.difficulty > (seen.difficulty || 0)) { seen.difficulty = p0.difficulty; seen.cat = p0.cat; }   // a side added by hand is the hard one (Romme from Cluses)
+      continue;
+    }
     const p = { ...p0, fs: p0.f != null ? [p0.f] : [], co: [] };
     byId.set(p.id, p);
     // a curated twin: within ~800 m (as v1), or the same name within ~2 km - OSM's pass node can sit
