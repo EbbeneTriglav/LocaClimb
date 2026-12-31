@@ -3930,7 +3930,7 @@ function tripStep() {
 function tripSet(t) {
   TRIP.t = t; TRIP.prop = null;
   if (t) { try { localStorage.setItem(TRIP_KEY, encodeTrip(t)); } catch { /* private mode */ } }
-  if (TRIP.on) { history.replaceState(history.state, "", t ? encodeTrip(t) : "#/viaggio"); lastHash = location.hash; }
+  if (TRIP.on) { history.replaceState(history.state, "", t ? encodeTrip(t) : "#/viaggio"); lastHash = TRIP.hash = location.hash; }
   if (t) tripStep(); else { try { localStorage.removeItem(TRIP_KEY); } catch { /* private mode */ } TRIP.ck = null; paintTimeline(); tripPaint(); }
 }
 /* the page's own lines on the map: lime what is ridden, dashed blue what is carried */
@@ -3954,7 +3954,8 @@ const dayWord = (ms) => new Date(ms).toLocaleDateString(LOC, { weekday: "short",
 const clk = (ms) => hm(new Date(ms).toISOString());
 const upKm = (km, up) => `${num(km, km < 10 ? 1 : 0)} km${up >= 20 ? " · +" + num(up, 0) + " m" : ""}`;
 function renderTrip(h) {
-  setMode("diario"); TRIP.on = true; TRIP.fit = "";
+  if (TRIP.on && TRIP.hash === h && panel.querySelector(".trip")) { mapToBox(); return tripPaint(); }   // drawn again when the map is ready: what the rider has chosen stays
+  setMode("diario"); TRIP.on = true; TRIP.fit = ""; TRIP.hash = h;
   let t = decodeTrip(h);
   if (!t && h === "#/viaggio" && !TRIP.a) { try { t = decodeTrip(localStorage.getItem(TRIP_KEY)); } catch { /* private mode */ } if (t && t.date && at(t.date, "23:59") < Date.now()) t.date = null; }
   if (t && !t.date) t.date = firstDate(new Date(), t.start);
