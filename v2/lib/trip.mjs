@@ -7,9 +7,11 @@
  *
  * A trip: { date: "YYYY-MM-DD", start: "HH:MM", pts: [{ lat, lon, name, night }], legs: [{ m, pick, dep, arr, what }] }
  *   legs[i] goes from pts[i] to pts[i + 1]. pick = the departure the rider chose (ISO); dep / arr / what = an own stretch.
+ *   est = minutes guessed for a train that is in no timetable of ours, until the rider writes its hours.
  *   st: the place is a station (the journey ends on its platform, nobody rides the last kilometres).
  */
-import { itinView, rides, BUFFER_MIN } from "./transit.mjs?v=126";
+import { havKm } from "./climb.mjs?v=127";
+import { itinView, rides, BUFFER_MIN } from "./transit.mjs?v=127";
 
 export const MODES = ["bike", "train", "bus", "own"];
 const CODE = { bike: "b", train: "t", bus: "u", own: "o" }, MODE = { b: "bike", t: "train", u: "bus", o: "own" };
@@ -55,8 +57,9 @@ export const near = (a, b) => Math.abs(a.lat - b.lat) < 0.004 && Math.abs(a.lon 
 export function encodeTrip(t) {
   const p = t.pts.map((q) => (+q.lat).toFixed(5) + "," + (+q.lon).toFixed(5) + "," + encodeURIComponent(q.name || "") + (q.night || q.st ? "," + (q.night ? "n" : "") + (q.st ? "s" : "") : "")).join(";");
   const o = t.legs.map((l, i) => (l.m === "own" && l.dep && l.arr ? i + "." + l.dep.replace(":", "") + "." + l.arr.replace(":", "") + "." + encodeURIComponent(l.what || "") : "")).filter(Boolean).join(";");
+  const g = t.legs.map((l, i) => (l.m === "own" && l.est && !(l.dep && l.arr) ? i + "." + l.est + "." + encodeURIComponent(l.what || "") : "")).filter(Boolean).join(";");
   const k = t.legs.map((l, i) => (isTransit(l.m) && l.pick ? i + "." + Math.round(Date.parse(l.pick) / 60000).toString(36) : "")).filter(Boolean).join(";");
-  return `#/viaggio?d=${t.date}&h=${t.start.replace(":", "")}&p=${p}&m=${t.legs.map((l) => CODE[l.m]).join("")}${o ? "&o=" + o : ""}${k ? "&k=" + k : ""}`;
+  return `#/viaggio?d=${t.date}&h=${t.start.replace(":", "")}&p=${p}&m=${t.legs.map((l) => CODE[l.m]).join("")}${o ? "&o=" + o : ""}${g ? "&e=" + g : ""}${k ? "&k=" + k : ""}`;
 }
 export function decodeTrip(hash) {
   const m = /^#\/viaggio\?(.+)$/.exec(String(hash || "")); if (!m) return null;
@@ -72,6 +75,10 @@ export function decodeTrip(hash) {
     const [i, d, a, w] = x.split("."), l = legs[+i], D = hh.exec(d || ""), A = hh.exec(a || "");
     if (l && l.m === "own" && D && A) Object.assign(l, { dep: D[1] + ":" + D[2], arr: A[1] + ":" + A[2], what: un(w).slice(0, 40) });
   }
+  for (const x of String(q.e || "").split(";")) {
+    const [i, n, w] = x.split("."), l = legs[+i];
+    if (l && l.m === "own" && !l.dep && +n > 0 && +n < 600) Object.assign(l, { est: Math.round(+n), what: un(w).slice(0, 40) });
+  }
   for (const x of String(q.k || "").split(";")) {
     const [i, k] = x.split("."), l = legs[+i], ms = parseInt(k, 36) * 60000;
     if (l && isTransit(l.m) && ms > 1.5e12 && ms < 4e12) l.pick = new Date(ms).toISOString();
@@ -85,10 +92,32 @@ export function goodIts(its, rules) {
   const v = (its || []).map((it) => ({ it, v: itinView(it, rules) })), ok = v.filter((x) => x.v.bike !== "no");
   return (ok.length ? ok : v.filter((x) => x.v.askBus)).map((x) => x.it).sort((a, b) => Date.parse(a.arr) - Date.parse(b.arr) || Date.parse(b.dep) - Date.parse(a.dep));
 }
+/* an operator whose trains are in no open timetable (rules.gaps: Trenitalia Tper, 31/12/2026: Ravenna had no train at all).
+   For a stretch that touches its area -> { gap, side, hub, est }: side "in" = both ends inside, "from" / "to" = one end, and
+   then the hub where the trains we know start. est = minutes on the train, from the distance; EST_WAIT = waiting for it */
+export const EST_WAIT = 30;
+const estMin = (p, q) => Math.max(10, Math.round(havKm(p.lat, p.lon, q.lat, q.lon) * 1.15 / 65 * 60 / 5) * 5);
+export function gapOn(rules, a, b) {
+  for (const gap of (rules && rules.gaps) || []) {
+    const inside = (p) => gap.boxes.some((x) => p.lat >= x[0] && p.lon >= x[1] && p.lat <= x[2] && p.lon <= x[3]), A = inside(a), B = inside(b);
+    if (A && B) return { gap, side: "in", hub: null, est: estMin(a, b) };
+    if (!A && !B) continue;
+    const end = A ? a : b, hub = gap.hubs.map(([name, lat, lon]) => ({ name, lat, lon, st: true })).find((h) => havKm(h.lat, h.lon, end.lat, end.lon) > 5);
+    if (hub) return { gap, side: A ? "from" : "to", hub, est: estMin(end, hub) };
+  }
+  return null;
+}
+/* that stretch with the operator's train in it; the rest keeps its way */
+export function viaGap(t, i, x) {
+  const own = { m: "own", what: x.gap.what, est: x.est }, m = isTransit(t.legs[i].m) ? t.legs[i].m : "train";
+  if (x.side === "in") return { ...t, legs: t.legs.map((l, k) => (k === i ? own : l)) };
+  const n = insertPt(t, i, x.hub, [m, m]), k = x.side === "from" ? i : i + 1;
+  return { ...n, legs: n.legs.map((l, j) => (j === k ? own : l)) };
+}
 /* the clock along the trip. got(i, ready) = what is known of a stretch that starts at `ready`: { min, km, gain } ridden, { its }
    for journeys, { err: true } when there is none, null while it is being asked.
    -> one entry per stretch: { ready, dep, arr, day, state } ("ok"; "wait" = this one or something before it is not known yet;
-   "none" = no road or no journey; "late" = the hour the rider wrote is before they get there; "edit" = own stretch without hours).
+   "none" = no road or no journey; "late" = the hour the rider wrote is before they get there; "est" = an hour we guessed; "edit" = own stretch without hours).
    To a platform the rider comes BUFFER_MIN early, except from where the day starts */
 export function clock(t, got) {
   const out = []; let now = at(t.date, t.start), known = true, fresh = true;
@@ -105,7 +134,8 @@ export function clock(t, got) {
     if (g && g.err) e.state = "none";
     else if (l.m === "bike") { if (g && g.min != null) Object.assign(e, { state: "ok", dep: now, arr: now + g.min * 60000, km: g.km || 0, gain: g.gain || 0, min: g.min }); }
     else if (l.m === "own") {
-      if (!l.dep || !l.arr) e.state = "edit";
+      if ((!l.dep || !l.arr) && l.est) Object.assign(e, { state: "est", dep: now + (fresh ? 0 : BUFFER_MIN * 60000), arr: now + (EST_WAIT + l.est) * 60000 });
+      else if (!l.dep || !l.arr) e.state = "edit";
       else { const d = dayStr(new Date(now)), a = at(d, l.dep), b = at(d, l.arr); Object.assign(e, { state: a < now - 60000 ? "late" : "ok", dep: a, arr: b < a ? at(d, l.arr, 1) : b }); }
     } else if (g && g.its) {
       const can = g.its.filter((it) => Date.parse(it.dep) >= ready - 60000), it = can.find((x) => same(x.dep, l.pick)) || can[0];

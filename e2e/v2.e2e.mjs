@@ -259,7 +259,7 @@ if (chromium) {
       await page.goto(BASE_URL + "#/mappa");
       await page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot"), null, { timeout: 45000 });
       const cam = () => page.evaluate(() => { const c = window.__map.getCenter(); return [c.lng, c.lat, window.__map.getZoom(), window.__map.getPitch()].map((x) => +x.toFixed(2)); });
-      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=126", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
+      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=127", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
       const dot = async (other) => {   // a dot with nothing of the app on top of it
         const at = await page.waitForFunction((other) => { const m = window.__map, k = m.getCanvas().getBoundingClientRect(); if (m.isMoving()) return null;
           for (const f of m.queryRenderedFeatures({ layers: ["c-dot"] })) { const q = m.project(f.geometry.coordinates), p = { x: q.x + k.left, y: q.y + k.top };

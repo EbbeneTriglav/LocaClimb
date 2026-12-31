@@ -4,6 +4,10 @@
  * Cycling words as Spanish riders use them: puerto / subida, vertiente, desnivel, pendiente, cima, ruta.
  */
 export const DICT_ES = {
+  // Trenitalia Tper: trains in no open timetable (data/rail_bike_rules.json gaps)
+  "poi treno fino a": "luego tren hasta", "Gli orari Tper non li abbiamo: il primo tratto è una stima": "No tenemos los horarios Tper: el primer tramo es una estimación", "Usa un regionale Tper": "Usar un regional Tper", "Orario stimato": "Horario estimado",
+  "Guarda quello vero e scrivilo qui sopra: il resto del viaggio si aggiorna.": "Mira el real y escríbelo arriba: el resto del viaje se actualiza.", "Nessun treno arriva entro un'ora di bici da questa tappa.": "Ningún tren llega a menos de una hora en bici de esta parada.", "Trova la stazione più comoda": "Buscar la estación más cómoda", "Dove scendi?": "¿Dónde bajas?",
+  "Supplemento bici 3,50 € al giorno": "Suplemento de bici 3,50 € al día", "In Emilia-Romagna quasi tutti i regionali sono di Trenitalia Tper e non sono nei nostri orari: ne passano molti di più di quelli che vedi qui. La bici sale sui treni col simbolo della bici.": "En Emilia-Romaña casi todos los regionales son de Trenitalia Tper y no están en nuestros horarios: pasan muchos más de los que ves aquí. La bici sube en los trenes con el símbolo de la bici.",
   // "Bici + treno": buses
   "Fuori stagione il portabici può mancare: chiedi all'operatore prima di partire.": "Fuera de temporada puede faltar el portabicis: pregunta al operador antes de salir.",
   // bike rules of the operators (data/rail_bike_rules.json)

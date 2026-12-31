@@ -2,8 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, viaLine, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
-import { itinView, bikeRule, planUrl } from "../v2/lib/transit.mjs";
+import { newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, viaLine, encodeTrip, decodeTrip, goodIts, clock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, gapOn, viaGap, firstDate, at, dayStr } from "../v2/lib/trip.mjs";
+import { itinView, bikeRule, planUrl, nice } from "../v2/lib/transit.mjs";
 
 const RULES = JSON.parse(readFileSync(new URL("../data/rail_bike_rules.json", import.meta.url), "utf8"));
 const BG = { lat: 45.6983, lon: 9.6773, name: "Bergamo" }, TIR = { lat: 46.2155, lon: 10.1665, name: "Tirano" }, STE = { lat: 46.5286, lon: 10.453, name: "Passo dello Stelvio" }, BOR = { lat: 46.468, lon: 10.372, name: "Bormio" };
@@ -110,4 +110,23 @@ test("beyond the timetables: the same weekday inside them, carried to the day as
   assert.equal(it.dep, T("08:00")); assert.equal(it.legs[0].stops[0].arr, T("08:00"));
   assert.equal(firstDate(new Date(at(D, "07:00"))), D);
   assert.equal(firstDate(new Date(at(D, "21:00"))), dayStr(new Date(at(D, "12:00", 1))));
+});
+
+test("Emilia-Romagna: the Tper trains are in no timetable, the page says so and guesses them (Rick, Reggio Emilia - Resia)", () => {
+  const RE = { lat: 44.6983, lon: 10.6312, name: "Reggio Emilia" }, BO = { lat: 44.4939, lon: 11.3427, name: "Bologna" }, ME = { lat: 46.6727, lon: 11.1498, name: "Merano" }, SP = { lat: 44.111, lon: 9.813, name: "La Spezia" };
+  const x = gapOn(RULES, RE, ME); assert.equal(x.side, "from"); assert.equal(x.hub.name, "Bologna Centrale"); assert.ok(x.est >= 50 && x.est <= 80);
+  assert.equal(gapOn(RULES, ME, RE).side, "to"); assert.equal(gapOn(RULES, RE, BO).side, "in");
+  assert.equal(gapOn(RULES, BO, ME), null, "from Bologna the trains are Trenitalia's"); assert.equal(gapOn(RULES, SP, ME), null); assert.equal(gapOn(RULES, BG, TIR), null);
+  const t = viaGap({ ...newTrip([RE, ME], D), legs: [{ m: "train" }] }, 0, x);
+  assert.deepEqual(t.pts.map((p) => p.name), ["Reggio Emilia", "Bologna Centrale", "Merano"]); assert.deepEqual(t.legs, [{ m: "own", what: "Regionale Tper", est: x.est }, { m: "train" }]);
+  assert.deepEqual(viaGap({ ...newTrip([ME, RE], D), legs: [{ m: "train" }] }, 0, gapOn(RULES, ME, RE)).legs.map((l) => l.m), ["train", "own"]);
+  assert.deepEqual(decodeTrip(encodeTrip(t)), t);
+  const ck = clock(t, () => null); assert.equal(ck.legs[0].state, "est"); assert.equal(ck.legs[0].arr, at(D, "08:00") + (30 + x.est) * 60000); assert.equal(ck.legs[1].ready, ck.legs[0].arr + 600000);
+  t.legs[0] = { ...t.legs[0], dep: "08:10", arr: "09:05" }; assert.equal(clock(t, () => null).legs[0].state, "ok");
+  assert.equal(viaGap({ ...newTrip([RE, BO], D), legs: [{ m: "train" }] }, 0, gapOn(RULES, RE, BO)).pts.length, 2);
+});
+
+test("station names in capitals are written as on the signs", () => {
+  assert.equal(nice("REGGIO EMILIA"), "Reggio Emilia"); assert.equal(nice("BOLOGNA C.LE"), "Bologna C.le"); assert.equal(nice("S.BENEDETTO DEL TRONTO"), "S.Benedetto del Tronto");
+  assert.equal(nice("Ponte S.Pietro"), "Ponte S.Pietro"); assert.equal(nice("OEBB"), "OEBB"); assert.equal(nice(""), "");
 });

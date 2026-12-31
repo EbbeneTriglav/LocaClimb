@@ -9,12 +9,16 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=126";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=127";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
 
 export const DICT = {
+  // Trenitalia Tper: trains in no open timetable (data/rail_bike_rules.json gaps)
+  "poi treno fino a": "then train to", "Gli orari Tper non li abbiamo: il primo tratto è una stima": "We do not have the Tper timetable: the first stretch is a guess", "Usa un regionale Tper": "Use a Tper regional train", "Orario stimato": "Estimated times",
+  "Guarda quello vero e scrivilo qui sopra: il resto del viaggio si aggiorna.": "Check the real one and enter it above: the rest of the trip follows.", "Nessun treno arriva entro un'ora di bici da questa tappa.": "No train gets within an hour's ride of this stop.", "Trova la stazione più comoda": "Find the handiest station", "Dove scendi?": "Where do you get off?",
+  "Supplemento bici 3,50 € al giorno": "Bike supplement €3.50 a day", "In Emilia-Romagna quasi tutti i regionali sono di Trenitalia Tper e non sono nei nostri orari: ne passano molti di più di quelli che vedi qui. La bici sale sui treni col simbolo della bici.": "In Emilia-Romagna almost all regional trains are run by Trenitalia Tper and are not in our timetables: there are many more than you see here. Bikes are allowed on trains with the bike symbol.",
   // "Bici + treno": buses
   "Fuori stagione il portabici può mancare: chiedi all'operatore prima di partire.": "Out of season the bike rack may be missing: ask the operator before you leave.",
   // bike rules of the operators (data/rail_bike_rules.json)

@@ -4,7 +4,7 @@
  * Transitous, HERE as the fallback), already in one shape; whether a bike may ride along comes from
  * data/rail_bike_rules.json, because no timetable says it (Italian feeds leave bikes_allowed empty).
  */
-import { havKm } from "./climb.mjs?v=126";
+import { havKm } from "./climb.mjs?v=127";
 
 export const TRANSIT = "/api/transit";
 export const MIN_KM = 25;          // shorter than this from home to the first stop: no train offered
@@ -94,6 +94,11 @@ export function bikeRule(leg, rules) {
   return { bike: "check", price: "", note: "Controlla sull'orario se il treno porta bici montate.", op: (leg && leg.agency) || "", ticket: "" };
 }
 
+/* the feeds write some stations in capitals (REGGIO EMILIA, BOLOGNA C.LE): as on the signs, "Reggio Emilia" */
+export function nice(s) {
+  const t = String(s || ""); if (t !== t.toUpperCase() || !/[A-ZÀ-Ý]{3}/.test(t) || (t.length < 5 && !/ /.test(t))) return t;
+  return t.toLowerCase().replace(/(^|[\s.'’/-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\.Le\b/g, ".le").replace(/ (Di|Del|Della|Dei|Delle|In|Al|A|E|Sul) /g, (m) => m.toLowerCase());
+}
 export const rides = (it) => ((it && it.legs) || []).filter((l) => l.cat !== "self");
 /* an itinerary as the Giro shows it: the worst bike rule of its trains decides; a bus in the middle = no bike */
 export function itinView(it, rules) {
@@ -107,8 +112,8 @@ export function itinView(it, rules) {
   const b = it.legs && it.legs[0], ride = b && /^(BIKE|bicycle)$/i.test(b.mode || "") ? Math.round((Date.parse(b.arr) - Date.parse(b.dep)) / 60000) : 0;
   return {
     ride: ride >= 5 ? ride : 0, leave: it.dep, home: it.arr,
-    dep: first ? first.dep : it.dep, arr: last ? last.arr : it.arr, from: first && first.from ? first.from.name : "", to: last && last.to ? last.to.name : "",
-    names: rs.map((l) => [l.name, l.agency].filter(Boolean).join(" ")).filter((x, i, a) => a.indexOf(x) === i).join(" + "),
+    dep: first ? first.dep : it.dep, arr: last ? last.arr : it.arr, from: first && first.from ? nice(first.from.name) : "", to: last && last.to ? nice(last.to.name) : "",
+    names: rs.map((l) => [l.name, nice(l.agency)].filter(Boolean).join(" ")).filter((x, i, a) => a.indexOf(x) === i).join(" + "),
     changes: Math.max(0, rs.length - 1), bike: worst.bike, rule: worst, askBus: bus && other.every((l) => bikeRule(l, rules).ask || bikeRule(l, rules).bike !== "no"),
     prices: per.map((r) => r.price).filter((x, i, a) => x && a.indexOf(x) === i),
     tickets: per.filter((r) => r.ticket).map((r) => ({ op: r.op, url: r.ticket })).filter((x, i, a) => a.findIndex((y) => y.url === x.url) === i)

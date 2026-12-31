@@ -5,50 +5,50 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=126";
-import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=126";
-import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=126";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=126";
-import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=126";
-import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=126";
-import { guide, radioSamples } from "./lib/guide.mjs?v=126";
-import { icon } from "./lib/icons.mjs?v=126";
-import { poisNear } from "./lib/poi.mjs?v=126";
-import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=126";
-import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=126";
-import { PROFILES, MAX_STOPS, legKey, joinLegs, isLong, cutPoints, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, ascent, encodeTrack, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap, readHints } from "./lib/route.mjs?v=126";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=126";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=126";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=126";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_SOURCE, trafficLayers, roadSigns } from "./lib/maps.mjs?v=126";
-import { watchBasemap } from "./lib/basewatch.mjs?v=126";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud, getPerson, myPersonName, savePerson, closePerson, shareRide, unshareRide, getShared, approvedOf } from "./lib/diary.mjs?v=126";
-import { cleanName, nameProblem, personHash, parsePersonHash, personDoc, packClimbs, readPerson, trimRide, MAX as PERSON_MAX } from "./lib/people.mjs?v=126";
-import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=126";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=126";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=126";
-import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=126";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=126";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS, linkDoor, androidLink, doorHash } from "./lib/install.mjs?v=126";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=126";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=126";
-import { HOURS as LIVE_HOURS, POLL_MS, OLD_MS, secret, seal, unseal, liveHash, parseLiveHash, packFix, goodFix, dueToSend, ageOf } from "./lib/live.mjs?v=126";
-import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace } from "./lib/place.mjs?v=126";
-import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=126";
-import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=126";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=126";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=126";
-import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=126";
-import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=126";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=126";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=126";
-import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=126";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=126";
-import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance, joinAt, joinLine, hintsOnTrack, spokenDist } from "./lib/nav.mjs?v=126";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=126";
-import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, mateSpot, spread, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=126";
-import { rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=126";
-import { MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine } from "./lib/trip.mjs?v=126";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=127";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=127";
+import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=127";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=127";
+import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=127";
+import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=127";
+import { guide, radioSamples } from "./lib/guide.mjs?v=127";
+import { icon } from "./lib/icons.mjs?v=127";
+import { poisNear } from "./lib/poi.mjs?v=127";
+import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=127";
+import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=127";
+import { PROFILES, MAX_STOPS, legKey, joinLegs, isLong, cutPoints, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, ascent, encodeTrack, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap, readHints } from "./lib/route.mjs?v=127";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=127";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=127";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=127";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_SOURCE, trafficLayers, roadSigns } from "./lib/maps.mjs?v=127";
+import { watchBasemap } from "./lib/basewatch.mjs?v=127";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud, getPerson, myPersonName, savePerson, closePerson, shareRide, unshareRide, getShared, approvedOf } from "./lib/diary.mjs?v=127";
+import { cleanName, nameProblem, personHash, parsePersonHash, personDoc, packClimbs, readPerson, trimRide, MAX as PERSON_MAX } from "./lib/people.mjs?v=127";
+import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=127";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=127";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=127";
+import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=127";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=127";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS, linkDoor, androidLink, doorHash } from "./lib/install.mjs?v=127";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=127";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=127";
+import { HOURS as LIVE_HOURS, POLL_MS, OLD_MS, secret, seal, unseal, liveHash, parseLiveHash, packFix, goodFix, dueToSend, ageOf } from "./lib/live.mjs?v=127";
+import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace } from "./lib/place.mjs?v=127";
+import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=127";
+import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=127";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=127";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=127";
+import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=127";
+import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=127";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=127";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=127";
+import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=127";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=127";
+import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance, joinAt, joinLine, hintsOnTrack, spokenDist } from "./lib/nav.mjs?v=127";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=127";
+import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, mateSpot, spread, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=127";
+import { nice, rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=127";
+import { MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine, gapOn, viaGap, EST_WAIT } from "./lib/trip.mjs?v=127";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -3911,7 +3911,7 @@ async function askLeg(i, ready) {
   const last = r.its.length ? Math.max(...r.its.map((x) => Date.parse(x.dep))) : 0;
   if (!its.length && last) { r = await askPlan(a, b, new Date(last + 60000).toISOString(), opt); its = goodIts(r.its, TRULES); }   // only trains without bikes: the next ones
   if (l.pick && Date.parse(l.pick) > from && its.length && !its.some((x) => Math.abs(Date.parse(x.dep) - Date.parse(l.pick)) < 60000)) its = mergeIts(its, goodIts((await askPlan(a, b, new Date(Date.parse(l.pick) - 60000).toISOString(), opt)).its, TRULES));
-  return its.length ? { its, src: r.src, like: r.like } : { err: true, down: r.down };
+  return its.length ? { its, src: r.src, like: r.like } : { err: true, down: r.down, empty: !r.its.length };
 }
 const mergeIts = (a, b) => [...a, ...b.filter((x) => !a.some((y) => y.dep === x.dep && y.arr === x.arr))].sort((x, y) => Date.parse(x.dep) - Date.parse(y.dep) || Date.parse(x.arr) - Date.parse(y.arr));
 function tripAsk(i, ready) {
@@ -3994,7 +3994,12 @@ function paintForm() {
 async function tripPropose() {
   const a = TRIP.a, b = TRIP.b, P = TRIP.prop = { busy: true, opts: [] }; paintTimeline();
   $("#tMain").scrollIntoView({ block: "start", behavior: "smooth" });
-  const { opts } = await trainOptions(a, b, new Date(at(TRIP.date, TRIP.start)).toISOString(), 4);
+  const t0 = at(TRIP.date, TRIP.start), { opts } = await trainOptions(a, b, new Date(t0).toISOString(), 4), x = gapOn(TRULES, a, b);
+  // from an area whose trains we do not have (Emilia-Romagna): also with one of them to the hub, its hours guessed and said
+  if (x && x.side === "from") {
+    const far = await trainOptions(x.hub, b, new Date(t0 + (EST_WAIT + x.est + BUFFER_MIN) * 60000).toISOString(), 3), best = far.opts[0];
+    if (best && (!opts.length || best.eta < opts[0].eta - 15 * 60000)) opts.unshift({ ...best, gap: x });
+  }
   if (TRIP.prop !== P) return;
   Object.assign(P, { busy: false, opts: opts.slice(0, 4) }); paintTimeline();
 }
@@ -4002,7 +4007,7 @@ function propHtml() {
   const P = TRIP.prop;
   if (!P) return `<div class="tempty"><h2>Come funziona</h2><ol><li>Scegli da dove parti e dove vuoi arrivare: una salita, un paese, una stazione.</li><li>Ti proponiamo le stazioni da cui conviene pedalare.</li><li>Poi cambi tu, tratto per tratto: scendi prima, prendi il treno dopo, dormi in un paese, torna da un'altra stazione.</li></ol></div>`;
   if (P.busy) return `<h2>Come ci arrivi</h2><p class="note">Cerco stazioni e treni…</p>`;
-  const card = (o, i) => { const v = itinView(o.its[0], TRULES); return `<button type="button" class="topt" data-prop="${i}"><span class="tri" aria-hidden="true">${ICON.train}</span><span class="tot" data-noi18n><b>${esc(tr("Treno fino a"))} ${esc(o.st.name)}</b><small>${hm(v.leave)} → ${hm(v.arr)}${o.st.road != null ? ` · ${esc(tr("poi"))} ${num(o.st.road, 0)} km ${esc(tr("in bici"))}` : ""}</small><small>${esc(tr("A destinazione verso le"))} ${clk(o.eta)}</small></span><span class="go" aria-hidden="true">›</span></button>`; };
+  const card = (o, i) => { const v = itinView(o.its[0], TRULES); return `<button type="button" class="topt" data-prop="${i}"><span class="tri" aria-hidden="true">${ICON.train}</span><span class="tot" data-noi18n><b>${o.gap ? esc(o.gap.gap.what) + " " + esc(tr("fino a")) + " " + esc(o.gap.hub.name) + ", " + esc(tr("poi treno fino a")) : esc(tr("Treno fino a"))} ${esc(nice(o.st.name))}</b><small>${o.gap ? esc(tr("da")) + " " + esc(o.gap.hub.name) + " " : ""}${hm(v.leave)} → ${hm(v.arr)}${o.st.road != null ? ` · ${esc(tr("poi"))} ${num(o.st.road, 0)} km ${esc(tr("in bici"))}` : ""}</small>${o.gap ? `<small>${esc(tr("Gli orari Tper non li abbiamo: il primo tratto è una stima"))}</small>` : ""}<small>${esc(tr("A destinazione verso le"))} ${clk(o.eta)}</small></span><span class="go" aria-hidden="true">›</span></button>`; };
   return `<h2>Come ci arrivi</h2>${P.opts.length ? "" : `<p class="note">Nessun treno con la bici trovato per quell'ora. Puoi comporre il viaggio a mano.</p>`}${P.opts.map(card).join("")}
     <button type="button" class="topt" data-prop="-1"><span class="tri b" aria-hidden="true">${icon("route", 22)}</span><span class="tot"><b>Tutto in bici</b><small>Poi puoi tagliare un pezzo in treno</small></span><span class="go" aria-hidden="true">›</span></button>`;
 }
@@ -4015,7 +4020,8 @@ function paintTimeline() {
     el.innerHTML = propHtml();
     el.querySelectorAll("[data-prop]").forEach((b) => b.addEventListener("click", () => {
       const o = TRIP.prop.opts[+b.dataset.prop], base = newTrip([TRIP.a, TRIP.b], TRIP.date, TRIP.start);
-      tripSet(o ? { ...base, pts: [base.pts[0], { lat: o.st.lat, lon: o.st.lon, name: o.st.name, st: true }, base.pts[1]], legs: [{ m: "train" }, { m: "bike" }] } : base); paintForm(); panel.scrollTop = 0;
+      const n = o && { ...base, pts: [base.pts[0], { lat: o.st.lat, lon: o.st.lon, name: nice(o.st.name), st: true }, base.pts[1]], legs: [{ m: "train" }, { m: "bike" }] };
+      tripSet(o ? (o.gap ? viaGap(n, 0, o.gap) : n) : base); paintForm(); panel.scrollTop = 0;
     }));
     return;
   }
@@ -4044,6 +4050,7 @@ function legCard(i) {
   const t = TRIP.t, l = t.legs[i], e = TRIP.ck.legs[i], g = l.m === "own" ? null : e.ready != null || l.m === "bike" ? TRIP.got.get(tripKey(i, e.ready)) : null;
   const seg = `<div class="sides tway" role="group" aria-label="Come fai questo tratto">${WAYS.map(([k, n]) => `<button type="button" data-way="${i}.${k}" aria-pressed="${l.m === k}">${n}</button>`).join("")}</div>`;
   const known = lineBetween(TRULES, t.pts[i], t.pts[i + 1]).map(({ line: m, a, b }) => `<div class="tline2"><p class="note small"><b data-noi18n>${esc(m.name)}</b> <span>${esc(m.note)}</span></p><div class="tacts"><a class="linkbtn" href="${esc(m.url)}" target="_blank" rel="noopener">Orari ufficiali</a>${l.m === "own" ? "" : `<button type="button" class="linkbtn" data-own="${i}" data-noi18n>${esc(tr("Usalo"))} ${esc(a.name)} → ${esc(b.name)}</button>`}</div></div>`).join("");
+  const x = l.m === "bike" ? null : gapOn(TRULES, t.pts[i], t.pts[i + 1]), tper = x && (l.m !== "own" || l.what === x.gap.what) ? `<div class="tline2"><p class="note small"><b data-noi18n>${esc(x.gap.name)}.</b> <span>${esc(x.gap.note)}</span></p><div class="tacts">${l.m === "own" ? "" : `<button type="button" class="linkbtn" data-gap="${i}" data-noi18n>${esc(tr("Usa un regionale Tper"))}${x.hub ? " " + esc(tr(x.side === "from" ? "fino a" : "da")) + " " + esc(x.hub.name) : ""}</button>`}<a class="linkbtn" href="${esc(x.gap.url)}" target="_blank" rel="noopener">Orari ufficiali</a></div></div>` : "";
   const cut = `<button type="button" class="linkbtn" data-cut="${i}">Scegli le stazioni</button>`, ins = `<button type="button" class="linkbtn" data-ins="${i}">Tappa in mezzo</button>`;
   if (l.m === "bike") {
     const first = !i || t.legs[i - 1].m !== "bike" || t.pts[i].night;
@@ -4051,19 +4058,19 @@ function legCard(i) {
     return `${seg}${body}<div class="tacts">${first && g && g.min != null ? `<a class="linkbtn" href="#/giro?p=${esc(encodeURIComponent(encodeStops(rideRun(i))))}">Apri nel Giro</a>` : ""}<button type="button" class="linkbtn" data-cut="${i}">Taglia un pezzo in treno</button>${ins}</div>${known}`;
   }
   if (l.m === "own") return `${seg}<form class="town" data-ownf="${i}"><label><small>Mezzo</small><input name="what" maxlength="40" value="${esc(l.what || "")}" placeholder="Es.: bus, navetta, auto"></label><label><small>Parte</small><input name="dep" type="time" value="${esc(l.dep || "")}"></label><label><small>Arriva</small><input name="arr" type="time" value="${esc(l.arr || "")}"></label></form>
-    ${e.state === "late" ? `<p class="note bad">A quell'ora non sei ancora arrivato qui: scegli una partenza più tardi.</p>` : e.state === "edit" ? `<p class="note small">Scrivi gli orari: il resto del viaggio si aggiorna.</p>` : ""}${known}`;
+    ${e.state === "late" ? `<p class="note bad">A quell'ora non sei ancora arrivato qui: scegli una partenza più tardi.</p>` : e.state === "edit" ? `<p class="note small">Scrivi gli orari: il resto del viaggio si aggiorna.</p>` : e.state === "est" ? `<p class="note small" data-noi18n><b>${esc(tr("Orario stimato"))}: ${clk(e.dep)} → ${clk(e.arr)}</b>. ${esc(tr("Guarda quello vero e scrivilo qui sopra: il resto del viaggio si aggiorna."))}</p>` : ""}${tper}${known}`;
   if (e.ready == null) return `${seg}<p class="note">Aspetto l'orario del tratto prima.</p>`;
   if (!g) return `${seg}<p class="note">Cerco gli orari…</p>`;
-  if (!e.it) return `${seg}<p class="note">${g.down ? "Gli orari non rispondono." : l.m === "train" ? "Nessun treno che porta la bici da qui a quell'ora. Prova «Treno + bus» o un'altra stazione." : "Nessun treno o bus trovato da qui a quell'ora."} <button type="button" class="linkbtn" data-again="${i}">Riprova</button></p><div class="tacts">${cut}${ins}</div>${known}`;
+  if (!e.it) return `${seg}<p class="note">${g.down ? "Gli orari non rispondono." : g.empty ? "Nessun treno arriva entro un'ora di bici da questa tappa." : l.m === "train" ? "Nessun treno che porta la bici da qui a quell'ora. Prova «Treno + bus» o un'altra stazione." : "Nessun treno o bus trovato da qui a quell'ora."} <button type="button" class="linkbtn" data-again="${i}">Riprova</button></p><div class="tacts">${g.empty ? `<button type="button" class="linkbtn" data-find="${i}">Trova la stazione più comoda</button>` : ""}${cut}${ins}</div>${tper}${known}`;
   const v = itinView(e.it, TRULES), [tone, word] = PILL[v.bike] || PILL.check, off = getOff(e.it), open = TRIP.open.has(i), tail = e.it.legs[e.it.legs.length - 1];
   const home = tail && tail.cat === "self" && /^(BIKE|bicycle)$/i.test(tail.mode || "") ? Math.round((Date.parse(tail.arr) - Date.parse(tail.dep)) / 60000) : 0;
-  const rideRow = (r) => `<li data-noi18n><span>${hm(r.dep)} → ${hm(r.arr)}</span><span><b>${esc(r.from.name)} → ${esc(r.to.name)}</b><small>${esc([r.name, r.agency].filter(Boolean).join(" · "))}</small></span></li>`;
+  const rideRow = (r) => `<li data-noi18n><span>${hm(r.dep)} → ${hm(r.arr)}</span><span><b>${esc(nice(r.from.name))} → ${esc(nice(r.to.name))}</b><small>${esc([r.name, nice(r.agency)].filter(Boolean).join(" · "))}</small></span></li>`;
   return `${seg}${g.like ? `<p class="note small">Orario indicativo: per quel giorno gli orari non sono ancora usciti.</p>` : ""}${v.ride ? `<p class="note small" data-noi18n>${esc(tr("Parti alle"))} <b>${hm(v.leave)}</b>: ${v.ride} min ${esc(tr("in bici fino a"))} ${esc(v.from)}</p>` : ""}
     <ul class="trides">${rides(e.it).map(rideRow).join("")}</ul>${home >= 5 ? `<p class="note small" data-noi18n>${esc(tr("Poi"))} ${home} min ${esc(tr("in bici dalla stazione"))}</p>` : ""}
     <p class="trb"><span class="pill ${tone}">${word}</span>${v.prices.length ? ` <small data-noi18n>${esc(v.prices.map((x) => tr(x)).join(" + "))}</small>` : ""}</p>${v.rule.note ? `<p class="note small mu">${esc(v.rule.note)}</p>` : ""}
-    ${off.length ? `<select class="toff" data-off="${i}" aria-label="Scendi prima"><option value="">Scendi prima…</option>${off.map((s, k) => `<option value="${k}" data-noi18n>${hm(s.arr)} ${esc(s.name)}</option>`).join("")}</select>` : ""}
+    ${off.length ? `<select class="toff" data-off="${i}" aria-label="Scendi prima"><option value="">Scendi prima…</option>${off.map((s, k) => `<option value="${k}" data-noi18n>${hm(s.arr)} ${esc(nice(s.name))}</option>`).join("")}</select>` : ""}
     <div class="tacts"><button type="button" class="linkbtn" data-more="${i}" aria-expanded="${open}">Altri orari</button>${cut}${v.tickets.map((x) => `<a class="linkbtn" href="${esc(x.url)}" target="_blank" rel="noopener" data-noi18n>${esc(tr("Biglietto"))} ${esc(x.op)}</a>`).join("")}</div>
-    ${open ? `<div class="tmore">${e.can.map((it, k) => { const w = itinView(it, TRULES); return `<button type="button" data-pick="${i}.${k}" aria-pressed="${it === e.it}" data-noi18n><b>${hm(w.dep)} → ${hm(w.arr)}</b><small>${esc(w.from)} → ${esc(w.to)}${w.changes ? " · " + w.changes + " " + esc(tr(w.changes === 1 ? "cambio" : "cambi")) : ""}</small></button>`; }).join("")}<button type="button" class="linkbtn" data-later="${i}">Più tardi</button></div>` : ""}${known}`;
+    ${open ? `<div class="tmore">${e.can.map((it, k) => { const w = itinView(it, TRULES); return `<button type="button" data-pick="${i}.${k}" aria-pressed="${it === e.it}" data-noi18n><b>${hm(w.dep)} → ${hm(w.arr)}</b><small>${esc(w.from)} → ${esc(w.to)}${w.changes ? " · " + w.changes + " " + esc(tr(w.changes === 1 ? "cambio" : "cambi")) : ""}</small></button>`; }).join("")}<button type="button" class="linkbtn" data-later="${i}">Più tardi</button></div>` : ""}${tper}${known}`;
 }
 function wireTimeline(el) {
   const on = (attr, fn) => el.querySelectorAll(`[data-${attr}]`).forEach((b) => b.addEventListener("click", () => { const [i, k] = b.getAttribute("data-" + attr).split("."); fn(+i, k, b); }));
@@ -4080,14 +4087,16 @@ function wireTimeline(el) {
   });
   el.querySelectorAll("[data-off]").forEach((x) => x.addEventListener("change", () => {
     if (x.value === "") return;
-    const i = +x.dataset.off, s = getOff(TRIP.ck.legs[i].it)[+x.value], p = { lat: s.lat, lon: s.lon, name: s.name, st: true }, q = t.pts[i + 1];
+    const i = +x.dataset.off, s = getOff(TRIP.ck.legs[i].it)[+x.value], p = { lat: s.lat, lon: s.lon, name: nice(s.name), st: true }, q = t.pts[i + 1];
     tripSet(q.st && !q.night && t.legs[i + 1] && t.legs[i + 1].m === "bike" ? movePt(t, i + 1, p) : insertPt(t, i, p));
   }));
   on("wake", (i) => tripSet({ ...t, pts: t.pts.map((p, k) => (k === i ? { ...p, night: undefined } : p)) }));
   on("ins", (i) => { if (tripFull()) return; tripPlace("Dove passi?", [t.pts[i], t.pts[i + 1]], (p) => tripSet(insertPt(t, i, p))); });
   on("cut", (i) => tripStations(i));
+  on("gap", (i) => { if (!tripFull()) tripSet(viaGap(t, i, gapOn(TRULES, t.pts[i], t.pts[i + 1]))); });
+  on("find", (i) => tripFind(i));
   on("pt", (i) => tripPoint(i));
-  el.querySelectorAll("[data-ownf]").forEach((f) => { f.addEventListener("submit", (e) => e.preventDefault()); f.addEventListener("change", () => legSet(+f.dataset.ownf, { dep: f.dep.value, arr: f.arr.value, what: f.what.value.trim() })); });
+  el.querySelectorAll("[data-ownf]").forEach((f) => { f.addEventListener("submit", (e) => e.preventDefault()); f.addEventListener("change", () => legSet(+f.dataset.ownf, { ...(f.dep.value && f.arr.value ? { est: undefined } : {}), dep: f.dep.value, arr: f.arr.value, what: f.what.value.trim() })); });
   $("#tAdd").addEventListener("click", () => { if (tripFull()) return; tripPlace("Dove vai dopo?", [t.pts[t.pts.length - 1]], (p) => tripSet(addPt(t, p))); });
   const bk = $("#tBack"); if (bk) bk.addEventListener("click", () => { if (t.pts.length + 2 > MAX_PTS) return tripFull(true); tripSet(wayBack(t)); });
   $("#tShare").addEventListener("click", () => shareLink("Bici + treno · LocaRide", location.origin + location.pathname + encodeTrip(t)));
@@ -4123,7 +4132,7 @@ function tripPlace(title, around, done) {
     ul.innerHTML = txt.length > 1 ? (climbs.length ? `<li class="rh">Salite</li>` + climbs.map((c) => row({ lat: c.lat, lon: c.lon, name: c.name, id: c.id }, c.elevation ? c.elevation + " m" : "")).join("") : "")
       + (places.length ? `<li class="rh">Località</li>` + places.map((p) => row({ lat: p.lat, lon: p.lon, name: p.name }, p.sub)).join("") : "")
       + (!climbs.length && !places.length && asked === txt ? `<li class="rno">Non trovo niente con questo nome. Prova con il passo o con il paese più vicino.</li>` : "")
-      : `<li><button type="button" data-me><span>La mia posizione</span></button></li>` + sta.map((s) => `<li class="rh" data-noi18n>${esc(tr("Stazioni vicino a"))} ${esc(s.p.name)}</li>` + s.l.map((x) => row({ lat: x.lat, lon: x.lon, name: x.name, st: true }, num(x.km, x.km < 10 ? 1 : 0) + " km")).join("")).join("");
+      : `<li><button type="button" data-me><span>La mia posizione</span></button></li>` + sta.map((s) => `<li class="rh" data-noi18n>${esc(tr("Stazioni vicino a"))} ${esc(s.p.name)}</li>` + s.l.map((x) => row({ lat: x.lat, lon: x.lon, name: nice(x.name), st: true }, num(x.km, x.km < 10 ? 1 : 0) + " km")).join("")).join("");
   };
   const end = (p) => { closeDialog(); done(p); };
   ul.addEventListener("click", async (e) => {
@@ -4141,6 +4150,15 @@ function tripPlace(title, around, done) {
   findReady().then(() => { if (d.open) paint(); }); paint(); q.focus();
   around.forEach((p) => stationsBy(p).then((l) => { if (l.length) { sta.push({ p, l: l.slice(0, 6) }); if (q.isConnected && !q.value.trim()) paint(); } }));
 }
+/* a stretch that ends where no train goes (Passo Resia): the stations that get there soonest, the rest is ridden */
+async function tripFind(i) {
+  if (tripFull()) return;
+  const t = TRIP.t, head = `<div class="dh"><h2>Dove scendi?</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div>`;
+  const d = openDialog(`<div class="dform shr" id="tFind">${head}<p class="note">Cerco stazioni e treni…</p></div>`), { opts } = await trainOptions(t.pts[i], t.pts[i + 1], new Date(TRIP.ck.legs[i].ready).toISOString(), 5), el = $("#tFind");
+  if (!d.open || !el) return;
+  el.innerHTML = head + (opts.length ? opts.map((o, k) => { const v = itinView(o.its[0], TRULES); return `<button type="button" class="opt" data-st="${k}"><span data-noi18n><b>${esc(nice(o.st.name))}</b><small>${hm(v.leave)} → ${hm(v.arr)}${o.st.road != null ? ` · ${esc(tr("poi"))} ${num(o.st.road, 0)} km ${esc(tr("in bici"))}` : ""}</small></span></button>`; }).join("") : `<p class="note">Nessun treno con la bici trovato per quell'ora. Puoi comporre il viaggio a mano.</p>`);
+  el.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => { const s = opts[+b.dataset.st].st; closeDialog(); tripSet(insertPt(t, i, { lat: s.lat, lon: s.lon, name: nice(s.name), st: true }, ["train", "bike"])); }));
+}
 /* "from which station to which station" (Rick): the ones near the two ends of a stretch */
 async function tripStations(i) {
   if (TRIP.t.pts.length + 2 > MAX_PTS) return tripFull(true);
@@ -4149,7 +4167,7 @@ async function tripStations(i) {
   const [A, B] = await Promise.all([stationsBy(a), stationsBy(b, 60)]);
   const bx = $("#tStB"); if (!d.open || !bx) return;
   if (!A.length || !B.length) { bx.textContent = tr("Nessuna stazione vicina a uno dei due posti: aggiungi una tappa più vicina alla ferrovia."); return; }
-  const sel = (n, l, p) => `<label><span data-noi18n>${esc(tr(n === "a" ? "Sali a" : "Scendi a"))}</span><select name="${n}" data-noi18n>${l.slice(0, 40).map((s, k) => `<option value="${k}">${esc(s.name)} (${num(s.km, s.km < 10 ? 1 : 0)} km ${esc(tr("da"))} ${esc(p.name)})</option>`).join("")}</select></label>`;
+  const sel = (n, l, p) => `<label><span data-noi18n>${esc(tr(n === "a" ? "Sali a" : "Scendi a"))}</span><select name="${n}" data-noi18n>${l.slice(0, 40).map((s, k) => `<option value="${k}">${esc(nice(s.name))} (${num(s.km, s.km < 10 ? 1 : 0)} km ${esc(tr("da"))} ${esc(p.name)})</option>`).join("")}</select></label>`;
   bx.outerHTML = `<div class="tsta">${sel("a", A, a)}${sel("b", B, b)}</div><p class="note small">Fino alla prima stazione e dopo la seconda si va in bici.</p><button type="submit" class="btn pri">Usa queste stazioni</button>`;
   $("#tStF").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target, x = A[+f.a.value], y = B[+f.b.value];

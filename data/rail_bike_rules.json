@@ -1,5 +1,5 @@
 {
- "_note": "Bikes on trains, per operator, for the Giro 'Treno + bici' (v2/lib/transit.mjs bikeRule). Human-curated: every rule cites the operator page (or the article) it comes from and the day it was checked. 'match' is a case-insensitive regular expression on the agency name of the timetable (Transitous/HERE). 'regional' = regional and suburban trains, 'long' = high-speed and long-distance. bike: yes = an assembled bike rides with you (possibly with a ticket), reserve = only with a reservation, no = only folded or in a bag, check = depends on the train: look at the timetable. 'missing' = lines (also buses with a bike rack) that run but are not in the timetables we read: the Giro says so and links the operator, to riders who start inside 'home' [south, west, north, east]. 'bus' = the operator's buses ('lines': only those have a rack; an operator without 'bus' or a line not listed = no; 'months': first and last month with the rack, outside them = ask). 'areas' = another price when the train stays inside the box.",
+ "_note": "Bikes on trains, per operator, for the Giro 'Treno + bici' (v2/lib/transit.mjs bikeRule). Human-curated: every rule cites the operator page (or the article) it comes from and the day it was checked. 'match' is a case-insensitive regular expression on the agency name of the timetable (Transitous/HERE). 'regional' = regional and suburban trains, 'long' = high-speed and long-distance. bike: yes = an assembled bike rides with you (possibly with a ticket), reserve = only with a reservation, no = only folded or in a bag, check = depends on the train: look at the timetable. 'missing' = lines (also buses with a bike rack) that run but are not in the timetables we read: the Giro says so and links the operator, to riders who start inside 'home' [south, west, north, east]. 'gaps' = operators whose trains are in no open timetable (boxes, hub): the page says it and guesses the stretch. 'bus' = the operator's buses ('lines': only those have a rack; an operator without 'bus' or a line not listed = no; 'months': first and last month with the rack, outside them = ask). 'areas' = another price when the train stays inside the box.",
  "operators": [
   { "id": "trenord", "name": "Trenord", "match": "trenord",
     "regional": { "bike": "yes", "price": "Gratis in Lombardia", "note": "Solo sui treni col simbolo della bici, una bici a testa. Se il treno è pieno il capotreno può dire di no." },
@@ -55,5 +55,11 @@
     "stops": [["Tirano", 46.2155, 10.1665], ["Grosio", 46.2955, 10.2725], ["Sondalo", 46.3305, 10.3265], ["Bormio", 46.468, 10.372]],
     "home": [44.5, 8.0, 46.6, 10.9],
     "url": "https://www.busperego.com/", "source": "https://www.busperego.com/en/info-and-rules", "checked": "2026-12-31" }
+ ],
+ "gaps": [
+  { "id": "tper", "name": "Trenitalia Tper", "what": "Regionale Tper", "boxes": [[44.35, 9.35, 45.12, 12.45], [44.1, 10.85, 44.4, 12.5], [43.93, 12.2, 44.2, 12.76]],
+    "hubs": [["Bologna Centrale", 44.5057, 11.3432]],
+    "price": "Supplemento bici 3,50 € al giorno", "note": "In Emilia-Romagna quasi tutti i regionali sono di Trenitalia Tper e non sono nei nostri orari: ne passano molti di più di quelli che vedi qui. La bici sale sui treni col simbolo della bici.",
+    "url": "https://www.trenitaliatper.it/", "source": "https://www.tper.it/percorsi-orari/servizi-aggiuntivi", "checked": "2026-12-31" }
  ]
 }
