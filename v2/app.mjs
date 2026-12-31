@@ -4029,7 +4029,7 @@ function propHtml() {
   const P = TRIP.prop;
   if (!P) return `<div class="tempty"><h2>Come funziona</h2><ol><li>Scegli da dove parti e dove vuoi arrivare: una salita, un paese, una stazione.</li><li>Ti proponiamo le stazioni da cui conviene pedalare.</li><li>Poi cambi tu, tratto per tratto: scendi prima, prendi il treno dopo, dormi in un paese, torna da un'altra stazione.</li></ol></div>`;
   if (P.busy) return `<h2>Come ci arrivi</h2><p class="note">Cerco stazioni e treni…</p>`;
-  const card = (o, i) => { const v = itinView(o.its[0], TRULES); return `<button type="button" class="topt" data-prop="${i}"><span class="tri" aria-hidden="true">${ICON.train}</span><span class="tot" data-noi18n><b>${o.gap ? esc(o.gap.gap.what) + " " + esc(tr("fino a")) + " " + esc(o.gap.hub.name) + ", " + esc(tr("poi treno fino a")) : esc(tr("Treno fino a"))} ${esc(nice(o.st.name))}</b><small>${o.gap ? esc(tr("da")) + " " + esc(o.gap.hub.name) + " " : ""}${hm(o.gap ? v.dep : v.leave)} → ${hm(v.arr)}${o.st.road >= 1 ? ` · ${esc(tr("poi"))} ${num(o.st.road, 0)} km ${esc(tr("in bici"))}` : ""}</small>${o.gap ? `<small>${esc(tr("Gli orari Tper non li abbiamo: il primo tratto è una stima"))}</small>` : ""}${v.bike === "reserve" ? `<small>${esc(tr(PILL.reserve[1]))}</small>` : ""}<small>${esc(tr("A destinazione verso le"))} ${clk(o.eta)}</small></span><span class="go" aria-hidden="true">›</span></button>`; };
+  const card = (o, i) => { const v = itinView(o.its[0], TRULES); return `<button type="button" class="topt" data-prop="${i}"><span class="tri" aria-hidden="true">${ICON.train}</span><span class="tot" data-noi18n><b>${o.gap ? esc(o.gap.gap.what) + " " + esc(tr("fino a")) + " " + esc(o.gap.hub.name) + ", " + esc(tr("poi treno fino a")) : esc(tr("Treno fino a"))} ${esc(nice(o.st.name, true))}</b><small>${o.gap ? esc(tr("da")) + " " + esc(o.gap.hub.name) + " " : ""}${hm(o.gap ? v.dep : v.leave)} → ${hm(v.arr)}${o.st.road >= 1 ? ` · ${esc(tr("poi"))} ${num(o.st.road, 0)} km ${esc(tr("in bici"))}` : ""}</small>${o.gap ? `<small>${esc(tr("Gli orari Tper non li abbiamo: il primo tratto è una stima"))}</small>` : ""}${v.bike === "reserve" ? `<small>${esc(tr(PILL.reserve[1]))}</small>` : ""}<small>${esc(tr("A destinazione verso le"))} ${clk(o.eta)}</small></span><span class="go" aria-hidden="true">›</span></button>`; };
   return `<h2>Come ci arrivi</h2>${P.opts.length ? "" : P.down ? `<p class="note">Gli orari non rispondono.</p>` : `<p class="note">Nessun treno con la bici trovato per quell'ora. Puoi comporre il viaggio a mano.</p>`}${P.opts.map(card).join("")}
     <button type="button" class="topt" data-prop="-1"><span class="tri b" aria-hidden="true">${icon("route", 22)}</span><span class="tot"><b>Tutto in bici</b><small>Poi puoi tagliare un pezzo in treno</small></span><span class="go" aria-hidden="true">›</span></button>`;
 }
@@ -4042,7 +4042,7 @@ function paintTimeline() {
     el.innerHTML = propHtml();
     el.querySelectorAll("[data-prop]").forEach((b) => b.addEventListener("click", () => {
       const o = TRIP.prop.opts[+b.dataset.prop], base = newTrip([TRIP.a, TRIP.b], TRIP.date, TRIP.start);
-      const n = o && { ...base, pts: [base.pts[0], { lat: o.st.lat, lon: o.st.lon, name: nice(o.st.name), st: true }, base.pts[1]], legs: [{ m: "train" }, { m: "bike" }] };
+      const n = o && { ...base, pts: [base.pts[0], { lat: o.st.lat, lon: o.st.lon, name: nice(o.st.name, true), st: true }, base.pts[1]], legs: [{ m: "train" }, { m: "bike" }] };
       const whole = o && (o.gap ? viaGap(n, 0, o.gap) : n), k = o && o.gap ? 1 : 0;   // k: the stretch of the train on the card, which stays the one chosen
       tripSet(o ? { ...whole, legs: whole.legs.map((l, j) => (j === k ? { ...l, pick: o.its[0].dep } : l)) } : base); paintForm(); panel.scrollTop = 0;
     }));
@@ -4087,11 +4087,11 @@ function legCard(i) {
   if (!e.it) return `${seg}<p class="note">${g.down ? "Gli orari non rispondono." : g.empty ? "Nessun treno arriva entro un'ora di bici da questa tappa." : l.m === "train" ? "Nessun treno che porta la bici da qui a quell'ora. Prova «Treno + bus» o un'altra stazione." : "Nessun treno o bus trovato da qui a quell'ora."} <button type="button" class="linkbtn" data-again="${i}">Riprova</button></p><div class="tacts">${g.empty ? `<button type="button" class="linkbtn" data-find="${i}">Trova la stazione più comoda</button>` : ""}${cut}${ins}</div>${tper}${known}`;
   const v = itinView(e.it, TRULES), [tone, word] = PILL[v.bike] || PILL.check, off = getOff(e.it), open = TRIP.open.has(i), tail = e.it.legs[e.it.legs.length - 1];
   const home = tail && tail.cat === "self" && /^(BIKE|bicycle)$/i.test(tail.mode || "") ? Math.round((Date.parse(tail.arr) - Date.parse(tail.dep)) / 60000) : 0;
-  const rideRow = (r) => `<li data-noi18n><span>${hm(r.dep)} → ${hm(r.arr)}</span><span><b>${esc(nice(r.from.name))} → ${esc(nice(r.to.name))}</b><small>${esc([r.name, nice(r.agency)].filter(Boolean).join(" · "))}</small></span></li>`;
+  const rideRow = (r) => `<li data-noi18n><span>${hm(r.dep)} → ${hm(r.arr)}</span><span><b>${esc(nice(r.from.name, true))} → ${esc(nice(r.to.name, true))}</b><small>${esc([r.name, nice(r.agency)].filter(Boolean).join(" · "))}</small></span></li>`;
   return `${seg}${g.like ? `<p class="note small">Orario indicativo: per quel giorno gli orari non sono ancora usciti.</p>` : ""}${v.ride ? `<p class="note small" data-noi18n>${esc(tr("Parti alle"))} <b>${hm(v.leave)}</b>: ${v.ride} min ${esc(tr("in bici fino a"))} ${esc(v.from)}</p>` : ""}
     <ul class="trides">${rides(e.it).map(rideRow).join("")}</ul>${home >= 5 ? `<p class="note small" data-noi18n>${esc(tr("Poi"))} ${home} min ${esc(tr("in bici dalla stazione"))}</p>` : ""}
     <p class="trb"><span class="pill ${tone}">${word}</span>${v.prices.length ? ` <small data-noi18n>${esc(v.prices.map((x) => tr(x)).join(" + "))}</small>` : ""}</p>${v.rule.note ? `<p class="note small mu">${esc(v.rule.note)}</p>` : ""}
-    ${off.length ? `<select class="toff" data-off="${i}" aria-label="Scendi prima"><option value="">Scendi prima…</option>${off.map((s, k) => `<option value="${k}" data-noi18n>${hm(s.arr)} ${esc(nice(s.name))}</option>`).join("")}</select>` : ""}
+    ${off.length ? `<select class="toff" data-off="${i}" aria-label="Scendi prima"><option value="">Scendi prima…</option>${off.map((s, k) => `<option value="${k}" data-noi18n>${hm(s.arr)} ${esc(nice(s.name, true))}</option>`).join("")}</select>` : ""}
     <div class="tacts"><button type="button" class="linkbtn" data-more="${i}" aria-expanded="${open}">Altri orari</button>${cut}${v.tickets.map((x) => `<a class="linkbtn" href="${esc(x.url)}" target="_blank" rel="noopener" data-noi18n>${esc(tr("Biglietto"))} ${esc(x.op)}</a>`).join("")}</div>
     ${open ? `<div class="tmore">${e.can.map((it, k) => { const w = itinView(it, TRULES); return `<button type="button" data-pick="${i}.${k}" aria-pressed="${it === e.it}" data-noi18n><b>${hm(w.dep)} → ${hm(w.arr)}</b><small>${esc(w.from)} → ${esc(w.to)}${w.changes ? " · " + w.changes + " " + esc(tr(w.changes === 1 ? "cambio" : "cambi")) : ""}</small></button>`; }).join("")}<button type="button" class="linkbtn" data-later="${i}">Più tardi</button></div>` : ""}${tper}${known}`;
 }
@@ -4110,7 +4110,7 @@ function wireTimeline(el) {
   });
   el.querySelectorAll("[data-off]").forEach((x) => x.addEventListener("change", () => {
     if (x.value === "") return;
-    const i = +x.dataset.off, s = getOff(TRIP.ck.legs[i].it)[+x.value], p = { lat: s.lat, lon: s.lon, name: nice(s.name), st: true }, q = t.pts[i + 1];
+    const i = +x.dataset.off, s = getOff(TRIP.ck.legs[i].it)[+x.value], p = { lat: s.lat, lon: s.lon, name: nice(s.name, true), st: true }, q = t.pts[i + 1];
     tripSet(q.st && !q.night && t.legs[i + 1] && t.legs[i + 1].m === "bike" ? movePt(t, i + 1, p) : insertPt(t, i, p));
   }));
   on("wake", (i) => tripSet({ ...t, pts: t.pts.map((p, k) => (k === i ? { ...p, night: undefined } : p)) }));
@@ -4206,7 +4206,7 @@ function tripPlace(title, around, done) {
     ul.innerHTML = txt.length > 1 ? (climbs.length ? `<li class="rh">Salite</li>` + climbs.map((c) => row({ lat: c.lat, lon: c.lon, name: c.name, id: c.id }, c.elevation ? c.elevation + " m" : "")).join("") : "")
       + (places.length ? `<li class="rh">Località</li>` + places.map((p) => row({ lat: p.lat, lon: p.lon, name: p.name }, p.sub)).join("") : "")
       + (!climbs.length && !places.length && asked === txt ? `<li class="rno">Non trovo niente con questo nome. Prova con il passo o con il paese più vicino.</li>` : "")
-      : `<li><button type="button" data-me><span>La mia posizione</span></button></li>` + sta.map((s) => `<li class="rh" data-noi18n>${esc(tr("Stazioni vicino a"))} ${esc(s.p.name)}</li>` + s.l.map((x) => row({ lat: x.lat, lon: x.lon, name: nice(x.name), st: true }, num(x.km, x.km < 10 ? 1 : 0) + " km")).join("")).join("");
+      : `<li><button type="button" data-me><span>La mia posizione</span></button></li>` + sta.map((s) => `<li class="rh" data-noi18n>${esc(tr("Stazioni vicino a"))} ${esc(s.p.name)}</li>` + s.l.map((x) => row({ lat: x.lat, lon: x.lon, name: nice(x.name, true), st: true }, num(x.km, x.km < 10 ? 1 : 0) + " km")).join("")).join("");
   };
   const end = (p) => { closeDialog(); done(p); };
   ul.addEventListener("click", async (e) => {
@@ -4230,8 +4230,8 @@ async function tripFind(i) {
   const t = TRIP.t, head = `<div class="dh"><h2>Dove scendi?</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div>`;
   const d = openDialog(`<div class="dform shr" id="tFind">${head}<p class="note">Cerco stazioni e treni…</p></div>`), { opts, down } = await trainOptions(t.pts[i], t.pts[i + 1], new Date(TRIP.ck.legs[i].ready).toISOString(), 5), el = $("#tFind");
   if (!d.open || !el) return;
-  el.innerHTML = head + (opts.length ? opts.map((o, k) => { const v = itinView(o.its[0], TRULES); return `<button type="button" class="opt" data-st="${k}"><span data-noi18n><b>${esc(nice(o.st.name))}</b><small>${hm(v.leave)} → ${hm(v.arr)}${o.st.road != null ? ` · ${esc(tr("poi"))} ${num(o.st.road, 0)} km ${esc(tr("in bici"))}` : ""}</small></span></button>`; }).join("") : down ? `<p class="note">Gli orari non rispondono.</p>` : `<p class="note">Nessun treno con la bici trovato per quell'ora. Puoi comporre il viaggio a mano.</p>`);
-  el.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => { const s = opts[+b.dataset.st].st; closeDialog(); tripSet(insertPt(t, i, { lat: s.lat, lon: s.lon, name: nice(s.name), st: true }, ["train", "bike"])); }));
+  el.innerHTML = head + (opts.length ? opts.map((o, k) => { const v = itinView(o.its[0], TRULES); return `<button type="button" class="opt" data-st="${k}"><span data-noi18n><b>${esc(nice(o.st.name, true))}</b><small>${hm(v.leave)} → ${hm(v.arr)}${o.st.road != null ? ` · ${esc(tr("poi"))} ${num(o.st.road, 0)} km ${esc(tr("in bici"))}` : ""}</small></span></button>`; }).join("") : down ? `<p class="note">Gli orari non rispondono.</p>` : `<p class="note">Nessun treno con la bici trovato per quell'ora. Puoi comporre il viaggio a mano.</p>`);
+  el.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => { const s = opts[+b.dataset.st].st; closeDialog(); tripSet(insertPt(t, i, { lat: s.lat, lon: s.lon, name: nice(s.name, true), st: true }, ["train", "bike"])); }));
 }
 /* "from which station to which station" (Rick): the ones near the two ends of a stretch */
 async function tripStations(i) {
@@ -4241,7 +4241,7 @@ async function tripStations(i) {
   const [A, B] = await Promise.all([stationsBy(a), stationsBy(b, 60)]);
   const bx = $("#tStB"); if (!d.open || !bx) return;
   if (!A.length || !B.length) { bx.textContent = tr("Nessuna stazione vicina a uno dei due posti: aggiungi una tappa più vicina alla ferrovia."); return; }
-  const sel = (n, l, p) => `<label><span data-noi18n>${esc(tr(n === "a" ? "Sali a" : "Scendi a"))}</span><select name="${n}" data-noi18n>${l.slice(0, 40).map((s, k) => `<option value="${k}">${esc(nice(s.name))} (${num(s.km, s.km < 10 ? 1 : 0)} km ${esc(tr("da"))} ${esc(p.name)})</option>`).join("")}</select></label>`;
+  const sel = (n, l, p) => `<label><span data-noi18n>${esc(tr(n === "a" ? "Sali a" : "Scendi a"))}</span><select name="${n}" data-noi18n>${l.slice(0, 40).map((s, k) => `<option value="${k}">${esc(nice(s.name, true))} (${num(s.km, s.km < 10 ? 1 : 0)} km ${esc(tr("da"))} ${esc(p.name)})</option>`).join("")}</select></label>`;
   bx.outerHTML = `<div class="tsta">${sel("a", A, a)}${sel("b", B, b)}</div><p class="note small">Fino alla prima stazione e dopo la seconda si va in bici.</p><button type="submit" class="btn pri">Usa queste stazioni</button>`;
   $("#tStF").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target, x = A[+f.a.value], y = B[+f.b.value];

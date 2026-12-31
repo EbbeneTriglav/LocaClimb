@@ -52,6 +52,6 @@ export function legRows(l, e, from, to, { nice, hm: hhmm, bikeInfo, rowInfo, isB
   const legs = e.it.legs || [], last = legs.length - 1;
   return legs.map((x, i) => {
     if (x.cat === "self") return /^(BIKE|bicycle)$/i.test(x.mode || "") && min(x) >= 5 ? { kind: "bike", dep: hhmm(x.dep), arr: hhmm(x.arr), from: i === 0 ? from : nice(legs[i - 1].to.name), to: i === last ? to : nice(legs[i + 1].from.name), info: "" } : null;
-    return { kind: isBus(x) ? "bus" : "train", dep: hhmm(x.dep), arr: hhmm(x.arr), from: nice(x.from.name), to: nice(x.to.name), info: rowInfo(x) };
+    return { kind: isBus(x) ? "bus" : "train", dep: hhmm(x.dep), arr: hhmm(x.arr), from: nice(x.from.name, true), to: nice(x.to.name, true), info: rowInfo(x) };
   }).filter(Boolean);
 }

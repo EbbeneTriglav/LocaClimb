@@ -128,7 +128,7 @@ test("Emilia-Romagna: the Tper trains are in no timetable, the page says so and 
 
 test("station names in capitals are written as on the signs", () => {
   assert.equal(nice("REGGIO EMILIA"), "Reggio Emilia"); assert.equal(nice("BOLOGNA C.LE"), "Bologna C.le"); assert.equal(nice("S.BENEDETTO DEL TRONTO"), "S.Benedetto del Tronto");
-  assert.equal(nice("Ponte S.Pietro"), "Ponte S.Pietro"); assert.equal(nice("OEBB"), "OEBB"); assert.equal(nice(""), "");
+  assert.equal(nice("Ponte S.Pietro"), "Ponte S.Pietro"); assert.equal(nice("OEBB"), "OEBB"); assert.equal(nice("ORA", true), "Ora"); assert.equal(nice("SAD"), "SAD"); assert.equal(nice(""), "");
 });
 
 test("the stations asked are not all on the same line", () => {

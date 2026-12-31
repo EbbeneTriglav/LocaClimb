@@ -97,8 +97,8 @@ export function bikeRule(leg, rules) {
 }
 
 /* the feeds write some stations in capitals (REGGIO EMILIA, BOLOGNA C.LE): as on the signs, "Reggio Emilia" */
-export function nice(s) {
-  const t = String(s || ""); if (t !== t.toUpperCase() || !/[A-ZÀ-Ý]{3}/.test(t) || (t.length < 5 && !/ /.test(t))) return t;
+export function nice(s, stop = false) {   // stop: a station, where three letters are a name (ORA, BRA), not an acronym
+  const t = String(s || ""); if (t !== t.toUpperCase() || !/[A-ZÀ-Ý]{3}/.test(t) || (!stop && t.length < 5 && !/ /.test(t))) return t;
   return t.toLowerCase().replace(/(^|[\s.'’/-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\.Le\b/g, ".le").replace(/ (Di|Del|Della|Dei|Delle|In|Al|A|E|Sul) /g, (m) => m.toLowerCase());
 }
 /* the stations to ask the trains of: the best guesses, but not neighbours on one line (Reggio Emilia -> Passo Resia, 31/12/2026:
@@ -122,7 +122,7 @@ export function itinView(it, rules) {
   const b = it.legs && it.legs[0], ride = b && /^(BIKE|bicycle)$/i.test(b.mode || "") ? Math.round((Date.parse(b.arr) - Date.parse(b.dep)) / 60000) : 0;
   return {
     ride: ride >= 5 ? ride : 0, leave: it.dep, home: it.arr,
-    dep: first ? first.dep : it.dep, arr: last ? last.arr : it.arr, from: first && first.from ? nice(first.from.name) : "", to: last && last.to ? nice(last.to.name) : "",
+    dep: first ? first.dep : it.dep, arr: last ? last.arr : it.arr, from: first && first.from ? nice(first.from.name, true) : "", to: last && last.to ? nice(last.to.name, true) : "",
     names: rs.map((l) => [l.name, nice(l.agency)].filter(Boolean).join(" ")).filter((x, i, a) => a.indexOf(x) === i).join(" + "),
     changes: Math.max(0, rs.length - 1), bike: worst.bike, rule: worst, askBus: bus && other.every((l) => bikeRule(l, rules).ask || bikeRule(l, rules).bike !== "no"),
     prices: per.map((r) => r.price).filter((x, i, a) => x && a.indexOf(x) === i),
