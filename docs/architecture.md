@@ -77,6 +77,7 @@ the directory is named in exactly two places — `DATA_DIR` in `js/state.js` and
   a Terrarium-elevation re-sampling pass.
 - `climbs_extra.json` — a short list of manually-added extra climbs.
 - `far_climbs.json` (human) — famous climbs where no region is built (e.g. Willunga Hill): the OSM ways of each side.
+  It also holds the walls the main build gets wrong (Muur, Koppenberg, Paterberg, Oude Kwaremont, Mur de Huy, Bola del Mundo): they win over the same id in a region file.
   `scripts/build_far_climbs.mjs` turns it into `osm_passes_zz_far.json`; run it by hand after an edit, the index follows at the next data run.
 - `osm_regions.json` — manifest listing which `osm_passes*.json` files to merge
   (multi-country support); a listed file that doesn't exist yet is skipped silently.

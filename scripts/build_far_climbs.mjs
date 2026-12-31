@@ -8,6 +8,10 @@
  * data/far_climbs.json (human-owned) says which OSM ways make each side, from the bottom to the top. This script takes
  * their geometry (Overpass) and the Terrarium heights of the main build, and writes data/osm_passes_zz_far.json: a region
  * file like the others, so index and app read it with no special case. "zz": last in osm_regions.json, the positions of the other files do not move.
+ *
+ * Also the walls the main build gets wrong (Rick 31/12/2026: "sistemare manualmente muur e koppenberg e le altre famose"): here the
+ * hand-traced climb wins over a region file with the same id (build_osm_index.mjs). "as": keeps the id the climb already had,
+ * so links, favourites and events go on working; without it the id is "x-" + id.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -18,6 +22,7 @@ import { difficultyOf } from "./lib/difficulty.mjs";
 const OUT = "osm_passes_zz_far.json", P = Math.PI / 180;
 const km = (a, b) => 12742 * Math.asin(Math.sqrt(Math.sin((b[0] - a[0]) * P / 2) ** 2 + Math.cos(a[0] * P) * Math.cos(b[0] * P) * Math.sin((b[1] - a[1]) * P / 2) ** 2));
 
+export const publishedId = (c) => c.as || "x-" + c.id;
 /* ways in riding order -> one line; a way drawn the other way round is turned. Throws when two ways do not touch */
 export function chain(ways) {
   const same = (a, b) => km(a, b) < 0.005, out = [];
@@ -72,7 +77,7 @@ async function main() {
       const v = sideOf(s.name, line, el); versanti.push({ ...v, cat: catOf(v) });
     }
     const top = versanti[0].track.at(-1), ele = Math.max(...versanti.map((v) => v.endElevation));
-    out.push({ id: "x-" + c.id, name: c.name, lat: top[0], lon: top[1], elevation: ele, snapped: true, surfaceLabel: c.surface, cat: ["HC", "1", "2", "3", "4"].find((k) => versanti.some((v) => v.cat === k)), difficulty: Math.max(...versanti.map((v) => difficultyOf(v.distance_km, v.endElevation - v.startElevation, v.endElevation))),
+    out.push({ id: publishedId(c), name: c.name, lat: top[0], lon: top[1], elevation: ele, snapped: true, surfaceLabel: c.surface, cat: ["HC", "1", "2", "3", "4"].find((k) => versanti.some((v) => v.cat === k)), difficulty: Math.max(...versanti.map((v) => difficultyOf(v.distance_km, v.endElevation - v.startElevation, v.endElevation))),
       versanti, algo: "far-v1", updatedAt: new Date().toISOString().slice(0, 10) });
     console.log(c.name, versanti.map((v) => `${v.side}: ${v.distance_km} km ${v.avgGradient}% max ${v.maxGradient}% ${v.startElevation}-${v.endElevation} m`).join(" | "));
   }

@@ -39,8 +39,8 @@ export const STREET = /^(via|strada|str[aá]da|viale|vicolo|localit[aà]|frazion
 const EUROPE = new Set(["FR", "CH", "AT", "SI", "ES", "DE", "AD", "HR", "PT", "BE", "NLLU", "GB", "GR", "NO", "CZ", "SK", "PL", "BA", "BAL", "RS", "BG", "RO", "HU", "IE"]);
 /* Climbs people look for by name although they are not in passes_data.js (check of 81 famous climbs on Google, 31/12/2026):
    they get a page below the difficulty floor or when unpaved, a place in the lists of /salite/ and links from the pages
-   around them. id -> a sentence the page must say, or "". Not here until their track is right: Muur van Geraardsbergen,
-   Koppenberg (both start far from the wall: 4-5% on average), Bola del Mundo. */
+   around them. id -> a sentence the page must say, or "". The walls of Flanders, Huy and Bola del Mundo are traced by hand
+   (data/far_climbs.json). Not here: Puy de Dome, closed to bikes outside of races. */
 export const FAMOUS = new Map([
   ["osm-428627679", "Da Susa gli ultimi 8 km sono sterrati."],   // Colle delle Finestre
   ["osm-853678264", ""], ["x-blockhaus", ""], ["osm-6033763793", ""], ["x-gt-etna", ""],   // Ghisallo, Blockhaus, Tre Cime di Lavaredo, Etna
@@ -56,7 +56,9 @@ export const FAMOUS = new Map([
   ["x-la-pandera", ""], ["osm-1457531552", ""], ["osm-1456026791", ""], ["osm-1435921493", ""],   // La Pandera, Furka, Grimsel, Susten
   ["osm-1604293771", ""], ["osm-1479101970", ""], ["osm-1845679597", ""], ["osm-4936977615", ""],   // Klausen, Nufenen, San Bernardino, Gottardo
   ["osm-21835110", ""], ["osm-256041849", ""], ["osm-rt4692440x1094453", ""], ["osm-16521909", ""],   // Grossglockner, Kitzbüheler Horn, Sölden, Vršič
-  ["osm-435247999", ""], ["x-la-redoute", ""], ["x-cauberg", ""]   // Transfăgărășan, La Redoute, Cauberg
+  ["osm-435247999", ""], ["x-la-redoute", ""], ["x-cauberg", ""],   // Transfăgărășan, La Redoute, Cauberg
+  ["osm-5494813423", ""], ["osm-280343288", ""], ["x-paterberg", ""], ["x-oude-kwaremont", ""], ["x-mur-de-huy", ""],   // Muur, Koppenberg, Paterberg, Oude Kwaremont, Mur de Huy
+  ["x-bola-del-mundo", "Gli ultimi 3 km, dal Puerto de Navacerrada, sono su cemento."]
 ]);
 export function wanted(c) {
   if (c.curated || (FAMOUS.has(c.id) && !c.q)) return true;
@@ -65,7 +67,7 @@ export function wanted(c) {
   return (c.cc === "IT" && d >= 3) || (EUROPE.has(c.cc) && d >= 7);
 }
 
-function load() {
+export function load() {
   const idx = readJson("osm_index.json", []), regions = readJson("osm_regions.json", []), ov = readJson("curated_overrides.json", {});
   const fixes = readJson("name_fixes.json", {});
   setNameFixes(fixes);
@@ -82,7 +84,7 @@ function load() {
 }
 
 /* the sides of the selected climbs, from the region files: each file read once, tracks dropped */
-function sidesFromFiles(sel, regions) {
+export function sidesFromFiles(sel, regions) {
   const need = new Map();   // file index -> Set(id)
   const ask = (p) => { for (const f of p.fs || []) { if (!need.has(f)) need.set(f, new Set()); need.get(f).add(String(p.id)); } };
   for (const c of sel) { if (c.curated) (c.twins || []).forEach(ask); else { ask(c); (c.co || []).forEach(ask); } }
@@ -101,21 +103,26 @@ function sidesFromFiles(sel, regions) {
   return of;
 }
 
+/* every side of a climb as the app shows it: curated + twins, or OSM + the climbs merged into it */
+export function allSides(c, sidesOf, fixes) {
+  if (c.curated) {
+    let vs = (c.versanti || []).slice();
+    for (const t of c.twins || []) vs = vs.concat(newSidesFor({ ...c, versanti: vs }, sidesOf(t)));
+    return vs;
+  }
+  const vs = sidesOf(c);
+  for (const o of c.co || []) for (const v of sidesOf(o)) if (!vs.some((w) => sameOrigin(v, w))) vs.push(v);
+  fixSides(vs, fixes[c.id]);
+  return vs;
+}
+
 export function build() {
   const { climbs, regions, fixes } = load();
   const sel = climbs.filter(wanted);
   const sidesOf = sidesFromFiles(sel, regions);
   const entries = [];
   for (const c of sel) {
-    let vs;
-    if (c.curated) {
-      vs = (c.versanti || []).slice();
-      for (const t of c.twins || []) vs = vs.concat(newSidesFor({ ...c, versanti: vs }, sidesOf(t)));
-    } else {
-      vs = sidesOf(c);
-      for (const o of c.co || []) for (const v of sidesOf(o)) if (!vs.some((w) => sameOrigin(v, w))) vs.push(v);
-      fixSides(vs, fixes[c.id]);
-    }
+    const vs = allSides(c, sidesOf, fixes);
     const rows = sideRows(vs);
     if (!rows.length) continue;
     entries.push({ c, rows, id: c.id, name: c.name, lat: c.lat, lon: c.lon, elevation: c.elevation, difficulty: c.difficulty, curated: !!c.curated, country: COUNTRIES[c.cc] || "" });

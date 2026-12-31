@@ -34,6 +34,8 @@ try { regions = JSON.parse(await readFile(dataPath("osm_regions.json"), "utf8"))
 catch { regions = ["osm_passes.json"]; }
 
 const NOT = await loadNotClimbs();                                   // data/not_climbs.json: never in the app
+const FAR = "osm_passes_zz_far.json";
+const byHand = new Set(await readFile(dataPath(FAR), "utf8").then((t) => JSON.parse(t).map((p) => p.id), (e) => { if (e.code === "ENOENT") return []; throw e; }));   // traced by hand (build_far_climbs.mjs): they win over the same id in a region file
 const out = [];
 let hidden = 0;
 for (const [fi, f] of regions.entries()) {
@@ -44,6 +46,7 @@ for (const [fi, f] of regions.entries()) {
   for (const p of arr) {
     if (!p || p.lat == null || p.lon == null) continue;
     if (NOT.has(p.id)) { hidden++; continue; }
+    if (f !== FAR && byHand.has(p.id)) continue;
     const hasV = !!(p.versanti && p.versanti.length);
     if (!hasV && !p.snapped) continue;                                   // the frontend would not draw it anyway
     const r = { id: p.id, name: decodeEntities(p.name), lat: p.lat, lon: p.lon, elevation: p.elevation || 0 };
