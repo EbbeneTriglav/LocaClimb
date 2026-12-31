@@ -4043,7 +4043,8 @@ function paintTimeline() {
     el.querySelectorAll("[data-prop]").forEach((b) => b.addEventListener("click", () => {
       const o = TRIP.prop.opts[+b.dataset.prop], base = newTrip([TRIP.a, TRIP.b], TRIP.date, TRIP.start);
       const n = o && { ...base, pts: [base.pts[0], { lat: o.st.lat, lon: o.st.lon, name: nice(o.st.name), st: true }, base.pts[1]], legs: [{ m: "train" }, { m: "bike" }] };
-      tripSet(o ? (o.gap ? viaGap(n, 0, o.gap) : n) : base); paintForm(); panel.scrollTop = 0;
+      const whole = o && (o.gap ? viaGap(n, 0, o.gap) : n), k = o && o.gap ? 1 : 0;   // k: the stretch of the train on the card, which stays the one chosen
+      tripSet(o ? { ...whole, legs: whole.legs.map((l, j) => (j === k ? { ...l, pick: o.its[0].dep } : l)) } : base); paintForm(); panel.scrollTop = 0;
     }));
     return;
   }
