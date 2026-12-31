@@ -57,6 +57,16 @@ test("plus: the hand-traced side joins the climb of the region file, whose other
   }
 });
 
+test("Finland (Rick's list, 31/12/2026): the climbs of the list, with its numbers where it gives the same road", () => {
+  const out = read("osm_passes_zz_far.json"), index = read("osm_index.json"), by = (id) => out.find((c) => c.id === "x-" + id);
+  for (const [id, km, pct] of [["levi", 4.4, 6.5], ["koli", 4.6, 4.5], ["iso-syote", 2.5, 7.6], ["aavasaksa", 2.7, 6.9], ["ounasvaara", 2.4, 5.1], ["puijo", 1.3, 9.2], ["sammaltunturi", 4.5, 4.4]]) {
+    const v = by(id).versanti[0]; assert.ok(Math.abs(v.distance_km - km) <= 0.3 && Math.abs(v.avgGradient - pct) <= 1.6, `${id}: ${v.distance_km} km ${v.avgGradient}%, list ${km} km ${pct}%`);
+  }
+  // the heights are above sea level: the road ends at or just below the summit the map gives
+  for (const [id, top] of [["levi", 531], ["kaunispaa", 438], ["aavasaksa", 244], ["yllastunturi", 719], ["puijo", 232]]) assert.ok(by(id).elevation <= top + 8 && by(id).elevation >= top - 45, `${id}: ${by(id).elevation} m, summit ${top} m`);
+  assert.equal(index.filter((p) => p.lat > 61 && p.lon > 23 && p.lon < 30 && String(p.id).startsWith("x-")).length, 19);
+});
+
 test("a cliff road: heights go straight between the two ends, the rest is not touched", () => {
   const line = Array.from({ length: 6 }, (_, i) => [0, i * 0.008993]);     // a point every km
   assert.deepEqual(onCliff(line, [0, 100, 190, 60, 400, 500], [0.9, 4.1]).map(Math.round), [0, 100, 200, 300, 400, 500]);
