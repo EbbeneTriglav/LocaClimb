@@ -20,6 +20,8 @@ const P = {
   copy: `<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M5 16H4.5A1.5 1.5 0 0 1 3 14.5v-10A1.5 1.5 0 0 1 4.5 3h10A1.5 1.5 0 0 1 16 4.5V5"/>`,
   add: `<path d="M12 5v14M5 12h14"/>`,
   peak: `<path d="M3 19L10 7l3.5 6 2-3L21 19z"/>`,
+  map: `<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>`,
+  pin: `<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>`,
   check: `<path d="M5 12.5l4.5 4.5L19 7.5"/>`,
   cross: `<path d="M6 6l12 12M18 6L6 18"/>`,
   alert: `<path d="M12 3.5L2.5 20h19zM12 10v4.5M12 17.3v.1"/>`

@@ -529,6 +529,7 @@ if (chromium) {
         const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true, ...(geo ? { geolocation: { accuracy: 5, ...geo }, permissions: ["geolocation"] } : {}) }), errors = [];
         await ctx.addInitScript((l) => { try { localStorage.setItem("locaride_lang", l); localStorage.setItem("lr_tip_dots", "1"); } catch { /* ignore */ } navigator.share = async (d) => { window.__shared = d.url; }; }, lang);
         await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org/, (r) => r.abort());
+        await ctx.route(/openfreemap\.org\/styles/, (r) => r.fulfill({ json: { version: 8, sources: {}, layers: [] }, headers: { "access-control-allow-origin": "*" } }));      // an empty style: the map still loads, moves and draws the track
         const page = await ctx.newPage(); page.on("pageerror", (e) => errors.push(e.message)); return { ctx, page, errors };
       };
       // 25 km towards the Stelvio side: up all the way
@@ -553,7 +554,14 @@ if (chromium) {
       await b.page.click("#toPage"); await b.page.waitForSelector(".grbar"); await b.page.reload(); await b.page.waitForSelector(".grbar", { timeout: 45000 }); await b.page.click(".grbar"); await b.page.waitForSelector("[data-gr=leave]", { timeout: 20000 });
       // the Radio: the friend navigates the same track and hears who is missing when she gets there
       await b.page.evaluate(() => { window.__said = []; speechSynthesis.speak = (u) => window.__said.push(u.text); });
-      await b.page.click("[data-gr=nav]"); await b.page.waitForSelector("#navGr"); assert.equal(await b.page.isChecked("#navGr"), false, "the turns are a tick"); await b.page.click("[data-radio=gruppetto]"); assert.match(await b.page.locator(".navpocket small").first().innerText(), /Radio Gruppetto/);
+      await b.page.click("[data-gr=nav]"); await b.page.waitForSelector("#navGr"); assert.equal(await b.page.isChecked("#navGr"), false, "the turns are a tick");
+      // Rick 31/12/2026: the radio opens on the whole ride with the friends, not on my dot; it stays still while I ride
+      await b.page.click("[data-radio=gruppetto]"); await b.page.waitForTimeout(1200); assert.equal(await b.page.locator(".navpocket").count(), 0, "the map stays on");
+      const seen = () => b.page.evaluate(() => { const top = document.querySelector(".nvw").getBoundingClientRect().bottom, low = document.querySelector(".navrow").getBoundingClientRect().top; return [...document.querySelectorAll(".grpin, .navme")].map((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= top && r.bottom <= low; }); });
+      await b.ctx.setGeolocation({ accuracy: 5, ...at(21) }); await b.page.waitForTimeout(2500); assert.deepEqual(await seen(), [true, true], "Rick and my arrow in view"); assert.match(await b.page.locator(".nvm").innerText(), /Rick\s+2,[89] km davanti/); assert.equal(await b.page.locator(".navtop").isVisible(), false, "no turns wanted, no green sign");
+      await b.page.click("[data-nvw=me]"); await b.page.waitForTimeout(1200); assert.ok((await seen()).includes(false), "the navigator behind my back is one tap away"); assert.equal(await b.page.locator(".navtop").isVisible(), true);
+      await b.page.click("[data-nvw=all]"); await b.page.waitForTimeout(1200); assert.deepEqual(await seen(), [true, true]);
+      await b.page.click("#navP"); await b.page.check("#navBk"); await b.page.click("[data-radio=gruppetto]"); assert.match(await b.page.locator(".navpocket small").first().innerText(), /Radio Gruppetto/);
       await b.page.waitForTimeout(16000); await b.ctx.setGeolocation({ accuracy: 5, ...at(247) }); await b.page.waitForTimeout(1500); await b.ctx.setGeolocation({ accuracy: 5, ...at(249.9) });
       await b.page.waitForFunction(() => window.__said.some((x) => /^Sei all'arrivo\. Manca Rick, tra \d+ minuti\.$/.test(x)), null, { timeout: 30000 }).catch(async () => assert.fail("heard: " + JSON.stringify(await b.page.evaluate(() => window.__said))));
       assert.ok(!(await b.page.evaluate(() => window.__said)).some((x) => /svolta|gira|percorso giusto/i.test(x)), "no turns"); assert.deepEqual(await b.page.locator(".grpin span").allInnerTexts(), ["Rick"], "the friend on the navigator's map, not me"); assert.match(await b.page.locator(".pkt").innerText(), /Manca Rick/);
@@ -663,6 +671,28 @@ if (chromium) {
         await p.goto(BASE_URL + "#/s/stelvio"); await p.reload(); await p.waitForSelector("#sendBtn", { state: "attached", timeout: 45000 }); await p.evaluate(() => document.querySelector("#sendBtn").click()); await p.waitForSelector("dialog[open] #devSave");
         if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${name}-${lang}-send.png` });
         assert.deepEqual(await p.evaluate(overlaps), [], `send to device, ${name} ${lang}`);
+        assert.deepEqual(errors, []); await ctx.close();
+      }
+    } finally { await browser.close(); }
+  });
+}
+
+/* the guide to every function (31/12/2026): from the top of the start page, the radios speak, every line leads somewhere */
+if (chromium) {
+  test("guide: one tap from the start page, the radios can be heard, three languages, nothing wider than the phone", { timeout: 120000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      for (const [lang, word, say] of [["it", /Tutto quello che puoi fare/i, /Marco non si muove/], ["en", /Everything you can do/i, /Marco hasn't moved/], ["es", /Todo lo que puedes hacer/i, /Marco lleva 4 minutos/]]) {
+        const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }), errors = [];
+        await ctx.addInitScript((l) => { localStorage.setItem("locaride_lang", l); window.__said = []; speechSynthesis.speak = (u) => window.__said.push(u.text); }, lang);
+        await ctx.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+        const p = await ctx.newPage(); p.on("pageerror", (e) => errors.push(e.message));
+        await p.goto(BASE_URL); await p.waitForSelector("#hLoc", { timeout: 45000 }); const box = await p.locator(".hguide").boundingBox(); assert.ok(box.y + box.height < 740, "in the first screen");
+        await p.click(".hguide"); await p.waitForSelector(".gradio"); assert.match(await p.locator("#panel h1").innerText(), word);
+        await p.click("[data-say=gruppetto]"); assert.match((await p.evaluate(() => window.__said)).join(), say);
+        assert.ok(await p.evaluate(() => document.querySelector("#panel").scrollWidth <= innerWidth), "no sideways scroll");
+        if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/guida-${lang}.png` });
+        await p.click("#guGroup"); await p.waitForSelector("#grForm"); await p.click("dialog [data-close]"); await p.click('.hrow.gu[href="#/oggi"]'); await p.waitForFunction(() => location.hash === "#/oggi" && !document.querySelector(".guide"));
         assert.deepEqual(errors, []); await ctx.close();
       }
     } finally { await browser.close(); }

@@ -3,9 +3,9 @@
  * to the next summit. The gruppetto is the group of riders who climb together at their own pace and get to the top anyway.
  * Pure helpers, tested in test/v2-group.test.mjs; encryption is live.mjs, the server is cf/group.js, the screen is app.mjs.
  */
-import { havKm } from "./climb.mjs?v=122";
-import { cumKm, asSide, etaMinutes } from "./route.mjs?v=122";
-import { follow, pace, spokenDist } from "./nav.mjs?v=122";
+import { havKm } from "./climb.mjs?v=123";
+import { cumKm, asSide, etaMinutes } from "./route.mjs?v=123";
+import { follow, pace, spokenDist } from "./nav.mjs?v=123";
 
 export const MAX_RIDERS = 10, HOURS = [6, 12], EARLY = 36e5, TICK_MS = 15000, OLD_MS = 150000, OFF_M = 300, THERE_KM = 0.15;
 /* ten colours that read on the dark and on the light map, with dark letters on them */
@@ -104,6 +104,31 @@ export function groupRows(fixes, meta, i, now, mine = "", here = null) {
   if (my && my.at) for (const r of rows) if (!r.me && r.at) r.gap = Math.round((r.at - my.at) / 60000);
   const rank = { there: 0, on: 1, free: 2, start: 3, off: 4 };
   return rows.sort((a, b) => rank[a.state] - rank[b.state] || (a.at || Infinity) - (b.at || Infinity) || (a.km ?? 1e9) - (b.km ?? 1e9) || a.no - b.no);
+}
+/* where a friend is seen from me, for the strip over the map (Rick 31/12/2026): one state and at most one distance.
+   f, my: fixes ({ la, lo, t, k, w }), my may be null -> { k: old | off | start | with | ahead | behind | far | free, km } */
+export function mateSpot(f, my, now) {
+  if (now - f.t > OLD_MS) return { k: "old", km: null };
+  if (f.k === -1) return { k: f.w ? "start" : "off", km: null };
+  if (!my) return { k: "free", km: null };
+  const crow = havKm(my.la, my.lo, f.la, f.lo);
+  if (crow <= 0.1) return { k: "with", km: null };
+  if (!(f.k >= 0) || !(my.k >= 0)) return { k: "far", km: crow };
+  const d = f.k - my.k;
+  return Math.abs(d) <= 0.1 ? { k: "with", km: null } : { k: d > 0 ? "ahead" : "behind", km: Math.abs(d) };
+}
+/* names that would sit on each other on the map (friends riding together, or the whole ride in view): each one is moved
+   up or down until it is free. boxes: [{ x, y, w, h }] around their points, taken: places nobody may cover (my arrow).
+   -> the shift in px of each box, in the same order; a name that is free does not move */
+export function spread(boxes, taken = [], gap = 3) {
+  const put = taken.slice(), out = boxes.map(() => 0);
+  const hits = (b) => put.find((q) => Math.abs(q.x - b.x) * 2 < q.w + b.w && Math.abs(q.y - b.y) * 2 < q.h + b.h + gap);
+  boxes.map((b, i) => [b, i]).sort((a, b) => a[0].y - b[0].y || a[1] - b[1]).forEach(([b, i]) => {
+    const step = b.h + gap; let dy = 0;
+    for (let n = 1; n < 40 && hits({ ...b, y: b.y + dy }); n++) dy = (n % 2 ? 1 : -1) * Math.ceil(n / 2) * step;
+    out[i] = dy; put.push({ ...b, y: b.y + dy });
+  });
+  return out;
 }
 /* ------------------------------------------------------------------ Radio Gruppetto (Rick 30/12/2026)
    With the phone in the pocket nobody looks at the map. This radio says where the friends are: first of all who has stopped,

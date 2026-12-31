@@ -31,7 +31,7 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="fonts/barlow/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="v2/vendor/maplibre-gl-6.17.0/maplibre-gl.css">
-<link rel="stylesheet" href="v2/app.css?v=122">
+<link rel="stylesheet" href="v2/app.css?v=123">
 </head>
 <body class="home">
 <div id="map" aria-label="Mappa delle salite"></div>
@@ -79,7 +79,8 @@ addEventListener("appinstalled", function () { LR_INSTALL.prompt = null; LR_INST
 <section id="panel" class="panel" data-mode="home"><div class="hm"><header class="hero">
   <div class="htop"><span class="hlogo"><i></i>LocaRide</span></div>
   <div class="hsay"><h1>Pedala<br>come un local</h1>
-  <p>Trova la salita o il giro per oggi, il meteo sul passo e dove riempire la borraccia. Gratis, senza registrarti.</p></div>
+  <p>Trova la salita o il giro per oggi, il meteo sul passo e dove riempire la borraccia. Gratis, senza registrarti.</p>
+  <a class="hguide" href="#/guida"><span>Scopri cosa puoi fare</span></a></div>
   <p><a href="/salite/">Tutte le salite</a> · <a href="/giri/">Giri consigliati</a></p>
 </header></div></section>
 <script>
@@ -109,6 +110,6 @@ if (!/^(#\/?)?$/.test(location.hash)) { document.body.className = ""; var lrp = 
 <script src="js/gpxclimbs.js?v=1793290000" defer></script>
 <script src="js/myclimbs.js?v=1793290000" defer></script>
 <script src="js/rideimport.js?v=1793290001" defer></script>
-<script type="module" src="v2/app.mjs?v=122"></script>
+<script type="module" src="v2/app.mjs?v=123"></script>
 </body>
 </html>
