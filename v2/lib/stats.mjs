@@ -8,24 +8,24 @@ export const LANGS = ["it", "en", "es"];
 export const DUR_BUCKETS = ["0-30s", "30s-2m", "2-10m", "10m+"];
 export const KINDS = ["visit", "lang", "country", "dur", "from", "act", "climb", "search", "search0", "page", "pageof"];
 export const ACTS = ["gpx", "giro", "naviga"];
-export const FROM = ["diretto", "pagina-salita", "pagina-giro", "ricerca", "instagram", "facebook", "strava", "altro"];
+export const FROM = ["diretto", "pagina-salita", "pagina-giro", "pagina-evento", "ricerca", "instagram", "facebook", "strava", "altro"];
 
 /* automatic browsers are not riders: our own checks (Playwright, headless Edge), crawlers, link previews */
 const BOT = /bot\b|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp|curl|wget|python|playwright|puppeteer/i;
 export function isBot(ua) { return BOT.test(String(ua || "").replace(/cubot/gi, "")); }   // CUBOT is a phone brand
 
-/* where a visit comes from, as one word: never the address. Our static pages (/salite/, /giri/) count as a source */
+/* where a visit comes from, as one word: never the address. Our static pages (/salite/, /giri/, /eventi/) count as a source */
 export function fromOf(referrer, host = "locaride.app") {
   if (!referrer) return "diretto";
   let u; try { u = new URL(referrer); } catch { return "altro"; }
   const h = u.hostname.toLowerCase();
-  if (h === host) return u.pathname.startsWith("/salite/") ? "pagina-salita" : u.pathname.startsWith("/giri/") ? "pagina-giro" : "diretto";
+  if (h === host) return u.pathname.startsWith("/salite/") ? "pagina-salita" : u.pathname.startsWith("/giri/") ? "pagina-giro" : u.pathname.startsWith("/eventi/") ? "pagina-evento" : "diretto";
   if (/(^|\.)(google|bing|duckduckgo|ecosia|qwant|yahoo|startpage|yandex)\./.test(h)) return "ricerca";
   for (const s of ["instagram", "facebook", "strava"]) if (new RegExp("(^|\\.)" + s + "\\.com$").test(h)) return s;
   return "altro";
 }
 /* a static page as the counter knows it: "salite/passo-dello-stelvio", "" when it is anything else */
-export function pageKey(p) { return /^(salite|giri)\/[a-z0-9-]{1,80}$/.test(p || "") ? p : ""; }
+export function pageKey(p) { return /^(salite|giri|eventi)\/[a-z0-9-]{1,80}$/.test(p || "") ? p : ""; }
 
 /* a search as we store it: lowercase, no accents, letters/digits/spaces only, at most 40 characters.
    Anything that looks personal goes: e-mail addresses, @handles, runs of 4+ digits (phones, house numbers). */

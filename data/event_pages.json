@@ -1,0 +1,70 @@
+{
+  "_comment": "The public pages of the events (/eventi/<page>/, scripts/build_event_pages.mjs), keyed by the id in road_events.json, where \"page\" is the address. hook = the climbs named in the title, say = what the stage is, ride = advice to who rides it. Human-curated, every fact with its source. climbs, in the order of the race: id = climb of the app (none = we have not traced it: name and the race's figures only); side = the race's side as named in our data; likely = the side is worked out from the order of the climbs or from the race's figures, not published; no side = not known yet, the page shows them all; race = the race's own km and %.",
+  "pages": {
+    "giro2027-t14": {
+      "race": "Giro d'Italia 2027", "stage": 14, "hook": "Ghisallo, Miragolo e Piani di Bobbio", "from": "Cantù", "to": "Piani di Bobbio", "km": 187, "up": 4900,
+      "say": "Cinque salite tra il lago di Como e la Valle Brembana, poi si finisce a 1.682 metri, con gli ultimi due chilometri fino al 18%. Il Ghisallo apre, ma la tappa si decide dopo: Culmine di San Pietro, Miragolo e Alino arrivano quando le gambe sono già vuote.",
+      "ride": "Il Ghisallo è un giro a sé, perfetto da Bellagio o da Asso. Culmine di San Pietro, Miragolo e Alino stanno invece tutti tra la Valsassina e la Valle Brembana: dalla zona di San Giovanni Bianco si possono fare un pezzo alla volta.",
+      "climbs": [
+        { "id": "osm-853678264", "name": "Madonna del Ghisallo" },
+        { "id": "osm-409017080", "name": "Culmine di San Pietro", "side": "Da Maggio", "likely": true },
+        { "id": "x-miragolo" },
+        { "id": "osm-rt4584769x964871" },
+        { "name": "Piani di Bobbio", "from": "da Valtorta", "race": { "km": 10.1, "pct": 9 }, "top": 1682 }
+      ],
+      "sources": [["Domestique", "https://www.domestiquecycling.com/en/news/giro-ditalia-2027-the-five-key-stages-from-campo-di-giove-to-the-zoncolan/"], ["Affaritaliani", "https://www.affaritaliani.it/sport/giro-ditalia-2027-montagne-da-incubo-mortirolo-due-volte-gavia-e-zoncolan-il-percorso-completo-delle-21-tappe.html"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t16": {
+      "race": "Giro d'Italia 2027", "stage": 16, "hook": "Mortirolo e Gavia", "from": "Sondrio", "to": "Aprica", "km": 192, "up": 5700,
+      "say": "Il tappone: Mortirolo, Gavia e ancora Mortirolo, tutte e due le volte da Mazzo di Valtellina. Il Gavia è la Cima Coppi, il punto più alto del Giro. Dalla seconda cima del Mortirolo al traguardo di Aprica mancano 34 chilometri.",
+      "ride": "Tutto insieme è roba da professionisti. Un giorno solo per il Mortirolo da Mazzo, un altro per il Gavia da Ponte di Legno con discesa su Bormio: così li ricordi tutti e due. A fine maggio sul Gavia può esserci ancora neve, guarda lo stato del passo prima di partire.",
+      "climbs": [
+        { "id": "mortirolo", "side": "Da Mazzo di Valtellina", "race": { "km": 12.8, "pct": 10.1 } },
+        { "id": "gavia", "side": "Da Ponte di Legno", "race": { "km": 16.5, "pct": 8 } },
+        { "id": "mortirolo", "side": "Da Mazzo di Valtellina", "race": { "km": 12.8, "pct": 10.1 } },
+        { "id": "aprica", "side": "Da Edolo" }
+      ],
+      "sources": [["Domestique", "https://www.domestiquecycling.com/en/news/giro-ditalia-2027-the-five-key-stages-from-campo-di-giove-to-the-zoncolan/"], ["TOUR Magazin", "https://www.tour-magazin.de/en/professional-cycling/latest-news/giro-d-italia-2027-a-challenging-first-week-a-gruelling-queen-stage-the-highlights-of-the-tour-of-italy/"], ["Il Giorno", "https://www.ilgiorno.it/cronaca/percorso-giro-d-italia-lombardia-m39wyd6x"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t20": {
+      "race": "Giro d'Italia 2027", "stage": 20, "hook": "lo Zoncolan da Ovaro", "from": "Pordenone", "to": "Monte Zoncolan", "km": 180, "up": 3600,
+      "say": "L'ultima montagna del Giro è la più cattiva: lo Zoncolan da Ovaro, il versante che la corsa non affrontava dal 2018. Prima ci sono il Passo Duron e la Sella Valcalda, tutti negli ultimi 50 chilometri circa.",
+      "ride": "Le tre salite stanno vicine, attorno a Ovaro e Paluzza, e si possono legare in un giro solo. Se il versante di Ovaro ti spaventa, quello di Sutrio porta nello stesso posto ed è meno feroce.",
+      "climbs": [
+        { "id": "osm-153378423", "name": "Passo Duron", "side": "Da Paularo", "likely": true },
+        { "id": "osm-1720937228", "side": "Da Cercivento", "likely": true },
+        { "id": "zoncolan", "side": "Da Ovaro", "race": { "km": 10.1, "pct": 11.9 } }
+      ],
+      "sources": [["Domestique", "https://www.domestiquecycling.com/en/news/giro-ditalia-2027-the-five-key-stages-from-campo-di-giove-to-the-zoncolan/"], ["Affaritaliani", "https://www.affaritaliani.it/sport/giro-ditalia-2027-montagne-da-incubo-mortirolo-due-volte-gavia-e-zoncolan-il-percorso-completo-delle-21-tappe.html"]],
+      "checked": "2027-01-01"
+    },
+    "tour2027-t9": {
+      "race": "Tour de France 2027", "stage": 9, "hook": "il Grand Colombier da Culoz", "from": "Villars-les-Dombes", "to": "Grand Colombier", "km": 162, "up": 3750,
+      "say": "Il primo arrivo in salita del Tour. Berthiand, Neyrolles e Richemond scaldano le gambe nel Giura, poi si sale da Culoz per quasi 18 chilometri fino al Grand Colombier.",
+      "ride": "Il Grand Colombier vale il viaggio da solo: ha più versanti e da Culoz la strada guarda il Rodano dall'alto. Se hai una giornata, aggiungi il Col de Richemond, che è subito a nord.",
+      "climbs": [
+        { "id": "osm-4757606530", "side": "Da Serrières-sur-Ain", "likely": true, "race": { "km": 6.3, "pct": 7.5 } },
+        { "name": "Côte des Neyrolles", "race": { "km": 3.6, "pct": 7.7 } },
+        { "id": "osm-1685207332", "side": "Da Seyssel", "likely": true, "race": { "km": 7.7, "pct": 6 } },
+        { "id": "osm-11048486878", "name": "Grand Colombier", "side": "Da Culoz", "race": { "km": 17.4, "pct": 7.1 } }
+      ],
+      "sources": [["Radio Sports", "https://radiosports.fr/episodes/tour-de-france-2027-etape-9-villars-les-dombes-parc-des-oiseaux-grand-colombier.html"], ["Alti Mag", "https://www.alti-mag.com/alti-sport/cols-tour-de-france-2027"], ["ProCyclingUK", "https://procyclinguk.com/tour-de-france-2027-route-stages-edinburgh-grand-depart/"]],
+      "checked": "2027-01-01"
+    },
+    "tour2027-t18": {
+      "race": "Tour de France 2027", "stage": 18, "hook": "Tourmalet e Col du Portet", "from": "Pau", "to": "Col du Portet", "km": 174, "up": 5400,
+      "say": "La tappa regina del Tour, tutta nei Pirenei: Soulor, Tourmalet, Hourquette d'Ancizan e arrivo ai 2.215 metri del Col du Portet, il punto più alto della corsa.",
+      "ride": "Tourmalet da Luz e Portet da Saint-Lary sono due giornate belle piene, non una. Tra le due valli c'è la Hourquette d'Ancizan, più corta e tranquilla dei due giganti che collega.",
+      "climbs": [
+        { "id": "osm-388453980", "race": { "km": 11.8, "pct": 7.3 }, "from": "da Asson", "untraced": true },
+        { "id": "osm-261767485", "side": "Da Luz-Saint-Sauveur", "race": { "km": 19, "pct": 7.4 } },
+        { "id": "osm-481476561", "side": "Versante Nord-Ovest", "race": { "km": 8.2, "pct": 5.1 } },
+        { "id": "osm-295736541", "name": "Col du Portet", "side": "Da Vielle-Aure", "race": { "km": 16, "pct": 8.7 } }
+      ],
+      "sources": [["Radio Sports", "https://radiosports.fr/episodes/tour-de-france-2027-etape-18-pau-saint-lary-soulan-col-du-portet.html"], ["Alti Mag", "https://www.alti-mag.com/alti-sport/cols-tour-de-france-2027"], ["ProCyclingUK", "https://procyclinguk.com/tour-de-france-2027-route-stages-edinburgh-grand-depart/"]],
+      "checked": "2027-01-01"
+    }
+  }
+}

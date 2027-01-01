@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { normalizeEvents, upcoming, forClimb, onDay, addDays, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "../v2/lib/events.mjs";
+import { normalizeEvents, upcoming, forClimb, onDay, addDays, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm, eventPoint, eventGroup, eventFeatures } from "../v2/lib/events.mjs";
 import { eventsWithoutClimb, validateRoadEvents } from "../scripts/validate_data.mjs";
 
 const J = { events: [
@@ -90,4 +90,13 @@ test("an event on a climb without sides is pointed out (1/1/2027)", () => {
   const ev = { events: [{ name: "GF", climbs: ["a", "b", "stelvio"] }] }, index = [{ id: "a", hasV: 1 }, { id: "b", snapped: 1 }, { id: "a", snapped: 1 }];
   const w = eventsWithoutClimb(ev, index);
   assert.equal(w.length, 1, "a has sides in another file, stelvio is curated"); assert.match(w[0], /"GF" leads to b/);
+});
+
+test("the map: an event sits on the climb nearest to the middle of its climbs, in the colour of its kind", () => {
+  const at = { a: { lat: 46, lon: 10 }, b: { lat: 46.2, lon: 10.2 }, c: { lat: 46.5, lon: 10.5 } }, of = (id) => at[id] || null;
+  assert.equal(eventPoint({ climbs: ["a", "b", "c"] }, of), at.b);
+  assert.equal(eventPoint({ climbs: ["zz"] }, of), null);
+  assert.deepEqual(["gara", "granfondo", "randonnee", "evento", "bikeday", "chiusura"].map((type) => eventGroup({ type })), ["pro", "ride", "ride", "ride", "free", "free"]);
+  const f = eventFeatures([{ id: "x", type: "gara", climbs: ["a"] }, { id: "y", type: "gara", climbs: ["zz"] }], of);
+  assert.deepEqual(f.map((x) => [x.properties.id, x.geometry.coordinates]), [["x", [10, 46]]]);
 });

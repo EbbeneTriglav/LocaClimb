@@ -212,6 +212,13 @@ a { color: var(--lnk); }
 /* Eventi (Rick 12/11/2026): calendar by month */
 .evf { flex-wrap: wrap; }
 .evn { min-height: 44px; padding: 0 2px 0 30px; margin: -2px 0 8px; border: 0; background: none; position: relative; font-size: 15px; } .evn::before { content: ""; position: absolute; left: 0; top: 12px; width: 18px; height: 18px; border: 2px solid var(--mu); border-radius: 5px; } .evn[aria-pressed="true"]::before { background: var(--acc); border-color: var(--acc); box-shadow: inset 0 0 0 3px var(--bg); }
+/* the map of the events (01/01/2027): on phones in its box, on the computer beside the list */
+.evmap .mapbox { height: 300px; margin: 4px 0 10px; } .evleg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; font-size: 14px; color: var(--mu); } .evleg i, .evs1 > i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #0B0F14; margin-right: 6px; vertical-align: -1px; flex: none; }
+#evSel { margin: 0 0 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--s2); } #evSel[hidden] { display: none; }
+.evs1 { display: flex; align-items: flex-start; gap: 8px; padding: 10px 14px; } .evs1 + .evs1 { border-top: 1px solid var(--line); } .evs1 > div { flex: 1; min-width: 0; } .evs1 b { display: block; line-height: 1.3; } .evs1 small { color: var(--mu); font-size: 14px; } .evs1 > i { margin-top: 5px; } .evs1 > button { width: 44px; height: 44px; font-size: 24px; }
+.evgo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .evgo .btn { height: 44px; display: inline-flex; align-items: center; font-size: 15px; text-decoration: none; }
+body.ev .chips, body.ev .legend { display: none; }
+@media (min-width: 900px) { .evmap .mapbox { display: none; } .evleg { margin-top: 8px; } }
 .evm { font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 24px; text-transform: uppercase; margin: 18px 0 8px; color: var(--mu); }
 .evk { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 14px; margin: 0 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--s2); }
 .evd { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 2px; }

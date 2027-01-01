@@ -143,11 +143,12 @@ footer{color:#8a9aad;font-size:13px;padding-top:24px;padding-bottom:40px}@media(
 
 /* these pages run no script: a 1x1 image counts their views (cf/stats.js handlePixel) */
 function pixel(canonical) {
-  const p = (canonical.match(/\/((?:salite|giri)\/[a-z0-9-]+)\/$/) || [])[1];
+  const p = (canonical.match(/\/((?:salite|giri|eventi)\/[a-z0-9-]+)\/$/) || [])[1];
   return p ? `<img class="px" src="/api/px?p=${p}" width="1" height="1" alt="">` : "";
 }
 
-export function shell({ title, description, canonical, body, jsonld }) {
+/* css, nav: what only some pages add (the events: a sheet of their own and the link to the other events) */
+export function shell({ title, description, canonical, body, jsonld, css = "", nav = "" }) {
   return `<!doctype html>
 <html lang="it">
 <head>
@@ -165,10 +166,11 @@ export function shell({ title, description, canonical, body, jsonld }) {
 <meta property="og:image" content="${SITE}/icon-512.png">
 <meta name="theme-color" content="#0d1014">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>\n` : ""}<link rel="stylesheet" href="/salite/salite.css">
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>\n` : ""}<link rel="stylesheet" href="/salite/salite.css">${css ? `
+<link rel="stylesheet" href="${css}">` : ""}
 </head>
 <body>
-<header><a class="logo" href="/">LocaRide</a><nav class="top"><a href="/salite/">Salite</a> <a href="/giri/">Giri</a></nav></header>
+<header><a class="logo" href="/">LocaRide</a><nav class="top"><a href="/salite/">Salite</a> <a href="/giri/">Giri</a>${nav}</nav></header>
 <main>
 ${body}
 </main>
@@ -360,6 +362,7 @@ Disallow: /api/
 Disallow: /classica/
 
 Sitemap: ${SITE}/sitemap.xml
+Sitemap: ${SITE}/eventi/sitemap.xml
 `;
 }
 

@@ -64,6 +64,7 @@ test("where a visit comes from is one word, never the address", () => {
   assert.equal(fromOf("https://www.strava.com/clubs/1"), "strava");
   assert.equal(fromOf("https://locaride.app/salite/passo-gavia/"), "pagina-salita");
   assert.equal(fromOf("https://locaride.app/giri/sellaronda/"), "pagina-giro");
+  assert.equal(fromOf("https://locaride.app/eventi/giro-d-italia-2027-tappa-16/"), "pagina-evento");
   assert.equal(fromOf("https://notstrava.com/"), "altro");
   assert.equal(fromOf("junk"), "altro");
 });
@@ -142,7 +143,7 @@ test("/api/px: counts a static page once per view, not for bots, other sites, Do
   for (const q of [px("salite/passo-gavia", { "Sec-Fetch-Site": "cross-site" }), px("salite/passo-gavia", { DNT: "1" }), px("salite/passo-gavia", { "Sec-GPC": "1" }),
     px("salite/passo-gavia", { "User-Agent": "Googlebot/2.1" }), px("../etc"), px("salite/%3Cscript%3E"), new Request("https://locaride.app/api/px?p=salite/passo-gavia")]) assert.equal((await handlePixel(q, env)).status, 200);
   assert.equal(db.rows.get(`${day}|page|salite`), 1, "nothing else was counted");
-  assert.equal(pageKey("giri/sellaronda"), "giri/sellaronda"); assert.equal(pageKey("salite/A b"), "");
+  assert.equal(pageKey("giri/sellaronda"), "giri/sellaronda"); assert.equal(pageKey("eventi/giro-d-italia-2027-tappa-16"), "eventi/giro-d-italia-2027-tappa-16"); assert.equal(pageKey("salite/A b"), "");
 });
 
 test("/api/stats: hidden without the secret, needs the token, returns totals", async () => {

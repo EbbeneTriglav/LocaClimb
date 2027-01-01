@@ -1,0 +1,77 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { stageClimbs, eventPage, eventsHub, kmBars, longDate, gpxOf } from "../scripts/lib/seo-events.mjs";
+import { buildPages } from "../scripts/build_event_pages.mjs";
+
+const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
+const row = (side, o = {}) => ({ side, km: 10, gain: 800, start: 400, top: 1200, avg: 8, hard: 11, profile: Array.from({ length: 61 }, (_, i) => 400 + i * 800 / 60), ...o });
+const book = { a: { name: "Passo <A>", slug: "passo-a", lat: 46, lon: 10, rows: [row("Da Nord"), row("Da Sud", { km: 12 })] } };
+const def = (climbs) => ({ race: "Giro di prova 2027", stage: 3, from: "Uno", to: "Due", km: 150, up: 3000, hook: "il Passo A", say: "Dura.", ride: "Piano.", climbs, sources: [["Fonte", "https://example.org/a"]], checked: "2027-01-01" });
+const ev = { id: "x1", page: "giro-di-prova-2027-tappa-3", date: "2027-05-25" };
+const page = (climbs) => { const d = def(climbs), cs = stageClimbs(d, (id) => book[id] || null); return eventPage(ev, d, cs, { gpx: "salite.gpx" }); };
+
+test("the race's side alone when it is known, all of them with a word when it is not", () => {
+  const known = page([{ id: "a", side: "Da Sud" }]), open = page([{ id: "a" }]), guess = page([{ id: "a", side: "Da Sud", likely: true }]);
+  assert.match(known, /da Sud/); assert.doesNotMatch(known, /da Nord|Da Nord|probabile/);
+  assert.match(open, /versante non ancora confermato/); assert.match(open, /Da Nord/); assert.match(open, /Da Sud/);
+  assert.match(guess, /da Sud \(probabile\)/); assert.match(guess, /non è ancora confermato/);
+});
+
+test("a climb we have not traced shows the race's figures and says so", () => {
+  const h = page([{ id: "a", side: "Da Nord" }, { name: "Cima Nuova", from: "da Ovest", race: { km: 10.1, pct: 11 }, top: 1682 }]);
+  assert.match(h, /10,1 km all&#39;11%, da Ovest\. Cima a 1\.682 m\. Questo versante non è ancora su LocaRide/);
+});
+
+test("a wrong id or side stops the build instead of publishing a wrong page", () => {
+  assert.throws(() => stageClimbs(def([{ id: "zz" }]), (id) => book[id] || null), /climb not found/);
+  assert.throws(() => stageClimbs(def([{ id: "a", side: "Da Est" }]), (id) => book[id] || null), /no side/);
+});
+
+test("a climb ridden twice is listed twice and described once", () => {
+  const h = page([{ id: "a", side: "Da Nord" }, { id: "a", side: "Da Nord" }]);
+  assert.match(h, /<h3>1 e 2\. /); assert.equal(h.match(/class="kmb"/g).length, 1);
+  assert.match(h, /insieme 1\.600 metri/);
+});
+
+test("names are escaped, the address is the canonical one, the page counts its views and runs no script", () => {
+  const h = page([{ id: "a", side: "Da Nord" }]);
+  assert.doesNotMatch(h, /<A>/); assert.match(h, /Passo &lt;A&gt;/);
+  assert.match(h, /<link rel="canonical" href="https:\/\/locaride\.app\/eventi\/giro-di-prova-2027-tappa-3\/">/);
+  assert.match(h, /\/api\/px\?p=eventi\/giro-di-prova-2027-tappa-3"/);
+  assert.match(h, /href="\/#\/eventi\?e=x1"/);
+  assert.equal((h.match(/<script/g) || []).length, 1, "only the JSON-LD block"); assert.doesNotMatch(h, / style="/, "the policy allows no inline style");
+  const ld = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(h)[1]);
+  assert.equal(ld["@type"], "SportsEvent"); assert.equal(ld.startDate, "2027-05-25");
+});
+
+test("dates in words, one column per km, one GPX track per climb", () => {
+  assert.equal(longDate("2027-05-25"), "martedì 25 maggio 2027");
+  assert.equal(kmBars(row("x")).match(/<polygon/g).length, 10);
+  const g = gpxOf("A & B", [{ name: "uno", pts: [[46, 10, 100], [46.1, 10, null]] }, { name: "due", pts: [[46, 10, 5]] }]);
+  assert.equal(g.match(/<trk>/g).length, 2); assert.match(g, /A &amp; B/);
+});
+
+test("the real pages: every event with a page has its facts and the other way round, and its climbs are the event's", () => {
+  const evs = JSON.parse(read("data/road_events.json")).events, pages = JSON.parse(read("data/event_pages.json")).pages;
+  assert.deepEqual(evs.filter((e) => e.page).map((e) => e.id).sort(), Object.keys(pages).sort());
+  assert.equal(new Set(evs.filter((e) => e.page).map((e) => e.page)).size, Object.keys(pages).length);
+  for (const e of evs.filter((x) => x.page)) {
+    const p = pages[e.id];
+    assert.match(e.page, /^[a-z0-9-]{5,80}$/);
+    assert.deepEqual([...new Set(p.climbs.filter((c) => c.id).map((c) => c.id))].sort(), [...e.climbs].sort(), e.id);
+    for (const [, u] of p.sources) assert.match(u, /^https:\/\//);
+    for (const c of p.climbs) assert.ok(c.id || (c.name && c.race), `${e.id}: a climb without id needs a name and the race's figures`);
+  }
+  const built = buildPages();
+  assert.equal(built.length, Object.keys(pages).length);
+  for (const b of built) { assert.ok(b.cs.filter((c) => c.id).every((c) => c.slug), `${b.ev.id}: every climb has its own page`); assert.match(b.gpx, /<trkpt/); }
+  assert.ok(eventsHub(built, evs.length).includes(built[0].ev.page));
+});
+
+test("written at every deploy, never committed, with the strict policy and its own sitemap", () => {
+  assert.match(read("wrangler.jsonc"), /build_event_pages\.mjs/); assert.match(read(".gitignore"), /^\/eventi\/$/m);
+  assert.match(read("robots.txt"), /Sitemap: https:\/\/locaride\.app\/eventi\/sitemap\.xml/);
+  const h = read("_headers"), csp = (p) => { const i = h.indexOf(`\n${p}\n`); assert.ok(i > 0, p); return h.slice(i).split("\n")[2].trim(); };
+  assert.equal(csp("/eventi/*"), csp("/salite/*"));
+});
