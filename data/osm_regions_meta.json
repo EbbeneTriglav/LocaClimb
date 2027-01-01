@@ -858,5 +858,15 @@
   ],
   "target": "pakistan-nord",
   "builtAt": "2027-01-01"
+ },
+ "osm_passes_cn_gx.json": {
+  "bbox": [
+   104.4,
+   21.4,
+   112.1,
+   26.4
+  ],
+  "target": "china-guangxi",
+  "builtAt": "2027-01-01"
  }
 }
