@@ -1,18 +1,18 @@
 {
-  "_comment": "The public pages of the events (/eventi/<page>/, scripts/build_event_pages.mjs), keyed by the id in road_events.json, where \"page\" is the address. hook = the climbs named in the title, say = what the stage is, ride = advice to who rides it. Human-curated, every fact with its source. climbs, in the order of the race: id = climb of the app (none = we have not traced it: name and the race's figures only); side = the race's side as named in our data; likely = the side is worked out from the order of the climbs or from the race's figures, not published; no side = not known yet, the page shows them all; race = the race's own km and %.",
+  "_comment": "The public pages of the events (/eventi/<page>/, scripts/build_event_pages.mjs), keyed by the id in road_events.json, where \"page\" is the address. hook = the climbs named in the title, say = what the stage is, ride = advice to who rides it. Human-curated, every fact with its source. climbs, in the order of the race: id = climb of the app (none = we have not traced it: name and the race's figures only); side = the race's side as named in our data; likely = the side is worked out from the order of the climbs or from the race's figures, not published; no side = not known yet, the page shows them all; race = the race's own km and %. part = [from km, to km] of a side much longer than the race's climb, checked by the test against race and top; untraced = the climb is in the app but not this side; note = a sentence for the reader.",
   "pages": {
     "giro2027-t14": {
-      "race": "Giro d'Italia 2027", "stage": 14, "hook": "Ghisallo, Miragolo e Piani di Bobbio", "from": "Cantù", "to": "Piani di Bobbio", "km": 187, "up": 4900,
-      "say": "Cinque salite tra il lago di Como e la Valle Brembana, poi si finisce a 1.682 metri, con gli ultimi due chilometri fino al 18%. Il Ghisallo apre, ma la tappa si decide dopo: Culmine di San Pietro, Miragolo e Alino arrivano quando le gambe sono già vuote.",
-      "ride": "Il Ghisallo è un giro a sé, perfetto da Bellagio o da Asso. Culmine di San Pietro, Miragolo e Alino stanno invece tutti tra la Valsassina e la Valle Brembana: dalla zona di San Giovanni Bianco si possono fare un pezzo alla volta.",
+      "race": "Giro d'Italia 2027", "stage": 14, "hook": "Alino e Piani di Bobbio", "from": "Cantù", "to": "Piani di Bobbio", "km": 187, "up": 4900,
+      "say": "Cinque salite tra il lago di Como e la Valle Brembana, e due non si erano mai viste al Giro: Alino, sopra San Pellegrino Terme, e il finale ai Piani di Bobbio, a 1.682 metri. Il Ghisallo apre, ma la tappa si decide dopo, quando le gambe sono già vuote.",
+      "ride": "I Piani di Bobbio da Valtorta sono 9 km duri, con i due chilometri peggiori quasi in fondo, sullo sterrato: prima dei lavori vai con la gravel. Alino si sale dal centro di San Pellegrino Terme ed è corto e ripido. Il Ghisallo è un giro a sé, da Asso o da Bellagio.",
       "climbs": [
-        { "id": "osm-853678264", "name": "Madonna del Ghisallo" },
-        { "id": "osm-409017080", "name": "Culmine di San Pietro", "side": "Da Maggio", "likely": true },
-        { "id": "x-miragolo" },
-        { "id": "osm-rt4584769x964871" },
-        { "name": "Piani di Bobbio", "from": "da Valtorta", "race": { "km": 10.1, "pct": 9 }, "top": 1682 }
+        {"id": "osm-853678264", "name": "Madonna del Ghisallo", "side": "Da Asso", "likely": true},
+        {"id": "osm-409017080", "name": "Culmine di San Pietro", "side": "Da Maggio", "likely": true},
+        {"id": "x-miragolo", "side": "Da Ambria", "likely": true},
+        {"id": "osm-rt4584769x964871", "side": "Da San Pellegrino Terme", "note": "Prima volta al Giro."},
+        {"id": "x-piani-di-bobbio", "side": "Da Valtorta", "race": {"km": 10.1, "pct": 9}, "top": 1682, "note": "Prima volta al Giro."}
       ],
-      "sources": [["Domestique", "https://www.domestiquecycling.com/en/news/giro-ditalia-2027-the-five-key-stages-from-campo-di-giove-to-the-zoncolan/"], ["Affaritaliani", "https://www.affaritaliani.it/sport/giro-ditalia-2027-montagne-da-incubo-mortirolo-due-volte-gavia-e-zoncolan-il-percorso-completo-delle-21-tappe.html"]],
+      "sources": [["Domestique", "https://www.domestiquecycling.com/en/news/giro-ditalia-2027-the-five-key-stages-from-campo-di-giove-to-the-zoncolan/"], ["Terzo Tempo", "https://terzotemposportmagazine.it/discipline/ciclismo/ciclismo-la-val-brembana-protagonista-al-giro-ditali-2027-con-alino-piani-di-bobbio/"], ["Lecco Notizie", "https://lecconotizie.com/sport/lecco-sport/giro-ditalia-2027-spunta-lipotesi-piani-di-bobbio-possibile-arrivo-in-quota-dalla-valtorta/"]],
       "checked": "2027-01-01"
     },
     "giro2027-t16": {
@@ -20,10 +20,10 @@
       "say": "Il tappone: Mortirolo, Gavia e ancora Mortirolo, tutte e due le volte da Mazzo di Valtellina. Il Gavia è la Cima Coppi, il punto più alto del Giro. Dalla seconda cima del Mortirolo al traguardo di Aprica mancano 34 chilometri.",
       "ride": "Tutto insieme è roba da professionisti. Un giorno solo per il Mortirolo da Mazzo, un altro per il Gavia da Ponte di Legno con discesa su Bormio: così li ricordi tutti e due. A fine maggio sul Gavia può esserci ancora neve, guarda lo stato del passo prima di partire.",
       "climbs": [
-        { "id": "mortirolo", "side": "Da Mazzo di Valtellina", "race": { "km": 12.8, "pct": 10.1 } },
-        { "id": "gavia", "side": "Da Ponte di Legno", "race": { "km": 16.5, "pct": 8 } },
-        { "id": "mortirolo", "side": "Da Mazzo di Valtellina", "race": { "km": 12.8, "pct": 10.1 } },
-        { "id": "aprica", "side": "Da Edolo" }
+        {"id": "mortirolo", "side": "Da Mazzo di Valtellina", "race": {"km": 12.8, "pct": 10.1}},
+        {"id": "gavia", "side": "Da Ponte di Legno", "race": {"km": 16.5, "pct": 8}},
+        {"id": "mortirolo", "side": "Da Mazzo di Valtellina", "race": {"km": 12.8, "pct": 10.1}},
+        {"id": "aprica", "side": "Da Edolo"}
       ],
       "sources": [["Domestique", "https://www.domestiquecycling.com/en/news/giro-ditalia-2027-the-five-key-stages-from-campo-di-giove-to-the-zoncolan/"], ["TOUR Magazin", "https://www.tour-magazin.de/en/professional-cycling/latest-news/giro-d-italia-2027-a-challenging-first-week-a-gruelling-queen-stage-the-highlights-of-the-tour-of-italy/"], ["Il Giorno", "https://www.ilgiorno.it/cronaca/percorso-giro-d-italia-lombardia-m39wyd6x"]],
       "checked": "2027-01-01"
@@ -33,9 +33,9 @@
       "say": "L'ultima montagna del Giro è la più cattiva: lo Zoncolan da Ovaro, il versante che la corsa non affrontava dal 2018. Prima ci sono il Passo Duron e la Sella Valcalda, tutti negli ultimi 50 chilometri circa.",
       "ride": "Le tre salite stanno vicine, attorno a Ovaro e Paluzza, e si possono legare in un giro solo. Se il versante di Ovaro ti spaventa, quello di Sutrio porta nello stesso posto ed è meno feroce.",
       "climbs": [
-        { "id": "osm-153378423", "name": "Passo Duron", "side": "Da Paularo", "likely": true },
-        { "id": "osm-1720937228", "side": "Da Cercivento", "likely": true },
-        { "id": "zoncolan", "side": "Da Ovaro", "race": { "km": 10.1, "pct": 11.9 } }
+        {"id": "osm-153378423", "name": "Passo Duron", "side": "Da Paularo", "likely": true},
+        {"id": "osm-1720937228", "side": "Da Cercivento", "likely": true},
+        {"id": "zoncolan", "side": "Da Ovaro", "race": {"km": 10.1, "pct": 11.9}}
       ],
       "sources": [["Domestique", "https://www.domestiquecycling.com/en/news/giro-ditalia-2027-the-five-key-stages-from-campo-di-giove-to-the-zoncolan/"], ["Affaritaliani", "https://www.affaritaliani.it/sport/giro-ditalia-2027-montagne-da-incubo-mortirolo-due-volte-gavia-e-zoncolan-il-percorso-completo-delle-21-tappe.html"]],
       "checked": "2027-01-01"
@@ -45,10 +45,10 @@
       "say": "Il primo arrivo in salita del Tour. Berthiand, Neyrolles e Richemond scaldano le gambe nel Giura, poi si sale da Culoz per quasi 18 chilometri fino al Grand Colombier.",
       "ride": "Il Grand Colombier vale il viaggio da solo: ha più versanti e da Culoz la strada guarda il Rodano dall'alto. Se hai una giornata, aggiungi il Col de Richemond, che è subito a nord.",
       "climbs": [
-        { "id": "osm-4757606530", "side": "Da Serrières-sur-Ain", "likely": true, "race": { "km": 6.3, "pct": 7.5 } },
-        { "name": "Côte des Neyrolles", "race": { "km": 3.6, "pct": 7.7 } },
-        { "id": "osm-1685207332", "side": "Da Seyssel", "likely": true, "race": { "km": 7.7, "pct": 6 } },
-        { "id": "osm-11048486878", "name": "Grand Colombier", "side": "Da Culoz", "race": { "km": 17.4, "pct": 7.1 } }
+        {"id": "osm-4757606530", "side": "Da Serrières-sur-Ain", "likely": true, "race": {"km": 6.3, "pct": 7.5}},
+        {"name": "Côte des Neyrolles", "race": {"km": 3.6, "pct": 7.7}},
+        {"id": "osm-1685207332", "side": "Da Villes", "likely": true, "race": {"km": 7.7, "pct": 6}, "part": [6.6, 14.3], "top": 1036},
+        {"id": "osm-11048486878", "name": "Grand Colombier", "side": "Da Culoz", "race": {"km": 17.4, "pct": 7.1}}
       ],
       "sources": [["Radio Sports", "https://radiosports.fr/episodes/tour-de-france-2027-etape-9-villars-les-dombes-parc-des-oiseaux-grand-colombier.html"], ["Alti Mag", "https://www.alti-mag.com/alti-sport/cols-tour-de-france-2027"], ["ProCyclingUK", "https://procyclinguk.com/tour-de-france-2027-route-stages-edinburgh-grand-depart/"]],
       "checked": "2027-01-01"
@@ -58,12 +58,353 @@
       "say": "La tappa regina del Tour, tutta nei Pirenei: Soulor, Tourmalet, Hourquette d'Ancizan e arrivo ai 2.215 metri del Col du Portet, il punto più alto della corsa.",
       "ride": "Tourmalet da Luz e Portet da Saint-Lary sono due giornate belle piene, non una. Tra le due valli c'è la Hourquette d'Ancizan, più corta e tranquilla dei due giganti che collega.",
       "climbs": [
-        { "id": "osm-388453980", "race": { "km": 11.8, "pct": 7.3 }, "from": "da Asson", "untraced": true },
-        { "id": "osm-261767485", "side": "Da Luz-Saint-Sauveur", "race": { "km": 19, "pct": 7.4 } },
-        { "id": "osm-481476561", "side": "Versante Nord-Ovest", "race": { "km": 8.2, "pct": 5.1 } },
-        { "id": "osm-295736541", "name": "Col du Portet", "side": "Da Vielle-Aure", "race": { "km": 16, "pct": 8.7 } }
+        {"id": "osm-388453980", "race": {"km": 11.8, "pct": 7.3}, "from": "da Asson", "untraced": true},
+        {"id": "osm-261767485", "side": "Da Luz-Saint-Sauveur", "race": {"km": 19, "pct": 7.4}},
+        {"id": "osm-481476561", "side": "Versante Nord-Ovest", "race": {"km": 8.2, "pct": 5.1}, "part": [10, 18.2], "top": 1564},
+        {"id": "osm-295736541", "name": "Col du Portet", "side": "Da Vielle-Aure", "race": {"km": 16, "pct": 8.7}}
       ],
       "sources": [["Radio Sports", "https://radiosports.fr/episodes/tour-de-france-2027-etape-18-pau-saint-lary-soulan-col-du-portet.html"], ["Alti Mag", "https://www.alti-mag.com/alti-sport/cols-tour-de-france-2027"], ["ProCyclingUK", "https://procyclinguk.com/tour-de-france-2027-route-stages-edinburgh-grand-depart/"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t1": {
+      "race": "Giro d'Italia 2027", "stage": 1, "hook": "Hrvatini, Prebeneg e Cattinara", "from": "Trieste", "to": "Trieste", "km": 172, "up": 2400,
+      "say": "Si parte e si arriva a Trieste, con un passaggio in Slovenia. Le tre salite corte stanno tutte negli ultimi 45 km: Hrvatini, Prebeneg e Cattinara. L'ultima si scollina a 13 km dal traguardo.",
+      "ride": "Sono tre salite brevi attorno a Trieste, nessuna arriva a 5 km: si uniscono in un giro nervoso, buono anche a inizio stagione. Porta un documento, si passa il confine.",
+      "climbs": [
+        {"id": "x-hrvatini", "side": "Da Scoffie", "likely": true},
+        {"id": "x-prebeneg", "name": "Prebeneg"},
+        {"id": "osm-277581168", "name": "Cattinara - Sella di Longera"}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/giro-d-italia-2027-route-a-comprehensive-guide-to-all-21-stages/"], ["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["OA Sport", "https://www.oasport.it/2026/11/tutte-le-salite-del-giro-ditalia-e-le-pendenze-doppia-scalata-al-mortirolo-torna-lo-zoncolan-definita-la-cima-coppi/amp/"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t3": {
+      "race": "Giro d'Italia 2027", "stage": 3, "hook": "Montello e Forcella Mostaccin", "from": "Cervignano del Friuli", "to": "Possagno", "km": 163,
+      "say": "Dal Friuli alle colline trevigiane, con due salite negli ultimi 45 km: il Montello e la Forcella Mostaccin. Poi la strada continua a tirare fino a Possagno.",
+      "ride": "Montello e Mostaccin sono salite da tutti i giorni, sotto gli 8 km, e stanno vicine: si fanno in un giro solo tra Montebelluna, Maser e Possagno.",
+      "climbs": [
+        {"id": "osm-rt4580756x1209796", "name": "Montello (Santa Maria della Vittoria)"},
+        {"id": "osm-302577749", "name": "Forcella Mostaccin"}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/giro-d-italia-2027-route-a-comprehensive-guide-to-all-21-stages/"], ["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["Sky Sport", "https://sport.sky.it/ciclismo/2026/11/03/giro-d-italia-2027-percorso-tappe"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t5": {
+      "race": "Giro d'Italia 2027", "stage": 5, "hook": "Sassotetto da Sarnano", "from": "Filottrano", "to": "Sarnano-Sassotetto", "km": 139,
+      "say": "Il primo arrivo in salita del Giro è a Sassotetto, sui Sibillini, con punte del 14%. Prima si passa da Camerino, San Ginesio e Gualdo: tre salite più corte che consumano le gambe un po' alla volta.",
+      "ride": "Se hai un giorno solo, sali a Sassotetto da Sarnano: è la salita che decide la tappa. Con più gambe aggiungi San Ginesio e Gualdo, che stanno nella stessa zona.",
+      "climbs": [
+        {"id": "x-camerino", "side": "Da Camerino", "likely": true},
+        {"id": "osm-rt4310822x1331689"},
+        {"id": "osm-rt4305769x1337257", "name": "Gualdo"},
+        {"id": "osm-10004093507", "name": "Sarnano-Sassotetto", "side": "Da Sarnano", "race": {"km": 13.1, "pct": 7.4}}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/giro-d-italia-2027-route-a-comprehensive-guide-to-all-21-stages/"], ["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["OA Sport", "https://www.oasport.it/2026/11/tutte-le-salite-del-giro-ditalia-e-le-pendenze-doppia-scalata-al-mortirolo-torna-lo-zoncolan-definita-la-cima-coppi/amp/"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t9": {
+      "race": "Giro d'Italia 2027", "stage": 9, "hook": "Monte Livata da Subiaco", "from": "Itri", "to": "Monte Livata", "km": 180,
+      "say": "Arrivo in salita a Monte Livata, sopra Subiaco, con rampe fino al 17%. Bellegra e Colle Ferro vengono prima e preparano il terreno.",
+      "ride": "Livata da Subiaco basta da sola per una bella uscita. Bellegra si può salire da quattro lati: il più duro è quello da Olevano Romano.",
+      "climbs": [
+        {"id": "x-bellegra"},
+        {"name": "Colle Ferro"},
+        {"id": "x-monte-livata", "side": "Da Subiaco", "race": {"km": 13.9, "pct": 6.9}}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/giro-d-italia-2027-route-a-comprehensive-guide-to-all-21-stages/"], ["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["OA Sport", "https://www.oasport.it/2026/11/tutte-le-salite-del-giro-ditalia-e-le-pendenze-doppia-scalata-al-mortirolo-torna-lo-zoncolan-definita-la-cima-coppi/amp/"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t10": {
+      "race": "Giro d'Italia 2027", "stage": 10, "hook": "Forca di Presta e Forca Ventosola", "from": "Palombara Sabina", "to": "Norcia", "km": 218,
+      "say": "Per 170 km nessuna salita classificata, poi i Monti Sibillini: Forca di Presta, Forca Ventosola e 19 km di discesa fino a Norcia.",
+      "ride": "Forca di Presta da Arquata del Tronto ti porta sull'altopiano di Castelluccio, e da lì si scende a Norcia: la parte più bella della tappa sta tutta qui. In primavera controlla la neve prima di partire.",
+      "climbs": [
+        {"id": "osm-687139354", "side": "Da Arquata del Tronto", "likely": true},
+        {"id": "osm-3789335142", "name": "Forca Ventosola", "note": "La corsa ci arriva dall'altopiano di Castelluccio, pochi chilometri.", "untraced": true}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/giro-d-italia-2027-route-a-comprehensive-guide-to-all-21-stages/"], ["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["Sky Sport", "https://sport.sky.it/ciclismo/2026/11/03/giro-d-italia-2027-percorso-tappe"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t11": {
+      "race": "Giro d'Italia 2027", "stage": 11, "hook": "Vetta Le Croci", "from": "Gualdo Tadino", "to": "Scarperia (Mugello)", "km": 220,
+      "say": "Con 220 km è la tappa più lunga del Giro, e ha una sola salita che conta: Vetta Le Croci, a meno di 30 km dal traguardo nell'Autodromo del Mugello.",
+      "ride": "Da Firenze è un'uscita da mezza giornata: sali a Vetta Le Croci da Caldine e scendi verso il Mugello.",
+      "climbs": [
+        {"id": "osm-540399510", "name": "Vetta Le Croci"}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/giro-d-italia-2027-route-a-comprehensive-guide-to-all-21-stages/"], ["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["OA Sport", "https://www.oasport.it/2026/11/tutte-le-salite-del-giro-ditalia-e-le-pendenze-doppia-scalata-al-mortirolo-torna-lo-zoncolan-definita-la-cima-coppi/amp/"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t12": {
+      "race": "Giro d'Italia 2027", "stage": 12, "hook": "Passo dei Due Santi da Zeri", "from": "Montecatini Terme", "to": "Zeri (Passo dei Due Santi)", "km": 173,
+      "say": "Si arriva in salita al Passo dei Due Santi, agli impianti di Zum Zeri, con punte del 13%. Prima si attraversano Garfagnana e Lunigiana, passando da Carpinelli e Mistadella.",
+      "ride": "Mistadella da Pontremoli e poi i Due Santi sono già una giornata piena: quasi 17 km di salita, con pendenze dure nella seconda.",
+      "climbs": [
+        {"id": "osm-1449319916", "name": "Foce dei Carpinelli", "side": "Da Castelnuovo di Garfagnana", "likely": true},
+        {"id": "osm-402495904", "side": "Da Pontremoli", "likely": true},
+        {"id": "osm-563870587", "side": "Da Zeri", "race": {"km": 8.7, "pct": 8.7}}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/giro-d-italia-2027-route-a-comprehensive-guide-to-all-21-stages/"], ["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["OA Sport", "https://www.oasport.it/2026/11/tutte-le-salite-del-giro-ditalia-e-le-pendenze-doppia-scalata-al-mortirolo-torna-lo-zoncolan-definita-la-cima-coppi/amp/"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t18": {
+      "race": "Giro d'Italia 2027", "stage": 18, "hook": "Ballino, Durone, Daone e Campiglio", "from": "Rovereto", "to": "Madonna di Campiglio", "km": 154, "up": 4500,
+      "say": "Cinque salite in 154 km e arrivo a Madonna di Campiglio. Il Passo Durone si fa due volte; in mezzo c'è il Daone, corto e cattivo.",
+      "ride": "Durone e Daone sono vicini, tra le Giudicarie e la Val Rendena: si possono unire in un giro solo. Campiglio da Carisolo è più lunga e regolare, adatta anche a chi non ama le pendenze.",
+      "climbs": [
+        {"id": "osm-1498614257", "name": "Passo del Ballino", "side": "Da Gavazzo", "likely": true},
+        {"id": "osm-330072002"},
+        {"id": "osm-457877990", "side": "Da Preore", "likely": true},
+        {"id": "osm-330072002"},
+        {"id": "osm-rt4622252x1081511", "side": "Da Carisolo", "race": {"km": 12.5, "pct": 5.7}}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/giro-d-italia-2027-route-a-comprehensive-guide-to-all-21-stages/"], ["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["OA Sport", "https://www.oasport.it/2026/11/tutte-le-salite-del-giro-ditalia-e-le-pendenze-doppia-scalata-al-mortirolo-torna-lo-zoncolan-definita-la-cima-coppi/amp/"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t19": {
+      "race": "Giro d'Italia 2027", "stage": 19, "hook": "Vigolo Vattaro, Bieno e Montaner", "from": "Rovereto", "to": "Sacile", "km": 199,
+      "say": "Tanta pianura e quattro salite brevi: Vigolo Vattaro e Bieno nella prima parte, Montaner e Castello di Caneva verso il traguardo di Sacile.",
+      "ride": "Vigolo Vattaro si fa partendo da Trento, anche in un pomeriggio. Montaner e Castello di Caneva stanno sulle colline sopra Sacile e si uniscono in un giro corto.",
+      "climbs": [
+        {"id": "osm-rt4601185x1119633", "side": "Da Villazzano", "likely": true},
+        {"id": "osm-rt4608691x1155650", "side": "Da Villa", "likely": true},
+        {"id": "x-montaner", "side": "Da Sarmede", "likely": true},
+        {"id": "x-castello-di-caneva", "side": "Da Càneva", "likely": true}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/giro-d-italia-2027-route-a-comprehensive-guide-to-all-21-stages/"], ["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["OA Sport", "https://www.oasport.it/2026/11/tutte-le-salite-del-giro-ditalia-e-le-pendenze-doppia-scalata-al-mortirolo-torna-lo-zoncolan-definita-la-cima-coppi/amp/"]],
+      "checked": "2027-01-01"
+    },
+    "giro-women2027-t3": {
+      "race": "Giro d'Italia Women 2027", "stage": 3, "hook": "Passo del Bocco", "from": "Cogorno", "to": "Viadana", "km": 171, "up": 1350,
+      "say": "Il Passo del Bocco arriva subito: si scollina dopo 20 km, poi discesa e tanta pianura fino a Viadana. È la tappa più lunga del Giro Women.",
+      "ride": "Il Bocco da Prati di Mezzanego è una salita vera, 13 km dal fondovalle: parti piano, perché non molla quasi mai. In cima sei già in Appennino, al confine con l'Emilia.",
+      "climbs": [
+        {"id": "osm-395330695", "side": "Da Prati di Mezzanego"}
+      ],
+      "sources": [["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-women-2027-route-stage-by-stage-guide/"], ["Tuttobiciweb", "https://www.tuttobiciweb.it/article/2026/11/03/1793627949/giro-d-italia-women-2027-route-stages-elevation-profiles-climbs?lang=en"]],
+      "checked": "2027-01-01"
+    },
+    "giro-women2027-t4": {
+      "race": "Giro d'Italia Women 2027", "stage": 4, "hook": "Ganda, Zambla e Presolana", "from": "Credaro", "to": "Passo della Presolana", "km": 131, "up": 3500,
+      "say": "Quattro salite bergamasche in 131 km: Forcellino di Bianzano, Ganda, Colle di Zambla e l'arrivo in cima alla Presolana, con punte del 10%.",
+      "ride": "Ganda da Gazzaniga e la Presolana da Clusone sono due classiche bergamasche, da fare in giorni diversi se vuoi godertele. Tutte e quattro insieme sono per chi ha già molta strada nelle gambe.",
+      "climbs": [
+        {"id": "osm-201529069", "side": "Da Spinone al Lago", "likely": true},
+        {"id": "osm-332457835", "side": "Da Gazzaniga", "likely": true},
+        {"id": "osm-282672165", "side": "Da Pagliaro", "likely": true},
+        {"id": "presolana", "side": "Da Clusone", "race": {"km": 11.6, "pct": 5.4}, "part": [2.7, 14.3], "likely": true}
+      ],
+      "sources": [["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-women-2027-route-stage-by-stage-guide/"], ["Tuttobiciweb", "https://www.tuttobiciweb.it/article/2026/11/03/1793627949/giro-d-italia-women-2027-route-stages-elevation-profiles-climbs?lang=en"]],
+      "checked": "2027-01-01"
+    },
+    "giro-women2027-t6": {
+      "race": "Giro d'Italia Women 2027", "stage": 6, "hook": "Passo San Marco e Madesimo", "from": "Bergamo", "to": "Madesimo", "km": 137, "up": 3550,
+      "say": "Due salite enormi e basta: il Passo San Marco, con punte del 15%, e l'arrivo a Madesimo da Chiavenna, oltre 19 km.",
+      "ride": "Il San Marco da Mezzoldo è una giornata da ricordare, con la discesa su Morbegno. Madesimo da Chiavenna è un'altra uscita a sé: lunga e costante, da fare al proprio passo.",
+      "climbs": [
+        {"id": "san-marco", "side": "Da Mezzoldo", "race": {"km": 19.6, "pct": 7.4}, "note": "Noi misuriamo da Mezzoldo, la corsa comincia a contare più in basso."},
+        {"id": "x-madesimo", "side": "Da Chiavenna", "race": {"km": 19.3, "pct": 6.3}}
+      ],
+      "sources": [["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-women-2027-route-stage-by-stage-guide/"], ["Tuttobiciweb", "https://www.tuttobiciweb.it/article/2026/11/03/1793627949/giro-d-italia-women-2027-route-stages-elevation-profiles-climbs?lang=en"]],
+      "checked": "2027-01-01"
+    },
+    "giro-women2027-t9": {
+      "race": "Giro d'Italia Women 2027", "stage": 9, "hook": "Colle San Carlo da Morgex", "from": "Saint-Pierre", "to": "Courmayeur", "km": 132, "up": 3950,
+      "say": "L'ultima tappa del Giro Women è tutta valdostana: Doues, Verrogne, Saint-Nicolas e il Colle San Carlo, 10 km vicini al 10% di media con punte del 15%. Dalla cima al traguardo mancano 25 km.",
+      "ride": "Il San Carlo da Morgex è una delle salite più dure della Valle d'Aosta: rapporto agile e partenza lenta. Verrogne, in confronto, è lunga ma più gentile.",
+      "climbs": [
+        {"id": "x-gt-doues"},
+        {"id": "osm-rt4573536x720463", "side": "Da Gressan", "likely": true},
+        {"name": "Saint-Nicolas"},
+        {"id": "osm-477941306", "side": "Da Morgex", "race": {"km": 10, "pct": 9.8}}
+      ],
+      "sources": [["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-women-2027-route-stage-by-stage-guide/"], ["Tuttobiciweb", "https://www.tuttobiciweb.it/article/2026/11/03/1793627949/giro-d-italia-women-2027-route-stages-elevation-profiles-climbs?lang=en"]],
+      "checked": "2027-01-01"
+    },
+    "tour2027-t2": {
+      "race": "Tour de France 2027", "stage": 2, "hook": "Jubilee Tower e Waddington Fell", "from": "Keswick", "to": "Liverpool", "km": 223,
+      "say": "Tappa inglese lunga, 223 km, con cinque côte corte nel Lancashire. L'ultima, Parbold, è a 40 km dal traguardo di Liverpool.",
+      "ride": "Jubilee Tower e Waddington Fell stanno nella Forest of Bowland: strade strette, poco traffico e vento. Il Trough of Bowland le collega.",
+      "climbs": [
+        {"id": "osm-rt5401149x-270173", "name": "Jubilee Tower", "side": "Da Quernmore", "race": {"km": 3.8, "pct": 6.1}, "likely": true},
+        {"name": "Trough of Bowland", "race": {"km": 1.9, "pct": 5.2}},
+        {"id": "osm-767200156", "side": "Da Newton", "race": {"km": 3.4, "pct": 6.4}, "likely": true},
+        {"id": "osm-rc5363802x-252388", "race": {"km": 2, "pct": 4}, "untraced": true},
+        {"name": "Parbold", "race": {"km": 1.8, "pct": 5.6}}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2027-route-the-complete-stage-by-stage-guide/"]],
+      "checked": "2027-01-01"
+    },
+    "tour2027-t3": {
+      "race": "Tour de France 2027", "stage": 3, "hook": "Epynt, Rhigos e Caerphilly", "from": "Welshpool", "to": "Cardiff", "km": 223,
+      "say": "Il Galles da nord a sud, 223 km e sette côte. Nel finale le più ripide: Hengoed, 700 metri all'11%, e Caerphilly, a 12 km dal traguardo di Cardiff.",
+      "ride": "Rhigos e Maerdy sono le salite delle vecchie valli minerarie, da unire in un giro. Caerphilly Mountain è corta, ripida e vicina a Cardiff: si prova in un pomeriggio.",
+      "climbs": [
+        {"id": "osm-rc5210829x-351313", "name": "Mynydd Epynt", "side": "Da Garth", "race": {"km": 3.7, "pct": 7.9}, "likely": true},
+        {"name": "Bannau Brycheiniog", "race": {"km": 6.6, "pct": 3.5}},
+        {"id": "osm-rc5171445x-356052", "side": "Da Glynneath", "race": {"km": 4.6, "pct": 5.8}, "part": [6.1, 10.7], "likely": true},
+        {"name": "Penrhys", "race": {"km": 1.3, "pct": 10.1}},
+        {"id": "osm-rc5168831x-348725", "race": {"km": 1.5, "pct": 8.7}, "untraced": true},
+        {"name": "Hengoed", "race": {"km": 0.7, "pct": 11}},
+        {"id": "osm-rc5155588x-321479", "side": "Da Caerphilly", "race": {"km": 2, "pct": 8.1}, "part": [0.2, 2.2], "likely": true}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2027-route-the-complete-stage-by-stage-guide/"]],
+      "checked": "2027-01-01"
+    },
+    "tour2027-t8": {
+      "race": "Tour de France 2027", "stage": 8, "hook": "Signal d'Uchon", "from": "Bourges", "to": "Le Creusot", "km": 224,
+      "say": "Per quasi 190 km si corre senza côte classificate, poi due salite nel Morvan: la Croix de la Libération e il Signal d'Uchon, a 17 km dal traguardo.",
+      "ride": "Il Signal d'Uchon è una salita corta e regolare in mezzo ai boschi, con un bel panorama in cima: da Le Creusot si fa in mezza giornata.",
+      "climbs": [
+        {"name": "Croix de la Libération", "race": {"km": 4.6, "pct": 5.3}},
+        {"id": "osm-1597637630", "name": "Signal d'Uchon", "side": "Da La Tagnière", "race": {"km": 5.7, "pct": 5.7}, "likely": true}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2027-route-the-complete-stage-by-stage-guide/"]],
+      "checked": "2027-01-01"
+    },
+    "tour2027-t10": {
+      "race": "Tour de France 2027", "stage": 10, "hook": "Salève, Domancy e Bettex", "from": "Annecy", "to": "Sallanches", "km": 171, "up": 3750,
+      "say": "Sei salite in Alta Savoia, con la Côte de Domancy due volte: la seconda a 9 km dal traguardo. Poche settimane dopo, su queste strade si corrono i Mondiali.",
+      "ride": "Domancy è corta ma sta sopra il 9%: provala due volte, come la corsa. Il Salève sopra Annecy e il Bettex sopra Saint-Gervais meritano un'uscita ciascuno.",
+      "climbs": [
+        {"id": "osm-4315491133", "name": "Plan du Salève", "side": "Da Argonay", "race": {"km": 9.6, "pct": 5.4}, "part": [12.6, 22.2], "top": 1300, "likely": true},
+        {"name": "Montée de Brison", "race": {"km": 5, "pct": 10.2}, "top": 991},
+        {"id": "x-gt-cote-de-domancy", "side": "Da Domancy", "race": {"km": 2.5, "pct": 9.4}},
+        {"id": "osm-rt4586420x668705", "name": "Montée du Bettex", "side": "Da Saint-Gervais-les-Bains", "race": {"km": 5.5, "pct": 8}, "part": [5.4, 10.9], "top": 1353, "likely": true},
+        {"name": "Plateau d'Assy", "race": {"km": 5.1, "pct": 7.5}, "top": 990},
+        {"id": "x-gt-cote-de-domancy", "side": "Da Domancy", "race": {"km": 2.5, "pct": 9.4}}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2027-route-the-complete-stage-by-stage-guide/"], ["Alti-mag, salite", "https://www.alti-mag.com/alti-sport/cols-tour-de-france-2027"], ["Alti-mag, percorso", "https://www.alti-mag.com/alti-sport/alti-velo/tour-de-france-2027-parcours-etapes-montagne"]],
+      "checked": "2027-01-01"
+    },
+    "tour2027-t11": {
+      "race": "Tour de France 2027", "stage": 11, "hook": "Colombière, Col du Pré e Bisanne", "from": "Cluses", "to": "Les Saisies", "km": 150, "up": 4750,
+      "say": "Il 14 luglio si corre la tappa più dura delle Alpi: Colombière appena partiti, poi Croix Fry, Forclaz di Queige, Col du Pré e Bisanne. Dalla cima di Bisanne all'arrivo di Les Saisies mancano 4 km.",
+      "ride": "Domenica 11 luglio, tre giorni prima, l'Étape du Tour percorre la stessa strada: è l'occasione per farla tutta, a strade chiuse. Da soli, meglio dividerla: Colombière e Croix Fry un giorno, Pré e Bisanne un altro.",
+      "climbs": [
+        {"id": "osm-5798473967", "side": "Da Cluses", "race": {"km": 15.9, "pct": 7}, "part": [2.5, 18.4], "top": 1618},
+        {"id": "osm-10313218183", "side": "Da Saint-Pierre-en-Faucigny", "race": {"km": 7.2, "pct": 5.5}, "part": [20.8, 28], "top": 1477, "likely": true},
+        {"id": "osm-262065241", "name": "Col de la Forclaz de Queige", "side": "Da Ugine", "race": {"km": 5.1, "pct": 8.2}, "likely": true},
+        {"id": "osm-437325927", "side": "Da Queige", "race": {"km": 12.6, "pct": 7.8}, "part": [9.7, 22.3], "top": 1748},
+        {"id": "osm-11646993697", "name": "Montée de Bisanne", "side": "Da Albertville", "race": {"km": 12.4, "pct": 8.3}, "part": [14.5, 26.9], "top": 1723, "likely": true}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2027-route-the-complete-stage-by-stage-guide/"], ["Alti-mag, salite", "https://www.alti-mag.com/alti-sport/cols-tour-de-france-2027"], ["Alti-mag, percorso", "https://www.alti-mag.com/alti-sport/alti-velo/tour-de-france-2027-parcours-etapes-montagne"]],
+      "checked": "2027-01-01"
+    },
+    "tour2027-t14": {
+      "race": "Tour de France 2027", "stage": 14, "hook": "Lusette e Croix Neuve", "from": "Montpellier", "to": "Mende", "km": 199, "up": 4300,
+      "say": "Non è alta montagna, ma nelle Cevenne si accumulano 4.300 metri di dislivello. Il Col de la Lusette è la salita più lunga, la Croix Neuve sopra Mende la più ripida: 3 km al 10%, a un soffio dal traguardo.",
+      "ride": "La Croix Neuve, o Montée Jalabert, si prova in un'ora da Mende. La Lusette chiede una giornata: ultimi chilometri duri, strada stretta e pochissime auto.",
+      "climbs": [
+        {"id": "osm-1827618517", "race": {"km": 8.4, "pct": 5.8}, "top": 703},
+        {"id": "osm-5170907320", "side": "Da Molières-Cavaillac", "race": {"km": 11.6, "pct": 7.3}, "part": [8, 19.6], "top": 1351, "likely": true},
+        {"name": "Côte de l'Estrade", "race": {"km": 5.7, "pct": 8.3}, "top": 1002},
+        {"id": "x-mende-croix-neuve", "name": "Côte de la Croix Neuve", "side": "Da Mende", "race": {"km": 3, "pct": 10.1}, "top": 1055}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2027-route-the-complete-stage-by-stage-guide/"], ["Alti-mag, salite", "https://www.alti-mag.com/alti-sport/cols-tour-de-france-2027"], ["Alti-mag, percorso", "https://www.alti-mag.com/alti-sport/alti-velo/tour-de-france-2027-parcours-etapes-montagne"]],
+      "checked": "2027-01-01"
+    },
+    "tour2027-t19": {
+      "race": "Tour de France 2027", "stage": 19, "hook": "Burdincurutcheta, Soudet e Marie-Blanque", "from": "Hasparren", "to": "Laruns", "km": 160,
+      "say": "L'ultima tappa di montagna del Tour attraversa i Paesi Baschi e il Béarn: Burdincurutcheta, Bagargui, Soudet e Marie-Blanque, che si scollina a 18,5 km dal traguardo.",
+      "ride": "Il Soudet da Sainte-Engrâce è lungo e severo. Il Marie-Blanque da Escot inganna: parte facile e tiene il peggio per gli ultimi 4 km. Il Burdincurutcheta porta ai pascoli e alla foresta di Iraty.",
+      "climbs": [
+        {"id": "osm-256054122", "side": "Da Larceveau", "race": {"km": 8.7, "pct": 9.3}, "part": [19, 27.7], "top": 1135},
+        {"id": "osm-1402760146", "name": "Col de Bagargui", "race": {"km": 4.8, "pct": 6.4}, "top": 1330, "untraced": true},
+        {"id": "osm-255947741", "name": "Col de Soudet", "side": "Da Sainte-Engrâce", "race": {"km": 15.1, "pct": 7.2}, "part": [0, 15.1], "top": 1540},
+        {"id": "osm-1697485237", "side": "Da Escot", "race": {"km": 7.7, "pct": 8.6}, "part": [2.6, 10.3], "top": 1035}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2027-route-the-complete-stage-by-stage-guide/"], ["Alti-mag, salite", "https://www.alti-mag.com/alti-sport/cols-tour-de-france-2027"]],
+      "checked": "2027-01-01"
+    },
+    "tota2027-t2": {
+      "race": "Tour of the Alps 2027", "stage": 2, "hook": "Mendola, Trodena e Penone", "from": "Borgo d'Anaunia", "to": "Appiano", "km": 157.4, "up": 3050,
+      "say": "Si parte verso il Passo della Mendola, poi la bassa Atesina: Trodena, quasi 11 km oltre l'8%, e Penone, 2,4 km al 15%. Missiano è l'ultimo strappo prima di Appiano.",
+      "ride": "Trodena da Ora è la salita da provare: costante e dura dall'inizio alla fine. La Mendola dalla Val di Non è molto più dolce e va bene per scaldarsi.",
+      "climbs": [
+        {"id": "osm-1641022409", "name": "Passo della Mendola", "side": "Da Sarnonico", "likely": true},
+        {"id": "osm-rt4632178x1135554", "name": "Trodena", "side": "Da Ora", "race": {"km": 10.8, "pct": 8.4}, "likely": true},
+        {"name": "Penone", "race": {"km": 2.4, "pct": 15.2}},
+        {"name": "Missiano"}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/races/tour-of-the-alps-2027/map/"]],
+      "checked": "2027-01-01"
+    },
+    "tota2027-t3": {
+      "race": "Tour of the Alps 2027", "stage": 3, "hook": "Avelengo e Prissiano", "from": "Appiano", "to": "Prissiano", "km": 126.9, "up": 2320,
+      "say": "La salita lunga è Avelengo, sopra Merano, quasi 11 km vicini al 9%. Poi due volte Prissiano: poco più di 2 km, ma al 12%.",
+      "ride": "Avelengo da Merano è regolare e impegnativa, con vista sulla valle per tutta la salita. Prissiano è un muro corto tra i meleti: due ripetute e hai finito la giornata.",
+      "climbs": [
+        {"id": "osm-rt4664734x1124401", "name": "Avelengo", "side": "Da Sinigo", "race": {"km": 10.6, "pct": 8.9}, "part": [1.7, 12.3], "likely": true},
+        {"id": "osm-6002539603", "name": "Prissiano", "side": "Da Nalles", "race": {"km": 2.3, "pct": 11.9}, "part": [0.6, 2.9], "likely": true},
+        {"id": "osm-6002539603", "name": "Prissiano", "side": "Da Nalles", "race": {"km": 2.3, "pct": 11.9}, "part": [0.6, 2.9], "likely": true}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/races/tour-of-the-alps-2027/map/"]],
+      "checked": "2027-01-01"
+    },
+    "tota2027-t4": {
+      "race": "Tour of the Alps 2027", "stage": 4, "hook": "Passo delle Erbe e Passo Furcia", "from": "Laion", "to": "Anras", "km": 168.4, "up": 4100,
+      "say": "La tappa regina: Passo delle Erbe, oltre 25 km, poi Passo Furcia e l'arrivo in salita ad Anras, in Austria, dopo uno strappo finale di 3 km.",
+      "ride": "Il Passo delle Erbe da Bressanone è una delle salite più lunghe delle Dolomiti: parti presto e porta la mantellina. Furcia da San Vigilio è più corta e più ripida.",
+      "climbs": [
+        {"id": "osm-430921653", "name": "Passo delle Erbe", "side": "Da Bressanone", "race": {"km": 25.4, "pct": 5.6}, "note": "Il nostro versante è più lungo di quello della corsa: nella parte bassa le strade possibili sono più di una.", "likely": true},
+        {"id": "osm-354941787", "name": "Passo Furcia", "side": "Da Rina", "race": {"km": 7.5, "pct": 7.3}, "part": [3.9, 11.4], "likely": true},
+        {"name": "Anras", "race": {"km": 3}}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/races/tour-of-the-alps-2027/map/"]],
+      "checked": "2027-01-01"
+    },
+    "tota2027-t5": {
+      "race": "Tour of the Alps 2027", "stage": 5, "hook": "Kartitscher Sattel e Gailbergsattel", "from": "Lienz", "to": "Lienz", "km": 116, "up": 1960,
+      "say": "Finale breve attorno a Lienz, in Tirolo Orientale. Kartitscher Sattel e Gailbergsattel sono le salite classificate, ma il pericolo vero è Stronach: 3 km al 13% a meno di 10 km dal traguardo.",
+      "ride": "Kartitscher Sattel e Gailbergsattel si uniscono in un anello da Lienz, lungo ma senza pendenze cattive.",
+      "climbs": [
+        {"id": "osm-904387985", "side": "Da Abfaltersbach", "race": {"km": 7.2, "pct": 6}, "part": [7.2, 14.4], "likely": true},
+        {"id": "osm-3336805799", "side": "Da Kötschach", "race": {"km": 5.8, "pct": 4.2}, "likely": true},
+        {"name": "Stronach", "race": {"km": 3, "pct": 13}}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/races/tour-of-the-alps-2027/map/"]],
+      "checked": "2027-01-01"
+    },
+    "paris-nice2027-t5": {
+      "race": "Parigi-Nizza 2027", "stage": 5, "hook": "Col de la République e Saint-Romain-de-Lerps", "from": "Saint-Étienne", "to": "Alboussière", "km": 136, "up": 2315,
+      "say": "Si sale appena usciti da Saint-Étienne, sul Col de la République. Il finale gira due volte sulla Côte de Saint-Romain-de-Lerps, 6,5 km al 7,5%: l'ultima volta a 9 km dal traguardo.",
+      "ride": "Il Col de la République è lungo e pedalabile, con il monumento a Vélocio vicino alla cima: una salita per mettere chilometri a inizio stagione.",
+      "climbs": [
+        {"id": "osm-3261800161", "side": "Da Saint-Genest-Lerpt", "part": [7.3, 19.8], "likely": true},
+        {"name": "Côte de Saint-Jeure-d'Ay", "race": {"km": 1.8}},
+        {"name": "Côte de Saint-Romain-de-Lerps", "race": {"km": 6.5, "pct": 7.5}},
+        {"name": "Côte de Saint-Romain-de-Lerps", "race": {"km": 6.5, "pct": 7.5}}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/races/paris-nice-2027/map/"]],
+      "checked": "2027-01-01"
+    },
+    "tirreno2027-t4": {
+      "race": "Tirreno-Adriatico 2027", "stage": 4, "hook": "Casenova, Viamaggio e San Marino", "from": "Costacciaro", "to": "San Marino", "km": 216, "up": 4000,
+      "say": "È la tappa regina: 216 km e circa 4.000 metri di dislivello senza mai superare i 1.000 metri di quota. Dopo Casenova, Viamaggio e San Leo si chiude con un circuito a San Marino e 6,5 km di salita finale.",
+      "ride": "Viamaggio da Pieve Santo Stefano è una salita appenninica tranquilla, con poche auto. San Leo e San Marino si uniscono bene in un giro dalla riviera.",
+      "climbs": [
+        {"id": "osm-2461264020"},
+        {"id": "osm-271622335", "side": "Da Pieve Santo Stefano", "likely": true},
+        {"name": "San Leo"},
+        {"name": "San Marino", "race": {"km": 6.5}}
+      ],
+      "sources": [["Domestique", "https://www.domestiquecycling.com/en/news/2027-tirreno-adriatico-no-high-mountains-but-15-250-metres-of-climbing-packed-into-five-days/"]],
+      "checked": "2027-01-01"
+    },
+    "tour-femmes2027-t8": {
+      "race": "Tour de France Femmes 2027", "stage": 8, "hook": "Croix Saint-Robert e Croix-Morand", "from": "La Bourboule", "to": "Clermont-Ferrand", "km": 151, "up": 3000,
+      "say": "Sei salite tra i vulcani dell'Alvernia. Il Col de la Croix Saint-Robert, 1.451 metri, è il punto più alto di tutto il Tour Femmes.",
+      "ride": "Croix Saint-Robert e Croix-Morand sono vicini e si uniscono in un anello attorno al massiccio del Sancy: pendenze gentili, panorami aperti e vento.",
+      "climbs": [
+        {"name": "Côte de la Stèle", "race": {"km": 5.4, "pct": 5}},
+        {"id": "osm-17857941", "side": "Da La Bourboule", "race": {"km": 5.2, "pct": 6.4}, "part": [5.8, 11], "top": 1451, "likely": true},
+        {"id": "osm-17860763", "race": {"km": 6.8, "pct": 5}},
+        {"name": "Côte de Murol", "race": {"km": 3.3, "pct": 5.3}},
+        {"name": "Côte de Rouillas", "race": {"km": 2.3, "pct": 6.1}},
+        {"name": "Côte de Charade", "race": {"km": 6, "pct": 5.9}}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/womens-cycling/tour-de-france-femmes-2027-route-the-complete-stage-by-stage-guide/"]],
       "checked": "2027-01-01"
     }
   }

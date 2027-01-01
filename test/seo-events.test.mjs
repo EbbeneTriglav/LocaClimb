@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { stageClimbs, eventPage, eventsHub, kmBars, longDate, gpxOf } from "../scripts/lib/seo-events.mjs";
-import { buildPages } from "../scripts/build_event_pages.mjs";
+import { stageClimbs, cutRow, eventPage, eventsHub, kmBars, longDate, gpxOf } from "../scripts/lib/seo-events.mjs";
+import { buildPages, cutTrack } from "../scripts/build_event_pages.mjs";
 
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const row = (side, o = {}) => ({ side, km: 10, gain: 800, start: 400, top: 1200, avg: 8, hard: 11, profile: Array.from({ length: 61 }, (_, i) => 400 + i * 800 / 60), ...o });
@@ -61,12 +61,36 @@ test("the real pages: every event with a page has its facts and the other way ro
     assert.match(e.page, /^[a-z0-9-]{5,80}$/);
     assert.deepEqual([...new Set(p.climbs.filter((c) => c.id).map((c) => c.id))].sort(), [...e.climbs].sort(), e.id);
     for (const [, u] of p.sources) assert.match(u, /^https:\/\//);
-    for (const c of p.climbs) assert.ok(c.id || (c.name && c.race), `${e.id}: a climb without id needs a name and the race's figures`);
+    for (const c of p.climbs) assert.ok(c.id || c.name, `${e.id}: a climb without id needs a name`);
   }
   const built = buildPages();
   assert.equal(built.length, Object.keys(pages).length);
-  for (const b of built) { assert.ok(b.cs.filter((c) => c.id).every((c) => c.slug), `${b.ev.id}: every climb has its own page`); assert.match(b.gpx, /<trkpt/); }
+  for (const b of built) {
+    assert.ok(b.cs.some((c) => c.rows.length), `${b.ev.id}: at least one climb with its profile, or the page says nothing`);
+    for (const c of b.cs.filter((x) => x.id)) assert.ok(b.html.includes(c.slug ? `/salite/${c.slug}/` : `/#/s/${c.id}`), `${b.ev.id} ${c.name}: a link to the climb`);
+    // where we take only the race's stretch of a longer side, it must be the race's: same length, gradient and top
+    for (const c of b.cs.filter((x) => x.known && x.rows[0].part && x.race)) {
+      const r = c.rows[0]; assert.ok(Math.abs(r.km - c.race.km) <= 0.3 && Math.abs(r.avg - c.race.pct) <= 0.6, `${b.ev.id} ${c.name}: ours ${r.km} km ${r.avg.toFixed(1)}%, race ${c.race.km} km ${c.race.pct}%`);
+      if (c.top) assert.ok(Math.abs(r.top - c.top) <= 45, `${b.ev.id} ${c.name}: top ${r.top}, race ${c.top}`);
+    }
+  }
   assert.ok(eventsHub(built, evs.length).includes(built[0].ev.page));
+});
+
+test("only the race's kilometres of a longer side: numbers, profile and track", () => {
+  const r = cutRow(row("Da Nord"), [5, 10]);
+  assert.deepEqual([r.km, r.start, r.top, r.gain, r.avg, r.profile.length], [5, 800, 1200, 400, 8, 61]);
+  assert.throws(() => cutRow(row("Da Nord"), [5, 12]), /10 km long/);
+  const h = page([{ id: "a", side: "Da Nord", part: [5, 10], race: { km: 5, pct: 8 } }]);
+  assert.match(h, /Il tratto della corsa: dal km 5 al km 10 del nostro versante da Nord, lungo 10 km/);
+  const line = Array.from({ length: 11 }, (_, i) => [45 + i * 0.008993, 10, i]);   // a point every km
+  assert.deepEqual(cutTrack(line, [5, 10], 10).map((q) => q[2]), [5, 6, 7, 8, 9, 10]); assert.equal(cutTrack(line, null, 10), line);
+});
+
+test("Piani di Bobbio: Rick's own track, the race's first time, and the unpaved end said clearly (01/01/2027)", () => {
+  const b = buildPages().find((x) => x.ev.id === "giro2027-t14"), c = b.cs.at(-1);
+  assert.equal(c.id, "x-piani-di-bobbio"); assert.ok(c.known && Math.abs(c.rows[0].km - 9) < 0.15 && Math.abs(c.rows[0].avg - 9.5) < 0.2);
+  assert.match(b.html, /gli ultimi 3,1 km sono sterrati/); assert.match(b.html, /aprile 2027/); assert.match(b.html, /Prima volta al Giro/);
 });
 
 test("written at every deploy, never committed, with the strict policy and its own sitemap", () => {

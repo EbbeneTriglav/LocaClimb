@@ -76,6 +76,9 @@ the directory is named in exactly two places — `DATA_DIR` in `js/state.js` and
   climbs/versanti from the in-app editor. `manual_enriched.json` is the same data after
   a Terrarium-elevation re-sampling pass.
 - `climbs_extra.json` — a short list of manually-added extra climbs.
+- `event_pages.json` (human) — the facts of each event page; `road_events.json` gives the page its address (`"page"`). `scripts/build_event_pages.mjs` writes
+  `/eventi/` at every deploy, never committed.
+- `far_tracks/` (human) — GPX tracks of ours for roads OpenStreetMap does not have as roads (`"gpx"` in `far_climbs.json`).
 - `far_climbs.json` (human) — famous climbs where no region is built (e.g. Willunga Hill): the OSM ways of each side.
   It also holds the walls the main build gets wrong (Muur, Koppenberg, Paterberg, Oude Kwaremont, Mur de Huy, Bola del Mundo): they win over the same id in a region file.
   `scripts/build_far_climbs.mjs` turns it into `osm_passes_zz_far.json`; run it by hand after an edit, the index follows at the next data run.

@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { toClimb, mergeClimbs, approvedClimbs, nameMatch, evenProfile, maxGradientOf } from "../v2/lib/proposals.mjs";
+import { mergeLive, climbIds } from "../v2/lib/data.mjs";
 
 // a straight track north, 0.9 km per 0.0081 deg, +100 m per point
 const flat = (n, lat0 = 45.9, lon = 9.49, e0 = 800, de = 100) => Array.from({ length: n }, (_, i) => [lat0 + i * 0.0081, lon, e0 + i * de]).flat();
@@ -45,6 +46,16 @@ test("approvedClimbs skips broken documents instead of failing", () => {
 test("evenProfile and maxGradientOf handle short tracks", () => {
   assert.deepEqual(evenProfile([[45, 9, 100]]), []);
   assert.equal(maxGradientOf([[45, 9, 100], [45.0001, 9, 101]]), 0);
+});
+
+test("a proposal since put in by hand goes into that climb: one dot, and the old link opens it (Piani di Bobbio)", async () => {
+  const far = JSON.parse(await readFile(new URL("../data/osm_passes_zz_far.json", import.meta.url), "utf8")).find((c) => c.id === "x-piani-di-bobbio");
+  const other = { ...doc({}), id: "other", name: "Baiso", lat: 44.5, lon: 10.6 };
+  for (let i = 0; i < 2; i++) {                        // twice: the list is read again when the rest of the world arrives
+    const all = mergeLive([{ ...far, co: [] }], approvedClimbs([doc({}), other])), byId = climbIds(all);
+    assert.deepEqual(all.map((c) => c.id), ["x-piani-di-bobbio", "usr-other"]);
+    assert.equal(byId.get("usr-1C9JidYdW5ptUuOQuXbS").id, "x-piani-di-bobbio");
+  }
 });
 
 test("the app draws them: approvedProposals -> approvedClimbs -> addLive", async () => {

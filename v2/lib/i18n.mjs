@@ -9,7 +9,7 @@
  * Same setting as the classic app (localStorage "locaride_lang"): switch once, both follow.
  * translate() is pure and tested (test/v2-i18n.test.mjs).
  */
-import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=131";
+import { DICT_ES, RULES_ES } from "./i18n_es.mjs?v=132";
 
 export const LANG_KEY = "locaride_lang";
 export const LANGS = ["it", "en", "es"];
@@ -268,6 +268,7 @@ export const DICT = {
   "asfalto": "paved", "sterrato": "gravel", "naturale": "natural", "altro": "other", "Massimo 30 tappe": "30 stops at most",
   "Manda al dispositivo": "Send to device", "Il tuo dispositivo": "Your device", "Dispositivo": "Device", "Condividi con un'app": "Share with an app",
   "Scarica il GPX": "Download the GPX", "Strava o Komoot": "Strava or Komoot",
+  "Asfalto, poi sterrato": "Paved, then gravel", "Tratto finale sterrato": "Unpaved final stretch", "Ultimi km senza asfalto:": "Unpaved km at the end:", "Per ora meglio la gravel o gomme larghe.": "For now a gravel bike or wide tyres are better.", "Prima del Giro d'Italia il fondo sarà stabilizzato e battuto: lavori attesi ad aprile 2027.": "Before the Giro d'Italia the surface will be stabilised and compacted: works expected in April 2027.",
   "Strada chiusa su questo versante": "Road closed on this side", "Motivo: rischio di caduta massi.": "Reason: risk of rockfall.", "Per OpenStreetMap la strada è chiusa.": "OpenStreetMap marks the road as closed.", "Prima riapertura prevista:": "First reopening expected:", "Verifica prima di partire, o chiedi a chi è del posto.": "Check before you go, or ask a local.", "chiusa": "closed",
   "Dati da verificare": "Data to be checked", "Segnala com'è davvero": "Tell us what it's really like",
   "Garmin non accetta file inviati da un sito: scarica il GPX, poi su Garmin Connect (meglio dal computer) apri Allenamento e pianificazione → Percorsi → Importa e scegli il file; infine «Invia al dispositivo». Più comodo: collega Garmin a Komoot o Strava, i percorsi arrivano da soli.": "Garmin does not accept files sent by a website: download the GPX, then on Garmin Connect (best from a computer) open Training & Planning → Courses → Import and pick the file; then «Send to device». Easier: link Garmin to Komoot or Strava and routes arrive by themselves.",

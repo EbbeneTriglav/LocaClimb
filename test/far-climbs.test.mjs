@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { kmTable } from "../v2/lib/climb.mjs";
 import { mergeIndex } from "../v2/lib/data.mjs";
 import { compare } from "../scripts/lib/official.mjs";
-import { chain, cutLine, onCliff, sideOf, catOf, publishedId } from "../scripts/build_far_climbs.mjs";
+import { chain, cutLine, onCliff, sideOf, catOf, publishedId, readGpx } from "../scripts/build_far_climbs.mjs";
 
 const read = (f) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
 
@@ -80,6 +80,15 @@ test("a closed road is published with its notice: Col de Romme from Cluses (Rick
   assert.ok(v.maxGradient < 20, `the cliff is back in the profile: ${v.maxGradient}%`);   // 33.7 before: the app hid the side as wrong
   assert.deepEqual(v.shut, src.shut);
   for (const x of read("far_climbs.json").flatMap((q) => q.sides).filter((q) => q.shut)) assert.match(x.shut.checked, /^\d{4}-\d\d-\d\d$/);
+});
+
+test("a side from our own track: Piani di Bobbio as Rick drew it, with the unpaved end (01/01/2027)", () => {
+  const c = read("osm_passes_zz_far.json").find((x) => x.id === "x-piani-di-bobbio"), v = c.versanti[0], src = read("far_climbs.json").find((x) => x.id === "piani-di-bobbio").sides[0];
+  const { line, el } = readGpx(readFileSync(new URL("../data/" + src.gpx, import.meta.url), "utf8"));
+  assert.equal(line.length, v.track.length); assert.deepEqual([el[0], el.at(-1)], [v.startElevation, v.endElevation]);
+  assert.ok(Math.abs(v.distance_km - 9) < 0.15 && Math.abs(v.avgGradient - 9.5) < 0.2); assert.deepEqual(v.rough, src.rough);
+  assert.ok(v.rough.from > 0 && v.rough.from < v.distance_km); assert.match(c.surfaceLabel, /sterrato/, "not among the paved ones");
+  assert.throws(() => readGpx("<gpx/>"), /no track/);
 });
 
 test("the bars km by km follow the real distance, not the points of the track", () => {

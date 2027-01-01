@@ -5,8 +5,8 @@
  * worked out says "probabile", one that is not known shows all the sides, a climb we have not traced shows the race's figures only.
  * Pure functions, tested in test/seo-events.test.mjs; scripts/build_event_pages.mjs reads the data and writes the files.
  */
-import { SITE, esc, shell, kmGrades } from "./seo.mjs";
-import { climbMinutes, clock, gradeColor, GRADE_STOPS } from "../../v2/lib/climb.mjs";
+import { SITE, esc, shell, kmGrades, roughHtml } from "./seo.mjs";
+import { climbMinutes, clock, gradeColor, GRADE_STOPS, hardKm } from "../../v2/lib/climb.mjs";
 import { gearsFor } from "../../v2/lib/gears.mjs";
 
 const it1 = (x) => (Math.round(x * 10) / 10).toFixed(1).replace(".", ",").replace(/,0$/, "");
@@ -15,8 +15,17 @@ const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "l
 const DAYS = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
 export function longDate(iso) { const [y, m, d] = iso.split("-").map(Number); return `${DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${d} ${MONTHS[m - 1]} ${y}`; }
 const lowerDa = (s) => String(s).replace(/^(Da|Dal|Dalla|Dallo|Dai|Dagli|Dalle|Versante)\b/, (m) => m.toLowerCase());
-const pctIt = (r) => `${it1(r.km)} km al ${it1(r.pct)}%`.replace(/al (8|11)(,|%)/, "all'$1$2");
+const pctIt = (r) => (r.pct ? `${it1(r.km)} km al ${it1(r.pct)}%` : `${it1(r.km)} km`).replace(/al (8|11)(,|%)/, "all'$1$2");
 export const WKG = [2.5, 3, 4];
+
+/* only the kilometres of the race, when it joins our side half way up: part = [from km, to km]. Checked against the race's own figures
+   when the page is written (data/event_pages.json) */
+export function cutRow(r, [a, b]) {
+  if (!(a >= 0 && b > a && b <= r.km + 0.05)) throw new Error(`part ${a}-${b}: the side is ${r.km} km long`);
+  const n = r.profile.length - 1, at = (km) => { const x = Math.min(n, km / r.km * n), i = Math.min(n - 1, Math.floor(x)); return r.profile[i] + (r.profile[i + 1] - r.profile[i]) * (x - i); };
+  const km = +(b - a).toFixed(1), profile = Array.from({ length: 61 }, (_, i) => Math.round(at(a + (b - a) * i / 60))), start = profile[0], top = profile[60], gain = top - start;
+  return { ...r, km, profile, start, top, gain, avg: gain / (km * 10), hard: hardKm({ distance_km: km, elevationProfile: profile }), part: [a, b], whole: r.km };
+}
 
 /* the climbs of a page joined with the app's: def = an entry of data/event_pages.json; find(id) -> { name, slug, lat, lon, rows } or
    null, rows = the sides (sideRows). rows here = the race's side alone, or every side when it is not known */
@@ -26,7 +35,7 @@ export function stageClimbs(def, find) {
     if (k.id && !c) throw new Error(`${k.id}: climb not found`);
     if (k.side && !one) throw new Error(`${k.id}: no side "${k.side}" (${all.map((r) => r.side).join(", ")})`);
     return { n: i + 1, id: k.id || "", name: k.name || c.name, slug: c ? c.slug : "", lat: c ? c.lat : null, lon: c ? c.lon : null, closure: c ? c.closure || "" : "",
-      rows: one ? [one] : k.untraced ? [] : all, known: !!one, likely: !!k.likely, race: k.race || null, from: k.from || "", top: k.top || null };
+      rows: one ? [k.part ? cutRow(one, k.part) : one] : k.untraced ? [] : all, known: !!one, likely: !!k.likely, race: k.race || null, from: k.from || "", top: k.top || null, note: k.note || "" };
   });
 }
 
@@ -47,7 +56,7 @@ const gradeKey = () => `<p class="key">${GRADE_STOPS.map((g) => `<span><svg view
 <p><small>Ogni colonna è un chilometro.</small></p>`;
 
 const asSide = (r) => ({ distance_km: r.km, avgGradient: r.avg, elevationProfile: r.profile });
-const sideText = (c) => (c.known ? lowerDa(c.rows[0].side) + (c.likely ? " (probabile)" : "") : c.from || (c.rows.length ? "versante non ancora confermato" : ""));
+const sideText = (c) => (c.known ? lowerDa(c.rows[0].side) + (c.rows[0].part ? ", tratto della corsa" : "") + (c.likely ? " (probabile)" : "") : c.from || (c.rows.length ? "versante non ancora confermato" : ""));
 export const mainName = (def) => `${def.race}, tappa ${def.stage}`;
 
 /* one page. ev: the event (road_events.json); def: its entry in event_pages.json; cs: stageClimbs(); rides: [{ name, url }]; gpx: file name or "" */
@@ -57,12 +66,12 @@ export function eventPage(ev, def, cs, { rides = [], gpx = "", others = [] } = {
   const title = `${name}: ${def.hook} in bici | LocaRide`;
   const description = `${name}, ${way}, ${longDate(ev.date)}: ${uniq.join(", ")}. Versanti, pendenze chilometro per chilometro, tempi e rapporti per pedalarle anche tu.`;
   const known = cs.filter((c) => c.known), gain = known.reduce((s, c) => s + c.rows[0].gain, 0), once = known.filter((c, i) => known.findIndex((x) => x.id === c.id && x.rows[0].side === c.rows[0].side) === i);
-  const num = (r) => `<td class="n">${esc(it1(r.km))}</td><td class="n">${r.gain ? "+" + esc(intIt(r.gain)) + " m" : "–"}</td><td class="n">${esc(it1(r.avg))}%</td>`;
+  const num = (r) => `<td class="n">${esc(it1(r.km))}</td><td class="n">${r.gain ? "+" + esc(intIt(r.gain)) + " m" : "–"}</td><td class="n">${r.avg ? esc(it1(r.avg)) + "%" : "–"}</td>`;
   const list = `<h2>Le salite, in ordine</h2>
 <table><thead><tr><th>Salita</th><th>Km</th><th>Dislivello</th><th>Media</th></tr></thead><tbody>
-${cs.map((c) => `<tr><td><b>${c.n}. ${c.slug ? `<a href="/salite/${esc(c.slug)}/">${esc(c.name)}</a>` : esc(c.name)}</b><br><small>${esc(sideText(c))}</small></td>${c.known ? num(c.rows[0]) : c.race ? num({ km: c.race.km, avg: c.race.pct, gain: 0 }) : "<td></td><td></td><td></td>"}</tr>`).join("\n")}
+${cs.map((c) => `<tr><td><b>${c.n}. ${c.slug ? `<a href="/salite/${esc(c.slug)}/">${esc(c.name)}</a>` : c.id ? `<a href="/#/s/${esc(encodeURIComponent(c.id))}">${esc(c.name)}</a>` : esc(c.name)}</b><br><small>${esc(sideText(c))}</small></td>${c.known ? num(c.rows[0]) : c.race ? num({ km: c.race.km, avg: c.race.pct, gain: 0 }) : "<td></td><td></td><td></td>"}</tr>`).join("\n")}
 </tbody></table>
-<p><small>Numeri di LocaRide, misurati sulla strada dal paese in fondo alla cima: la corsa a volte conta da più avanti.${cs.some((c) => !c.known && c.race) ? " Dove non abbiamo ancora tracciato il versante, i numeri sono quelli pubblicati per la corsa." : ""}</small></p>`;
+<p><small>Numeri di LocaRide, misurati sulla strada dal paese in fondo alla cima: la corsa a volte conta da più avanti.${cs.some((c) => c.known && c.rows[0].part) ? " Dove il nostro versante è molto più lungo contiamo solo il tratto della corsa." : ""}${cs.some((c) => !c.known && c.race) ? " Dove non abbiamo ancora tracciato il versante, i numeri sono quelli pubblicati per la corsa." : ""}</small></p>`;
   const gear = (r) => { const g = gearsFor(asSide(r), 3); return !g ? "–" : g.gear.none ? "più agile di 34×36" : `${g.gear.f}×${g.gear.r}`; };
   const times = once.length ? `<h2>Quanto ci metti tu</h2>
 <table class="k4"><thead><tr><th>Salita</th>${WKG.map((w) => `<th>${esc(it1(w))} W/kg</th>`).join("")}<th>Rapporto</th></tr></thead><tbody>
@@ -72,10 +81,10 @@ ${once.map((c) => `<tr><td>${esc(c.name)}<br><small>${esc(lowerDa(c.rows[0].side
   const detail = (c) => `<h3>${cs.filter((x) => x.name === c.name).map((x) => x.n).join(" e ")}. ${esc(c.name)}${c.known ? `, ${esc(lowerDa(c.rows[0].side))}` : ""}</h3>
 ${c.likely ? `<p><small>Versante probabile, ricavato dall'ordine delle salite e dai numeri della corsa: non è ancora confermato.</small></p>\n` : ""}${!c.known && c.rows.length ? `<p>La corsa non ha ancora confermato il versante. Ecco quelli che ci sono.</p>\n` : ""}${c.rows.map((r) => `${c.known ? "" : `<p class="sd"><b>${esc(r.side)}</b>: ${esc(pctIt({ km: r.km, pct: r.avg }))}, +${esc(intIt(r.gain))} m</p>\n`}${kmBars(r)}
 <p class="leg">${esc(intIt(r.start))} m → ${esc(intIt(r.top))} m${r.hard ? `, il chilometro più duro è al ${esc(it1(r.hard))}%`.replace(/al (8|11)(,|%)/, "all'$1$2") : ""}</p>`).join("\n")}
-${c.race ? `<p>Per la corsa: ${esc(pctIt(c.race))}${c.from ? `, ${esc(c.from)}` : ""}.${c.top ? ` Cima a ${esc(intIt(c.top))} m.` : ""}${c.rows.length ? "" : " Questo versante non è ancora su LocaRide."}</p>\n` : ""}${c.closure ? `<p><small><b>Chiusura invernale.</b> ${esc(c.closure)}</small></p>\n` : ""}${c.slug ? `<p><a href="/salite/${esc(c.slug)}/">${esc(c.name)}: tutti i versanti</a></p>` : ""}`;
+${c.known && c.rows[0].part ? `<p>Il tratto della corsa: dal km ${esc(it1(c.rows[0].part[0]))} al km ${esc(it1(c.rows[0].part[1]))} del nostro versante ${esc(lowerDa(c.rows[0].side))}, lungo ${esc(it1(c.rows[0].whole))} km.</p>\n` : ""}${c.rows.filter((r) => r.rough).map((r) => roughHtml(r) + "\n").join("")}${c.note ? `<p>${esc(c.note)}</p>\n` : ""}${!c.race && !c.rows.length && !c.note ? "<p>La corsa non ha ancora pubblicato i numeri di questa salita.</p>\n" : ""}${c.race ? `<p>Per la corsa: ${esc(pctIt(c.race))}${c.from ? `, ${esc(c.from)}` : ""}.${c.top ? ` Cima a ${esc(intIt(c.top))} m.` : ""}${c.rows.length ? "" : " Questo versante non è ancora su LocaRide."}</p>\n` : ""}${c.closure ? `<p><small><b>Chiusura invernale.</b> ${esc(c.closure)}</small></p>\n` : ""}${c.slug ? `<p><a href="/salite/${esc(c.slug)}/">${esc(c.name)}: tutti i versanti</a></p>` : c.id ? `<p><a href="/#/s/${esc(encodeURIComponent(c.id))}">${esc(c.name)} nell'app: mappa, meteo e GPX</a></p>` : ""}`;
   const firsts = cs.filter((c, i) => cs.findIndex((x) => x.name === c.name) === i);
   const body = `<nav class="crumbs"><a href="/">LocaRide</a> › <a href="/eventi/">Eventi</a> › ${esc(name)}</nav>
-<p class="kick">${esc(longDate(ev.date))} · ${esc(it1(def.km))} km · +${esc(intIt(def.up))} m</p>
+<p class="kick">${esc(longDate(ev.date))} · ${esc(it1(def.km))} km${def.up ? ` · +${esc(intIt(def.up))} m` : ""}</p>
 <h1>${esc(name)}</h1>
 <p class="way">${esc(way)}</p>
 <p class="lead">${esc(def.say)}</p>
@@ -84,12 +93,12 @@ ${list}
 ${times}
 <h2>Pedalarla anche tu</h2>
 <p>${esc(def.ride)}</p>
-${known.length > 1 ? `<p>Le salite con il versante noto fanno insieme ${esc(intIt(gain))} metri di dislivello, sui ${esc(intIt(def.up))} della tappa.</p>\n` : ""}${gpx ? `<p><a class="gpx" href="/eventi/${esc(ev.page)}/${esc(gpx)}" download>Scarica le salite in GPX</a><br><small>Solo le salite con il versante noto, una traccia per ognuna: non è il percorso della corsa.</small></p>\n` : ""}${rides.length ? `<p>Giri già pronti che passano di qui:</p>\n<ul class="list">${rides.map((r) => `<li><a href="${esc(r.url)}">${esc(r.name)}</a></li>`).join("")}</ul>\n` : ""}<h2>Strade chiuse ${esc(longDate(ev.date).replace(/ \d{4}$/, ""))}</h2>
+${known.length > 1 ? `<p>Le salite con il versante noto fanno insieme ${esc(intIt(gain))} metri di dislivello${def.up ? `, sui ${esc(intIt(def.up))} della tappa` : ""}.</p>\n` : ""}${gpx ? `<p><a class="gpx" href="/eventi/${esc(ev.page)}/${esc(gpx)}" download>Scarica le salite in GPX</a><br><small>Solo le salite con il versante noto, una traccia per ognuna: non è il percorso della corsa.</small></p>\n` : ""}${rides.length ? `<p>Giri già pronti che passano di qui:</p>\n<ul class="list">${rides.map((r) => `<li><a href="${esc(r.url)}">${esc(r.name)}</a></li>`).join("")}</ul>\n` : ""}<h2>Strade chiuse ${esc(longDate(ev.date).replace(/ \d{4}$/, ""))}</h2>
 <p>Al passaggio della corsa le strade si chiudono, di solito qualche ora prima. Gli orari escono nelle ordinanze dei comuni a ridosso della gara: se vuoi salire in bici a vedere la tappa, controlla lì e parti presto.</p>
 <h2>Salita per salita</h2>
 ${gradeKey()}
 ${firsts.map(detail).join("\n")}
-${others.length ? `<h2>Altre tappe</h2>\n<ul class="list">${others.map((o) => `<li><a href="/eventi/${esc(o.page)}/">${esc(o.name)}</a> <small>${esc(o.way)}</small></li>`).join("")}</ul>\n` : ""}<p><small>Fonti per tappa, distanza e salite: ${def.sources.map(([n, u]) => `<a href="${esc(u)}" rel="nofollow">${esc(n)}</a>`).join(", ")}. Verificato il ${esc(def.checked.split("-").reverse().map(Number).join("/"))}. Pagina indipendente: LocaRide non è legata agli organizzatori della corsa.</small></p>`;
+${others.length ? `<h2>Altre tappe</h2>\n<ul class="list">${others.map((o) => `<li><a href="/eventi/${esc(o.page)}/">${esc(o.name)}</a> <small>${esc(o.way)}</small></li>`).join("")}</ul>\n` : ""}<p><a href="/eventi/">Tutte le gare e gli eventi</a></p>\n<p><small>Fonti per tappa, distanza e salite: ${def.sources.map(([n, u]) => `<a href="${esc(u)}" rel="nofollow">${esc(n)}</a>`).join(", ")}. Verificato il ${esc(def.checked.split("-").reverse().map(Number).join("/"))}. Pagina indipendente: LocaRide non è legata agli organizzatori della corsa.</small></p>`;
   const jsonld = { "@context": "https://schema.org", "@type": "SportsEvent", name: `${name}: ${way}`, description, url, startDate: ev.date, endDate: ev.end || ev.date, sport: "Ciclismo su strada",
     eventStatus: "https://schema.org/EventScheduled", location: { "@type": "Place", name: way, address: def.from }, superEvent: { "@type": "SportsEvent", name: def.race } };
   return shell({ title, description, canonical: url, body, jsonld, css: "/eventi/eventi.css", nav: ` <a href="/eventi/">Eventi</a>` });
@@ -104,7 +113,7 @@ export function eventsHub(pages, total) {
 <a class="cta" href="/#/eventi">${esc(intIt(total))} eventi sulla mappa: gare, granfondo e strade chiuse</a>
 ${[...byRace].map(([race, l]) => `<h2>${esc(race)}</h2>
 <ul class="evs">${l.map(({ ev, def, cs }) => `<li><a href="/eventi/${esc(ev.page)}/">Tappa ${esc(def.stage)}, ${esc(def.from)} - ${esc(def.to)}</a><br><small>${esc(longDate(ev.date))} · ${esc([...new Set(cs.map((c) => c.name))].join(", "))}</small></li>`).join("")}</ul>`).join("\n")}`;
-  return shell({ title: "Giro e Tour 2027: le salite di ogni tappa, da pedalare | LocaRide", description: "Le salite delle tappe di Giro d'Italia e Tour de France 2027: versanti, pendenze, tempi e rapporti per pedalarle.", canonical: `${SITE}/eventi/`, body, css: "/eventi/eventi.css", nav: ` <a href="/eventi/">Eventi</a>` });
+  return shell({ title: "Giro e Tour 2027: le salite delle tappe, da pedalare | LocaRide", description: "Le salite di Giro d'Italia, Tour de France e altre corse del 2027, tappa per tappa: versanti, pendenze, tempi e rapporti per pedalarle.", canonical: `${SITE}/eventi/`, body, css: "/eventi/eventi.css", nav: ` <a href="/eventi/">Eventi</a>` });
 }
 
 export const EVENT_CSS = `.way{font:800 italic 26px/1.1 BC,sans-serif;text-transform:uppercase;color:#c6f135;margin:0 0 16px}

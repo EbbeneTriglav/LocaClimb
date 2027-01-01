@@ -13,9 +13,10 @@
  *   r/<f>-<k>.json   the region files cut into small pieces (shardOf)
  * Without data/app/ (local server, GitHub Pages) everything works as before from the full files.
  */
-import { sameOrigin, newSidesFor, slugify, climbName, idInName, setClimbNames } from "./climb.mjs?v=131";
-import { cleanSide } from "./profilefix.mjs?v=131";
-import { passDifficulty } from "./difficulty.mjs?v=131";
+import { sameOrigin, newSidesFor, slugify, climbName, idInName, setClimbNames } from "./climb.mjs?v=132";
+import { cleanSide } from "./profilefix.mjs?v=132";
+import { passDifficulty } from "./difficulty.mjs?v=132";
+import { nameMatch } from "./proposals.mjs?v=132";
 
 const DATA = new URL("../../data/", import.meta.url).href;   // from this file, not the page: the page moved from /v2/ to /
 const cache = new Map();          // region file -> Promise<Map(id -> record)>
@@ -127,6 +128,16 @@ export function loadWorld() {
 /* the climbs with those around this point surely in: Europe, or all of them */
 export async function indexAt(lat, lon) { const st = await loadIndex(); if (!inHome(lat, lon)) await loadWorld(); return st; }
 
+/* a proposal we have since put in by hand (Piani di Bobbio, 01/01/2027) goes into that climb: no second dot, and its old link opens it */
+export function mergeLive(climbs, list) {
+  const extra = [];
+  for (const c of list) {
+    const k = climbs.find((x) => isForced(x) && kmOf(x, c) <= FORCED_KM && nameMatch(x.name, c.name));
+    if (!k) extra.push(c); else if (!(k.co ||= []).some((o) => o.id === c.id)) k.co.push({ id: c.id, fs: null });
+  }
+  return climbs.concat(extra);
+}
+
 /* Approved rider proposals read live from Firestore (lib/proposals.mjs, 23/11/2026): they replace the
    copies of data/osm_passes_user.json (that file is only as fresh as the last import). Full records
    (sides + track), so opening one needs no region file. Returns how many were added. */
@@ -138,7 +149,7 @@ export function addLive(list) {
     c.name = displayName(c);
     c.cc = countryNear(c.lat, c.lon);
   }
-  state.climbs = keep.concat(list); state.live = true;
+  state.climbs = mergeLive(keep, list); state.live = true;
   withIds(state);
   return list.length;
 }
@@ -152,13 +163,13 @@ export function addLive(list) {
      an OSM climb on the same top (FORCED_KM) goes into it. The ~1 km rule had hidden 22 of them, Civiglio under a
      nameless "Passo" (another top, 200 m higher), Hautacam under Col de Tramassel (Rick 29/12/2026). */
 const FORCED_KM = 0.3;
+const kmOf = (a, b) => 111.32 * Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos(a.lat * Math.PI / 180));
 const isForced = (p) => String(p.id).startsWith("x-");
 export function baseName(n) { return norm(n).replace(/\b(passo|colle|col|monte|forcella|sella|giogo|del|della|dello|di|de|la|il|lo)\b/g, "").replace(/[^a-z0-9]/g, ""); }
 export function mergeIndex(idx, curated) {
   const out = [], byId = new Map(), grid = new Map(), G = 0.009;
   const near = (a, b, d) => Math.abs(a.lat - b.lat) < d && Math.abs(a.lon - b.lon) < d;
   const cell = (la, lo) => Math.floor(la / G) + ":" + Math.floor(lo / G);
-  const kmOf = (a, b) => 111.32 * Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos(a.lat * Math.PI / 180));
   const hostNear = (p) => {
     const a = Math.floor(p.lat / G), b = Math.floor(p.lon / G);
     for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) {

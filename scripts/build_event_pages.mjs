@@ -12,12 +12,20 @@ import { fileURLToPath } from "node:url";
 import { load, sidesFromFiles, allSides } from "./build_seo_pages.mjs";
 import { climbIds } from "../v2/lib/data.mjs";
 import { trackWithEle } from "../v2/lib/climb.mjs";
+import { distKm } from "../v2/lib/near.mjs";
 import { closureFor, normalizeClosures } from "../v2/lib/closures.mjs";
 import { SITE, sideRows, sitemapXml } from "./lib/seo.mjs";
 import { stageClimbs, eventPage, eventsHub, EVENT_CSS, gpxOf, mainName } from "./lib/seo-events.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")); } catch { return d; } };
+
+/* the points of a track between two km (the whole track without them); km = the length the side declares */
+export function cutTrack(pts, part, km) {
+  if (!part) return pts;
+  const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + distKm(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]));
+  const k = cum.at(-1) / km; return pts.filter((_, i) => cum[i] >= part[0] * k - 1e-3 && cum[i] <= part[1] * k + 1e-3);
+}
 
 /* the climb pages that exist: climb id -> slug, from the button of each page on disk. Only the climbs asked for */
 function slugsOf(ids) {
@@ -43,10 +51,10 @@ export function buildPages() {
     const ids = [...new Set(p.cs.filter((c) => c.id).map((c) => c.id))], done = new Set();
     const tracks = p.cs.filter((c) => c.known && !done.has(c.id) && done.add(c.id)).map((c) => {
       const v = allSides(used.get(c.id), full, fixes).find((x) => x.side === c.rows[0].side);
-      return v && (v.track || []).length > 10 ? { name: `${c.name} ${c.rows[0].side}`, pts: trackWithEle(v) } : null;
+      return v && (v.track || []).length > 10 ? { name: `${c.name} ${c.rows[0].side}`, pts: cutTrack(trackWithEle(v), c.rows[0].part, v.distance_km) } : null;
     }).filter(Boolean);
     const near = [...new Set(ids.flatMap((id) => rides[id] || []))].filter((g) => names.has(g) && fs.existsSync(path.join(ROOT, "giri", g, "index.html"))).slice(0, 6).map((g) => ({ name: names.get(g), url: `/giri/${g}/` }));
-    const others = pages.filter((o) => o !== p).map((o) => ({ page: o.ev.page, name: mainName(o.def), way: `${o.def.from} - ${o.def.to}` }));
+    const others = pages.filter((o) => o !== p && o.def.race === p.def.race).map((o) => ({ page: o.ev.page, name: mainName(o.def), way: `${o.def.from} - ${o.def.to}` }));
     return { ...p, gpx: tracks.length ? gpxOf(`${mainName(p.def)}: le salite`, tracks) : "", html: eventPage(p.ev, p.def, p.cs, { rides: near, gpx: tracks.length ? "salite.gpx" : "", others }) };
   });
 }
