@@ -848,5 +848,15 @@
   ],
   "target": "bhutan",
   "builtAt": "2026-12-31"
+ },
+ "osm_passes_pk_n.json": {
+  "bbox": [
+   71,
+   33.5,
+   77.2,
+   37.1
+  ],
+  "target": "pakistan-nord",
+  "builtAt": "2027-01-01"
  }
 }
