@@ -79,6 +79,20 @@ export function eventKm(e, here, coordsOf, km) {
   return best;
 }
 
+/* where an event sits on the map: the climb nearest to the middle of its climbs, so the pin is always on a real road (the starts
+   are not in our data); null when no climb is known */
+export function eventPoint(e, coordsOf) {
+  const p = (e.climbs || []).map(coordsOf).filter((c) => c && Number.isFinite(c.lat) && Number.isFinite(c.lon)); if (!p.length) return null;
+  const la = p.reduce((s, c) => s + c.lat, 0) / p.length, lo = p.reduce((s, c) => s + c.lon, 0) / p.length, k = Math.cos(la * Math.PI / 180);
+  const far = (c) => Math.hypot(c.lat - la, (c.lon - lo) * k);
+  return p.reduce((a, b) => (far(b) < far(a) ? b : a));
+}
+/* the three colours of the map: races, events to ride, roads without cars */
+export const eventGroup = (e) => (e.type === "gara" ? "pro" : e.type === "chiusura" || e.type === "bikeday" ? "free" : "ride");
+export function eventFeatures(evs, coordsOf) {
+  return evs.flatMap((e) => { const c = eventPoint(e, coordsOf); return c ? [{ type: "Feature", properties: { id: e.id, g: eventGroup(e) }, geometry: { type: "Point", coordinates: [c.lon, c.lat] } }] : []; });
+}
+
 export function loadEvents() {
   return fetch(new URL("../../data/road_events.json", import.meta.url), { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : {})).catch(() => ({}))

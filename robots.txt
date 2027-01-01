@@ -5,3 +5,4 @@ Disallow: /api/
 Disallow: /classica/
 
 Sitemap: https://locaride.app/sitemap.xml
+Sitemap: https://locaride.app/eventi/sitemap.xml

@@ -109,8 +109,8 @@ export function load() {
   return { climbs, regions, fixes };
 }
 
-/* the sides of the selected climbs, from the region files: each file read once, tracks dropped */
-export function sidesFromFiles(sel, regions) {
+/* the sides of the selected climbs, from the region files: each file read once, tracks dropped unless whole */
+export function sidesFromFiles(sel, regions, whole = false) {
   const need = new Map();   // file index -> Set(id)
   const ask = (p) => { for (const f of p.fs || []) { if (!need.has(f)) need.set(f, new Set()); need.get(f).add(String(p.id)); } };
   for (const c of sel) { if (c.curated) (c.twins || []).forEach(ask); else { ask(c); (c.co || []).forEach(ask); } }
@@ -122,7 +122,7 @@ export function sidesFromFiles(sel, regions) {
     for (const p of Array.isArray(arr) ? arr : arr.passes || []) {
       if (!ids.has(String(p.id))) continue;
       // the track is needed to space the profile, then only its ends (newSidesFor wants a real track)
-      recs.set(`${f}|${p.id}`, (p.versanti || []).map(cleanSide).map((v) => ({ ...v, elevationProfile: evenProfile(v), track: Array.isArray(v.track) && v.track.length > 1 ? [v.track[0], v.track.at(-1)] : [] })));
+      recs.set(`${f}|${p.id}`, (p.versanti || []).map(cleanSide).map((v) => ({ ...v, elevationProfile: evenProfile(v), track: whole ? v.track : Array.isArray(v.track) && v.track.length > 1 ? [v.track[0], v.track.at(-1)] : [] })));
     }
   }
   const of = (p) => { const vs = []; for (const f of p.fs || []) for (const v of recs.get(`${f}|${p.id}`) || []) if (!vs.some((w) => sameOrigin(v, w))) vs.push(v); return vs; };

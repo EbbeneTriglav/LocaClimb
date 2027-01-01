@@ -54,7 +54,7 @@ export function expectedHeaders(rules, path) {
 }
 
 /* the pages whose live headers are compared with _headers */
-export const PAGES = ["/", "/privacy", "/v2/", "/classica/", "/salite/", "/giri/"];
+export const PAGES = ["/", "/privacy", "/v2/", "/classica/", "/salite/", "/giri/", "/eventi/"];
 
 /* the ?v= the live page uses for the v2 modules (the road book import needs the same one) */
 export function moduleVersion(html) { return (html.match(/v2\/app\.mjs\?v=(\d+)/) || [])[1] || null; }
@@ -142,7 +142,7 @@ async function browserChecks() {
     ["privacy", "/privacy", []],
     ["salite (SEO)", "/salite/", []],
     ["salita SEO", "/salite/passo-dello-stelvio/", []],
-    ["giri (SEO)", "/giri/", []]
+    ["giri (SEO)", "/giri/", []], ["eventi (SEO)", "/eventi/", []]
   ];
   for (const [name, path, steps] of SESSIONS) {
     const page = await ctx.newPage(), errors = [];

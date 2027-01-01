@@ -8,3 +8,5 @@ package-lock.json
 e2e-shots/
 # written at every deploy by scripts/build_app_data.mjs
 data/app/
+# written at every deploy by scripts/build_event_pages.mjs
+/eventi/

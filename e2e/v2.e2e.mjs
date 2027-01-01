@@ -234,7 +234,9 @@ if (chromium) {
       await page.evaluate(() => { document.querySelector("#panel").scrollTop = 0; });
       await page.click("#clBack");
       await page.waitForFunction(() => location.hash === "#/eventi", null, { timeout: 5000 });
-      assert.equal(await page.evaluate(() => document.querySelector("#map").parentElement.tagName), "BODY", "the map is back behind the app");
+      await page.waitForSelector(".evmap #map.boxed", { timeout: 20000 });   // the events have the map in their own box (01/01/2027)
+      await page.evaluate(() => { location.hash = "#/mappa"; });
+      await page.waitForFunction(() => document.querySelector("#map").parentElement === document.body, null, { timeout: 20000 });   // and the map goes back behind the app
       // opened from outside (Google): nothing of ours behind, the arrow goes to the start and does not leave the site
       const p2 = await ctx.newPage();
       await p2.goto(BASE_URL + "#/s/stelvio"); await p2.waitForSelector("#clBack", { timeout: 45000 }); await p2.click("#clBack");
@@ -259,7 +261,7 @@ if (chromium) {
       await page.goto(BASE_URL + "#/mappa");
       await page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot"), null, { timeout: 45000 });
       const cam = () => page.evaluate(() => { const c = window.__map.getCenter(); return [c.lng, c.lat, window.__map.getZoom(), window.__map.getPitch()].map((x) => +x.toFixed(2)); });
-      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=130", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
+      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=131", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
       const dot = async (other) => {   // a dot with nothing of the app on top of it
         const at = await page.waitForFunction((other) => { const m = window.__map, k = m.getCanvas().getBoundingClientRect(); if (m.isMoving()) return null;
           for (const f of m.queryRenderedFeatures({ layers: ["c-dot"] })) { const q = m.project(f.geometry.coordinates), p = { x: q.x + k.left, y: q.y + k.top };
@@ -821,6 +823,26 @@ if (chromium) {
       assert.ok(await p.evaluate(() => { const r = [...document.querySelectorAll(".tline > li")], z = r.findIndex((x) => x.classList.contains("z")); return r.slice(0, z).findLast((x) => x.matches(".tday")) === [...document.querySelectorAll(".tday")].at(-1); }), "the last arrival stands under its own day");
       assert.match(await p.locator(".tsum").innerText(), /→ [a-z]{3} \d+ giu · \d\d:\d\d/); await p.evaluate(() => document.querySelector(".tsum").scrollIntoView({ block: "end" })); if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/lunga.png` });
       const n = asked; await p.waitForTimeout(500); await p.reload(); await p.waitForFunction(() => document.querySelectorAll(".tbigl").length === 2, null, { timeout: 45000 }); assert.equal(asked, n, "kept on the device: nothing asked again"); assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  });
+}
+
+/* The events page shows where the events are (1/1/2027): on a phone the map sits in the page, on a computer beside it.
+   An event with a page of its own opens from the map's card. */
+if (chromium) {
+  test("events: the map is in the page on a phone, a picked event links to its own page", { timeout: 90000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });
+      await ctx.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+      const page = await ctx.newPage(), errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(BASE_URL + "#/eventi?e=giro2027-t16");
+      await page.waitForSelector("#evSel a[href*='/eventi/giro-d-italia-2027-tappa-16/']", { timeout: 45000 });
+      assert.ok(await page.locator("#map.boxed").count(), "the map is inside the page");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll");
+      assert.deepEqual(errors, []);
     } finally { await browser.close(); }
   });
 }

@@ -4,8 +4,8 @@
  * tunnel or cut in a slope is smoother than its mountain, so the line is smoothed and small bumps do not count.
  * Pure apart from `load`, which gives the pixels of a tile; tested in test/v2-dem.test.mjs.
  */
-import { havKm } from "./climb.mjs?v=130";
-import { heightPixel, heightOf } from "./place.mjs?v=130";
+import { havKm } from "./climb.mjs?v=131";
+import { heightPixel, heightOf } from "./place.mjs?v=131";
 
 /* a point every `step` km, ends included */
 export function every(line, step) {

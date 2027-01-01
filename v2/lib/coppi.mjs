@@ -6,7 +6,7 @@
  * (1967, 1968, 1974, 1981, 2013, 2023) and Colle d'Esischie (2003) are not climbs of the app.
  * After every Giro: next moves into years, or goes away if the climb was cancelled. Tested in test/v2-coppi.test.mjs.
  */
-import { havKm } from "./climb.mjs?v=130";
+import { havKm } from "./climb.mjs?v=131";
 
 export const COPPI = [
   { name: "Passo dello Stelvio", lat: 46.52862, lon: 10.45321, years: [1965, 1972, 1975, 1980, 1994, 2005, 2012, 2014, 2017, 2020] },
