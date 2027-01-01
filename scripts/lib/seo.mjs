@@ -59,7 +59,7 @@ export function sideRows(versanti) {
     if (!(km > 0.3) || !(b > a) || implausible(v)) continue;
     const avg = +v.avgGradient > 0 ? +v.avgGradient : (b - a) / (km * 10);
     rows.push({ side: String(v.side || "").trim() || "Versante", km, gain: b - a, start: a, top: b, avg,
-      hard: null, profile: evenProfile(v), ...(v.shut ? { shut: v.shut } : {}) });
+      hard: null, profile: evenProfile(v), ...(v.shut ? { shut: v.shut } : {}), ...(v.rough ? { rough: v.rough } : {}) });
     const r = rows.at(-1); r.hard = hardKm({ distance_km: km, elevationProfile: r.profile });
   }
   const hardness = (r) => fiets(r.km, r.gain, r.top);
@@ -229,6 +229,12 @@ export function shutHtml(r) {
   return `<p><strong>${esc(r.side)}: strada chiusa per OpenStreetMap.</strong> ${x.why ? `Motivo: ${esc(x.why)}${x.source ? ` (<a href="${esc(x.source)}" rel="nofollow">fonte</a>)` : ""}. ` : ""}${when ? `Prima riapertura prevista: ${esc(when)}. ` : ""}Verifica prima di partire, o chiedi a chi è del posto. <small>Verificato il ${esc(x.checked.split("-").reverse().map(Number).join("/"))}.</small></p>`;
 }
 
+/* a side whose last part is not paved (rough in data/far_climbs.json) */
+export function roughHtml(r) {
+  const x = r.rough;
+  return `<p><strong>${esc(r.side)}: gli ultimi ${esc(it1(r.km - x.from))} km sono sterrati</strong>${x.source ? ` (<a href="${esc(x.source)}" rel="nofollow">fonte</a>)` : ""}. ${x.plan ? esc(x.plan) + " " : ""}Per ora meglio la gravel o gomme larghe. <small>Verificato il ${esc(x.checked.split("-").reverse().map(Number).join("/"))}.</small></p>`;
+}
+
 /* one climb's page. c: the climb (name, id, lat, lon, elevation, difficulty, cat, country);
    rows: sideRows(); near: [{name, slug, km}] other pages close by; story: its entry in climb_stories.json, winter: the closure note;
    note: a sentence for a climb the reader must know something about (FAMOUS in build_seo_pages.mjs) */
@@ -258,7 +264,7 @@ ${rows.map((r, i) => `<h3>${esc(r.side)}</h3>\n${images[i] ? `<a href="${esc(app
 <p class="kick">${esc(kick)}</p>
 <h1>${esc(c.name)}</h1>
 ${lead ? `<p class="lead">${lead}${note ? " " + esc(note) : ""}</p>` : ""}
-${rows.filter((r) => r.shut).map((r) => shutHtml(r) + "\n").join("")}<a class="cta" href="${esc(appLink(c, main))}">Apri in LocaRide: meteo in cima, mappa 3D, GPX e navigatore</a>
+${rows.filter((r) => r.shut).map((r) => shutHtml(r) + "\n").join("")}${rows.filter((r) => r.rough).map((r) => roughHtml(r) + "\n").join("")}<a class="cta" href="${esc(appLink(c, main))}">Apri in LocaRide: meteo in cima, mappa 3D, GPX e navigatore</a>
 ${table}${story ? "\n" + kmTableHtml(rows) + "\n" + storyHtml(story, winter) : ""}
 ${nearHtml}`;
   const jsonld = {

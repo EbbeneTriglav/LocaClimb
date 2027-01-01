@@ -60,6 +60,7 @@ export const FAMOUS = new Map([
   ["osm-435247999", ""], ["x-la-redoute", ""], ["x-cauberg", ""],   // Transfăgărășan, La Redoute, Cauberg
   ["osm-5494813423", ""], ["osm-280343288", ""], ["x-paterberg", ""], ["x-oude-kwaremont", ""], ["x-mur-de-huy", ""],   // Muur, Koppenberg, Paterberg, Oude Kwaremont, Mur de Huy
   ["x-gt-cote-de-domancy", ""], ["x-laguna-negra", ""], ["x-gt-bardonecchia-jafferau", ""], ["x-orcieres-merlette", ""], ["osm-4644273077", ""],   // Domancy, Laguna Negra, Jafferau, Orcières-Merlette, Col de Romme
+  ["x-piani-di-bobbio", "Il Giro d'Italia ci arriva per la prima volta sabato 22 maggio 2027, nella tappa 14."],
   ["x-bola-del-mundo", "Gli ultimi 3 km, dal Puerto de Navacerrada, sono su cemento."]
 ]);
 /* The climbs people know: of Giro, Tour, Vuelta and classics (scripts/ref/official_climbs.json), of the app's events

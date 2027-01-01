@@ -20,6 +20,11 @@
  * "cliff" on a side: [km from, km to] where the road is cut into a cliff and the terrain model gives the height of the edge
  * above it (Romme, km 0.76-3.5: 40 m up and down). There the heights go straight from one end to the other.
  *
+ * "gpx" on a side instead of "ways": a track of ours with its heights (data/far_tracks/), for a road that OpenStreetMap does not have as
+ * a road (Piani di Bobbio, drawn by Rick, 01/01/2027). Nothing is asked to the network.
+ *
+ * "rough" on a side: from that km the road is not paved, the page says so: { from, plan, source, checked }.
+ *
  * "shut" on a side: the road is closed, the side is published all the same with a notice (Rick 31/12/2026, Col de Romme from
  * Cluses): { why, reopens: "YYYY-MM", source, checked }. Without "source" only OpenStreetMap says so: why and reopens are left out.
  */
@@ -86,9 +91,17 @@ export function catOf(v) {
   return f >= 8 ? "HC" : f >= 5.5 ? "1" : f >= 3.5 ? "2" : f >= 2 ? "3" : "4";
 }
 
+/* a GPX -> its line and heights */
+export function readGpx(text) {
+  const q = [...text.matchAll(/<trkpt lat="([-\d.]+)" lon="([-\d.]+)">\s*<ele>([-\d.]+)<\/ele>/g)].map((m) => m.slice(1, 4).map(Number));
+  if (q.length < 2) throw new Error("no track with heights in the GPX");
+  return { line: q.map((p) => [p[0], p[1]]), el: q.map((p) => p[2]) };
+}
+
 async function main() {
-  const { PNG } = createRequire(import.meta.url)("pngjs"), src = JSON.parse(await readFile(dataPath("far_climbs.json"), "utf8")), tiles = new Map();
-  const tile = async (x, y) => { const k = `13/${x}/${y}`; if (!tiles.has(k)) tiles.set(k, PNG.sync.read(Buffer.from(await (await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${k}.png`)).arrayBuffer()))); return tiles.get(k); };
+  const src = JSON.parse(await readFile(dataPath("far_climbs.json"), "utf8")), tiles = new Map();
+  let PNG = null;
+  const tile = async (x, y) => { PNG ||= createRequire(import.meta.url)("pngjs").PNG; const k = `13/${x}/${y}`; if (!tiles.has(k)) tiles.set(k, PNG.sync.read(Buffer.from(await (await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${k}.png`)).arrayBuffer()))); return tiles.get(k); };
   const height = async ([la, lo]) => {                              // between the four nearest cells
     const n = 8192 * 256, r = la * P, X = (lo + 180) / 360 * n - 0.5, Y = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n - 0.5, x0 = Math.floor(X), y0 = Math.floor(Y);
     let s = 0;
@@ -99,7 +112,7 @@ async function main() {
     return s;
   };
   const only = new Set(process.argv.slice(2)), old = new Map(only.size ? JSON.parse(await readFile(dataPath(OUT), "utf8")).map((p) => [p.id, p]) : []);
-  const todo = src.filter((c) => !old.has(publishedId(c)) || only.has(c.id)), ids = [...new Set(todo.flatMap((c) => c.sides.flatMap((s) => s.ways)))], g = new Map();
+  const todo = src.filter((c) => !old.has(publishedId(c)) || only.has(c.id)), ids = [...new Set(todo.flatMap((c) => c.sides.flatMap((s) => s.ways || [])))], g = new Map();
   if (ids.length) {                                                  // one request for all of them: the public server allows few
     const r = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "LocaRide (locaride.app)" },
       body: "data=" + encodeURIComponent(`[out:json][timeout:120];way(id:${ids.join(",")});out geom;`) });
@@ -111,9 +124,10 @@ async function main() {
     if (!todo.includes(c)) { out.push(old.get(publishedId(c))); continue; }
     const versanti = [];
     for (const s of c.sides) {
-      const line = cutLine(chain(s.ways.map((id) => { if (!g.has(id)) throw new Error(c.id + ": way " + id + " not found"); return g.get(id); })), s.from, s.to), el = [];
-      for (const q of line) el.push(await height(q) + (c.dz || 0));
-      const v = sideOf(s.name, line, onCliff(line, el, s.cliff)); versanti.push({ ...v, cat: catOf(v), ...(s.shut ? { shut: s.shut } : {}) });
+      const own = s.gpx && readGpx(await readFile("data/" + s.gpx, "utf8"));
+      const line = own ? own.line : cutLine(chain(s.ways.map((id) => { if (!g.has(id)) throw new Error(c.id + ": way " + id + " not found"); return g.get(id); })), s.from, s.to), el = own ? own.el : [];
+      if (!own) for (const q of line) el.push(await height(q) + (c.dz || 0));
+      const v = sideOf(s.name, line, onCliff(line, el, s.cliff)); versanti.push({ ...v, cat: catOf(v), ...(s.shut ? { shut: s.shut } : {}), ...(s.rough ? { rough: s.rough } : {}) });
     }
     const top = versanti[0].track.at(-1), ele = Math.max(...versanti.map((v) => v.endElevation));
     out.push({ id: publishedId(c), name: c.name, lat: top[0], lon: top[1], elevation: ele, snapped: true, surfaceLabel: c.surface, cat: ["HC", "1", "2", "3", "4"].find((k) => versanti.some((v) => v.cat === k)), difficulty: Math.max(...versanti.map((v) => difficultyOf(v.distance_km, v.endElevation - v.startElevation, v.endElevation))),

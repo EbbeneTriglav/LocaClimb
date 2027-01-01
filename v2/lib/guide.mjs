@@ -5,9 +5,9 @@
  * the navigator. The three languages live here and not in the dictionary: whole sentences, used on this page only.
  * A new function of the app gets a line here. Pure, tested in test/v2-guide.test.mjs.
  */
-import { voiceText } from "./nav.mjs?v=131";
-import { turnLine } from "./radiolocal.mjs?v=131";
-import { groupWords } from "./group.mjs?v=131";
+import { voiceText } from "./nav.mjs?v=132";
+import { turnLine } from "./radiolocal.mjs?v=132";
+import { groupWords } from "./group.mjs?v=132";
 
 const T = {
   it: {
