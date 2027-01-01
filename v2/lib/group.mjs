@@ -3,9 +3,9 @@
  * to the next summit. The gruppetto is the group of riders who climb together at their own pace and get to the top anyway.
  * Pure helpers, tested in test/v2-group.test.mjs; encryption is live.mjs, the server is cf/group.js, the screen is app.mjs.
  */
-import { havKm } from "./climb.mjs?v=132";
-import { cumKm, asSide, etaMinutes } from "./route.mjs?v=132";
-import { follow, pace, spokenDist } from "./nav.mjs?v=132";
+import { havKm } from "./climb.mjs?v=133";
+import { cumKm, asSide, etaMinutes } from "./route.mjs?v=133";
+import { follow, pace, spokenDist } from "./nav.mjs?v=133";
 
 export const MAX_RIDERS = 10, HOURS = [6, 12], EARLY = 36e5, TICK_MS = 15000, OLD_MS = 150000, OFF_M = 300, THERE_KM = 0.15;
 /* ten colours that read on the dark and on the light map, with dark letters on them */

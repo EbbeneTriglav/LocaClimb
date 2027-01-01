@@ -45,6 +45,14 @@ test("names are escaped, the address is the canonical one, the page counts its v
   assert.equal(ld["@type"], "SportsEvent"); assert.equal(ld.startDate, "2027-05-25");
 });
 
+test("a one-day race has no stage, and says from which year its climbs come while the new course is not out", () => {
+  const d = { ...def([{ id: "a", side: "Da Nord" }]), race: "Classica 2027", stage: undefined, route: 2026 }, cs = stageClimbs(d, (id) => book[id] || null);
+  const h = eventPage({ ...ev, page: "classica-2027" }, d, cs, { others: [{ page: "altra-2027", name: "Altra", way: "A - B" }] });
+  assert.match(h, /<h1>Classica 2027<\/h1>/); assert.doesNotMatch(h, /tappa|Tappa|undefined|superEvent/); assert.match(h, /Altre classiche/);
+  assert.match(h, /Il percorso del 2027 non è ancora uscito: salite, ordine e numeri sono quelli del 2026/); assert.match(h, /150 km nel 2026/);
+  const hub = eventsHub([{ ev, def: d, cs }], 5); assert.match(hub, /<h2>Classiche 2027<\/h2>/); assert.doesNotMatch(hub, /undefined/);
+});
+
 test("dates in words, one column per km, one GPX track per climb", () => {
   assert.equal(longDate("2027-05-25"), "martedì 25 maggio 2027");
   assert.equal(kmBars(row("x")).match(/<polygon/g).length, 10);

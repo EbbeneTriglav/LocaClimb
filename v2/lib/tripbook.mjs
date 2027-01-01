@@ -8,8 +8,8 @@
  *      on (the day it arrives, when it is another one), from, to, info, est }] }],
  *      todo: [{ op, price, note, url }], places: [name, ...] (the numbers on the map), rides: [road book data of rideout.mjs] }
  */
-import { logoSvg } from "./logo.mjs?v=132";
-import { esc, hm, n0, rbPage, roadbookBody } from "./rideout.mjs?v=132";
+import { logoSvg } from "./logo.mjs?v=133";
+import { esc, hm, n0, rbPage, roadbookBody } from "./rideout.mjs?v=133";
 
 const TXT = {
   it: { book: "Road book del CicloViaggio", days: ["giorno", "giorni"], km: "km in bici", m: "metri", ride: "in sella", trains: "treni e bus", plan: "Il programma", when: "Ora", how: "Come", where: "Da dove a dove", info: "Dettagli",

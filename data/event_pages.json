@@ -58,7 +58,7 @@
       "say": "La tappa regina del Tour, tutta nei Pirenei: Soulor, Tourmalet, Hourquette d'Ancizan e arrivo ai 2.215 metri del Col du Portet, il punto più alto della corsa.",
       "ride": "Tourmalet da Luz e Portet da Saint-Lary sono due giornate belle piene, non una. Tra le due valli c'è la Hourquette d'Ancizan, più corta e tranquilla dei due giganti che collega.",
       "climbs": [
-        {"id": "osm-388453980", "race": {"km": 11.8, "pct": 7.3}, "from": "da Asson", "untraced": true},
+        {"id": "osm-388453980", "race": {"km": 11.8, "pct": 7.3}, "side": "Da Ferrières"},
         {"id": "osm-261767485", "side": "Da Luz-Saint-Sauveur", "race": {"km": 19, "pct": 7.4}},
         {"id": "osm-481476561", "side": "Versante Nord-Ovest", "race": {"km": 8.2, "pct": 5.1}, "part": [10, 18.2], "top": 1564},
         {"id": "osm-295736541", "name": "Col du Portet", "side": "Da Vielle-Aure", "race": {"km": 16, "pct": 8.7}}
@@ -120,7 +120,7 @@
       "ride": "Forca di Presta da Arquata del Tronto ti porta sull'altopiano di Castelluccio, e da lì si scende a Norcia: la parte più bella della tappa sta tutta qui. In primavera controlla la neve prima di partire.",
       "climbs": [
         {"id": "osm-687139354", "side": "Da Arquata del Tronto", "likely": true},
-        {"id": "osm-3789335142", "name": "Forca Ventosola", "note": "La corsa ci arriva dall'altopiano di Castelluccio, pochi chilometri.", "untraced": true}
+        {"id": "osm-3789335142", "name": "Forca Ventosola", "side": "Da Castelluccio"}
       ],
       "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/giro-d-italia-2027-route-a-comprehensive-guide-to-all-21-stages/"], ["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["Sky Sport", "https://sport.sky.it/ciclismo/2026/11/03/giro-d-italia-2027-percorso-tappe"]],
       "checked": "2027-01-01"
@@ -215,7 +215,7 @@
       "climbs": [
         {"id": "x-gt-doues"},
         {"id": "osm-rt4573536x720463", "side": "Da Gressan", "likely": true},
-        {"name": "Saint-Nicolas"},
+        {"name": "Saint-Nicolas", "id": "x-saint-nicolas-aosta", "side": "Da Saint-Pierre", "likely": true},
         {"id": "osm-477941306", "side": "Da Morgex", "race": {"km": 10, "pct": 9.8}}
       ],
       "sources": [["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-women-2027-route-stage-by-stage-guide/"], ["Tuttobiciweb", "https://www.tuttobiciweb.it/article/2026/11/03/1793627949/giro-d-italia-women-2027-route-stages-elevation-profiles-climbs?lang=en"]],
@@ -227,10 +227,10 @@
       "ride": "Jubilee Tower e Waddington Fell stanno nella Forest of Bowland: strade strette, poco traffico e vento. Il Trough of Bowland le collega.",
       "climbs": [
         {"id": "osm-rt5401149x-270173", "name": "Jubilee Tower", "side": "Da Quernmore", "race": {"km": 3.8, "pct": 6.1}, "likely": true},
-        {"name": "Trough of Bowland", "race": {"km": 1.9, "pct": 5.2}},
+        {"name": "Trough of Bowland", "race": {"km": 1.9, "pct": 5.2}, "id": "x-trough-of-bowland", "side": "Da Marshaw"},
         {"id": "osm-767200156", "side": "Da Newton", "race": {"km": 3.4, "pct": 6.4}, "likely": true},
-        {"id": "osm-rc5363802x-252388", "race": {"km": 2, "pct": 4}, "untraced": true},
-        {"name": "Parbold", "race": {"km": 1.8, "pct": 5.6}}
+        {"id": "osm-rc5363802x-252388", "race": {"km": 2, "pct": 4}, "side": "Da Belmont", "likely": true},
+        {"name": "Parbold", "race": {"km": 1.8, "pct": 5.6}, "id": "x-parbold", "side": "Da Parbold"}
       ],
       "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2027-route-the-complete-stage-by-stage-guide/"]],
       "checked": "2027-01-01"
@@ -241,11 +241,11 @@
       "ride": "Rhigos e Maerdy sono le salite delle vecchie valli minerarie, da unire in un giro. Caerphilly Mountain è corta, ripida e vicina a Cardiff: si prova in un pomeriggio.",
       "climbs": [
         {"id": "osm-rc5210829x-351313", "name": "Mynydd Epynt", "side": "Da Garth", "race": {"km": 3.7, "pct": 7.9}, "likely": true},
-        {"name": "Bannau Brycheiniog", "race": {"km": 6.6, "pct": 3.5}},
+        {"name": "Bannau Brycheiniog", "race": {"km": 6.6, "pct": 3.5}, "id": "x-storey-arms", "side": "Da nord (Libanus)", "likely": true},
         {"id": "osm-rc5171445x-356052", "side": "Da Glynneath", "race": {"km": 4.6, "pct": 5.8}, "part": [6.1, 10.7], "likely": true},
-        {"name": "Penrhys", "race": {"km": 1.3, "pct": 10.1}},
-        {"id": "osm-rc5168831x-348725", "race": {"km": 1.5, "pct": 8.7}, "untraced": true},
-        {"name": "Hengoed", "race": {"km": 0.7, "pct": 11}},
+        {"name": "Penrhys", "race": {"km": 1.3, "pct": 10.1}, "id": "x-penrhys", "side": "Da Tylorstown", "likely": true},
+        {"id": "osm-rc5168831x-348725", "race": {"km": 1.5, "pct": 8.7}, "side": "Da Maerdy"},
+        {"name": "Hengoed", "race": {"km": 0.7, "pct": 11}, "id": "x-hengoed", "side": "Da Ystrad Mynach", "likely": true},
         {"id": "osm-rc5155588x-321479", "side": "Da Caerphilly", "race": {"km": 2, "pct": 8.1}, "part": [0.2, 2.2], "likely": true}
       ],
       "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2027-route-the-complete-stage-by-stage-guide/"]],
@@ -268,10 +268,10 @@
       "ride": "Domancy è corta ma sta sopra il 9%: provala due volte, come la corsa. Il Salève sopra Annecy e il Bettex sopra Saint-Gervais meritano un'uscita ciascuno.",
       "climbs": [
         {"id": "osm-4315491133", "name": "Plan du Salève", "side": "Da Argonay", "race": {"km": 9.6, "pct": 5.4}, "part": [12.6, 22.2], "top": 1300, "likely": true},
-        {"name": "Montée de Brison", "race": {"km": 5, "pct": 10.2}, "top": 991},
+        {"name": "Montée de Brison", "race": {"km": 5, "pct": 10.2}, "top": 991, "id": "x-brison", "side": "Da Thuet"},
         {"id": "x-gt-cote-de-domancy", "side": "Da Domancy", "race": {"km": 2.5, "pct": 9.4}},
         {"id": "osm-rt4586420x668705", "name": "Montée du Bettex", "side": "Da Saint-Gervais-les-Bains", "race": {"km": 5.5, "pct": 8}, "part": [5.4, 10.9], "top": 1353, "likely": true},
-        {"name": "Plateau d'Assy", "race": {"km": 5.1, "pct": 7.5}, "top": 990},
+        {"name": "Plateau d'Assy", "race": {"km": 5.1, "pct": 7.5}, "top": 990, "id": "x-plateau-d-assy", "side": "Da Chedde", "likely": true},
         {"id": "x-gt-cote-de-domancy", "side": "Da Domancy", "race": {"km": 2.5, "pct": 9.4}}
       ],
       "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2027-route-the-complete-stage-by-stage-guide/"], ["Alti-mag, salite", "https://www.alti-mag.com/alti-sport/cols-tour-de-france-2027"], ["Alti-mag, percorso", "https://www.alti-mag.com/alti-sport/alti-velo/tour-de-france-2027-parcours-etapes-montagne"]],
@@ -310,7 +310,7 @@
       "ride": "Il Soudet da Sainte-Engrâce è lungo e severo. Il Marie-Blanque da Escot inganna: parte facile e tiene il peggio per gli ultimi 4 km. Il Burdincurutcheta porta ai pascoli e alla foresta di Iraty.",
       "climbs": [
         {"id": "osm-256054122", "side": "Da Larceveau", "race": {"km": 8.7, "pct": 9.3}, "part": [19, 27.7], "top": 1135},
-        {"id": "osm-1402760146", "name": "Col de Bagargui", "race": {"km": 4.8, "pct": 6.4}, "top": 1330, "untraced": true},
+        {"id": "osm-1402760146", "name": "Col de Bagargui", "race": {"km": 4.8, "pct": 6.4}, "top": 1330, "side": "Da Iraty-Cize"},
         {"id": "osm-255947741", "name": "Col de Soudet", "side": "Da Sainte-Engrâce", "race": {"km": 15.1, "pct": 7.2}, "part": [0, 15.1], "top": 1540},
         {"id": "osm-1697485237", "side": "Da Escot", "race": {"km": 7.7, "pct": 8.6}, "part": [2.6, 10.3], "top": 1035}
       ],
@@ -324,7 +324,7 @@
       "climbs": [
         {"id": "osm-1641022409", "name": "Passo della Mendola", "side": "Da Sarnonico", "likely": true},
         {"id": "osm-rt4632178x1135554", "name": "Trodena", "side": "Da Ora", "race": {"km": 10.8, "pct": 8.4}, "likely": true},
-        {"name": "Penone", "race": {"km": 2.4, "pct": 15.2}},
+        {"name": "Penone", "race": {"km": 2.4, "pct": 15.2}, "id": "x-penone", "side": "Da Niclara"},
         {"name": "Missiano"}
       ],
       "sources": [["Cyclingnews", "https://www.cyclingnews.com/races/tour-of-the-alps-2027/map/"]],
@@ -349,7 +349,7 @@
       "climbs": [
         {"id": "osm-430921653", "name": "Passo delle Erbe", "side": "Da Bressanone", "race": {"km": 25.4, "pct": 5.6}, "note": "Il nostro versante è più lungo di quello della corsa: nella parte bassa le strade possibili sono più di una.", "likely": true},
         {"id": "osm-354941787", "name": "Passo Furcia", "side": "Da Rina", "race": {"km": 7.5, "pct": 7.3}, "part": [3.9, 11.4], "likely": true},
-        {"name": "Anras", "race": {"km": 3}}
+        {"name": "Anras", "race": {"km": 3}, "id": "x-anras", "side": "Da Margarethenbrücke", "likely": true}
       ],
       "sources": [["Cyclingnews", "https://www.cyclingnews.com/races/tour-of-the-alps-2027/map/"]],
       "checked": "2027-01-01"
@@ -361,7 +361,7 @@
       "climbs": [
         {"id": "osm-904387985", "side": "Da Abfaltersbach", "race": {"km": 7.2, "pct": 6}, "part": [7.2, 14.4], "likely": true},
         {"id": "osm-3336805799", "side": "Da Kötschach", "race": {"km": 5.8, "pct": 4.2}, "likely": true},
-        {"name": "Stronach", "race": {"km": 3, "pct": 13}}
+        {"name": "Stronach", "race": {"km": 3, "pct": 13}, "id": "x-stronach", "side": "Da Dölsach"}
       ],
       "sources": [["Cyclingnews", "https://www.cyclingnews.com/races/tour-of-the-alps-2027/map/"]],
       "checked": "2027-01-01"
@@ -373,8 +373,8 @@
       "climbs": [
         {"id": "osm-3261800161", "side": "Da Saint-Genest-Lerpt", "part": [7.3, 19.8], "likely": true},
         {"name": "Côte de Saint-Jeure-d'Ay", "race": {"km": 1.8}},
-        {"name": "Côte de Saint-Romain-de-Lerps", "race": {"km": 6.5, "pct": 7.5}},
-        {"name": "Côte de Saint-Romain-de-Lerps", "race": {"km": 6.5, "pct": 7.5}}
+        {"name": "Côte de Saint-Romain-de-Lerps", "race": {"km": 6.5, "pct": 7.5}, "id": "x-saint-romain-de-lerps", "side": "Da Châteaubourg"},
+        {"name": "Côte de Saint-Romain-de-Lerps", "race": {"km": 6.5, "pct": 7.5}, "id": "x-saint-romain-de-lerps", "side": "Da Châteaubourg"}
       ],
       "sources": [["Cyclingnews", "https://www.cyclingnews.com/races/paris-nice-2027/map/"]],
       "checked": "2027-01-01"
@@ -386,8 +386,8 @@
       "climbs": [
         {"id": "osm-2461264020"},
         {"id": "osm-271622335", "side": "Da Pieve Santo Stefano", "likely": true},
-        {"name": "San Leo"},
-        {"name": "San Marino", "race": {"km": 6.5}}
+        {"name": "San Leo", "id": "x-san-leo", "side": "Da Ponte Santa Maria Maddalena", "likely": true},
+        {"name": "San Marino", "race": {"km": 6.5}, "id": "x-san-marino", "note": "La corsa chiude con 6,5 km di salita fino al traguardo, ma non ha detto da che lato."}
       ],
       "sources": [["Domestique", "https://www.domestiquecycling.com/en/news/2027-tirreno-adriatico-no-high-mountains-but-15-250-metres-of-climbing-packed-into-five-days/"]],
       "checked": "2027-01-01"
@@ -402,9 +402,184 @@
         {"id": "osm-17860763", "race": {"km": 6.8, "pct": 5}},
         {"name": "Côte de Murol", "race": {"km": 3.3, "pct": 5.3}},
         {"name": "Côte de Rouillas", "race": {"km": 2.3, "pct": 6.1}},
-        {"name": "Côte de Charade", "race": {"km": 6, "pct": 5.9}}
+        {"name": "Côte de Charade", "race": {"km": 6, "pct": 5.9}, "id": "x-charade", "side": "Da Chamalières", "likely": true}
       ],
       "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/womens-cycling/tour-de-france-femmes-2027-route-the-complete-stage-by-stage-guide/"]],
+      "checked": "2027-01-01"
+    },
+    "strade-bianche-2027": {
+      "race": "Strade Bianche 2027", "hook": "Sante Marie, Colle Pinzuto e Le Tolfe", "from": "Siena", "to": "Siena", "km": 203, "route": 2026,
+      "say": "Apre la primavera delle classiche: circa 64 km di sterrato tra le Crete Senesi e arrivo in Piazza del Campo. Non ci sono salite lunghe, ma strappi cattivi uno dopo l'altro. Colle Pinzuto e Le Tolfe si fanno due volte, poi resta Via Santa Caterina.",
+      "ride": "Gli sterrati sono aperti tutto l'anno e si fanno bene con gomme da 32 in su. Se hai poco tempo, parti da Siena e prova solo il finale: Colle Pinzuto, Le Tolfe e Via Santa Caterina. Monte Sante Marie è il settore più duro, portati l'acqua.",
+      "climbs": [
+        {"id": "x-gt-san-martino-in-grania", "name": "San Martino in Grania", "side": "Da Monteroni d'Arbia", "race": {"km": 9.4}, "note": "I 9,4 km sono tutto il settore sterrato: la salita a tornanti è alla fine, con punte del 12%."},
+        {"name": "Monte Sante Marie", "race": {"km": 11.5}, "id": "x-monte-sante-marie", "side": "Da Asciano", "note": "Il settore sterrato è lungo 11,5 km, tutto saliscendi con rampe fino al 18%. Noi contiamo dall'inizio fino al punto più alto."},
+        {"name": "Monteaperti", "race": {"km": 0.6}, "id": "x-monteaperti", "side": "Dall'Arbia", "note": "Rampa sterrata, punte del 16%."},
+        {"name": "Colle Pinzuto", "race": {"km": 2.4}, "id": "x-colle-pinzuto", "side": "Da Pieve a Bozzone", "note": "Settore sterrato di 2,4 km, punte del 15%."},
+        {"name": "Le Tolfe", "race": {"km": 1.1}, "id": "x-le-tolfe", "side": "Dalle Tolfe", "note": "Il settore è lungo 1,1 km: prima si scende, poi questa rampa, con punte del 18%."},
+        {"name": "Colle Pinzuto", "race": {"km": 2.4}, "id": "x-colle-pinzuto", "side": "Da Pieve a Bozzone", "note": "Settore sterrato di 2,4 km, punte del 15%."},
+        {"name": "Le Tolfe", "race": {"km": 1.1}, "id": "x-le-tolfe", "side": "Dalle Tolfe", "note": "Il settore è lungo 1,1 km: prima si scende, poi questa rampa, con punte del 18%."},
+        {"name": "Via Santa Caterina", "id": "x-via-santa-caterina", "side": "Da Fontebranda", "note": "L'ultimo muro, in centro a Siena, a 500 metri dal traguardo: punte del 16%."}
+      ],
+      "sources": [["Domestique, calendario 2027", "https://www.domestiquecycling.com/en/news/uci-confirms-2027-worldtour-calendars-as-vuelta-espana-femenina-moves-to-september/"], ["Sky Sport", "https://sport.sky.it/ciclismo/2026/03/06/strade-bianche-2026-percorso-partecipanti"], ["OA Sport", "https://www.oasport.it/2025/03/strade-bianche-2025-il-percorso-ai-raggi-x-tutti-i-settori-in-sterrato-e-le-stellette-di-difficolta/"]],
+      "checked": "2027-01-01"
+    },
+    "milano-sanremo-2027": {
+      "race": "Milano-Sanremo 2027", "hook": "Cipressa e Poggio", "from": "Pavia", "to": "Sanremo", "km": 298, "route": 2026,
+      "say": "La classica più lunga, quasi 300 km, si decide negli ultimi 25. Dopo il Turchino e i tre Capi arrivano la Cipressa e il Poggio, che si scollina a 5,6 km da Via Roma.",
+      "ride": "Capo Berta, Cipressa e Poggio sono tutti tra Diano Marina e Sanremo: con la ciclabile sul mare per il ritorno è un giro facile anche d'inverno. Nessuna salita è dura, è la velocità che fa male.",
+      "climbs": [
+        {"id": "osm-2388292763", "race": {"km": 5.6, "pct": 2.9}, "note": "La corsa ci sale da nord, dal versante padano: da quel lato non l'abbiamo ancora tracciato.", "untraced": true},
+        {"name": "Capo Mele", "race": {"km": 1.8, "pct": 3.6}, "id": "x-capo-mele", "side": "Da Laigueglia", "note": "Strada a picco sul mare: qui contiamo una salita regolare, perché il modello del terreno sbaglia sulla scogliera."},
+        {"name": "Capo Cervo", "race": {"km": 2.1, "pct": 2.5}, "id": "x-capo-cervo", "side": "Da Marina di Andora", "note": "Strada a picco sul mare: qui contiamo una salita regolare, perché il modello del terreno sbaglia sulla scogliera."},
+        {"id": "x-capo-berta", "side": "Da Diano Marina", "race": {"km": 2, "pct": 6.3}},
+        {"id": "x-cipressa", "side": "Da San Lorenzo al Mare", "race": {"km": 5.6, "pct": 4.1}},
+        {"id": "x-poggio-sanremo", "side": "Da Sanremo (Aurelia)", "race": {"km": 3.7, "pct": 3.7}}
+      ],
+      "sources": [["Domestique, calendario 2027", "https://www.domestiquecycling.com/en/news/uci-confirms-2027-worldtour-calendars-as-vuelta-espana-femenina-moves-to-september/"], ["Tuttobiciweb", "https://www.tuttobiciweb.it/article/2026/03/21/1773935289/milansanremo-cycling-monument-classics-poggio-van-der-poel?lang=en"], ["Sky Sport", "https://sport.sky.it/ciclismo/2026/02/27/milano-sanremo-2026-percorso"]],
+      "checked": "2027-01-01"
+    },
+    "giro-fiandre-2027": {
+      "race": "Giro delle Fiandre 2027", "hook": "Kwaremont, Paterberg e Koppenberg", "from": "Anversa", "to": "Oudenaarde", "km": 271, "route": 2026,
+      "say": "Sedici muri, quasi tutti negli ultimi 140 km e molti in pavé. L'Oude Kwaremont si fa tre volte, il Paterberg due: l'ultima coppia finisce a 13 km da Oudenaarde.",
+      "ride": "I muri stanno tutti nel raggio di pochi chilometri da Oudenaarde e si fanno in un giorno, ma non con la fretta: il pavé bagnato sul Koppenberg si sale spesso a piedi. Gomme larghe e pressione bassa.",
+      "climbs": [
+        {"id": "x-oude-kwaremont", "side": "Da Berchem", "race": {"km": 2.2, "pct": 4}},
+        {"id": "x-eikenberg", "side": "Da Etikhove", "race": {"km": 1.2, "pct": 5.2}},
+        {"id": "x-wolvenberg", "side": "Da Ename", "race": {"km": 0.6, "pct": 7.9}},
+        {"id": "x-molenberg", "side": "Da Sint-Denijs-Boekel", "race": {"km": 0.5, "pct": 7}},
+        {"name": "Marlboroughstraat", "race": {"km": 0.9, "pct": 4.8}, "id": "x-marlboroughstraat", "side": "Da Sint-Blasius-Boekel"},
+        {"id": "x-berendries", "side": "Da Michelbeke", "race": {"km": 0.9, "pct": 7}},
+        {"id": "x-valkenberg", "race": {"km": 0.5, "pct": 8.1}, "side": "Da Nederbrakel"},
+        {"name": "Berg Ten Houte", "race": {"km": 1.1, "pct": 6}},
+        {"name": "Nieuwe Kruisberg/Hotond", "race": {"km": 2.7, "pct": 4}},
+        {"id": "x-oude-kwaremont", "side": "Da Berchem", "race": {"km": 2.2, "pct": 4}},
+        {"id": "x-paterberg", "side": "Da Kluisbergen", "race": {"km": 0.4, "pct": 12.9}},
+        {"id": "osm-280343288", "side": "Da Melden", "race": {"km": 0.6, "pct": 11.6}},
+        {"id": "x-taaienberg", "side": "Da Etikhove", "race": {"km": 0.5, "pct": 6.6}, "part": [0.2, 0.7]},
+        {"id": "osm-rc5075926x357371", "name": "Oude Kruisberg/Hotond", "side": "Da Ronse - Renaix", "race": {"km": 2.7, "pct": 4.1}, "likely": true},
+        {"id": "x-oude-kwaremont", "side": "Da Berchem", "race": {"km": 2.2, "pct": 4}},
+        {"id": "x-paterberg", "side": "Da Kluisbergen", "race": {"km": 0.4, "pct": 12.9}}
+      ],
+      "sources": [["Domestique, calendario 2027", "https://www.domestiquecycling.com/en/news/uci-confirms-2027-worldtour-calendars-as-vuelta-espana-femenina-moves-to-september/"], ["Cyclingnews, percorso 2026", "https://www.cyclingnews.com/pro-cycling/races/tour-of-flanders-2026-route"]],
+      "checked": "2027-01-01"
+    },
+    "amstel-gold-race-2027": {
+      "race": "Amstel Gold Race 2027", "hook": "Cauberg, Keutenberg ed Eyserbosweg", "from": "Maastricht", "to": "Valkenburg", "km": 257.2, "route": 2026,
+      "say": "Trentatré côte in 257 km, tutte corte e mai una pausa. Qui trovi le nove del finale, dal Gulperberg in poi: l'ultima è il Cauberg, a meno di 2 km dal traguardo.",
+      "ride": "Il Limburgo olandese è perfetto per un fine settimana: strade strette, asfalto buono, cartelli per le bici ovunque. Da Valkenburg fai Cauberg, Keutenberg ed Eyserbosweg in meno di 60 km.",
+      "climbs": [
+        {"name": "Gulperberg", "race": {"km": 0.8, "pct": 8.5}, "id": "x-gulperberg", "side": "Da Wittem"},
+        {"name": "Kruisberg", "race": {"km": 0.8, "pct": 8}},
+        {"id": "x-eyserbosweg", "race": {"km": 1.1, "pct": 8.1}, "side": "Da Eys"},
+        {"name": "Fromberg", "race": {"km": 1.2, "pct": 4.1}, "id": "x-fromberg", "side": "Da Etenaken"},
+        {"id": "x-keutenberg", "side": "Da Schin op Geul", "race": {"km": 1.3, "pct": 6}, "part": [0.1, 1.4]},
+        {"id": "x-cauberg", "side": "Da Valkenburg", "race": {"km": 0.9, "pct": 7}, "part": [0.1, 0.9]},
+        {"name": "Geulhemmerberg", "race": {"km": 0.9, "pct": 5.6}, "id": "x-geulhemmerberg", "side": "Da Geulhem"},
+        {"name": "Bemelerberg", "id": "x-bemelerberg", "side": "Da Bemelen"},
+        {"id": "x-cauberg", "side": "Da Valkenburg", "race": {"km": 0.9, "pct": 7}, "part": [0.1, 0.9]}
+      ],
+      "sources": [["Cyclingnews, calendario 2027", "https://www.cyclingnews.com/pro-cycling/racing/uci-reveals-2027-worldtour-racing-calendars-with-super-world-championships-in-france-forcing-changes/"], ["Cyclingnews, percorso 2026", "https://www.cyclingnews.com/pro-cycling/racing/amstel-gold-race-2026-route"], ["Domestique", "https://www.domestiquecycling.com/en/features/amstel-gold-race-2026-preview-33-climbs-as-evenepoel-hunts-revenge-against-skjelmose/"], ["Radsport-News", "https://www.radsport-news.com/sport/sportnews_145055.htm"]],
+      "checked": "2027-01-01"
+    },
+    "freccia-vallone-2027": {
+      "race": "Freccia Vallone 2027", "hook": "Mur de Huy", "from": "Herstal", "to": "Mur de Huy", "km": 200, "route": 2026,
+      "say": "Tre giri dello stesso anello: Ereffe, Cherave e Mur de Huy. Si vince quasi sempre all'ultima salita sul Muro, 1,3 km vicini al 10% con punte attorno al 20%.",
+      "ride": "Il Mur de Huy è una strada di paese: lo sali quando vuoi, e dieci minuti bastano per capire perché i professionisti ci arrivano in piedi sui pedali. Aggiungi Ereffe e Cherave e hai tutto il finale in meno di 40 km.",
+      "climbs": [
+        {"name": "Côte de Trasenster", "race": {"km": 3.3, "pct": 8.4}},
+        {"name": "Côte des Forges", "race": {"km": 1.3, "pct": 7.8}, "id": "x-cote-des-forges", "side": "Da Les Forges", "likely": true},
+        {"id": "osm-14211328117", "side": "Da Vierset-Barse", "race": {"km": 2.1, "pct": 5}, "part": [0.9, 3]},
+        {"name": "Côte de Cherave", "race": {"km": 1.5, "pct": 8.1}, "id": "x-cherave", "side": "Da Huy"},
+        {"id": "x-mur-de-huy", "side": "Da Huy", "race": {"km": 1.3, "pct": 9.6}},
+        {"id": "osm-14211328117", "side": "Da Vierset-Barse", "race": {"km": 2.1, "pct": 5}, "part": [0.9, 3]},
+        {"name": "Côte de Cherave", "race": {"km": 1.5, "pct": 8.1}, "id": "x-cherave", "side": "Da Huy"},
+        {"id": "x-mur-de-huy", "side": "Da Huy", "race": {"km": 1.3, "pct": 9.6}},
+        {"id": "osm-14211328117", "side": "Da Vierset-Barse", "race": {"km": 2.1, "pct": 5}, "part": [0.9, 3]},
+        {"name": "Côte de Cherave", "race": {"km": 1.5, "pct": 8.1}, "id": "x-cherave", "side": "Da Huy"},
+        {"id": "x-mur-de-huy", "side": "Da Huy", "race": {"km": 1.3, "pct": 9.6}}
+      ],
+      "sources": [["Cyclingnews, calendario 2027", "https://www.cyclingnews.com/pro-cycling/racing/uci-reveals-2027-worldtour-racing-calendars-with-super-world-championships-in-france-forcing-changes/"], ["Tour Magazin", "https://www.tour-magazin.de/en/professional-cycling/day-race/fleche-wallone/fleche-wallonne-2026-route-and-tv-schedule/"], ["Cyclingnews, percorso 2026", "https://www.cyclingnews.com/pro-cycling/races/la-fleche-wallonne-2026-route"]],
+      "checked": "2027-01-01"
+    },
+    "liegi-bastogne-liegi-2027": {
+      "race": "Liegi-Bastogne-Liegi 2027", "hook": "Redoute, Stockeu e Roche-aux-Faucons", "from": "Liegi", "to": "Liegi", "km": 259.5, "up": 4400, "route": 2026,
+      "say": "La più antica delle classiche, e la più dura delle Ardenne: 11 côte e quasi 4.400 metri di dislivello. Wanne, Stockeu e Haute-Levée arrivano di fila, poi la Redoute a 34 km dal traguardo e la Roche-aux-Faucons a 13.",
+      "ride": "Stavelot è la base giusta: da lì Stockeu, Haute-Levée e Wanne sono a portata di mano. La Redoute, sopra Remouchamps, merita una visita a parte: cerca il tratto al 20% a metà.",
+      "climbs": [
+        {"name": "Côte de Saint-Roch", "race": {"km": 1, "pct": 11.2}, "id": "x-cote-de-saint-roch", "side": "Da Houffalize"},
+        {"name": "Col de Haussire", "race": {"km": 3.9, "pct": 6.8}},
+        {"id": "osm-14308462255", "name": "Côte de Wanne", "side": "Da Trois-Ponts", "race": {"km": 3.6, "pct": 5.1}, "part": [1, 4.6], "likely": true},
+        {"id": "x-stockeu", "name": "Côte de Stockeu", "race": {"km": 1, "pct": 12.5}, "side": "Da Stavelot"},
+        {"id": "osm-10732353034", "name": "Côte de la Haute-Levée", "side": "Da Stavelot", "race": {"km": 2.2, "pct": 7.5}, "part": [0.3, 2.5]},
+        {"id": "osm-2288116674", "side": "Da Moulin du Ruy", "race": {"km": 4.4, "pct": 5.9}, "likely": true},
+        {"name": "Col du Maquisard", "race": {"km": 2.4, "pct": 5.7}},
+        {"name": "Côte de Desnié", "race": {"km": 1.6, "pct": 8.1}, "id": "x-desnie", "side": "Da Winamplanche"},
+        {"id": "x-la-redoute", "side": "Da Sougné", "race": {"km": 1.6, "pct": 9.4}, "part": [0, 1.6]},
+        {"name": "Côte des Forges", "race": {"km": 1.3, "pct": 7.8}, "id": "x-cote-des-forges", "side": "Da Les Forges"},
+        {"id": "x-roche-aux-faucons", "race": {"km": 1.3, "pct": 11}, "note": "Qui il nostro modello del terreno addolcisce il muro: fidati dei numeri della corsa.", "untraced": true}
+      ],
+      "sources": [["Domestique, calendario 2027", "https://www.domestiquecycling.com/en/news/uci-confirms-2027-worldtour-calendars-as-vuelta-espana-femenina-moves-to-september/"], ["Cyclingnews, percorso 2026", "https://www.cyclingnews.com/pro-cycling/races/liege-bastogne-liege-2026-route"], ["CyclingStage", "https://www.cyclingstage.com/liege-bastogne-liege-2026/route-lbl-2026/"]],
+      "checked": "2027-01-01"
+    },
+    "il-lombardia-2027": {
+      "race": "Il Lombardia 2027", "hook": "Ghisallo, Civiglio e San Fermo", "from": "Bergamo", "to": "Como", "km": 239, "up": 4600, "route": 2026,
+      "say": "L'ultima grande classica dell'anno, la più adatta agli scalatori: nove salite e 4.600 metri di dislivello. Nel finale il Ghisallo da Bellagio, poi il circuito di Como con San Fermo due volte e il Civiglio in mezzo.",
+      "ride": "Ghisallo da Bellagio è una salita da fare almeno una volta, con il santuario e il museo in cima. Civiglio e San Fermo partono da Como: insieme sono un'ora di salita, e con il Ghisallo diventano un giro completo.",
+      "climbs": [
+        {"name": "Bocche del Gavarno"},
+        {"id": "osm-784624595", "name": "Selvino", "side": "Da Nembro", "race": {"km": 10.1, "pct": 5.9}, "part": [1.1, 11.2], "top": 947, "likely": true},
+        {"id": "osm-9175112491", "side": "Da Brembilla", "race": {"km": 4.6, "pct": 6.1}, "part": [0.1, 4.7], "likely": true},
+        {"id": "osm-749458778", "name": "Valpiana", "side": "Da Almenno San Salvatore", "race": {"km": 10.1, "pct": 6.2}, "part": [0.6, 10.7], "top": 989, "likely": true},
+        {"name": "Giovenzana", "race": {"km": 3.6, "pct": 9.2}, "id": "x-giovenzana", "side": "Da Ello", "likely": true},
+        {"id": "osm-853678264", "name": "Madonna del Ghisallo", "side": "Da Bellagio", "race": {"km": 8.6, "pct": 6.2}},
+        {"id": "x-san-fermo-della-battaglia", "side": "Da Como", "race": {"km": 2.7, "pct": 7.2}, "top": 397},
+        {"id": "x-civiglio", "side": "Da Como (via Tommaso Grossi)", "race": {"km": 4.2, "pct": 9.7}, "top": 614},
+        {"id": "x-san-fermo-della-battaglia", "side": "Da Como", "race": {"km": 2.7, "pct": 7.2}, "top": 397}
+      ],
+      "sources": [["Domestique, calendario 2027", "https://www.domestiquecycling.com/en/news/uci-confirms-2027-worldtour-calendars-as-vuelta-espana-femenina-moves-to-september/"], ["Sky Sport", "https://sport.sky.it/ciclismo/2026/10/09/giro-di-lombardia-2026-percorso"], ["Il Giorno", "https://www.ilgiorno.it/cronaca/giro-lombardia-2026-c0st841u"], ["ProCyclingUK", "https://procyclinguk.com/il-lombardia-2026-route-guide-ghisallo-civiglio-and-double-san-fermo-finale/"]],
+      "checked": "2027-01-01"
+    },
+    "tirreno2027-t5": {
+      "race": "Tirreno-Adriatico 2027", "stage": 5, "hook": "il Cippo di Carpegna", "from": "Riccione", "to": "Piandimeleto", "km": 179,
+      "say": "Si passa dal Cippo di Carpegna, la salita su cui si allenava Marco Pantani: 6 km con tratti al 15%. Dopo la cima si scende verso Piandimeleto.",
+      "ride": "Da Carpegna al Cippo sono quasi 6 km sempre sopra il 7%, in mezzo al bosco, su una strada in parte chiusa alle auto: ci sono due sbarre, passale con attenzione. Le scritte per il Pirata ti accompagnano fino alla stele in cima. A marzo controlla la neve.",
+      "climbs": [
+        {"id": "passo-pantani", "name": "Cippo di Carpegna (Passo Pantani)", "side": "Da Carpegna", "race": {"km": 6}}
+      ],
+      "sources": [["Domestique", "https://www.domestiquecycling.com/en/news/2027-tirreno-adriatico-no-high-mountains-but-15-250-metres-of-climbing-packed-into-five-days/"]],
+      "checked": "2027-01-01"
+    },
+    "giro2027-t7": {
+      "race": "Giro d'Italia 2027", "stage": 7, "hook": "la cronoscalata di Campo di Giove", "from": "Sulmona", "to": "Campo di Giove", "km": 19.6,
+      "say": "Cronometro in salita di 19,6 km, ai piedi della Majella. Si parte in piano dalla valle di Sulmona, poi 12,5 km di salita regolare al 4,4% fino a Campo di Giove, passando da Cansano.",
+      "ride": "Salita pedalabile, mai cattiva: si fa di passo, anche con il 39. Da Campo di Giove si torna a Sulmona per la stessa strada, oppure si allunga verso il Valico della Forchetta.",
+      "climbs": [
+        {"id": "x-campo-di-giove", "side": "Da Sulmona", "race": {"km": 12.5, "pct": 4.4}}
+      ],
+      "sources": [["Domestique, guida alle tappe", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["Domestique, cronoscalata", "https://www.domestiquecycling.com/en/news/giro-ditalia-2027-20km-mountain-time-trial-in-the-apennines-and-confirmed-for-first-week/"]],
+      "checked": "2027-01-01"
+    },
+    "tour2027-t5": {
+      "race": "Tour de France 2027", "stage": 5, "hook": "la Côte de Cadoudal", "from": "Pontorson", "to": "Plumelec", "km": 178, "up": 1900,
+      "say": "Arrivo per scattisti in Bretagna: la Côte de Cadoudal si fa due volte, a 14 km dal traguardo e poi fino alla linea d'arrivo.",
+      "ride": "Cadoudal è corta, 1,7 km, ma il tratto centrale è quello che stacca. Plumelec ci organizza ogni anno il Grand Prix du Morbihan: un anello attorno al paese la mette dentro quante volte vuoi.",
+      "climbs": [
+        {"id": "x-cadoudal", "side": "Da Moulin de Cadoudal", "race": {"km": 1.7, "pct": 6.2}},
+        {"id": "x-cadoudal", "side": "Da Moulin de Cadoudal", "race": {"km": 1.7, "pct": 6.2}}
+      ],
+      "sources": [["Radio Sports", "https://radiosports.fr/episodes/tour-de-france-2027-etape-5-pontorson-plumelec.html"], ["Hedgehog Cycling", "https://hedgehogcycling.co.uk/stage-5-tour-de-france-2027.html"]],
+      "checked": "2027-01-01"
+    },
+    "tour-femmes2027-t7": {
+      "race": "Tour de France Femmes 2027", "stage": 7, "hook": "La Loge des Gardes", "from": "Nevers", "to": "La Loge des Gardes", "km": 155,
+      "say": "Primo arrivo in salita del Tour Femmes. Dopo una lunga parte senza difficoltà c'è la Côte du Point du Jour, poi 6,7 km al 7,1% fino alla stazione sciistica della Loge des Gardes.",
+      "ride": "La Loge des Gardes è nella Montagne Bourbonnaise, ai margini del Massiccio Centrale: bosco, poco traffico e pendenza quasi sempre tra il 6 e l'11%. L'ha già usata la Parigi-Nizza nel 2023 e nel 2025.",
+      "climbs": [
+        {"name": "Côte du Point du Jour", "race": {"km": 2.1, "pct": 8.6}},
+        {"id": "osm-998196971", "side": "Da Laprugne", "race": {"km": 6.7, "pct": 7.1}}
+      ],
+      "sources": [["Tour de France Femmes", "https://www.letourfemmes.fr/fr/actus/2027/etape-7/nevers-la-loge-des-gardes/1302637"], ["Radio Sports", "https://radiosports.fr/episodes/tour-de-france-femmes-2027-etape-7-nevers-la-loge-des-gardes.html"]],
       "checked": "2027-01-01"
     }
   }
