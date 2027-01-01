@@ -42,6 +42,7 @@ test("the famous walls: our numbers next to the races' own, one record each in t
 
 test("a way can be left in its middle, a roundabout is ridden from entrance to exit, a side can start inside a way", () => {
   const p = (i, j = 0) => [45 + i * 0.001, 9 + j * 0.001], long = [p(0), p(1), p(2), p(3)];
+  assert.deepEqual(chain([long], p(2), p(1)), [p(2), p(1)], "one way ridden against its drawing, from and to inside it");
   assert.deepEqual(chain([long, [p(2), p(2, 1)]]), [p(0), p(1), p(2), p(2, 1)], "left at the junction");
   const ring = [p(1), p(2, 1), p(3), p(2, -1), p(1)];
   assert.deepEqual(chain([[p(0), p(1)], ring, [p(3), p(4)]]), [p(0), p(1), p(2, 1), p(3), p(4)]);

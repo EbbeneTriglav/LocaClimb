@@ -54,7 +54,7 @@ export function buildPages() {
       return v && (v.track || []).length > 10 ? { name: `${c.name} ${c.rows[0].side}`, pts: cutTrack(trackWithEle(v), c.rows[0].part, v.distance_km) } : null;
     }).filter(Boolean);
     const near = [...new Set(ids.flatMap((id) => rides[id] || []))].filter((g) => names.has(g) && fs.existsSync(path.join(ROOT, "giri", g, "index.html"))).slice(0, 6).map((g) => ({ name: names.get(g), url: `/giri/${g}/` }));
-    const others = pages.filter((o) => o !== p && o.def.race === p.def.race).map((o) => ({ page: o.ev.page, name: mainName(o.def), way: `${o.def.from} - ${o.def.to}` }));
+    const others = pages.filter((o) => o !== p && (p.def.stage ? o.def.race === p.def.race : !o.def.stage)).map((o) => ({ page: o.ev.page, name: mainName(o.def), way: `${o.def.from} - ${o.def.to}` }));
     return { ...p, gpx: tracks.length ? gpxOf(`${mainName(p.def)}: le salite`, tracks) : "", html: eventPage(p.ev, p.def, p.cs, { rides: near, gpx: tracks.length ? "salite.gpx" : "", others }) };
   });
 }

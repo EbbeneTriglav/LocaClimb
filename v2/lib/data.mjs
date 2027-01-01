@@ -67,11 +67,13 @@ export function climbNames(climbs, byId = climbIds(climbs)) {
   };
 }
 
+/* "fixed" on a curated pass: its sides are ours, the rebuild does not touch them. Passo Pantani: the road is closed to cars, so the
+   rebuild goes round it and adds 5 flat km (Rick 01/01/2027) */
 /* curated passes with everything the pipeline rebuilt (position, sides, difficulty, category), exactly as the classic app
    applies curated_overrides.json; difficulty from the sides, on the same scale as the index (lib/difficulty.mjs) */
 export function curatedClimbs(passes, overrides) {
   return passes.map((p) => {
-    const o = overrides[p.id] || {}, versanti = o.versanti && o.versanti.length ? o.versanti : p.versanti;
+    const o = (!p.fixed && overrides[p.id]) || {}, versanti = o.versanti && o.versanti.length ? o.versanti : p.versanti;
     return { ...p, lat: o.lat ?? p.lat, lon: o.lon ?? p.lon, difficulty: passDifficulty(versanti) ?? o.difficulty ?? p.difficulty, cat: o.cat ?? p.cat,
       versanti, curated: true, twins: [] };
   });

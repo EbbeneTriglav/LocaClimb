@@ -34,13 +34,15 @@ import { pathToFileURL } from "node:url";
 import { dataPath } from "./lib/paths.mjs";
 import { difficultyOf } from "./lib/difficulty.mjs";
 
+const OVERPASS = ["overpass-api.de", "overpass.private.coffee"];
 const OUT = "osm_passes_zz_far.json", P = Math.PI / 180;
 const km = (a, b) => 12742 * Math.asin(Math.sqrt(Math.sin((b[0] - a[0]) * P / 2) ** 2 + Math.cos(a[0] * P) * Math.cos(b[0] * P) * Math.sin((b[1] - a[1]) * P / 2) ** 2));
 
 export const publishedId = (c) => c.as || "x-" + c.id;
 /* ways in riding order -> one line; a way drawn the other way round is turned. A way can be entered or left at a junction in
-   its middle, and a roundabout is ridden from the entrance to the exit. Throws when two ways do not touch */
-export function chain(ways) {
+   its middle, and a roundabout is ridden from the entrance to the exit. Throws when two ways do not touch. With `from` and `to` on the
+   first and the last way the line starts and ends there, whichever way round those are drawn */
+export function chain(ways, from, to) {
   const same = (p, q) => km(p, q) < 0.005, out = [];
   const touch = (g, h, a) => { const hit = g.map((p, k) => k).filter((k) => k !== a && h.some((q) => same(g[k], q))); return hit.find((k) => k === 0 || k === g.length - 1) ?? hit[0] ?? -1; };   // an end first, then the middle
   ways.forEach((g, i) => {
@@ -52,8 +54,9 @@ export function chain(ways) {
     }
     let z = next ? touch(ring ? g.slice(0, n) : g, next, a) : -1;
     if (next && z < 0) throw new Error("way " + (i + 2) + " does not touch the one before");
-    if (i === 0) a = z === 0 ? n : 0;
-    if (!next) z = a === 0 ? n : 0;
+    const on = (p) => (p ? g.findIndex((q) => same(q, p)) : -1);
+    if (i === 0) a = on(from) >= 0 ? on(from) : z === 0 ? n : 0;
+    if (!next) z = on(to) >= 0 ? on(to) : a === 0 ? n : 0;
     const part = z >= a ? g.slice(a, z + 1) : ring ? g.slice(a, n).concat(g.slice(0, z + 1)) : g.slice(z, a + 1).reverse();
     out.push(...(i ? part.slice(1) : part));
   });
@@ -114,9 +117,13 @@ async function main() {
   const only = new Set(process.argv.slice(2)), old = new Map(only.size ? JSON.parse(await readFile(dataPath(OUT), "utf8")).map((p) => [p.id, p]) : []);
   const todo = src.filter((c) => !old.has(publishedId(c)) || only.has(c.id)), ids = [...new Set(todo.flatMap((c) => c.sides.flatMap((s) => s.ways || [])))], g = new Map();
   if (ids.length) {                                                  // one request for all of them: the public server allows few
-    const r = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "LocaRide (locaride.app)" },
-      body: "data=" + encodeURIComponent(`[out:json][timeout:120];way(id:${ids.join(",")});out geom;`) });
-    if (!r.ok) throw new Error("Overpass " + r.status);
+    let r = null;
+    for (const host of OVERPASS) {                                   // the first that answers: the main one is unreachable from some networks
+      r = await fetch(`https://${host}/api/interpreter`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "LocaRide (locaride.app)" },
+        body: "data=" + encodeURIComponent(`[out:json][timeout:120];way(id:${ids.join(",")});out geom;`) }).catch(() => null);
+      if (r && r.ok) break;
+    }
+    if (!r || !r.ok) throw new Error("Overpass " + (r ? r.status : "unreachable"));
     for (const w of (await r.json()).elements) g.set(w.id, w.geometry.map((q) => [q.lat, q.lon]));
   }
   const out = [];
@@ -125,7 +132,7 @@ async function main() {
     const versanti = [];
     for (const s of c.sides) {
       const own = s.gpx && readGpx(await readFile("data/" + s.gpx, "utf8"));
-      const line = own ? own.line : cutLine(chain(s.ways.map((id) => { if (!g.has(id)) throw new Error(c.id + ": way " + id + " not found"); return g.get(id); })), s.from, s.to), el = own ? own.el : [];
+      const line = own ? own.line : cutLine(chain(s.ways.map((id) => { if (!g.has(id)) throw new Error(c.id + ": way " + id + " not found"); return g.get(id); }), s.from, s.to), s.from, s.to), el = own ? own.el : [];
       if (!own) for (const q of line) el.push(await height(q) + (c.dz || 0));
       const v = sideOf(s.name, line, onCliff(line, el, s.cliff)); versanti.push({ ...v, cat: catOf(v), ...(s.shut ? { shut: s.shut } : {}), ...(s.rough ? { rough: s.rough } : {}) });
     }

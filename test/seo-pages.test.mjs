@@ -227,7 +227,8 @@ test("the real data: unique slugs, a sane number of pages, the famous climbs are
   // the climbs of the races and of the events have a page, unless our numbers are far from the race's (Rick 31/12/2026)
   const names = new Set(entries.map((e) => e.name));
   for (const n of ["Col du Soulor", "Col des Aravis", "Col de Marie-Blanque", "Cormet de Roselend", "Madonna di Campiglio", "Le Markstein (Trehkopf)", "Passo San Boldo", "Kirkstone Pass"]) assert.ok(names.has(n), n);
-  for (const n of ["Côte de Stockeu", "Col du Haag"]) assert.ok(!names.has(n), n + ": on another road in our data");
+  assert.ok(!names.has("Col du Haag"), "on another road in our data");
+  for (const n of ["Côte de Stockeu", "Monte Sante Marie", "Colle Pinzuto"]) assert.ok(names.has(n), n + ": traced by hand on 01/01/2027");
   // the same climb twice: only the real one, and the old page and the old link lead to it
   const moved = movedPages(new Map([["tete-de-la-grave", { id: "osm-2607941217", lat: 44.18, lon: 5.31 }]]), new Map(), entries);
   assert.ok(!names.has("Tête de la Grave")); assert.equal(moved.get("tete-de-la-grave"), "mont-ventoux");

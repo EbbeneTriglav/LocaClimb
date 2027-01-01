@@ -44,6 +44,10 @@ const EUROPE = new Set(["FR", "CH", "AT", "SI", "ES", "DE", "AD", "HR", "PT", "B
    (data/far_climbs.json). Not here: Puy de Dome, closed to bikes outside of races. */
 export const FAMOUS = new Map([
   ["osm-428627679", "Da Susa gli ultimi 8 km sono sterrati."],   // Colle delle Finestre
+  // Strade Bianche: unpaved, and one is a street
+  ["x-monte-sante-marie", "Settore sterrato della Strade Bianche, tutto saliscendi: qui dall'inizio, vicino ad Asciano, al punto più alto."], ["x-colle-pinzuto", "Settore sterrato della Strade Bianche."],
+  ["x-le-tolfe", "Settore sterrato della Strade Bianche: qui la rampa dopo la discesa."], ["x-monteaperti", "Settore sterrato della Strade Bianche."], ["x-gt-san-martino-in-grania", "Settore sterrato della Strade Bianche."],
+  ["x-via-santa-caterina", "L'ultimo muro della Strade Bianche, in centro a Siena, lastricato."],
   ["osm-853678264", ""], ["x-blockhaus", ""], ["osm-6033763793", ""], ["x-gt-etna", ""],   // Ghisallo, Blockhaus, Tre Cime di Lavaredo, Etna
   ["x-oropa", ""], ["x-sanluca", ""], ["osm-277908783", ""], ["osm-412129180", ""],   // Oropa, San Luca, Monte Bondone, Agnello
   ["osm-303971106", ""], ["osm-268079492", ""], ["osm-1826357031", ""], ["osm-354969806", ""],   // Nivolet, Sestriere, Valparola, Lombarda
@@ -85,7 +89,7 @@ export function namedClimbs(climbs) {
   return { ids, figures };
 }
 /* on another road in our data (claude/backlog-dati.md), without an official figure that says so */
-const WRONG = new Set(["x-stockeu", "x-roche-aux-faucons"]);
+const WRONG = new Set(["x-roche-aux-faucons"]);
 /* a new page waits until our numbers are near the race's: gradient within a quarter, or the same climb from higher up (at
    least 60% of it, gradient within 40%: the top is steeper) */
 export function near(figures, versanti) {
@@ -101,7 +105,7 @@ export function load() {
   const ctx = {}; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(D, "passes_data.js"), "utf8") + ";this.PASSES_DATA = PASSES_DATA;", ctx);
   const curated = ctx.PASSES_DATA.map((p) => {
-    const o = ov[p.id] || {}, versanti = o.versanti && o.versanti.length ? o.versanti : p.versanti;
+    const o = (!p.fixed && ov[p.id]) || {}, versanti = o.versanti && o.versanti.length ? o.versanti : p.versanti;
     return { ...p, lat: o.lat ?? p.lat, lon: o.lon ?? p.lon, difficulty: passDifficulty(versanti) ?? o.difficulty ?? p.difficulty, cat: o.cat ?? p.cat, versanti, curated: true, twins: [] };
   });
   const climbs = curated.concat(mergeIndex(idx, curated));
