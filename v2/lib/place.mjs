@@ -3,8 +3,8 @@
  * its address (#/p/46.37540,10.50345), its name from the map's own tiles, its height, and the picture with contour
  * lines, north and scale. The point lives in the link only: nothing is saved anywhere. Tested in test/v2-place.test.mjs.
  */
-import { drawLogo } from "./logo.mjs?v=129";
-import { roadAt } from "./radiolocal.mjs?v=129";
+import { drawLogo } from "./logo.mjs?v=130";
+import { roadAt } from "./radiolocal.mjs?v=130";
 
 const ok = (la, lo) => Number.isFinite(la) && Number.isFinite(lo) && Math.abs(la) <= 85 && Math.abs(lo) <= 180;
 /* five decimals = about a metre */
@@ -26,6 +26,10 @@ export function roadName(p, features, maxM = 30) {
   const r = roadAt(p, els, maxM);
   return r ? r.name : "";
 }
+
+/* the town of a point (OpenStreetMap Nominatim, asked once per tap): the name a rider would say, not the whole address */
+export function reverseUrl(p, lang = "it") { return "https://nominatim.openstreetmap.org/reverse?" + new URLSearchParams({ lat: (+p.lat).toFixed(5), lon: (+p.lon).toFixed(5), format: "jsonv2", zoom: "14", "accept-language": lang }); }
+export function townOf(j) { const a = (j && j.address) || {}; return String(a.village || a.town || a.city || a.hamlet || a.municipality || a.suburb || a.county || "").slice(0, 60); }
 
 /* height: which pixel of which Terrarium tile, and what its colour says */
 export function heightPixel(lat, lon, z = 13) {

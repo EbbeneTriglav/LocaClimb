@@ -5,51 +5,54 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=129";
-import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=129";
-import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=129";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=129";
-import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=129";
-import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=129";
-import { guide, radioSamples } from "./lib/guide.mjs?v=129";
-import { icon } from "./lib/icons.mjs?v=129";
-import { poisNear } from "./lib/poi.mjs?v=129";
-import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=129";
-import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=129";
-import { PROFILES, MAX_STOPS, legKey, joinLegs, isLong, cutPoints, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, ascent, encodeTrack, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap, readHints } from "./lib/route.mjs?v=129";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=129";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=129";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=129";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_SOURCE, trafficLayers, roadSigns } from "./lib/maps.mjs?v=129";
-import { watchBasemap } from "./lib/basewatch.mjs?v=129";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, saveTrip, listTrips, deleteTrip, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud, getPerson, myPersonName, savePerson, closePerson, shareRide, unshareRide, getShared, approvedOf } from "./lib/diary.mjs?v=129";
-import { cleanName, nameProblem, personHash, parsePersonHash, personDoc, packClimbs, readPerson, trimRide, MAX as PERSON_MAX } from "./lib/people.mjs?v=129";
-import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=129";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=129";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=129";
-import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=129";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=129";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS, linkDoor, androidLink, doorHash } from "./lib/install.mjs?v=129";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=129";
-import { tripBookHtml, legRows } from "./lib/tripbook.mjs?v=129";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=129";
-import { HOURS as LIVE_HOURS, POLL_MS, OLD_MS, secret, seal, unseal, liveHash, parseLiveHash, packFix, goodFix, dueToSend, ageOf } from "./lib/live.mjs?v=129";
-import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace } from "./lib/place.mjs?v=129";
-import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=129";
-import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=129";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=129";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=129";
-import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=129";
-import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=129";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=129";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=129";
-import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=129";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=129";
-import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance, joinAt, joinLine, hintsOnTrack, spokenDist } from "./lib/nav.mjs?v=129";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=129";
-import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, mateSpot, spread, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=129";
-import { nice, isBus, bikeRule, spreadOut, rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=129";
-import { MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine, gapOn, gapVia, viaGap, EST_WAIT, tripTitle, tripDoc, reopenTrip } from "./lib/trip.mjs?v=129";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=130";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=130";
+import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=130";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=130";
+import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=130";
+import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=130";
+import { guide, radioSamples } from "./lib/guide.mjs?v=130";
+import { icon } from "./lib/icons.mjs?v=130";
+import { poisNear } from "./lib/poi.mjs?v=130";
+import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=130";
+import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=130";
+import { PROFILES, MAX_STOPS, legKey, joinLegs, isLong, cutPoints, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, ascent, encodeTrack, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, islandStop, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap, readHints } from "./lib/route.mjs?v=130";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=130";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=130";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=130";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_SOURCE, trafficLayers, roadSigns } from "./lib/maps.mjs?v=130";
+import { watchBasemap } from "./lib/basewatch.mjs?v=130";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, saveTrip, listTrips, deleteTrip, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud, getPerson, myPersonName, savePerson, closePerson, shareRide, unshareRide, getShared, approvedOf } from "./lib/diary.mjs?v=130";
+import { cleanName, nameProblem, personHash, parsePersonHash, personDoc, packClimbs, readPerson, trimRide, MAX as PERSON_MAX } from "./lib/people.mjs?v=130";
+import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=130";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=130";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=130";
+import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=130";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=130";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS, linkDoor, androidLink, doorHash } from "./lib/install.mjs?v=130";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=130";
+import { tripBookHtml, legRows } from "./lib/tripbook.mjs?v=130";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=130";
+import { HOURS as LIVE_HOURS, POLL_MS, OLD_MS, secret, seal, unseal, liveHash, parseLiveHash, packFix, goodFix, dueToSend, ageOf } from "./lib/live.mjs?v=130";
+import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace, reverseUrl, townOf } from "./lib/place.mjs?v=130";
+import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=130";
+import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=130";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "./lib/events.mjs?v=130";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=130";
+import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=130";
+import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=130";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=130";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=130";
+import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=130";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=130";
+import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance, joinAt, joinLine, hintsOnTrack, spokenDist } from "./lib/nav.mjs?v=130";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=130";
+import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, mateSpot, spread, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=130";
+import { nice, isBus, bikeRule, spreadOut, rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=130";
+import { makeLine, groupStops } from "./lib/brq.mjs?v=130";
+import { alongDem } from "./lib/dem.mjs?v=130";
+import { getLeg, putLeg } from "./lib/legstore.mjs?v=130";
+import { isTransit, MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine, gapOn, gapVia, viaGap, noBooking, EST_WAIT, tripTitle, tripDoc, tripDays, dayNo, namePt, legNear, reopenTrip } from "./lib/trip.mjs?v=130";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -229,7 +232,7 @@ function addOurLayers() {
   map.addLayer({ id: "trip-case", type: "line", source: "trip", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#0B0F14", "line-width": 8, "line-opacity": 0.85 } });
   map.addLayer({ id: "trip-b", type: "line", source: "trip", filter: ["==", ["get", "k"], "b"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#C8F560", "line-width": 4.5 } });
   map.addLayer({ id: "trip-t", type: "line", source: "trip", filter: ["==", ["get", "k"], "t"], layout: { "line-join": "round" }, paint: { "line-color": "#7FA8FF", "line-width": 4.5, "line-dasharray": [2, 1] } });
-  map.addLayer({ id: "trip-dot", type: "circle", source: "trip-pt", paint: { "circle-radius": 7, "circle-color": "#E8EDF2", "circle-stroke-color": "#0B0F14", "circle-stroke-width": 3 } });
+  map.addLayer({ id: "trip-dot", type: "circle", source: "trip-pt", paint: { "circle-radius": 5, "circle-color": "#E8EDF2", "circle-stroke-color": "#0B0F14", "circle-stroke-width": 3 } });
   map.addLayer({ id: "trip-lab", type: "symbol", source: "trip-pt", layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 14, "text-offset": [0, 1], "text-anchor": "top" }, paint: { "text-color": "#FFFFFF", "text-halo-color": "#0B0F14", "text-halo-width": 2 } });
   tripPaint();
   applyFilter(); paintRoute(); rideVisible(panel.dataset.mode === "giro"); if (S.poi) loadPoi();
@@ -763,7 +766,7 @@ function route() {
 
 function setMode(m) {
   if (panel.dataset.mode === "home" && panel.querySelector("#hNear")) S.homeY = panel.scrollTop;
-  mapOut(); closeMapCard(); if (TRIP.on) { TRIP.on = false; tripPaint(); }
+  mapOut(); closeMapCard(); if (TRIP.on) { TRIP.on = false; TRIP.pick = null; TRIP.drag = false; map.getCanvas().style.cursor = ""; pinOff(); tripPaint(); }
   if (m !== "giro") S.giroOpen = false;
   if (m === "giro" && panel.dataset.mode !== "giro") setBase(sportOf(G.sport).map === "topo" ? "topo" : GIRO_MAP, true);   // building a ride: roads first (paths: the topographic map)
   else if (m !== "giro" && panel.dataset.mode === "giro") setBase(mapPref, true);          // back to the rider's map
@@ -3311,37 +3314,50 @@ function customProfile(base) {
 /* one BRouter call: the parsed route, or the server's error text (it names the stop BRouter cannot reach) */
 async function brouter(stops, profile) {
   try {
-    const r = await fetch(brouterUrl(stops, profile), { signal: AbortSignal.timeout(30000) });
-    if (!r.ok) return { res: null, err: await r.text() };
+    const r = await fetch(brouterUrl(stops, profile), { signal: AbortSignal.timeout(30000 + 3000 * stops.length) });
+    if (!r.ok) return { res: null, err: await r.text(), status: r.status };
     return { res: parseBrouter(await r.json()), err: "" };
   } catch { return { res: null, err: "" }; }
 }
 const later = (ms) => new Promise((r) => setTimeout(r, ms));
-/* an overloaded server drops a request at random: up to four tries, a breath in between */
-async function brouterTry(stops, profile, stop = () => false) {
-  let x = { res: null, err: "" };
-  for (let k = 0; k < 4 && !stop(); k++) { if (k) await later(300 * k); x = await brouter(stops, profile); if (x.res || !/watchdog|killed/.test(x.err)) break; }
+/* every question of the page goes through one line (lib/brq.mjs): the server refuses who asks too much at once */
+const BRQ = makeLine({ onWait: (ms) => { TRIP.queue = ms > 0; if (ms) tripRefused(); } });
+/* an overloaded server drops a request at random: up to four tries, a breath in between. opt: prio, patience of the line, stop() */
+async function brouterTry(stops, profile, opt = {}) {
+  let x = { res: null, err: "" }; const stop = opt.stop || (() => false);
+  for (let k = 0; k < (opt.tries || 4) && !stop(); k++) { if (k) await later(300 * k); x = await BRQ(() => brouter(stops, profile), opt); if (x.res || !/watchdog|killed/.test(x.err)) break; }
   return x;
 }
 /* a long stretch (route.mjs LONG_KM): brouter.de gives up on it after 5-9 s and the ride had no heights (Milano -> Stelvio,
-   30/12/2026). Cut in pieces along the OSRM line, three at a time: all or nothing */
-async function brouterLong(a, b, profile) {
+   30/12/2026). Cut in pieces along the OSRM line, several pieces to a question: all or nothing, but the pieces already there
+   are kept for the next try. opt.tell({ km, track, done, of }): the first line and how far it is */
+const PIECES = new Map(), PIECES_EACH = 5;
+async function brouterLong(a, b, profile, opt = {}) {
   let j = null; try { j = await (await fetch(osrmUrl([a, b]), { signal: AbortSignal.timeout(8000) })).json(); } catch { /* straight to BRouter */ }
-  const r = j && j.code === "Ok" && j.routes && j.routes[0], st = r ? [a, ...cutPoints(r.geometry.coordinates.map((c) => [c[1], c[0]])), b] : [a, b];
-  if (st.length < 3) return brouterTry([a, b], profile);
-  const out = []; let next = 1, bad = null;
-  const work = async () => { while (next < st.length && !bad) { const i = next++, x = await brouterTry([st[i - 1], st[i]], profile, () => !!bad); if (x.res) out[i - 1] = x.res; else bad = bad || { i, err: x.err }; } };
-  await Promise.all([work(), work(), work()]);
-  if (!bad) return { res: joinLegs(out), err: "" };
+  const r = j && j.code === "Ok" && j.routes && j.routes[0], line = r ? r.geometry.coordinates.map((c) => [c[1], c[0]]) : null, st = r ? [a, ...cutPoints(line), b] : [a, b];
+  const gs = groupStops(st, PIECES_EACH); let bad = null, done = 0;
+  const tell = () => { if (opt.tell && r) opt.tell({ km: r.distance / 1000, track: line, done, of: gs.length }); }; tell();
+  if (st.length < 3) return brouterTry([a, b], profile, opt);
+  // a question the server drops for being too long is asked in two halves
+  const ask = async (g) => {
+    const k = legKey(g[0], g[g.length - 1], profile); if (PIECES.has(k)) return { res: PIECES.get(k) };
+    let x = await brouterTry(g, profile, { ...opt, stop: () => !!bad, tries: g.length > 2 ? 2 : 4 });
+    if (!x.res && g.length > 2 && /watchdog|killed/.test(x.err)) { const m = g.length >> 1, u = await ask(g.slice(0, m + 1)), v = u.res && await ask(g.slice(m)); x = v && v.res ? { res: joinLegs([u.res, v.res]) } : v || u; }
+    if (x.res) { PIECES.set(k, x.res); if (PIECES.size > 120) PIECES.delete(PIECES.keys().next().value); }
+    return x;
+  };
+  const out = await Promise.all(gs.map(async (g, i) => { const x = await ask(g); if (x.res) { done++; tell(); } else bad = bad || { i, err: x.err || "", busy: x.busy }; return x.res; }));
+  if (!bad) { gs.forEach((g) => PIECES.delete(legKey(g[0], g[g.length - 1], profile))); return { res: joinLegs(out), err: "" }; }   // whole: kept as a stretch (LEGS)
   // only the two ends are stops of the ride: an island named there is worth a move, a cut point is not
-  return bad.i === st.length - 1 || bad.i === 1 ? { res: null, err: bad.err.replace(/section \d+/, bad.i === st.length - 1 ? "section 0" : "piece") } : { res: null, err: "" };
+  const g = gs[bad.i], n = islandStop(bad.err), end = bad.i === gs.length - 1 && n === g.length - 1;
+  return { res: null, busy: bad.busy, err: end ? bad.err.replace(/section \d+/, "section 0") : bad.i === 0 && n < 0 ? bad.err : "" };
 }
 /* the ride stretch by stretch (route.mjs joinLegs), three at a time; the ones already asked are kept, also while they load */
 const LEGS = new Map();
-function legOf(a, b, profile) {
+function legOf(a, b, profile, opt) {
   const k = legKey(a, b, profile); let p = LEGS.get(k);
   if (!p) {
-    p = isLong(a, b) && !FOOT_PROFILES.has(G.profile) ? brouterLong(a, b, profile) : brouterTry([a, b], profile);
+    p = isLong(a, b) && !FOOT_PROFILES.has(G.profile) ? brouterLong(a, b, profile, opt) : brouterTry([a, b], profile, opt);
     LEGS.set(k, p); if (LEGS.size > 150) LEGS.delete(LEGS.keys().next().value);
     p.then((x) => { if (!x.res) LEGS.delete(k); });
   }
@@ -3904,7 +3920,7 @@ async function trainDialog() {
    what is ridden and what goes by train or by a bus that takes bikes, over one or more days. A stretch is asked only when
    its hour is known (the clock runs along the chain) and is kept: few calls to Transitous. */
 const TRIP_KEY = "lr_viaggio";
-const TRIP = { t: null, a: null, b: null, date: "", start: "08:00", prop: null, got: new Map(), ck: null, on: false, open: new Set(), fit: "", until: null, saved: null };
+const TRIP = { t: null, a: null, b: null, date: "", start: "08:00", prop: null, got: new Map(), way: new Map(), mk: [], mkey: "", hold: false, drag: false, moved: 0, pick: null, queue: false, ck: null, on: false, open: new Set(), fit: "", until: null, saved: null };
 const tripBike = () => (FOOT_PROFILES.has(G.profile) ? "fastbike" : G.profile || "fastbike");
 /* one timetable question; beyond the last day of the timetables the same weekday inside them stands for it (said on the card) */
 async function askPlan(from, to, iso, { n = 4, home = false, bus = false, wide = false } = {}) {
@@ -3920,23 +3936,53 @@ async function askTrains(from, to, iso, opt) {
   const r = await askPlan(from, to, iso, opt), w = distKm(from.lat, from.lon, to.lat, to.lon) < 50 || r.down ? null : await askPlan(from, to, iso, { ...opt, wide: true });
   return w ? { ...r, src: r.src || w.src, its: r.its.concat(w.its) } : r;
 }
-/* a ridden stretch: km, metres, minutes. An end BRouter cannot reach moves to OSRM's road; no BRouter at all: OSRM's line, 18 km/h */
-async function askRide(a, b) {
-  const p = tripBike(), prof = customReady(p) || serverProfile(p);
-  let { res } = await legOf(a, b, prof);
+/* a ridden stretch: km, metres, minutes. An end BRouter cannot reach moves to OSRM's road; no BRouter at all: OSRM's line with the
+   heights of the terrain (lib/dem.mjs), said to be about right. Kept on the device (lib/legstore.mjs) when it is the real one */
+const rideOf = (res) => { const side = asSide(res.track), eta = side && etaMinutes(side, myWkg() || 3); return { km: res.km, gain: Math.round(res.gain || 0), min: eta ? eta[eta.length - 1] : res.km / 18 * 60, track: res.track }; };
+async function demTile(z, x, y) {
+  const r = await fetch(TERRAIN.tiles[0].replace("{z}", z).replace("{x}", x).replace("{y}", y), { signal: AbortSignal.timeout(15000) }); if (!r.ok) return null;
+  const im = await createImageBitmap(await r.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" }), cv = document.createElement("canvas"); cv.width = cv.height = 256;
+  const c = cv.getContext("2d", { willReadFrequently: true }); c.drawImage(im, 0, 0); im.close(); return c.getImageData(0, 0, 256, 256).data;
+}
+async function roughRide(km, line) {
+  const d = await alongDem(line, km, demTile).catch(() => null);
+  return d ? { ...rideOf({ km, gain: d.gain, track: d.track }), rough: true } : { km, gain: 0, min: km / 18 * 60, track: line, rough: true, flat: true };
+}
+async function askRide(a, b, i = 0, patience = 600000, tell = null) {
+  const p = tripBike(), prof = customReady(p) || serverProfile(p), key = legKey(a, b, p), opt = { prio: 1 + i, patience, tell };
+  const kept = LEGS.has(legKey(a, b, prof)) ? null : await getLeg(key);
+  let { res, busy } = kept ? { res: kept } : await legOf(a, b, prof, opt);
   if (!res) {
     const j = await fetch(osrmUrl([a, b]), { signal: AbortSignal.timeout(8000) }).then((r) => r.json()).catch(() => null), s = osrmSnaps(j), r = j && j.code === "Ok" && j.routes && j.routes[0];
-    if (s && s[0] && s[1]) ({ res } = await legOf(s[0], s[1], serverProfile(p)));
-    if (!res) return r ? { km: r.distance / 1000, gain: 0, min: r.distance / 300, track: r.geometry.coordinates.map((c) => [c[1], c[0]]) } : { err: true };
+    if (s && s[0] && s[1] && !busy) ({ res } = await legOf(s[0], s[1], serverProfile(p), opt));
+    if (!res) return r ? roughRide(r.distance / 1000, r.geometry.coordinates.map((c) => [c[1], c[0]])) : { err: true };
   }
-  const side = asSide(res.track), eta = side && etaMinutes(side, myWkg() || 3);
-  return { km: res.km, gain: Math.round(res.gain || 0), min: eta ? eta[eta.length - 1] : res.km / 18 * 60, track: res.track };
+  if (!kept) putLeg(key, { km: res.km, gain: res.gain, track: res.track });
+  return rideOf(res);
+}
+/* brouter.de makes us wait: the stretches on their way get their rough figures now, the real ones take their place later. Not
+   before a train: its hours would be asked twice (that stretch waits less, patienceOf) */
+const beforeTrain = (t, i) => t.legs.slice(i).some((x) => isTransit(x.m));
+function tripRefused() {
+  if (!TRIP.on || !TRIP.t) return; const T = TRIP.t;
+  T.legs.forEach((l, i) => {
+    const k = tripKey(i, 0); if (l.m !== "bike" || beforeTrain(T, i) || !TRIP.got.has(k) || TRIP.got.get(k)) return;
+    const w = TRIP.way.get(k) || {}; if (w.asked) return;
+    w.asked = true; TRIP.way.set(k, w);
+    (async () => {
+      if (!w.track) {
+        const j = await fetch(osrmUrl([T.pts[i], T.pts[i + 1]]), { signal: AbortSignal.timeout(8000) }).then((r) => r.json()).catch(() => null), r = j && j.code === "Ok" && j.routes && j.routes[0]; if (!r) return;
+        Object.assign(w, { km: r.distance / 1000, track: r.geometry.coordinates.map((c) => [c[1], c[0]]), done: 0, of: 1 });
+      }
+      w.est = await roughRide(w.km, w.track); if (TRIP.on && TRIP.t && TRIP.way.get(k) === w) tripStep();
+    })();
+  });
 }
 const ptKey = (p) => (+p.lat).toFixed(4) + "," + (+p.lon).toFixed(4);
 const tripKey = (i, ready) => { const l = TRIP.t.legs[i], a = TRIP.t.pts[i], b = TRIP.t.pts[i + 1]; return [l.m, ptKey(a), ptKey(b), l.m === "bike" ? tripBike() : Math.ceil(ready / 300000) + (b.st ? "s" : "")].join("|"); };
 async function askLeg(i, ready) {
   const { pts, legs } = TRIP.t, a = pts[i], b = pts[i + 1], l = legs[i];
-  if (l.m === "bike") return askRide(a, b);
+  if (l.m === "bike") { const k = tripKey(i, 0), T = TRIP.t; return askRide(a, b, i, beforeTrain(T, i) ? 40000 : 600000, (x) => { const w = TRIP.way.get(k) || {}; TRIP.way.set(k, Object.assign(w, x)); if (TRIP.queue) tripRefused(); if (TRIP.on && TRIP.t === T) tripSoon(); }).finally(() => TRIP.way.delete(k)); }
   const opt = { home: !b.st, bus: l.m === "bus" }, from = Math.ceil(ready / 300000) * 300000;
   TRULES = await loadBikeRules();
   let r = await askTrains(a, b, new Date(from).toISOString(), opt), its = goodIts(r.its, TRULES);
@@ -3947,7 +3993,7 @@ async function askLeg(i, ready) {
 }
 const mergeIts = (a, b) => [...a, ...b.filter((x) => !a.some((y) => y.dep === x.dep && y.arr === x.arr))].sort((x, y) => Date.parse(x.dep) - Date.parse(y.dep) || Date.parse(x.arr) - Date.parse(y.arr));
 function tripAsk(i, ready) {
-  const k = tripKey(i, ready), T = TRIP.t; if (TRIP.got.has(k)) return TRIP.got.get(k);
+  const k = tripKey(i, ready), T = TRIP.t, w = TRIP.way.get(k); if (TRIP.got.has(k)) return TRIP.got.get(k) || (w && w.est) || null;
   TRIP.got.set(k, null);
   askLeg(i, ready).catch(() => ({ err: true, down: true })).then((r) => { TRIP.got.set(k, r); if (TRIP.on && TRIP.t && (TRIP.t === T || TRIP.t.legs.length)) tripStep(); });
   return null;
@@ -3958,6 +4004,13 @@ function tripStep() {
   TRIP.t.legs.forEach((l, i) => { if (l.m === "bike") tripAsk(i, 0); });
   TRIP.ck = tripClock(TRIP.t, tripAsk);
   paintTimeline(); tripPaint();
+}
+/* a stretch on its way: its first line and how far it is, a few times a second at most */
+let tripT = null;
+const tripSoon = () => { if (!tripT) tripT = setTimeout(() => { tripT = null; if (!TRIP.on || !TRIP.t) return; panel.querySelectorAll("[data-prog]").forEach((x) => { x.textContent = wayText(+x.dataset.prog); }); tripPaint(); }, 250); };
+function wayText(i) {
+  const w = TRIP.way.get(tripKey(i, 0)); if (!w || !w.km) return tr("Calcolo la strada…");
+  return tr("Circa") + " " + num(w.km, 0) + " km · " + tr("misuro le salite…") + (w.of > 1 ? " " + Math.round(100 * w.done / w.of) + "%" : "");
 }
 function tripSet(t) {
   TRIP.t = t; TRIP.prop = null;
@@ -4005,16 +4058,87 @@ function openTrip(uid, d) {
 }
 /* the page's own lines on the map: lime what is ridden, dashed blue what is carried */
 function tripPaint() {
-  const s = map.getSource && map.getSource("trip"), p = map.getSource && map.getSource("trip-pt"); if (!s || !p) return;
-  for (const id of ["c-glow", "c-dot", "c-lab"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", TRIP.on ? "none" : "visible");   // the trip alone
   const t = TRIP.on ? TRIP.t : null, pts = t ? t.pts : TRIP.on ? [TRIP.a, TRIP.b].filter(Boolean) : [];
-  const fs = t && TRIP.ck ? tripFeatures(t, TRIP.ck, (i) => { const g = TRIP.got.get(tripKey(i, 0)); return g && g.track; }) : [];
-  s.setData({ type: "FeatureCollection", features: fs });
-  p.setData({ type: "FeatureCollection", features: pts.map((q) => ({ type: "Feature", properties: { name: q.name || "" }, geometry: { type: "Point", coordinates: [q.lon, q.lat] } })) });
-  const key = pts.map(ptKey).join(";") + "|" + fs.length;
+  const fs = t && TRIP.ck ? tripFeatures(t, TRIP.ck, tripLine) : [], key = pts.map(ptKey).join(";") + "|" + fs.length;
+  tripMarks(pts);
+  const s = map.getSource && map.getSource("trip"), p = map.getSource && map.getSource("trip-pt");
+  if (s && p) {
+    for (const id of ["c-glow", "c-dot", "c-lab"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", TRIP.on ? "none" : "visible");   // the trip alone
+    s.setData({ type: "FeatureCollection", features: fs });
+    p.setData({ type: "FeatureCollection", features: pts.map((q) => ({ type: "Feature", properties: { name: q.name || "" }, geometry: { type: "Point", coordinates: [q.lon, q.lat] } })) });
+  }
   if (!pts.length || key === TRIP.fit) return;
-  TRIP.fit = key; TRIP.box = [...pts.map((q) => [q.lon, q.lat]), ...fs.flatMap((f) => f.geometry.coordinates)]; tripFit();
+  TRIP.fit = key; TRIP.box = [...pts.map((q) => [q.lon, q.lat]), ...fs.flatMap((f) => f.geometry.coordinates)]; if (!TRIP.hold) tripFit();   // hold: the rider is working on the map, it stays where it is
 }
+const tripRide = (i) => { const k = tripKey(i, 0), w = TRIP.way.get(k); return TRIP.got.get(k) || (w && w.est) || null; };
+const tripLine = (i) => { const g = tripRide(i) || TRIP.way.get(tripKey(i, 0)); return g && g.track; };
+/* ---- the trip written on the map too (Rick 31/12/2026): the places are numbers that can be dragged, a tap adds one, and
+   "Scegli sulla mappa" answers any "where?" of the page. On the phone all this is on the enlarged map: the small one scrolls */
+const tripPts = () => (TRIP.t ? TRIP.t.pts : [TRIP.a, TRIP.b]);
+function tripMarks(pts) {
+  const all = TRIP.on ? tripPts() : [], key = all.map((p) => (p ? ptKey(p) : "")).join(";") + !!TRIP.t; if (key === TRIP.mkey || TRIP.drag) return;
+  TRIP.mkey = key; TRIP.mk.forEach((m) => m.remove()); TRIP.mk = [];
+  all.forEach((p, i) => {
+    if (!p || !pts.includes(p)) return;
+    const el = document.createElement("div"); el.className = "tmk" + (i === 0 ? " a" : i === all.length - 1 ? " z" : ""); el.dataset.n = i; el.innerHTML = `<b>${i + 1}</b>`;
+    const mk = new maplibregl.Marker({ element: el, draggable: true }).setLngLat([p.lon, p.lat]).addTo(map);
+    mk.on("dragstart", () => { TRIP.drag = TRIP.hold = true; });
+    mk.on("dragend", () => { const q = mk.getLngLat(); TRIP.drag = false; TRIP.moved = Date.now(); tripDrop(i, { lat: +q.lat.toFixed(5), lon: +q.lng.toFixed(5) }); });
+    el.addEventListener("click", (e) => { e.stopPropagation(); if (Date.now() - (TRIP.moved || 0) < 400) return; if (TRIP.t) tripPoint(i); });
+    TRIP.mk.push(mk);
+  });
+}
+/* the name of a point: the climb it is on, else its town, else the numbers */
+async function nameHere(p) {
+  const st = await loadIndex().catch(() => null), c = st && nearest(p, st.climbs, 1, 0.3)[0]; if (c) return (c.c || c).name;
+  const j = await fetch(reverseUrl(p, LANG), { signal: AbortSignal.timeout(6000) }).then((r) => r.json()).catch(() => null);
+  return townOf(j) || coordText(p.lat, p.lon);
+}
+/* the place i of the trip (or the start / arrival still to confirm) goes to p; its name follows */
+function tripPut(i, p) {
+  if (TRIP.t) tripSet(movePt(TRIP.t, i, p)); else { TRIP[i ? "b" : "a"] = p; TRIP.prop = null; paintForm(); paintTimeline(); tripPaint(); }
+}
+function tripName(p, name) {
+  const i = tripPts().findIndex((q) => q && q.lat === p.lat && q.lon === p.lon); if (i < 0 || !TRIP.on) return;
+  if (TRIP.t) tripSet(namePt(TRIP.t, i, name)); else { TRIP[i ? "b" : "a"].name = name; paintForm(); tripPaint(); }
+}
+function tripDrop(i, p) {
+  const was = TRIP.t, old = tripPts()[i], back = () => { if (was) tripSet(was); else tripPut(i, old); tripBar(null); };
+  tripPut(i, { ...p, name: coordText(p.lat, p.lon) }); tripBar({ title: tr("Tappa spostata"), acts: [["Annulla", back]] });
+  nameHere(p).then((name) => { const n = tripPts()[i]; if (!n || n.lat !== p.lat || n.lon !== p.lon) return; tripName(p, name); tripBar({ title: tr("Tappa spostata") + ": " + name, acts: [["Annulla", back]] }); });
+}
+/* the strip at the bottom of the map: what was touched and what can be done with it. acts = [[text, fn, main]] */
+function tripBar(o) {
+  const box = $("#mapBox"); if (!box) return; let el = $("#tBar"); if (el) el.remove();
+  if (!o) { pinOff(); return; }
+  el = document.createElement("div"); el.id = "tBar"; el.className = "tbar"; el.setAttribute("role", "status");
+  el.innerHTML = `<p data-noi18n><b>${esc(o.title)}</b></p><div>${o.acts.map(([w, , main], k) => `<button type="button" class="btn${main ? " pri" : ""}" data-k="${k}">${w}</button>`).join("")}</div>`;
+  el.addEventListener("click", (e) => { e.stopPropagation(); const b = e.target.closest("[data-k]"); if (b) o.acts[+b.dataset.k][1](); });
+  box.appendChild(el);
+}
+function tripBig(on) { const b = $("#mapBox"); if (!b || b.classList.contains("big") === on) return; b.classList.toggle("big", on); map.resize(); if (!on) { TRIP.pick = null; tripBar(null); map.getCanvas().style.cursor = ""; } TRIP.hold = false; tripFit(); }
+/* "Scegli sulla mappa": the next tap is the answer, and can be corrected with another tap before saying yes */
+function tripPick(title, done) {
+  closeDialog(); TRIP.pick = { title, done }; tripBar(null);
+  if (!DESKTOP()) tripBig(true); else $("#mapBox").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  map.getCanvas().style.cursor = "crosshair"; tripBar({ title: tr("Tocca il punto sulla mappa"), acts: [["Annulla", tripPickOff]] });
+}
+function tripPickOff() { TRIP.pick = null; map.getCanvas().style.cursor = ""; tripBar(null); if (!DESKTOP()) tripBig(false); }
+function tripTap(p) {
+  TRIP.hold = true; pinOff(); pinOn(p);
+  let name = ""; const at1 = () => ({ ...p, name: name || coordText(p.lat, p.lon) }), my = PT.seq;
+  // what is chosen before the town's name has come gets it later
+  const late = () => { if (!name) wait.then((n) => tripName(p, n)); };
+  const add = (f) => () => { const was = TRIP.t; if (tripFull()) return; const q = at1(); tripSet(f(was, q)); late(); tripBar(null); tripBar({ title: tr("Tappa aggiunta") + (name ? ": " + name : ""), acts: [["Annulla", () => { tripSet(was); tripBar(null); }]] }); };
+  const end = (i) => () => { tripPut(i, at1()); late(); tripBar(null); if (TRIP.a && TRIP.b) tripBar({ title: tr("Partenza e arrivo scelti"), acts: [["Trova come arrivarci", () => { tripBig(false); tripBar(null); tripPropose(); }, true]] }); };
+  const acts = TRIP.pick ? [["Usa questo punto", () => { const q = at1(), d = TRIP.pick.done; tripPickOff(); d(q); late(); }, true], ["Annulla", tripPickOff]]
+    : TRIP.t ? [["Passa di qui", add((t, q) => insertPt(t, legNear(t, q, tripLine), q)), true], ["Vacci dopo l'ultima tappa", add((t, q) => addPt(t, q))], ["Annulla", () => tripBar(null)]]
+      : [["Parti da qui", end(0), !TRIP.a], ["Arrivi qui", end(1), !!TRIP.a], ["Annulla", () => tripBar(null)]];
+  const show = () => tripBar({ title: name || coordText(p.lat, p.lon), acts });
+  show(); const wait = nameHere(p); wait.then((n) => { name = n; if (my === PT.seq && $("#tBar")) show(); });
+}
+map.on("click", (e) => { if (!TRIP.on || !mapEl.closest("#mapBox") || Date.now() - (TRIP.moved || 0) < 400 || (e.originalEvent.target.closest && e.originalEvent.target.closest(".tmk"))) return; tripTap({ lat: +e.lngLat.lat.toFixed(5), lon: +e.lngLat.lng.toFixed(5) }); });
+for (const k of ["dragstart", "zoomstart"]) map.on(k, (e) => { if (TRIP.on && e.originalEvent) TRIP.hold = true; });
 function tripFit() {
   if (!TRIP.box || !TRIP.box.length) return;
   const lo = [], la = []; for (const [x, y] of TRIP.box) { lo.push(x); la.push(y); }
@@ -4025,7 +4149,7 @@ const clk = (ms) => hm(new Date(ms).toISOString());
 const upKm = (km, up) => `${num(km, km < 10 ? 1 : 0)} km${up >= 20 ? " · +" + num(up, 0) + " m" : ""}`;
 function renderTrip(h) {
   if (TRIP.on && TRIP.hash === h && panel.querySelector(".trip")) { mapToBox(); return tripPaint(); }   // drawn again when the map is ready: what the rider has chosen stays
-  setMode("diario"); TRIP.on = true; TRIP.fit = ""; TRIP.hash = h;
+  setMode("diario"); TRIP.on = true; TRIP.fit = TRIP.mkey = ""; TRIP.hash = h; TRIP.hold = false; TRIP.pick = null;
   let t = decodeTrip(h), link = t && encodeTrip(t);
   if (!t && /^#\/(ciclo)?viaggio$/.test(h) && !TRIP.a) { try { t = decodeTrip(localStorage.getItem(TRIP_KEY)); } catch { /* private mode */ } link = t && encodeTrip(t); if (t && t.date && at(t.date, "23:59") < Date.now()) t.date = null; }
   if (t) TRIP.saved = tripSavedAs(link);
@@ -4036,11 +4160,10 @@ function renderTrip(h) {
   if (!TRIP.date || at(TRIP.date, "23:59") < Date.now()) TRIP.date = firstDate(new Date(), TRIP.start);
   panel.innerHTML = `<div class="hm trip">
     <header class="hero"><div class="hsay"><a class="gback" href="#/giro">${ICON.back}<span>Crea il tuo giro</span></a><h1>Crea il tuo CicloViaggio</h1><p>Scegli cosa pedalare e cosa fare in treno, o in bus dove la bici sale. Anche in più giorni, col road book da stampare.</p></div><div id="tForm"></div></header>
-    <div class="tbody"><section class="tmain" id="tMain"></section><section class="tmap"><div class="mapbox" id="mapBox"><button type="button" class="tbig" id="tBig"><span class="btn">Ingrandisci la mappa</span></button><button type="button" class="ib tsmall" id="tSmall" aria-label="Chiudi la mappa">${ICON.close}</button></div>
-      <p class="note small tkey"><i class="b"></i><span>In bici</span> <i class="t"></i><span>In treno o in bus</span></p></section></div></div>`;
+    <div class="tbody"><section class="tmain" id="tMain"></section><section class="tmap"><div class="mapbox" id="mapBox"><button type="button" class="tbig" id="tBig"><span class="btn">Scegli e sposta sulla mappa</span></button><button type="button" class="ib tsmall" id="tSmall" aria-label="Chiudi la mappa">${ICON.close}</button></div>
+      <p class="note small tkey"><i class="b"></i><span>In bici</span> <i class="t"></i><span>In treno o in bus</span></p><p class="note small thow">Tocca la mappa per aggiungere un posto, trascina un numero per spostarlo.</p></section></div></div>`;
   mapToBox();
-  const big = (on) => { $("#mapBox").classList.toggle("big", on); map.resize(); tripFit(); };
-  $("#tBig").addEventListener("click", () => big(true)); $("#tSmall").addEventListener("click", () => big(false));
+  $("#tBig").addEventListener("click", () => { tripBig(true); if (!tripPts().some(Boolean)) tripBar({ title: tr("Tocca il punto da cui parti"), acts: [] }); }); $("#tSmall").addEventListener("click", () => tripBig(false));
   if (!TRIP.a && !TRIP.t) { const k = knownHere(); if (k) TRIP.a = { ...k, name: tr("La mia posizione") }; }
   loadBikeRules().then((r) => { TRULES = r; }); customProfile(tripBike());
   paintForm();
@@ -4069,8 +4192,9 @@ async function tripPropose() {
   const t0 = at(TRIP.date, TRIP.start), { opts, down } = await trainOptions(a, b, new Date(t0).toISOString(), 4), x = gapOn(TRULES, a, b);
   // from an area whose trains we do not have (Emilia-Romagna): also with one of them to the hub, its hours guessed and said
   if (x && x.side === "from") {
-    const far = await trainOptions(x.hub, b, new Date(t0 + (EST_WAIT + x.est + BUFFER_MIN) * 60000).toISOString(), 4), best = far.opts[0];
-    if (best && (!opts.length || best.eta < opts[0].eta - 15 * 60000)) opts.unshift({ ...best, gap: x });
+    const far = await trainOptions(x.hub, b, new Date(t0 + (EST_WAIT + x.est + BUFFER_MIN) * 60000).toISOString(), 4), best = far.opts[0], free = noBooking(opts[0], far.opts, TRULES);
+    if (free) opts.splice(free.i, 0, { ...free.opt, gap: x });
+    else if (best && (!opts.length || best.eta < opts[0].eta - 15 * 60000)) opts.unshift({ ...best, gap: x });
   }
   // the other way out of that area (Modena - Mantova - Verona), asked for the best station only: shown when it is sooner or, unlike the best, needs no booking
   const y = gapVia(TRULES, a, b), top = opts[0];
@@ -4107,23 +4231,26 @@ function paintTimeline() {
     }));
     return;
   }
-  const days = dayTotals(t, ck), many = days.length > 1 || t.pts.some((p) => p.night), last = t.pts.length - 1;
+  const days = dayTotals(t, ck), many = tripDays(t, ck) > 1 || t.pts.some((p) => p.night), last = t.pts.length - 1;
   const rows = []; let dayShown = 0;
+  // a new day is written where it starts: at an arrival after midnight too, the last one included (Rick 31/12/2026)
+  const head = (n, ms) => { if (n > dayShown) { dayShown = n; rows.push(`<li class="tday" data-noi18n>${esc(tr("Giorno"))} ${n + 1} · ${esc(dayWord(ms))}</li>`); } };
   t.pts.forEach((p, i) => {
     const inn = i ? ck.legs[i - 1] : null, out = ck.legs[i], day = out && out.day != null ? out.day : null;
     const wc = closureFor(WC, p.lat, p.lon), shut = wc && blocked(wc, dayStr(new Date((inn && inn.arr) || at(t.date, t.start))));
     if (many && i === 0) rows.push(`<li class="tday" data-noi18n>${esc(tr("Giorno"))} 1 · ${esc(dayWord(at(t.date, "12:00")))}</li>`);
+    if (inn && inn.arr != null) head(dayNo(t, inn.arr), inn.arr);
     rows.push(`<li class="tpt${i === 0 ? " a" : i === last ? " z" : ""}"><span class="tt" data-noi18n>${inn ? (inn.arr != null ? clk(inn.arr) : "–:–") : out && out.dep != null ? clk(out.dep) : esc(t.start)}</span><i class="dot" aria-hidden="true"></i>
       <span class="tn"><b data-noi18n>${esc(p.name || coordText(p.lat, p.lon))}</b>${shut ? ` <span class="wck">chiuso d'inverno</span>` : ""}</span><button type="button" class="ib" data-pt="${i}" aria-label="Cambia la tappa">${ICON.more}</button></li>`);
     if (p.night && i && i < last) rows.push(`<li class="tnight"><span>Dormi qui</span><button type="button" class="linkbtn" data-wake="${i}">Togli la notte</button></li>`);
-    if (out && day != null && day > dayShown && i > 0) { rows.push(`<li class="tday" data-noi18n>${esc(tr("Giorno"))} ${day + 1} · ${esc(dayWord(out.dep != null ? out.dep : out.ready))}</li>`); dayShown = day; }
+    if (i && day != null) head(day, out.dep != null ? out.dep : out.ready);
     if (i < last) rows.push(`<li class="tleg ${t.legs[i].m}">${legCard(i)}</li>`);
   });
   const src = [...TRIP.got.values()].some((g) => g && g.src === "here") ? ["https://www.here.com/", "HERE"] : ["https://transitous.org/sources/", "Transitous"];
   const sv = TRIP.saved, dirty = tripDirty();
   el.innerHTML = `${sv ? `<div class="tsaved${dirty ? " on" : ""}"><p><b data-noi18n>${esc(sv.name)}</b><span>${dirty ? "Modifiche da salvare" : "Salvato nel profilo"}</span></p>${dirty ? `<button type="button" class="btn pri" id="tSaveNow" data-savenow>Salva le modifiche</button>` : ""}</div>` : ""}<ol class="tline">${rows.join("")}</ol>
     <div class="tadd"><button type="button" class="btn" id="tAdd">Aggiungi una tappa</button>${near(t.pts[0], t.pts[last]) ? "" : `<button type="button" class="btn" id="tBack">Aggiungi il ritorno</button>`}${dirty ? `<button type="button" class="btn" data-savenow>Salva le modifiche</button>` : ""}<button type="button" class="btn" id="tSave">${sv ? "Nome o copia" : "Salva"}</button><button type="button" class="btn pri" id="tBook">Road book</button><button type="button" class="btn" id="tShare">Condividi il viaggio</button></div>
-    ${days.length ? `<h2>Il viaggio in breve</h2><ul class="tsum">${days.map((d) => `<li${d.ride > 480 ? ` class="hard"` : ""}><b data-noi18n>${many ? esc(dayWord(d.from)) + " · " : ""}${clk(d.from)} → ${clk(d.to)}</b><span data-noi18n>${d.km ? upKm(d.km, d.up) + " · " : ""}${esc(trDur(d.ride))} ${esc(tr("in sella"))}</span>${d.ride > 480 ? `<small>Più di otto ore in sella: aggiungi una notte o taglia un pezzo in treno.</small>` : ""}</li>`).join("")}</ul>` : ""}
+    ${days.length ? `<h2>Il viaggio in breve</h2><ul class="tsum">${days.map((d) => `<li${d.ride > 480 ? ` class="hard"` : ""}><b data-noi18n>${many ? esc(dayWord(d.from)) + " · " : ""}${clk(d.from)} → ${dayNo(t, d.to) > d.day ? esc(dayWord(d.to)) + " · " : ""}${clk(d.to)}</b><span data-noi18n>${d.km ? upKm(d.km, d.up) + " · " : ""}${esc(trDur(d.ride))} ${esc(tr("in sella"))}</span>${d.ride > 480 ? `<small>Più di otto ore in sella: aggiungi una notte o taglia un pezzo in treno.</small>` : ""}</li>`).join("")}</ul>` : ""}
     <p class="note small mu">Orari: <a href="${src[0]}" target="_blank" rel="noopener">${src[1]}</a> · Regole bici degli operatori: verifica sempre sull'orario ufficiale.</p>`;
   wireTimeline(el);
 }
@@ -4137,8 +4264,9 @@ function legCard(i) {
   const cut = `<button type="button" class="linkbtn" data-cut="${i}">Scegli le stazioni</button>`, ins = `<button type="button" class="linkbtn" data-ins="${i}">Tappa in mezzo</button>`;
   if (l.m === "bike") {
     const first = !i || t.legs[i - 1].m !== "bike" || t.pts[i].night;
-    const body = g && g.min != null ? `<p class="tbigl" data-noi18n>${upKm(g.km, g.gain)} · ${esc(trDur(g.min))}</p>` : g && g.err ? `<p class="note">Percorso non trovato: sposta una tappa su una strada. <button type="button" class="linkbtn" data-again="${i}">Riprova</button></p>` : `<p class="note">Calcolo la strada…</p>`;
-    return `${seg}${body}<div class="tacts">${first && g && g.min != null ? `<a class="linkbtn" href="#/giro?p=${esc(encodeURIComponent(encodeStops(rideRun(i))))}">Apri nel Giro</a>` : ""}<button type="button" class="linkbtn" data-cut="${i}">Taglia un pezzo in treno</button>${ins}</div>${known}`;
+    const w = TRIP.way.get(tripKey(i, 0)), r = g || (w && w.est);
+    const body = r && r.min != null ? `<p class="tbigl" data-noi18n>${r.rough ? tr("Circa") + " " : ""}${upKm(r.km, r.gain)} · ${esc(trDur(r.min))}</p>` : g && g.err ? `<p class="note">Percorso non trovato: sposta una tappa su una strada. <button type="button" class="linkbtn" data-again="${i}">Riprova</button></p>` : `<p class="note" data-prog="${i}" data-noi18n>${esc(wayText(i))}</p>`;
+    return `${seg}${body}${r && r.rough ? `<p class="note small">${g ? `Il servizio dei percorsi non risponde: strada e metri sono indicativi. <button type="button" class="linkbtn" data-again="${i}">Riprova</button>` : `Metri indicativi: quelli precisi arrivano tra poco.`}</p>` : ""}<div class="tacts">${first && g && g.min != null ? `<a class="linkbtn" href="#/giro?p=${esc(encodeURIComponent(encodeStops(rideRun(i))))}">Apri nel Giro</a>` : ""}<button type="button" class="linkbtn" data-cut="${i}">Taglia un pezzo in treno</button>${ins}</div>${known}`;
   }
   if (l.m === "own") return `${seg}<form class="town" data-ownf="${i}"><label><small>Mezzo</small><input name="what" maxlength="40" value="${esc(l.what || "")}" placeholder="Es.: bus, navetta, auto"></label><label><small>Parte</small><input name="dep" type="time" value="${esc(l.dep || "")}"></label><label><small>Arriva</small><input name="arr" type="time" value="${esc(l.arr || "")}"></label></form>
     ${e.state === "late" ? `<p class="note bad">A quell'ora non sei ancora arrivato qui: scegli una partenza più tardi.</p>` : e.state === "edit" ? `<p class="note small">Scrivi gli orari: il resto del viaggio si aggiorna.</p>` : e.state === "est" ? `<p class="note small" data-noi18n><b>${esc(tr("Orario stimato"))}: ${clk(e.dep)} → ${clk(e.arr)}</b>. ${esc(tr("Guarda quello vero e scrivilo qui sopra: il resto del viaggio si aggiorna."))}</p>` : ""}${tper}${known}`;
@@ -4150,7 +4278,7 @@ function legCard(i) {
   const rideRow = (r) => `<li data-noi18n><span>${hm(r.dep)} → ${hm(r.arr)}</span><span><b>${esc(nice(r.from.name, true))} → ${esc(nice(r.to.name, true))}</b><small>${esc([r.name, nice(r.agency)].filter(Boolean).join(" · "))}</small></span></li>`;
   return `${seg}${g.like ? `<p class="note small">Orario indicativo: per quel giorno gli orari non sono ancora usciti.</p>` : ""}${v.ride ? `<p class="note small" data-noi18n>${esc(tr("Parti alle"))} <b>${hm(v.leave)}</b>: ${v.ride} min ${esc(tr("in bici fino a"))} ${esc(v.from)}</p>` : ""}
     <ul class="trides">${rides(e.it).map(rideRow).join("")}</ul>${home >= 5 ? `<p class="note small" data-noi18n>${esc(tr("Poi"))} ${home} min ${esc(tr("in bici dalla stazione"))}</p>` : ""}
-    <p class="trb"><span class="pill ${tone}">${word}</span>${v.prices.length ? ` <small data-noi18n>${esc(v.prices.map((x) => tr(x)).join(" + "))}</small>` : ""}</p>${v.rule.note ? `<p class="note small mu">${esc(v.rule.note)}</p>` : ""}
+    <p class="trb"><span class="pill ${tone}">${word}</span>${v.prices.length ? ` <small data-noi18n>${esc(v.prices.map((x) => tr(x)).join(" + "))}</small>` : ""}</p>${v.rule.note ? `<p class="note small mu">${esc(v.rule.note)}</p>` : ""}${v.bike === "reserve" && x && x.side !== "in" ? `<button type="button" class="btn tfree" data-gap="${i}" data-noi18n>${esc(tr("Senza prenotare: regionale Tper"))} ${esc(tr(x.side === "from" ? "fino a" : "da"))} ${esc(x.hub.name)}</button>` : ""}
     ${off.length ? `<select class="toff" data-off="${i}" aria-label="Scendi prima"><option value="">Scendi prima…</option>${off.map((s, k) => `<option value="${k}" data-noi18n>${hm(s.arr)} ${esc(nice(s.name, true))}</option>`).join("")}</select>` : ""}
     <div class="tacts"><button type="button" class="linkbtn" data-more="${i}" aria-expanded="${open}">Altri orari</button>${cut}${v.tickets.map((x) => `<a class="linkbtn" href="${esc(x.url)}" target="_blank" rel="noopener" data-noi18n>${esc(tr("Biglietto"))} ${esc(x.op)}</a>`).join("")}</div>
     ${open ? `<div class="tmore">${e.can.map((it, k) => { const w = itinView(it, TRULES); return `<button type="button" data-pick="${i}.${k}" aria-pressed="${it === e.it}" data-noi18n><b>${hm(w.dep)} → ${hm(w.arr)}</b><small>${esc(w.from)} → ${esc(w.to)}${w.changes ? " · " + w.changes + " " + esc(tr(w.changes === 1 ? "cambio" : "cambi")) : ""}</small></button>`; }).join("")}<button type="button" class="linkbtn" data-later="${i}">Più tardi</button></div>` : ""}${tper}${known}`;
@@ -4159,7 +4287,7 @@ function wireTimeline(el) {
   const on = (attr, fn) => el.querySelectorAll(`[data-${attr}]`).forEach((b) => b.addEventListener("click", () => { const [i, k] = b.getAttribute("data-" + attr).split("."); fn(+i, k, b); }));
   const t = TRIP.t, legSet = (i, x) => tripSet({ ...t, legs: t.legs.map((l, k) => (k === i ? { ...l, ...x } : l)) });
   on("way", (i, k) => { if (t.legs[i].m === k) return; TRIP.open.delete(i); tripSet({ ...t, legs: t.legs.map((l, n) => (n === i ? { m: k } : l)) }); });
-  on("again", (i) => { TRIP.got.delete(tripKey(i, TRIP.ck.legs[i].ready)); tripStep(); });
+  on("again", (i) => { if (t.legs[i].m === "bike") TRIP.got.delete(tripKey(i, 0)); TRIP.got.delete(tripKey(i, TRIP.ck.legs[i].ready)); tripStep(); });
   on("more", (i) => { if (!TRIP.open.delete(i)) TRIP.open.add(i); paintTimeline(); });
   on("pick", (i, k) => legSet(i, { pick: TRIP.ck.legs[i].can[+k].dep }));
   on("own", (i) => { if (t.pts.length + 2 > MAX_PTS) return tripFull(true); tripSet(viaLine(t, i, lineBetween(TRULES, t.pts[i], t.pts[i + 1])[0])); });
@@ -4195,8 +4323,8 @@ async function printTripBook() {
   if (ck.end == null) { toast("Prima scegli un treno o scrivi un orario per ogni tratto", 3500); return; }
   const b = $("#tBook"); b.disabled = true; toast("Preparo il road book…", 4000);
   try {
-    const st = await loadIndex(), nm = (i) => t.pts[i].name || coordText(t.pts[i].lat, t.pts[i].lon), many = ck.legs[ck.legs.length - 1].day > 0;
-    const tools = { nice, hm, isBus, bikeInfo: (e) => upKm(e.km, e.gain) + " · " + trDur(e.min), rowInfo: (x) => { const r = bikeRule(x, TRULES); return [x.name, nice(x.agency)].filter(Boolean).join(" ") + " · " + tr(PILL[r.bike][1]); } };
+    const st = await loadIndex(), nm = (i) => t.pts[i].name || coordText(t.pts[i].lat, t.pts[i].lon), nDays = tripDays(t, ck), many = nDays > 1;
+    const tools = { nice, hm, isBus, onDay: (a, z) => { const n = dayNo(t, +new Date(z)); return n > dayNo(t, +new Date(a)) ? dayWord(z) : ""; }, bikeInfo: (e) => upKm(e.km, e.gain) + " · " + trDur(e.min), rowInfo: (x) => { const r = bikeRule(x, TRULES); return [x.name, nice(x.agency)].filter(Boolean).join(" ") + " · " + tr(PILL[r.bike][1]); } };
     const days = dayTotals(t, ck).map((d) => ({ ...d, label: (many ? tr("Giorno") + " " + (d.day + 1) + " · " : "") + new Date(d.from).toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" }), rows: [], night: "" })), dayOf = (n) => days.find((d) => d.day === n);
     const todo = new Map(), runs = [];
     t.legs.forEach((l, i) => {
@@ -4209,7 +4337,7 @@ async function printTripBook() {
     });
     const book = [];
     for (const i of runs) {
-      const pts = rideRun(i), legs = pts.slice(1).map((_, k) => TRIP.got.get(tripKey(i + k, 0))), track = legs.flatMap((g, k) => (k ? g.track.slice(1) : g.track));
+      const pts = rideRun(i), legs = pts.slice(1).map((_, k) => tripRide(i + k)), track = legs.flatMap((g, k) => (k ? g.track.slice(1) : g.track));
       const side = asSide(track, 300), full = track.length > 1 && track[0][2] != null, rp = full ? rideProfile(track) : null, risk = rp ? riskyDescents(rp, pts) : [], on = climbsOnRoute(track, st.climbs, 0.25).filter((x) => distKm(x.c.lat, x.c.lon, pts[0].lat, pts[0].lon) > 0.3).slice(0, 40);
       const dense = asSide(track, Math.min(4000, Math.max(300, Math.round(side.distance_km * 20)))), poi = await poisNear(dense.track).catch(() => null);
       const snap = await snapClimb(side, 1200, 900, { base: basemap("chiara"), pitch: 0, terrain: false, pad: { top: 40, bottom: 40, left: 40, right: 40 }, marks: on.map((x, k) => ({ n: k + 1, lat: x.c.lat, lon: x.c.lon })), feats: rp ? rideFeatures(rp) : null, risk: risk.length ? riskyFeatures(rp, risk) : null }).catch(() => null);
@@ -4220,12 +4348,12 @@ async function printTripBook() {
         stops: pts, weather: null, risky: risk.map((x) => ({ fromKm: x.fromKm, toKm: x.toKm, km: x.km, avg: x.avg, max: x.max })), mapImg });
     }
     // the cover's map: the whole line in order, green where it is ridden, blue where it is carried, the places numbered
-    const fs = tripFeatures(t, ck, (i) => { const g = TRIP.got.get(tripKey(i, 0)); return g && g.track; }), line = fs.flatMap((f) => f.geometry.coordinates.map(([x, y]) => [y, x]));
+    const fs = tripFeatures(t, ck, tripLine), line = fs.flatMap((f) => f.geometry.coordinates.map(([x, y]) => [y, x]));
     const ov = await snapClimb({ track: line }, 1200, 900, { base: basemap("chiara"), pitch: 0, terrain: false, pad: { top: 40, bottom: 40, left: 40, right: 40 }, marks: t.pts.map((p, i) => ({ n: i + 1, lat: p.lat, lon: p.lon })).filter((p, i) => t.pts.findIndex((q) => near(q, p)) === i), feats: fs.map((f) => ({ ...f, properties: { c: f.properties.k === "b" ? "#7FC41C" : "#4F86F7" } })) }).catch(() => null);
     let mapImg = null; if (ov) try { mapImg = ov.toDataURL("image/jpeg", 0.8); } catch { /* tainted canvas: no map */ }
     const d0 = new Date(at(t.date, "12:00")), d1 = new Date(ck.end), f = { day: "numeric", month: "short", year: "numeric" };
     const far = t.pts.reduce((m, p) => (distKm(p.lat, p.lon, t.pts[0].lat, t.pts[0].lon) > distKm(m.lat, m.lon, t.pts[0].lat, t.pts[0].lon) ? p : m), t.pts[0]);
-    const html = tripBookHtml({ lang: LANG, title: nm(0) + " → " + (far.name || nm(t.pts.length - 1)), date: d0.toLocaleDateString(LOC, f) + (many ? " – " + d1.toLocaleDateString(LOC, f) : ""), mapImg, places: t.pts.map((_, i) => nm(i)), est: ck.legs.some((e) => e.state === "est"), like: [...TRIP.got.values()].some((g) => g && g.like), days, todo: [...todo.values()], rides: book });
+    const html = tripBookHtml({ lang: LANG, title: nm(0) + " → " + (far.name || nm(t.pts.length - 1)), date: d0.toLocaleDateString(LOC, f) + (many ? " – " + d1.toLocaleDateString(LOC, f) : ""), mapImg, places: t.pts.map((_, i) => nm(i)), est: ck.legs.some((e) => e.state === "est"), like: [...TRIP.got.values()].some((g) => g && g.like), nDays, days, todo: [...todo.values()], rides: book });
     bookDialog(html, "cicloviaggio_locaride_" + t.date + ".html", tr("Pronto: la mappa del viaggio, il programma con treni e bus, i biglietti da fare e un road book per ogni tratto in bici. Da stampare o salvare in PDF."));
   } catch { toast("Road book non riuscito: riprova", 2500); } finally { if (b.isConnected) b.disabled = false; }
 }
@@ -4268,10 +4396,11 @@ function tripPlace(title, around, done) {
     ul.innerHTML = txt.length > 1 ? (climbs.length ? `<li class="rh">Salite</li>` + climbs.map((c) => row({ lat: c.lat, lon: c.lon, name: c.name, id: c.id }, c.elevation ? c.elevation + " m" : "")).join("") : "")
       + (places.length ? `<li class="rh">Località</li>` + places.map((p) => row({ lat: p.lat, lon: p.lon, name: p.name }, p.sub)).join("") : "")
       + (!climbs.length && !places.length && asked === txt ? `<li class="rno">Non trovo niente con questo nome. Prova con il passo o con il paese più vicino.</li>` : "")
-      : `<li><button type="button" data-me><span>La mia posizione</span></button></li>` + sta.map((s) => `<li class="rh" data-noi18n>${esc(tr("Stazioni vicino a"))} ${esc(s.p.name)}</li>` + s.l.map((x) => row({ lat: x.lat, lon: x.lon, name: nice(x.name, true), st: true }, num(x.km, x.km < 10 ? 1 : 0) + " km")).join("")).join("");
+      : `<li><button type="button" data-map><span>Scegli sulla mappa</span></button></li><li><button type="button" data-me><span>La mia posizione</span></button></li>` + sta.map((s) => `<li class="rh" data-noi18n>${esc(tr("Stazioni vicino a"))} ${esc(s.p.name)}</li>` + s.l.map((x) => row({ lat: x.lat, lon: x.lon, name: nice(x.name, true), st: true }, num(x.km, x.km < 10 ? 1 : 0) + " km")).join("")).join("");
   };
-  const end = (p) => { closeDialog(); done(p); };
+  const end = (p) => { TRIP.hold = false; closeDialog(); done(p); };
   ul.addEventListener("click", async (e) => {
+    if (e.target.closest("[data-map]")) return tripPick(title, done);
     if (e.target.closest("[data-me]")) { const h = await hereNow(); if (h) { saveHere(h); end({ ...h, name: tr("La mia posizione") }); } else toast("Posizione non disponibile", 2500); return; }
     const b = e.target.closest("[data-h]"); if (b) end(hits[+b.dataset.h]);
   });

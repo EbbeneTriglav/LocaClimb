@@ -134,6 +134,10 @@ Production URL: https://locaride.app/ — hosting is GitHub Pages until the Clou
   the panel's HTML. Search over climbs, rides, events: `v2/lib/find.mjs`. `salite/schede.json` (climb cards) is written with the pages.
 - Giro routing (30/12/2026): one BRouter request per stretch between stops, kept in memory (`legOf`, `joinLegs`), OSRM's line first; the
   BRouter profiles are our copies in `v2/brf/` (never fetched from GitHub: a new tag there made brouter.de refuse them all).
+- brouter.de refuses who asks too much (403 "Please, retry later!", for many minutes): EVERY question goes through one line, `BRQ` (`v2/lib/brq.mjs`:
+  two at a time, wait and ask again after a refusal); long stretches ask several 40 km pieces in one question. While it refuses, a CicloViaggio shows
+  rough figures from the terrain tiles (`v2/lib/dem.mjs`, always said "Circa"); real stretches stay on the device (`v2/lib/legstore.mjs`, IndexedDB).
+  Do not test it in bulk: the limit is per address, so a burst from Rick's PC leaves his own app without routes.
 - Heights: `v2/lib/profilefix.mjs` cleans the jumps of the terrain model when a side is read (app and SEO pages); the data files keep them.
 - Light start (26/12/2026): `scripts/build_app_data.mjs` runs at every Cloudflare deploy (`wrangler.jsonc` `build`, after the region list and the index are rebuilt from disk) and writes `data/app/` (never committed):
   Europe at start, `world.json` on demand (`loadWorld`/`indexAt`), region files in ~300 kB pieces. Without it the app reads the full files. A new field of

@@ -4,7 +4,7 @@
  * Transitous, HERE as the fallback), already in one shape; whether a bike may ride along comes from
  * data/rail_bike_rules.json, because no timetable says it (Italian feeds leave bikes_allowed empty).
  */
-import { havKm } from "./climb.mjs?v=129";
+import { havKm } from "./climb.mjs?v=130";
 
 export const TRANSIT = "/api/transit";
 export const MIN_KM = 25;          // shorter than this from home to the first stop: no train offered
@@ -34,7 +34,7 @@ export function stillToday(etas, now = new Date(), lastHour = 18) {
 /* minutes after local midnight of an ISO time (the Giro counts its clock that way) */
 export function minuteOfDay(iso) { const d = new Date(iso); return d.getHours() * 60 + d.getMinutes(); }
 export function hm(iso) { const d = new Date(iso); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
-export function dur(min) { const h = Math.floor(min / 60), m = Math.round(min % 60); return h ? `${h}h${String(m).padStart(2, "0")}` : `${m} min`; }
+export function dur(min) { const t = Math.round(min), h = Math.floor(t / 60), m = t % 60; return h ? `${h}h${String(m).padStart(2, "0")}` : `${m} min`; }
 
 /* stations worth a train: clearly closer to the climb than home is, at most maxKm from it; small halts lose
    against a real station a few km further (importance from the timetable); of two stations within 6 km only the more

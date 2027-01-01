@@ -10,8 +10,8 @@
  *   est = minutes guessed for a train that is in no timetable of ours, until the rider writes its hours.
  *   st: the place is a station (the journey ends on its platform, nobody rides the last kilometres).
  */
-import { havKm } from "./climb.mjs?v=129";
-import { itinView, rides, worth, known, BUFFER_MIN } from "./transit.mjs?v=129";
+import { havKm } from "./climb.mjs?v=130";
+import { itinView, rides, worth, known, BUFFER_MIN } from "./transit.mjs?v=130";
 
 export const MODES = ["bike", "train", "bus", "own"];
 const CODE = { bike: "b", train: "t", bus: "u", own: "o" }, MODE = { b: "bike", t: "train", u: "bus", o: "own" };
@@ -49,6 +49,24 @@ export function wayBack(t) {
   const k = t.legs.findLastIndex((l) => isTransit(l.m)); if (k < 0) return addPt(t, bare(t.pts[0]), "bike");
   const st = bare(t.pts[k + 1]), home = bare(t.pts[k]), atSt = near(t.pts[t.pts.length - 1], st);
   return addPt(atSt ? t : addPt(t, st, "bike"), home, t.legs[k].m);
+}
+/* which day of the trip an hour falls on: 0 = the first. A long stretch can end days after it started */
+export function dayNo(t, ms) { return Math.round((at(dayStr(new Date(ms)), "12:00") - at(t.date, "12:00")) / 864e5); }
+/* the name of a place found later (a point of the map gets its town after the tap): nothing else changes */
+export function namePt(t, i, name) { return { ...t, pts: t.pts.map((q, k) => (k === i ? { ...q, name } : q)) }; }
+/* a point tapped on the map goes in the stretch that runs nearest to it. line(i) = [[lat, lon], ...] of a stretch we know, or null
+   = the straight line between its two ends */
+export function legNear(t, p, line = () => null) {
+  const kx = Math.cos(p.lat * Math.PI / 180), xy = (q) => [(q[1] - p.lon) * kx, q[0] - p.lat];
+  let best = 0, bd = Infinity;
+  t.legs.forEach((_, i) => {
+    const l = line(i), tk = l && l.length > 1 ? l : [t.pts[i], t.pts[i + 1]].map((q) => [q.lat, q.lon]);
+    for (let k = 1, a = xy(tk[0]); k < tk.length; k++) {
+      const b = xy(tk[k]), dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, u = L ? Math.max(0, Math.min(1, -(a[0] * dx + a[1] * dy) / L)) : 0, d = Math.hypot(a[0] + u * dx, a[1] + u * dy);
+      if (d < bd - 1e-9) { bd = d; best = i; } a = b;
+    }
+  });
+  return best;
 }
 const bare = ({ lat, lon, name, st }) => ({ lat, lon, name, ...(st ? { st } : {}) });
 export const near = (a, b) => Math.abs(a.lat - b.lat) < 0.004 && Math.abs(a.lon - b.lon) < 0.006;
@@ -107,6 +125,21 @@ export function gapOn(rules, a, b) {
   }
   return null;
 }
+/* the same journey with the operator's regional train in front instead of a train where the bike must be booked (Rick 31/12/2026,
+   Reggio Emilia -> Bolzano: Intercity to Bologna, then the RV everybody can take). top = the best journey, far = the options from
+   the hub -> where the first one without a booking goes in the list: 0 = before the best (NO_BOOK_MIN later at most), 1 = after it,
+   -1 = none, or none sooner than a best that needs no booking either */
+export const NO_BOOK_MIN = 90;
+export function noBooking(top, far, rules) {
+  const free = (it) => itinView(it, rules).bike !== "reserve";
+  for (const o of far || []) {
+    const it = o.its.find(free); if (!it) continue;
+    const eta = o.eta + Date.parse(it.arr) - Date.parse(o.its[0].arr), book = top && !free(top.its[0]), opt = { ...o, its: [it, ...o.its.filter((x) => x !== it)], eta };
+    if (!top || eta < top.eta - 15 * 60000 || (book && eta <= top.eta + NO_BOOK_MIN * 60000)) return { i: 0, opt };
+    return book && eta <= top.eta + 4 * 3600000 ? { i: 1, opt } : null;
+  }
+  return null;
+}
 /* the operator's other way out of its area, when there is one (Reggio Emilia -> Merano: Modena - Mantova - Verona, regional trains
    only, Rick 31/12/2026). min = minutes from `start` to the hub; to `start` a guess and ten minutes to change */
 export function gapVia(rules, a, b) {
@@ -132,7 +165,7 @@ export function viaGap(t, i, x) {
    To a platform the rider comes BUFFER_MIN early, except from where the day starts */
 export function clock(t, got) {
   const out = []; let now = at(t.date, t.start), known = true, fresh = true;
-  const dayOf = (ms) => Math.round((at(dayStr(new Date(ms)), "12:00") - at(t.date, "12:00")) / 864e5);
+  const dayOf = (ms) => dayNo(t, ms);
   t.legs.forEach((l, i) => {
     if (i && t.pts[i].night && known) {     // the next morning; after midnight it is already "the next day"
       const d = new Date(now); now = at(dayStr(d), t.start, d.getHours() < 5 ? 0 : 1); fresh = true;
@@ -171,6 +204,8 @@ export function dayTotals(t, ck) {
   });
   return out.filter(Boolean);
 }
+/* how many days the trip takes, the arrival of the last stretch included */
+export function tripDays(t, ck) { return 1 + Math.max(0, ...(ck ? ck.legs : []).map((e) => (e.arr != null ? dayNo(t, e.arr) : 0))); }
 const selfMin = (it) => (it.legs || []).filter((l) => l.cat === "self" && /^(BIKE|bicycle)$/i.test(l.mode || "")).reduce((a, l) => a + (Date.parse(l.arr) - Date.parse(l.dep)) / 60000, 0);
 /* the lines on the map: k = "b" ridden, "t" carried. tracks(i) = [[lat, lon], ...] of a ridden stretch */
 export function tripFeatures(t, ck, tracks) {
@@ -232,7 +267,7 @@ export function tripTitle(t) { return (ptName(t.pts[0]) + " → " + ptName(farth
 export function tripDoc(t, ck, name, now = Date.now()) {
   const days = ck ? dayTotals(t, ck) : [], sum = (k) => days.reduce((a, d) => a + (d[k] || 0), 0);
   const moves = t.legs.reduce((a, l, i) => a + (l.m === "own" ? 1 : isTransit(l.m) ? (ck && ck.legs[i] && ck.legs[i].it ? rides(ck.legs[i].it).length : 1) : 0), 0);
-  return { name: String(name || "").trim().slice(0, 80) || tripTitle(t), hash: encodeTrip(t), date: t.date, days: days.length ? days[days.length - 1].day + 1 : 1, km: Math.round(sum("km") * 10) / 10, up: Math.round(sum("up")), moves, savedAt: now };
+  return { name: String(name || "").trim().slice(0, 80) || tripTitle(t), hash: encodeTrip(t), date: t.date, days: tripDays(t, ck), km: Math.round(sum("km") * 10) / 10, up: Math.round(sum("up")), moves, savedAt: now };
 }
 /* a saved trip to go on with. Its day is gone: the first good day, and the trains are chosen again (moved: said to the rider) */
 export function reopenTrip(doc, now = new Date()) {

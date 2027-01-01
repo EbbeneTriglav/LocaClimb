@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { goodIts } from "../v2/lib/trip.mjs?v=129";
+import { goodIts } from "../v2/lib/trip.mjs?v=130";
 import { pickStations, bikeRule, itinView, bikeable, departIso, minuteOfDay, hm, dur, trainFeatures, planUrl, stopsUrl, roadTableUrl, roadKm, guessHours, toStation, dayTrip, trainFrom, stillToday, worthIt, missingLines } from "../v2/lib/transit.mjs";
 
 const RULES = JSON.parse(readFileSync(new URL("../data/rail_bike_rules.json", import.meta.url), "utf8"));
@@ -72,7 +72,7 @@ test("clock helpers and URLs", () => {
   assert.equal(d.getDate(), 19); assert.equal(d.getHours(), 7); assert.equal(d.getMinutes(), 30);
   assert.equal(minuteOfDay(iso), 450);
   assert.equal(hm(iso), "07:30");
-  assert.equal(dur(153), "2h33"); assert.equal(dur(42), "42 min");
+  assert.equal(dur(153), "2h33"); assert.equal(dur(42), "42 min"); assert.equal(dur(1559.7), "26h00", "never 25h60");
   assert.equal(stopsUrl(46.46694, 10.37051, 60), "/api/transit/stops?lat=46.4669&lon=10.3705&km=60");
   assert.match(planUrl(MILANO, STELVIO, "2026-11-21T06:30:00.000Z"), /^\/api\/transit\/plan\?from=45\.46420,9\.19000&to=46\.52850,10\.45320&time=2026-11-21T06%3A30%3A00\.000Z&n=3$/);
   assert.match(planUrl(STELVIO, MILANO, "2026-11-21T16:00:00.000Z", 3, true), /&n=3&post=bike$/, "the trip back ends riding home from the station");

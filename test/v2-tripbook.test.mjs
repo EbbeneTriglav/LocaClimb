@@ -32,3 +32,9 @@ test("/cicloviaggio: its own title and address, one way into the app, a strict p
   assert.ok(!/<script/.test(h), "no script"); assert.ok(rule("/cicloviaggio")); assert.equal(rule("/cicloviaggio"), rule("/cicloviaggio.html"));
   const app = read("index.html"); assert.match(app, /href="#\/cicloviaggio" data-tab="viaggio"/); assert.match(app, /Crea il tuo CicloViaggio/); assert.match(app, /Crea il tuo giro/);
 });
+
+test("a stretch that arrives on another day says which one, and the days of the cover count it", () => {
+  const e = { dep: Date.parse("2027-06-12T06:00:00Z"), arr: Date.parse("2027-06-14T20:30:00Z"), state: "ok", km: 900, gain: 0, min: 3750 }, tools = { ...TOOLS, onDay: (a, z) => (new Date(a).getDate() !== new Date(z).getDate() ? "lun 14 giu" : "") };
+  const rows = legRows({ m: "bike" }, e, "A", "B", tools); assert.equal(rows[0].on, "lun 14 giu");
+  const html = tripBookHtml({ lang: "it", title: "A → B", days: [{ label: "sabato", km: 900, up: 0, ride: 3750, rows }], nDays: 3, todo: [], rides: [] }); assert.match(html, /lun 14 giu/); assert.match(html, /<b>3<\/b><span>giorni/);
+});

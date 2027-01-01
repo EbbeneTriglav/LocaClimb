@@ -259,7 +259,7 @@ if (chromium) {
       await page.goto(BASE_URL + "#/mappa");
       await page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot"), null, { timeout: 45000 });
       const cam = () => page.evaluate(() => { const c = window.__map.getCenter(); return [c.lng, c.lat, window.__map.getZoom(), window.__map.getPitch()].map((x) => +x.toFixed(2)); });
-      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=129", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
+      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=130", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
       const dot = async (other) => {   // a dot with nothing of the app on top of it
         const at = await page.waitForFunction((other) => { const m = window.__map, k = m.getCanvas().getBoundingClientRect(); if (m.isMoving()) return null;
           for (const f of m.queryRenderedFeatures({ layers: ["c-dot"] })) { const q = m.project(f.geometry.coordinates), p = { x: q.x + k.left, y: q.y + k.top };
@@ -766,6 +766,61 @@ if (chromium) {
         await p.evaluate(() => { location.hash = "#/profilo"; }); await p.waitForSelector("[data-tdel='1']"); await p.click("[data-tdel='0']"); assert.equal((await trips()).length, 2, "one tap is not enough"); await p.click("[data-tdel='0']"); await p.waitForFunction(() => document.querySelectorAll("[data-tdel]").length === 1); assert.equal((await trips()).length, 1);
         assert.deepEqual(errors, []); await ctx.close();
       }
+    } finally { await browser.close(); }
+  });
+}
+
+/* the trip on the map (Rick 31/12/2026): places tapped and dragged; a long stretch when brouter.de makes us wait: rough figures at
+   once, the real ones later, the day of the last arrival, and nothing asked again after a reload */
+if (chromium) {
+  const osrm = (u) => { const ll = /driving\/([^?]+)/.exec(u)[1].split(";").map((x) => x.split(",").map(Number)), c = []; for (let k = 1; k < ll.length; k++) for (let i = 0; i < 60; i++) c.push([ll[k - 1][0] + (ll[k][0] - ll[k - 1][0]) * i / 60, ll[k - 1][1] + (ll[k][1] - ll[k - 1][1]) * i / 60]); c.push(ll[ll.length - 1]); return { code: "Ok", routes: [{ distance: 330000, geometry: { coordinates: c } }], waypoints: ll.map((l) => ({ location: l, distance: 1 })) }; };
+  const brouter = (u) => { const ll = new URL(u).searchParams.get("lonlats").split("|").map((x) => x.split(",").map(Number)), c = []; for (let k = 1; k < ll.length; k++) for (let i = 0; i < 40; i++) c.push([ll[k - 1][0] + (ll[k][0] - ll[k - 1][0]) * i / 40, ll[k - 1][1] + (ll[k][1] - ll[k - 1][1]) * i / 40, 100 + (i % 40) * 5]); c.push([...ll[ll.length - 1], 100]); return { features: [{ geometry: { coordinates: c }, properties: { "track-length": String((ll.length - 1) * 40000), "filtered ascend": String((ll.length - 1) * 200) } }] }; };
+  const H = { "access-control-allow-origin": "*" };
+  test("bike trip on the map: two taps for start and finish, a stop added and dragged, undone, from the search too", { timeout: 180000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      for (const [lang, w, big] of [["it", ["Parti da qui", "Arrivi qui", "Passa di qui", "Annulla", "Usa questo punto"], true], ["en", ["Start here", "Finish here", "Ride through here", "Cancel", "Use this point"], true], ["es", ["Salir de aquí", "Llegar aquí", "Pasar por aquí", "Cancelar", "Usar este punto"], false]]) {
+        const ctx = await browser.newContext(big ? { viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 860 } }), errors = [], shot = async (n) => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/mappa-${n}-${lang}.png` }); };
+        await ctx.addInitScript((l) => { localStorage.setItem("locaride_lang", l); localStorage.setItem("lr_tip_dots", "1"); }, lang);
+        await ctx.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+        await ctx.route(/routing\.openstreetmap\.de/, (r) => r.fulfill({ headers: H, json: osrm(r.request().url()) })); await ctx.route(/brouter\.de\/brouter\?/, (r) => r.fulfill({ headers: H, json: brouter(r.request().url()) }));
+        let town = 0; await ctx.route(/nominatim.*reverse/, (r) => r.fulfill({ headers: H, json: { address: { village: "Paese " + ++town } } }));
+        const p = await ctx.newPage(); p.on("pageerror", (e) => errors.push(e.message)); const btn = (t) => p.locator("#tBar .btn", { hasText: t }), hash = () => p.evaluate(() => decodeURIComponent(location.hash));
+        await p.goto(BASE_URL + "#/cicloviaggio"); await p.waitForSelector("#tForm [data-q=a]", { timeout: 45000 }); await shot("vuota");
+        if (big) await p.click("#tBig"); const box = await p.locator("#mapBox").boundingBox(), tap = (x, y) => (big ? p.touchscreen.tap(box.x + box.width * x, box.y + box.height * y) : p.mouse.click(box.x + box.width * x, box.y + box.height * y));
+        await p.waitForTimeout(1200); await tap(0.3, 0.3); await btn(w[0]).click(); await tap(0.7, 0.5); await p.waitForSelector("#tBar .btn"); await shot("tocco"); await btn(w[1]).click(); assert.equal(await p.locator(".tmk").count(), 2);
+        await p.locator("#tBar .btn.pri").click(); await p.waitForSelector("[data-prop='-1']"); assert.match(await p.locator("#tForm").innerText(), /Paese 1[\s\S]*Paese 2/); await p.click("[data-prop='-1']"); await p.waitForSelector(".tbigl"); assert.equal(await p.locator("#mapBox.big").count(), 0);
+        // a stop in the middle from the map, dragged, put back
+        if (big) await p.click("#tBig"); await p.waitForTimeout(1200); await tap(0.5, 0.35); await btn(w[2]).click(); await p.waitForFunction(() => document.querySelectorAll(".tmk").length === 3 && /Paese 3/.test(decodeURIComponent(location.hash))); const was = await hash(); await shot("tappa");
+        const m = await p.locator(".tmk[data-n='1']").boundingBox(), x = m.x + 22, y = m.y + 22;
+        if (big) { const c = await ctx.newCDPSession(p), t = (type, a, b) => c.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: a, y: b }] }); await t("touchStart", x, y); for (let i = 1; i <= 8; i++) await t("touchMove", x + i * 6, y + i * 8); await t("touchEnd"); }
+        else { await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + 48, y + 64, { steps: 8 }); await p.mouse.up(); }
+        await p.waitForFunction(() => /Paese 4/.test(decodeURIComponent(location.hash))); assert.equal(await p.locator(".tmk").count(), 3); assert.notEqual(await hash(), was); await shot("spostata"); await btn(w[3]).click(); await p.waitForFunction((h) => decodeURIComponent(location.hash) === h, was);
+        if (big) { await p.click("#tSmall"); assert.equal(await p.locator("#tBar").count(), 0); }
+        // the search dialog: the point is chosen on the map
+        await p.click("#tAdd"); await p.click("[data-map]"); await p.waitForSelector("#tBar"); await p.waitForTimeout(1200); await tap(0.6, 0.3); await btn(w[4]).click(); await p.waitForFunction(() => /Paese 5/.test(decodeURIComponent(location.hash)) && document.querySelectorAll(".tpt").length === 4); assert.equal(await p.locator("#mapBox.big").count(), 0);
+        assert.ok(await p.evaluate(() => document.querySelector("#panel").scrollWidth <= innerWidth), "no sideways scroll");
+        await p.evaluate(() => { location.hash = "#/giro"; }); await p.waitForFunction(() => !document.querySelector(".tmk")); assert.deepEqual(errors, []); await ctx.close();
+      }
+    } finally { await browser.close(); }
+  });
+  test("a long bike trip while brouter.de refuses: rough figures, then the real ones; every arrival has its day; kept after a reload", { timeout: 180000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true }), errors = []; let asked = 0, on = 0, top = 0, refuse = 2;
+      await ctx.addInitScript(() => { localStorage.setItem("locaride_lang", "it"); localStorage.setItem("lr_tip_dots", "1"); });
+      await ctx.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+      await ctx.route(/routing\.openstreetmap\.de/, (r) => r.fulfill({ headers: H, json: osrm(r.request().url()) }));
+      await ctx.route(/brouter\.de\/brouter\?/, async (r) => { asked++; top = Math.max(top, ++on); await new Promise((k) => setTimeout(k, 150)); on--; if (refuse-- > 0) return r.fulfill({ status: 403, headers: H, body: "Please, retry later!" }); r.fulfill({ headers: H, json: brouter(r.request().url()) }); });
+      const p = await ctx.newPage(); p.on("pageerror", (e) => errors.push(e.message)); const text = () => p.locator("#tMain").innerText();
+      await p.goto(BASE_URL + "#/cicloviaggio?d=2027-06-12&h=0800&p=44.69800,10.63100,Reggio%20Emilia;46.89700,11.43000,Vipiteno;48.13700,11.57500,Monaco&m=bb");
+      await p.waitForFunction(() => /Metri indicativi/.test(document.querySelector("#tMain")?.innerText || ""), null, { timeout: 45000 }); assert.match(await text(), /Circa 330 km/); if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/lunga-circa.png`, fullPage: false });
+      await p.waitForFunction(() => /\+[\d.]+ m/.test(document.querySelector("#tMain").innerText) && !/Circa/.test(document.querySelector("#tMain").innerText), null, { timeout: 60000 });
+      assert.equal(await p.locator(".tbigl").count(), 2); assert.ok(top <= 2, "at a time: " + top); assert.ok(asked <= 8, "questions: " + asked);
+      const heads = await p.locator(".tday").allInnerTexts(); assert.ok(heads.length >= 2 && /^Giorno 1/.test(heads[0]) && /^Giorno [2-9]/.test(heads.at(-1)), JSON.stringify(heads));
+      assert.ok(await p.evaluate(() => { const r = [...document.querySelectorAll(".tline > li")], z = r.findIndex((x) => x.classList.contains("z")); return r.slice(0, z).findLast((x) => x.matches(".tday")) === [...document.querySelectorAll(".tday")].at(-1); }), "the last arrival stands under its own day");
+      assert.match(await p.locator(".tsum").innerText(), /→ [a-z]{3} \d+ giu · \d\d:\d\d/); await p.evaluate(() => document.querySelector(".tsum").scrollIntoView({ block: "end" })); if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/lunga.png` });
+      const n = asked; await p.waitForTimeout(500); await p.reload(); await p.waitForFunction(() => document.querySelectorAll(".tbigl").length === 2, null, { timeout: 45000 }); assert.equal(asked, n, "kept on the device: nothing asked again"); assert.deepEqual(errors, []);
     } finally { await browser.close(); }
   });
 }
