@@ -34,7 +34,7 @@ export function stillToday(etas, now = new Date(), lastHour = 18) {
 /* minutes after local midnight of an ISO time (the Giro counts its clock that way) */
 export function minuteOfDay(iso) { const d = new Date(iso); return d.getHours() * 60 + d.getMinutes(); }
 export function hm(iso) { const d = new Date(iso); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
-export function dur(min) { const h = Math.floor(min / 60), m = Math.round(min % 60); return h ? `${h}h${String(m).padStart(2, "0")}` : `${m} min`; }
+export function dur(min) { const t = Math.round(min), h = Math.floor(t / 60), m = t % 60; return h ? `${h}h${String(m).padStart(2, "0")}` : `${m} min`; }
 
 /* stations worth a train: clearly closer to the climb than home is, at most maxKm from it; small halts lose
    against a real station a few km further (importance from the timetable); of two stations within 6 km only the more
