@@ -195,6 +195,7 @@
   "Canazei",
   "Selva di Val Gardena"
  ],
+ "Berbenno": ["Ponte Giurino", "Brembilla"],
  "Erbe": [
   "Bressanone",
   "San Martino in Badia"
@@ -720,5 +721,7 @@
  "Camperona": ["Sotillos de Sabero"],
  "Nava": ["Pieve di Teco", "Ponte di Nava", [44.07779, 7.83142, "Cosio di Arroscia"]],
  "Bric Berton": ["Sassello", [44.59432, 8.42044, "Cartosio"], [44.61243, 8.59083, "Molare"]],
- "Durone": ["Ponte Arche", [46.03397, 10.74731, "Preore"]]
+ "Durone": ["Ponte Arche", [46.03397, 10.74731, "Preore"]],
+ "Pampeago": ["Tesero", "Ponte Nova"],
+ "Alpe Tedesco": ["Ganna", "Cuasso al Piano", "Cuasso al Lago"]
 }
