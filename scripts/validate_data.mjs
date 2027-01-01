@@ -162,6 +162,13 @@ export function validateRoadEvents(obj, knownIds) {
   return errs;
 }
 
+/* an event on a climb without sides: the app does not draw it, so the event leads nowhere (1/1/2027: three granfondos). A
+   warning, not an error: only the region's next build gives the sides back. index: osm_index.json */
+export function eventsWithoutClimb(obj, index) {
+  const sides = new Set(index.filter((c) => c.hasV).map((c) => String(c.id))), empty = new Set(index.map((c) => String(c.id)).filter((id) => !sides.has(id)));
+  return (obj.events || []).flatMap((e) => (e.climbs || []).filter((c) => empty.has(String(c))).map((c) => `road_events.json: "${e.name}" leads to ${c}, a climb without sides: base_hints.json can give its start towns`));
+}
+
 /* data/winter_closures.json (v2/lib/closures.mjs): every pass needs a name, the top as lat/lon (it must match a
    climb we publish when the caller passes them), usual windows as two MM-DD, at least one https source; "now"
    (the checked state) needs closed true/false, a yyyy-mm-dd check day and its source */
@@ -264,6 +271,7 @@ async function main() {
     const osmIndex = await readJson("osm_index.json");
     const ids = new Set([...knownIds, ...(Array.isArray(osmIndex) ? osmIndex.map((c) => String(c.id)) : [])]);
     errors.push(...validateRoadEvents(roadEvents, ids));
+    if (Array.isArray(osmIndex) && Array.isArray(roadEvents.events)) warnings.push(...eventsWithoutClimb(roadEvents, osmIndex));
   }
 
   const winter = await readJson("winter_closures.json");

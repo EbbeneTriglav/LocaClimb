@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { normalizeEvents, upcoming, forClimb, onDay, addDays, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm } from "../v2/lib/events.mjs";
-import { validateRoadEvents } from "../scripts/validate_data.mjs";
+import { eventsWithoutClimb, validateRoadEvents } from "../scripts/validate_data.mjs";
 
 const J = { events: [
   { id: "a", type: "gara", name: "Giro t16", date: "2027-05-25", climbs: ["mortirolo", "gavia"], url: "https://x", source: "s" },
@@ -84,4 +84,10 @@ test("Eventi page: every kind has its own filter, no event is left out, the list
   assert.deepEqual(evs.map((e) => e.date), evs.map((e) => e.date).sort());
   assert.ok(evs.filter(EVENT_FILTERS.randonnee).length >= 6 && evs.filter(EVENT_FILTERS.altri).length >= 3);
   for (const e of evs) if (/randonn/i.test(e.name)) assert.equal(e.type, "randonnee", e.id);
+});
+
+test("an event on a climb without sides is pointed out (1/1/2027)", () => {
+  const ev = { events: [{ name: "GF", climbs: ["a", "b", "stelvio"] }] }, index = [{ id: "a", hasV: 1 }, { id: "b", snapped: 1 }, { id: "a", snapped: 1 }];
+  const w = eventsWithoutClimb(ev, index);
+  assert.equal(w.length, 1, "a has sides in another file, stelvio is curated"); assert.match(w[0], /"GF" leads to b/);
 });

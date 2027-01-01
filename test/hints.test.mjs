@@ -9,6 +9,12 @@ test("the Dolomites pass and the Tuscan one each get their own hint", () => {
   assert.equal(hintKeyFor("Passo San Pellegrino in Alpe", hints), "San Pellegrino in Alpe");
   assert.equal(hintKeyFor("Salita presso San Pellegrino In Alpe", hints), "San Pellegrino in Alpe");
 });
+test("the passes of three granfondos get their start towns; Berbenno is not the Passo delle Erbe (1/1/2027)", () => {
+  assert.equal(hintKeyFor("Colle di Berbenno", hints), "Berbenno");
+  assert.equal(hintKeyFor("Passo delle Erbe - Würzjoch", hints), "Erbe");
+  assert.equal(hintKeyFor("Reiterjoch - Passo di Pampeago", hints), "Pampeago");
+  assert.equal(hintKeyFor("Passo dell'Alpe Tedesco", hints), "Alpe Tedesco");
+});
 test("the key must be inside the name, not the reverse", () => {
   assert.equal(hintKeyFor("Passo del Mortirolo", hints), "Mortirolo");
   assert.equal(hintKeyFor("Passo", hints), null);
