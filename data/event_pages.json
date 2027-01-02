@@ -298,7 +298,7 @@
       "climbs": [
         {"id": "osm-1827618517", "race": {"km": 8.4, "pct": 5.8}, "top": 703},
         {"id": "osm-5170907320", "side": "Da Molières-Cavaillac", "race": {"km": 11.6, "pct": 7.3}, "part": [8, 19.6], "top": 1351, "likely": true},
-        {"name": "Côte de l'Estrade", "race": {"km": 5.7, "pct": 8.3}, "top": 1002},
+        {"name": "Côte de l'Estrade", "race": {"km": 5.7, "pct": 8.3}, "id": "x-cote-de-l-estrade", "side": "Da Ispagnac", "likely": true},
         {"id": "x-mende-croix-neuve", "name": "Côte de la Croix Neuve", "side": "Da Mende", "race": {"km": 3, "pct": 10.1}, "top": 1055}
       ],
       "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2027-route-the-complete-stage-by-stage-guide/"], ["Alti-mag, salite", "https://www.alti-mag.com/alti-sport/cols-tour-de-france-2027"], ["Alti-mag, percorso", "https://www.alti-mag.com/alti-sport/alti-velo/tour-de-france-2027-parcours-etapes-montagne"]],
@@ -397,7 +397,7 @@
       "say": "Sei salite tra i vulcani dell'Alvernia. Il Col de la Croix Saint-Robert, 1.451 metri, è il punto più alto di tutto il Tour Femmes.",
       "ride": "Croix Saint-Robert e Croix-Morand sono vicini e si uniscono in un anello attorno al massiccio del Sancy: pendenze gentili, panorami aperti e vento.",
       "climbs": [
-        {"name": "Côte de la Stèle", "race": {"km": 5.4, "pct": 5}},
+        {"name": "Côte de la Stèle", "race": {"km": 5.4, "pct": 5}, "id": "x-cote-de-la-stele", "side": "Da La Bourboule"},
         {"id": "osm-17857941", "side": "Da La Bourboule", "race": {"km": 5.2, "pct": 6.4}, "part": [5.8, 11], "top": 1451, "likely": true},
         {"id": "osm-17860763", "race": {"km": 6.8, "pct": 5}},
         {"name": "Côte de Murol", "race": {"km": 3.3, "pct": 5.3}},
@@ -408,7 +408,7 @@
       "checked": "2027-01-01"
     },
     "strade-bianche-2027": {
-      "race": "Strade Bianche 2027", "hook": "Sante Marie, Colle Pinzuto e Le Tolfe", "from": "Siena", "to": "Siena", "km": 203, "route": 2026,
+      "race": "Strade Bianche 2027", "hook": "Sante Marie, Colle Pinzuto e Le Tolfe", "from": "Siena", "to": "Siena", "km": 203, "route": 2026, "route_gpx": ["CyclingStage", "https://www.cyclingstage.com/gpx-2026-pro-cycling-races"],
       "say": "Apre la primavera delle classiche: circa 64 km di sterrato tra le Crete Senesi e arrivo in Piazza del Campo. Non ci sono salite lunghe, ma strappi cattivi uno dopo l'altro. Colle Pinzuto e Le Tolfe si fanno due volte, poi resta Via Santa Caterina.",
       "ride": "Gli sterrati sono aperti tutto l'anno e si fanno bene con gomme da 32 in su. Se hai poco tempo, parti da Siena e prova solo il finale: Colle Pinzuto, Le Tolfe e Via Santa Caterina. Monte Sante Marie è il settore più duro, portati l'acqua.",
       "climbs": [
@@ -425,11 +425,11 @@
       "checked": "2027-01-01"
     },
     "milano-sanremo-2027": {
-      "race": "Milano-Sanremo 2027", "hook": "Cipressa e Poggio", "from": "Pavia", "to": "Sanremo", "km": 298, "route": 2026,
+      "race": "Milano-Sanremo 2027", "hook": "Cipressa e Poggio", "from": "Pavia", "to": "Sanremo", "km": 298, "route": 2026, "route_gpx": ["CyclingStage", "https://www.cyclingstage.com/gpx-2026-pro-cycling-races"],
       "say": "La classica più lunga, quasi 300 km, si decide negli ultimi 25. Dopo il Turchino e i tre Capi arrivano la Cipressa e il Poggio, che si scollina a 5,6 km da Via Roma.",
       "ride": "Capo Berta, Cipressa e Poggio sono tutti tra Diano Marina e Sanremo: con la ciclabile sul mare per il ritorno è un giro facile anche d'inverno. Nessuna salita è dura, è la velocità che fa male.",
       "climbs": [
-        {"id": "osm-2388292763", "race": {"km": 5.6, "pct": 2.9}, "note": "La corsa ci sale da nord, dal versante padano: da quel lato non l'abbiamo ancora tracciato.", "untraced": true},
+        {"id": "osm-2388292763", "race": {"km": 5.6, "pct": 2.9}, "side": "Da Campo Ligure"},
         {"name": "Capo Mele", "race": {"km": 1.8, "pct": 3.6}, "id": "x-capo-mele", "side": "Da Laigueglia", "note": "Strada a picco sul mare: qui contiamo una salita regolare, perché il modello del terreno sbaglia sulla scogliera."},
         {"name": "Capo Cervo", "race": {"km": 2.1, "pct": 2.5}, "id": "x-capo-cervo", "side": "Da Marina di Andora", "note": "Strada a picco sul mare: qui contiamo una salita regolare, perché il modello del terreno sbaglia sulla scogliera."},
         {"id": "x-capo-berta", "side": "Da Diano Marina", "race": {"km": 2, "pct": 6.3}},
@@ -440,7 +440,7 @@
       "checked": "2027-01-01"
     },
     "giro-fiandre-2027": {
-      "race": "Giro delle Fiandre 2027", "hook": "Kwaremont, Paterberg e Koppenberg", "from": "Anversa", "to": "Oudenaarde", "km": 271, "route": 2026,
+      "race": "Giro delle Fiandre 2027", "hook": "Kwaremont, Paterberg e Koppenberg", "from": "Anversa", "to": "Oudenaarde", "km": 271, "route": 2026, "route_gpx": ["CyclingStage", "https://www.cyclingstage.com/gpx-2026-pro-cycling-races"],
       "say": "Sedici muri, quasi tutti negli ultimi 140 km e molti in pavé. L'Oude Kwaremont si fa tre volte, il Paterberg due: l'ultima coppia finisce a 13 km da Oudenaarde.",
       "ride": "I muri stanno tutti nel raggio di pochi chilometri da Oudenaarde e si fanno in un giorno, ma non con la fretta: il pavé bagnato sul Koppenberg si sale spesso a piedi. Gomme larghe e pressione bassa.",
       "climbs": [
@@ -465,7 +465,7 @@
       "checked": "2027-01-01"
     },
     "amstel-gold-race-2027": {
-      "race": "Amstel Gold Race 2027", "hook": "Cauberg, Keutenberg ed Eyserbosweg", "from": "Maastricht", "to": "Valkenburg", "km": 257.2, "route": 2026,
+      "race": "Amstel Gold Race 2027", "hook": "Cauberg, Keutenberg ed Eyserbosweg", "from": "Maastricht", "to": "Valkenburg", "km": 257.2, "route": 2026, "route_gpx": ["CyclingStage", "https://www.cyclingstage.com/gpx-2026-pro-cycling-races"],
       "say": "Trentatré côte in 257 km, tutte corte e mai una pausa. Qui trovi le nove del finale, dal Gulperberg in poi: l'ultima è il Cauberg, a meno di 2 km dal traguardo.",
       "ride": "Il Limburgo olandese è perfetto per un fine settimana: strade strette, asfalto buono, cartelli per le bici ovunque. Da Valkenburg fai Cauberg, Keutenberg ed Eyserbosweg in meno di 60 km.",
       "climbs": [
@@ -503,7 +503,7 @@
       "checked": "2027-01-01"
     },
     "liegi-bastogne-liegi-2027": {
-      "race": "Liegi-Bastogne-Liegi 2027", "hook": "Redoute, Stockeu e Roche-aux-Faucons", "from": "Liegi", "to": "Liegi", "km": 259.5, "up": 4400, "route": 2026,
+      "race": "Liegi-Bastogne-Liegi 2027", "hook": "Redoute, Stockeu e Roche-aux-Faucons", "from": "Liegi", "to": "Liegi", "km": 259.5, "up": 4400, "route": 2026, "route_gpx": ["CyclingStage", "https://www.cyclingstage.com/gpx-2026-pro-cycling-races"],
       "say": "La più antica delle classiche, e la più dura delle Ardenne: 11 côte e quasi 4.400 metri di dislivello. Wanne, Stockeu e Haute-Levée arrivano di fila, poi la Redoute a 34 km dal traguardo e la Roche-aux-Faucons a 13.",
       "ride": "Stavelot è la base giusta: da lì Stockeu, Haute-Levée e Wanne sono a portata di mano. La Redoute, sopra Remouchamps, merita una visita a parte: cerca il tratto al 20% a metà.",
       "climbs": [
@@ -580,6 +580,16 @@
         {"id": "osm-998196971", "side": "Da Laprugne", "race": {"km": 6.7, "pct": 7.1}}
       ],
       "sources": [["Tour de France Femmes", "https://www.letourfemmes.fr/fr/actus/2027/etape-7/nevers-la-loge-des-gardes/1302637"], ["Radio Sports", "https://radiosports.fr/episodes/tour-de-france-femmes-2027-etape-7-nevers-la-loge-des-gardes.html"]],
+      "checked": "2027-01-01"
+    },
+    "paris-nice2027-t7": {
+      "race": "Parigi-Nizza 2027", "stage": 7, "hook": "la cronoscalata del Col d'Èze", "from": "Nizza", "to": "Col d'Èze", "km": 11.4,
+      "say": "Torna dopo 12 anni la cronoscalata del Col d'Èze: 11,4 km da Nizza, per il Col des Quatre Chemins.",
+      "ride": "Parti presto, prima del traffico di Nizza. Per tornare puoi scendere dalla Moyenne Corniche, che passa dal villaggio di Èze.",
+      "climbs": [
+        {"id": "osm-1780154881", "race": {"km": 11.4, "pct": 5.1}}
+      ],
+      "sources": [["Cyclingnews", "https://www.cyclingnews.com/races/paris-nice-2027/map/"]],
       "checked": "2027-01-01"
     }
   }

@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { stageClimbs, cutRow, eventPage, eventsHub, kmBars, longDate, gpxOf } from "../scripts/lib/seo-events.mjs";
+import { SHARE_JS, autoDef, officialSite } from "../scripts/lib/seo-events.mjs";
 import { buildPages, cutTrack } from "../scripts/build_event_pages.mjs";
 
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
@@ -34,13 +35,13 @@ test("a climb ridden twice is listed twice and described once", () => {
   assert.match(h, /insieme 1\.600 metri/);
 });
 
-test("names are escaped, the address is the canonical one, the page counts its views and runs no script", () => {
+test("names are escaped, the address is the canonical one, the page counts its views and runs only the share button's script", () => {
   const h = page([{ id: "a", side: "Da Nord" }]);
   assert.doesNotMatch(h, /<A>/); assert.match(h, /Passo &lt;A&gt;/);
   assert.match(h, /<link rel="canonical" href="https:\/\/locaride\.app\/eventi\/giro-di-prova-2027-tappa-3\/">/);
   assert.match(h, /\/api\/px\?p=eventi\/giro-di-prova-2027-tappa-3"/);
   assert.match(h, /href="\/#\/eventi\?e=x1"/);
-  assert.equal((h.match(/<script/g) || []).length, 1, "only the JSON-LD block"); assert.doesNotMatch(h, / style="/, "the policy allows no inline style");
+  assert.equal((h.match(/<script/g) || []).length, 2, "the JSON-LD block and the share button"); assert.match(h, /<script src="\/eventi\/condividi\.js" defer><\/script>/); assert.match(h, /data-share="[^"]+" hidden>Condividi</); assert.doesNotMatch(h, / style="/, "the policy allows no inline style");
   const ld = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(h)[1]);
   assert.equal(ld["@type"], "SportsEvent"); assert.equal(ld.startDate, "2027-05-25");
 });
@@ -53,6 +54,24 @@ test("a one-day race has no stage, and says from which year its climbs come whil
   const hub = eventsHub([{ ev, def: d, cs }], 5); assert.match(hub, /<h2>Classiche 2027<\/h2>/); assert.doesNotMatch(hub, /undefined/);
 });
 
+test("an event nobody wrote a page for: its own facts, all the sides in a range, the organiser's site only when it is one", () => {
+  const e = { id: "gf", page: "gf-2027", type: "granfondo", name: "Granfondo Prova", where: "Feltre", date: "2027-06-05", end: "2027-06-06", climbs: ["a", "gone"], url: "https://gfprova.it/", source: "gfprova.it", note: "Percorso lungo 100 km." };
+  const find = (id) => book[id] || null, d = autoDef(e, find), h = eventPage(e, d, stageClimbs(d, find), { gpx: "salite.gpx" });
+  assert.deepEqual(d.climbs, [{ id: "a" }], "a climb we do not have is left out");
+  assert.match(h, /sabato 5 giugno 2027 - domenica 6 giugno 2027 · Granfondo/); assert.match(h, /2 versanti/); assert.match(h, /Sito dell'evento/); assert.match(h, /Una traccia per ogni versante/);
+  assert.doesNotMatch(h, /undefined|NaN|Strade chiuse|Pedalarla anche tu/);
+  assert.ok(officialSite("https://www.maratona.it")); assert.ok(!officialSite("https://www.intervals.icu/events/")); assert.ok(!officialSite(""));
+});
+
+test("the share button: the phone's sheet, or the link copied; the canonical address, never the preview's", () => {
+  const run = async (navigator) => { let click; const b = { textContent: "Condividi", hidden: true, dataset: { share: "Prova" }, addEventListener: (_, f) => { click = f; } };
+    new Function("document", "navigator", "setTimeout", SHARE_JS)({ querySelectorAll: () => [b], querySelector: () => ({ href: "https://locaride.app/eventi/x/" }) }, navigator, () => {});
+    assert.equal(b.hidden, false); click(); await null; await null; return b.textContent; };
+  let sent = null, copied = "";
+  return run({ share: (x) => { sent = x; return Promise.resolve(); } }).then((t) => { assert.equal(t, "Condividi"); assert.deepEqual(sent, { title: "Prova", url: "https://locaride.app/eventi/x/" }); return run({ clipboard: { writeText: (u) => { copied = u; return Promise.resolve(); } } }); })
+    .then((t) => { assert.equal(t, "Link copiato"); assert.equal(copied, "https://locaride.app/eventi/x/"); return run({}); }).then((t) => assert.match(t, /Copia il link/));
+});
+
 test("dates in words, one column per km, one GPX track per climb", () => {
   assert.equal(longDate("2027-05-25"), "martedì 25 maggio 2027");
   assert.equal(kmBars(row("x")).match(/<polygon/g).length, 10);
@@ -60,19 +79,19 @@ test("dates in words, one column per km, one GPX track per climb", () => {
   assert.equal(g.match(/<trk>/g).length, 2); assert.match(g, /A &amp; B/);
 });
 
-test("the real pages: every event with a page has its facts and the other way round, and its climbs are the event's", () => {
+test("the real pages: every event has one (Rick 02/01/2027); written facts belong to an event, and their climbs are the event's", () => {
   const evs = JSON.parse(read("data/road_events.json")).events, pages = JSON.parse(read("data/event_pages.json")).pages;
-  assert.deepEqual(evs.filter((e) => e.page).map((e) => e.id).sort(), Object.keys(pages).sort());
-  assert.equal(new Set(evs.filter((e) => e.page).map((e) => e.page)).size, Object.keys(pages).length);
-  for (const e of evs.filter((x) => x.page)) {
+  assert.deepEqual(evs.filter((e) => !e.page).map((e) => e.id), []); assert.equal(new Set(evs.map((e) => e.page)).size, evs.length);
+  for (const id of Object.keys(pages)) assert.ok(evs.some((e) => e.id === id), id);
+  for (const e of evs) assert.match(e.page, /^[a-z0-9-]{5,80}$/);
+  for (const e of evs.filter((x) => pages[x.id])) {
     const p = pages[e.id];
-    assert.match(e.page, /^[a-z0-9-]{5,80}$/);
     assert.deepEqual([...new Set(p.climbs.filter((c) => c.id).map((c) => c.id))].sort(), [...e.climbs].sort(), e.id);
     for (const [, u] of p.sources) assert.match(u, /^https:\/\//);
     for (const c of p.climbs) assert.ok(c.id || c.name, `${e.id}: a climb without id needs a name`);
   }
   const built = buildPages();
-  assert.equal(built.length, Object.keys(pages).length);
+  assert.equal(built.length, evs.length);
   for (const b of built) {
     assert.ok(b.cs.some((c) => c.rows.length), `${b.ev.id}: at least one climb with its profile, or the page says nothing`);
     for (const c of b.cs.filter((x) => x.id)) assert.ok(b.html.includes(c.slug ? `/salite/${c.slug}/` : `/#/s/${c.id}`), `${b.ev.id} ${c.name}: a link to the climb`);
@@ -105,5 +124,5 @@ test("written at every deploy, never committed, with the strict policy and its o
   assert.match(read("wrangler.jsonc"), /build_event_pages\.mjs/); assert.match(read(".gitignore"), /^\/eventi\/$/m);
   assert.match(read("robots.txt"), /Sitemap: https:\/\/locaride\.app\/eventi\/sitemap\.xml/);
   const h = read("_headers"), csp = (p) => { const i = h.indexOf(`\n${p}\n`); assert.ok(i > 0, p); return h.slice(i).split("\n")[2].trim(); };
-  assert.equal(csp("/eventi/*"), csp("/salite/*"));
+  assert.equal(csp("/eventi/*"), csp("/salite/*").replace("script-src ", "script-src 'self' "), "one script of ours, no inline ones");
 });

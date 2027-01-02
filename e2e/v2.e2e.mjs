@@ -261,7 +261,7 @@ if (chromium) {
       await page.goto(BASE_URL + "#/mappa");
       await page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot"), null, { timeout: 45000 });
       const cam = () => page.evaluate(() => { const c = window.__map.getCenter(); return [c.lng, c.lat, window.__map.getZoom(), window.__map.getPitch()].map((x) => +x.toFixed(2)); });
-      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=133", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
+      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=134", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
       const dot = async (other) => {   // a dot with nothing of the app on top of it
         const at = await page.waitForFunction((other) => { const m = window.__map, k = m.getCanvas().getBoundingClientRect(); if (m.isMoving()) return null;
           for (const f of m.queryRenderedFeatures({ layers: ["c-dot"] })) { const q = m.project(f.geometry.coordinates), p = { x: q.x + k.left, y: q.y + k.top };
@@ -352,6 +352,11 @@ if (chromium) {
       await page.fill("#q", "strelvio");
       await page.click("[data-fix]");
       await page.click("a[data-hit=eventi]");
+      await page.waitForSelector("#evSel .evgo", { timeout: 10000 });   // every event has its page (02/01/2027): its card under the map first
+      assert.match(await page.locator("#evSel b").first().innerText(), /stelvio/i);
+      assert.match(await page.locator("#evSel a.pri").getAttribute("href"), /^\/eventi\/[a-z0-9-]+\/$/);
+      assert.equal(await page.locator("#evSel [data-evshare]").count(), 1);
+      await page.click("#evSel [data-evgo]");                            // and from there its row in the list
       await page.waitForSelector(".evk.hit", { timeout: 10000 });
       assert.match(await page.locator(".evk.hit h3").innerText(), /stelvio/i);
       assert.equal(await page.locator("#results").isHidden(), true);
