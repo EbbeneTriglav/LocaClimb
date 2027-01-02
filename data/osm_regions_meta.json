@@ -868,5 +868,15 @@
   ],
   "target": "china-guangxi",
   "builtAt": "2027-01-01"
+ },
+ "osm_passes_cn_qh.json": {
+  "bbox": [
+   98,
+   35,
+   103.1,
+   39
+  ],
+  "target": "china-qinghai",
+  "builtAt": "2027-01-02"
  }
 }
