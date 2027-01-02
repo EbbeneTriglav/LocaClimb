@@ -19,6 +19,8 @@ const FIREBASE_HOST = "locaride-ce1ad.firebaseapp.com";
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // a GPX shared to the app before its service worker is there (sw.js takeGpx): the ride builder opens and says to pick the file
+    if (url.pathname === "/apri-gpx") return new Response(null, { status: 303, headers: { Location: "/#/giro?gpx" } });
     if (url.pathname === "/api/meteo") return handleMeteo(request, ctx); // weather with fallback + cache (cf/meteo.js)
     if (url.pathname === "/api/ev") return handleEvent(request, env, ctx); // anonymous usage counts (cf/stats.js)
     if (url.pathname === "/api/px") return handlePixel(request, env, ctx); // views of the static pages, no script (cf/stats.js)

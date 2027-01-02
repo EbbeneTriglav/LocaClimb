@@ -36,6 +36,25 @@
       }
     }
   ],
+  "share_target": {
+    "action": "./apri-gpx",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "gpx",
+          "accept": [
+            "application/gpx+xml",
+            "application/xml",
+            "text/xml",
+            "application/octet-stream",
+            ".gpx"
+          ]
+        }
+      ]
+    }
+  },
   "launch_handler": {
     "client_mode": [
       "navigate-existing",

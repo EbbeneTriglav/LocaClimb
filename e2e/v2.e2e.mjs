@@ -261,7 +261,7 @@ if (chromium) {
       await page.goto(BASE_URL + "#/mappa");
       await page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot"), null, { timeout: 45000 });
       const cam = () => page.evaluate(() => { const c = window.__map.getCenter(); return [c.lng, c.lat, window.__map.getZoom(), window.__map.getPitch()].map((x) => +x.toFixed(2)); });
-      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=135", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
+      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=136", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
       const dot = async (other) => {   // a dot with nothing of the app on top of it
         const at = await page.waitForFunction((other) => { const m = window.__map, k = m.getCanvas().getBoundingClientRect(); if (m.isMoving()) return null;
           for (const f of m.queryRenderedFeatures({ layers: ["c-dot"] })) { const q = m.project(f.geometry.coordinates), p = { x: q.x + k.left, y: q.y + k.top };
@@ -870,14 +870,41 @@ if (chromium) {
       await open({ name: "x.gpx", mimeType: "application/gpx+xml", buffer: Buffer.from("niente") });
       await p.waitForFunction(() => /non trovo una traccia/.test(document.body.innerText));
       await open(file);
+      await p.waitForSelector("[data-gs]"); assert.equal(await p.locator("[data-gs]").count(), 5); assert.equal(await p.locator('[data-gs][aria-pressed="true"]').getAttribute("data-gs"), "bici");
+      await p.click('[data-gs="gravel"]');
       const shown = () => p.waitForFunction(() => { const t = document.querySelector("#panel").innerText; return /Domenica sul lago/.test(t) && /22,2/.test(t) && /\b600\b/.test(t) && !document.querySelector("#panel .stops"); }, null, { timeout: 20000 });
-      await shown(); await p.reload(); await p.waitForSelector("#gedit", { timeout: 45000 }); await shown();
+      await shown(); assert.equal(await p.locator('[data-sport="gravel"]').getAttribute("aria-pressed"), "true"); await p.reload(); await p.waitForSelector("#gedit", { timeout: 45000 }); await shown();
       assert.equal(asked, 0, "the file's line is not routed again");
       const req = p.waitForRequest((r) => /brouter\?/.test(r.url()), { timeout: 20000 });
       await p.evaluate(() => document.querySelector("#gedit").click()); await p.click("#askYes");
       await p.waitForSelector("#panel .stops", { timeout: 20000 });
       await p.waitForFunction(() => !document.querySelector("#gedit")); await req;                       // editing asks the router
       assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  });
+}
+
+/* Android, "Condividi" on a GPX -> LocaRide (Rick 02/01/2027): the browser sends the file as a form to ./apri-gpx, sw.js takes it */
+if (chromium) {
+  test("giro: a GPX shared from another app opens through the service worker, once", { timeout: 90000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });
+      await ctx.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+      const p = await ctx.newPage(), errors = []; p.on("pageerror", (e) => errors.push(e.message));
+      await p.goto(BASE_URL + "#/giro"); await p.waitForSelector("#gopen", { timeout: 45000 });
+      await p.evaluate(async () => { await navigator.serviceWorker.register("./sw.js"); await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise((r) => navigator.serviceWorker.addEventListener("controllerchange", r, { once: true })); });
+      const share = () => p.evaluate(() => {
+        const pts = Array.from({ length: 60 }, (_, i) => `<trkpt lat="${(46 + i * 0.001).toFixed(5)}" lon="11"><ele>${500 + i}</ele></trkpt>`).join(""), dt = new DataTransfer();
+        dt.items.add(new File([`<gpx><trk><name>Da un'altra app</name><type>hiking</type><trkseg>${pts}</trkseg></trk></gpx>`], "x.gpx"));
+        const f = document.createElement("form"); f.method = "POST"; f.action = "./apri-gpx"; f.enctype = "multipart/form-data"; const i = document.createElement("input"); i.type = "file"; i.name = "gpx"; i.files = dt.files; f.append(i); document.body.append(f); f.submit();
+      });
+      await Promise.all([p.waitForNavigation(), share()]);
+      await p.waitForSelector("[data-gs]", { timeout: 45000 }); assert.equal(await p.locator('[data-gs][aria-pressed="true"]').getAttribute("data-gs"), "escursione", "the file says so");
+      await p.click('[data-gs="escursione"]'); await p.waitForFunction(() => /Da un'altra app/.test(document.querySelector("#panel").innerText), null, { timeout: 20000 });
+      assert.equal(new URL(p.url()).hash, "#/giro"); await p.reload(); await p.waitForSelector("#gedit", { timeout: 45000 }); await p.waitForTimeout(500);
+      assert.equal(await p.locator("[data-gs]").count(), 0, "not asked again"); assert.deepEqual(errors, []);
     } finally { await browser.close(); }
   });
 }

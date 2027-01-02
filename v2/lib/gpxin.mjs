@@ -2,9 +2,9 @@
  * gpxin.mjs - a GPX file opened as a ride (Rick 02/01/2027: "like Garmin Connect"). Text only, no DOM: a file from outside is never
  * trusted with more. The line stays the file's own, it is not routed again. Pure, tested in test/v2-gpxin.test.mjs.
  */
-import { havKm } from "./climb.mjs?v=135";
-import { cumKm, trackKm, fitTrack } from "./route.mjs?v=135";
-import { gpxTrack } from "./group.mjs?v=135";
+import { havKm } from "./climb.mjs?v=136";
+import { cumKm, trackKm, fitTrack } from "./route.mjs?v=136";
+import { gpxTrack } from "./group.mjs?v=136";
 
 export const MAX_FILE = 25e6, MAX_PTS = 12000, NEAR_KM = 1;
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
@@ -24,6 +24,12 @@ export function gpxRides(text, file = "") {
     if (z && havKm(z[0], z[1], p.track[0][0], p.track[0][1]) <= NEAR_KM) { l.track = l.track.concat(p.track); l.joined = true; } else rides.push({ ...p });
   }
   return rides.map((r) => ({ name: (r.joined && fallback) || r.name || fallback || "Giro", track: fitTrack(r.track, MAX_PTS), km: trackKm(r.track) })).filter((r) => r.km > 0.05);
+}
+/* the activity the recorder wrote (<type>: Garmin in words, Strava also as a number) -> a key of SPORTS, "" when it says nothing */
+export function sportIn(text) {
+  const t = clean((/<trk\b[\s\S]*?<type>([\s\S]*?)<\/type>/.exec(String(text || "").slice(0, 200000)) || [])[1]).toLowerCase().replace(/[\s-]+/g, "_");
+  if (!t) return "";
+  return /gravel|mountain_bik|mtb|cyclocross/.test(t) ? "gravel" : /hik|trek|mountaineering|^4$/.test(t) ? "escursione" : /walk|^10$/.test(t) ? "cammino" : /run|^9$/.test(t) ? "corsa" : /cycl|bik|ride|^1$/.test(t) ? "bici" : "";
 }
 /* most points carry a height: the file's own are used */
 export function hasHeights(track) { return track.filter((q) => q[2] != null).length >= track.length / 2 && track.some((q) => q[2]); }
