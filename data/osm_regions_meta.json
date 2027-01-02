@@ -888,5 +888,15 @@
   ],
   "target": "saudi-arabia",
   "builtAt": "2027-01-02"
+ },
+ "osm_passes_ht.json": {
+  "bbox": [
+   -74.6,
+   17.9,
+   -71.6,
+   20.2
+  ],
+  "target": "haiti",
+  "builtAt": "2027-01-02"
  }
 }
