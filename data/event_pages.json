@@ -137,11 +137,10 @@
     },
     "giro2027-t12": {
       "race": "Giro d'Italia 2027", "stage": 12, "hook": "Passo dei Due Santi da Zeri", "from": "Montecatini Terme", "to": "Zeri (Passo dei Due Santi)", "km": 173,
-      "say": "Si arriva in salita al Passo dei Due Santi, agli impianti di Zum Zeri, con punte del 13%. Prima si attraversano Garfagnana e Lunigiana, passando da Carpinelli e Mistadella.",
-      "ride": "Mistadella da Pontremoli e poi i Due Santi sono già una giornata piena: quasi 17 km di salita, con pendenze dure nella seconda.",
+      "say": "Si arriva in salita al Passo dei Due Santi, agli impianti di Zum Zeri, con punte del 13%. Prima si attraversano Garfagnana e Lunigiana, passando dalla Foce dei Carpinelli e da Pontremoli.",
+      "ride": "Da Pontremoli a Zeri la strada sale a gradini per 17 km, poi cominciano gli 8,7 km duri fino ai Due Santi: insieme sono già una bella giornata.",
       "climbs": [
         {"id": "osm-1449319916", "name": "Foce dei Carpinelli", "side": "Da Castelnuovo di Garfagnana", "likely": true},
-        {"id": "osm-402495904", "side": "Da Pontremoli", "likely": true},
         {"id": "osm-563870587", "side": "Da Zeri", "race": {"km": 8.7, "pct": 8.7}}
       ],
       "sources": [["Cyclingnews", "https://www.cyclingnews.com/pro-cycling/racing/giro-d-italia-2027-route-a-comprehensive-guide-to-all-21-stages/"], ["Domestique", "https://www.domestiquecycling.com/en/features/giro-ditalia-2027-route-stage-by-stage-guide/"], ["OA Sport", "https://www.oasport.it/2026/11/tutte-le-salite-del-giro-ditalia-e-le-pendenze-doppia-scalata-al-mortirolo-torna-lo-zoncolan-definita-la-cima-coppi/amp/"]],
@@ -166,7 +165,7 @@
       "say": "Tanta pianura e quattro salite brevi: Vigolo Vattaro e Bieno nella prima parte, Montaner e Castello di Caneva verso il traguardo di Sacile.",
       "ride": "Vigolo Vattaro si fa partendo da Trento, anche in un pomeriggio. Montaner e Castello di Caneva stanno sulle colline sopra Sacile e si uniscono in un giro corto.",
       "climbs": [
-        {"id": "osm-rt4601185x1119633", "side": "Da Villazzano", "likely": true},
+        {"id": "osm-rt4601185x1119633", "note": "Dai chilometri del profilo la corsa sale quasi di sicuro da Mattarello, un versante che non abbiamo ancora misurato."},
         {"id": "osm-rt4608691x1155650", "side": "Da Villa", "likely": true},
         {"id": "x-montaner", "side": "Da Sarmede", "likely": true},
         {"id": "x-castello-di-caneva", "side": "Da Càneva", "likely": true}

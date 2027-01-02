@@ -1,5 +1,5 @@
 {
-  "_comment": "The whole course of an event in GPX (human). Key = the event's id in road_events.json. site, url, what: the page of who publishes it, linked and never copied here. giro: a ride of ours (data/giri) on the same course, written as percorso.gpx. checked: the day the page was opened. Only whole courses: the climbs alone are already in salite.gpx.",
+  "_comment": "The whole course of an event in GPX (human). Key = the event's id in road_events.json. site, url, what: the page of who publishes it, linked and never copied here. giro: a ride of ours (data/giri) on the same course, written as percorso.gpx. checked: the day the page was opened. Only whole courses: the climbs alone are already in salite.gpx. track: a course we rebuilt ourselves (data/event_tracks/<id>.json, BRouter on OpenStreetMap roads), said to be indicative: \"profilo\" = through every town and km mark of the organiser's published profile, \"salite\" = through the official climbs at their published km.",
   "checked": "2027-01-02",
   "routes": {
     "strade-bianche-2027": {"site": "CyclingStage", "url": "https://www.cyclingstage.com/gpx-2026-pro-cycling-races", "what": "percorso del 2026"},
@@ -19,6 +19,18 @@
     "galibier-challenge-2027": {"site": "intervals.icu", "url": "https://www.intervals.icu/events/12639/", "what": "113 km"},
     "marcialonga-cycling-2027": {"giro": "marcialonga-cycling-craft"},
     "sellaronda-2027-06": {"giro": "sellaronda-bike-tour-in-senso-orario", "what": "i quattro passi in senso orario, da Selva di Val Gardena"},
-    "sellaronda-2027-09": {"giro": "sellaronda-bike-tour-in-senso-orario", "what": "i quattro passi in senso orario, da Selva di Val Gardena"}
+    "sellaronda-2027-09": {"giro": "sellaronda-bike-tour-in-senso-orario", "what": "i quattro passi in senso orario, da Selva di Val Gardena"},
+    "giro2027-t11": {"track": "profilo"},
+    "giro2027-t12": {"track": "profilo"},
+    "giro2027-t14": {"track": "profilo"},
+    "giro2027-t16": {"track": "profilo"},
+    "giro2027-t18": {"track": "profilo"},
+    "giro2027-t19": {"track": "profilo"},
+    "giro2027-t20": {"track": "profilo"},
+    "giro2027-t5": {"track": "profilo"},
+    "giro2027-t7": {"track": "profilo"},
+    "giro2027-t9": {"track": "profilo"},
+    "tour2027-t18": {"track": "salite"},
+    "tour2027-t19": {"track": "salite"}
   }
 }

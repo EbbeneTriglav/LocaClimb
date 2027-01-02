@@ -90,8 +90,9 @@ document.querySelectorAll("[data-share]").forEach(function (b) {
    route = { url, file, text }; null when nobody has published it yet */
 export function courseOf(ev, k, ride) {
   if (!k) return null;
-  const what = k.what ? `${k.what}. ` : "";
-  return ride ? { url: `/eventi/${ev.page}/percorso.gpx`, file: true, text: `${what ? what[0].toUpperCase() + what.slice(1) : ""}Traccia di LocaRide, ${it1(ride.calcolo.km)} km e +${intIt(ride.calcolo.disl)} m, calcolata sulle strade di OpenStreetMap: può scostarsi di poco dal percorso ufficiale.` }
+  const what = k.what ? `${k.what}. ` : "", file = `/eventi/${ev.page}/percorso.gpx`;
+  if (k.track) return { url: file, file: true, text: `Traccia indicativa di LocaRide, ${it1(ride.km)} km e +${intIt(ride.up)} m dal centro del paese di partenza. ${k.track === "profilo" ? "Passa dai paesi e dalle salite del profilo ufficiale" : "Passa dalle salite ufficiali, ai chilometri pubblicati"}; le strade tra un punto e l'altro le ha scelte il nostro calcolo, quindi può scostarsi dal percorso di gara.` };
+  return ride ? { url: file, file: true, text: `${what ? what[0].toUpperCase() + what.slice(1) : ""}Traccia di LocaRide, ${it1(ride.calcolo.km)} km e +${intIt(ride.calcolo.disl)} m, calcolata sulle strade di OpenStreetMap: può scostarsi di poco dal percorso ufficiale.` }
     : { url: k.url, text: `${what ? `${k.site}, ${what}` : `${k.site}. `}Prima di partire confrontalo con il percorso ufficiale del ${ev.date.slice(0, 4)}.` };
 }
 const routeTop = (route) => (!route ? "" : ` <a class="gpx" href="${esc(route.url)}"${route.file ? " download" : ' rel="nofollow"'}>GPX del percorso intero</a>`);

@@ -59,9 +59,9 @@ export function buildPages() {
     const at = pages.indexOf(p), alike = (o) => o !== p && (p.def.auto ? o.def.auto && o.ev.type === p.ev.type : p.def.stage ? o.def.race === p.def.race : !o.def.stage && !o.def.auto);
     const others = pages.filter(alike).sort((a, b) => (p.def.auto ? Math.abs(pages.indexOf(a) - at) - Math.abs(pages.indexOf(b) - at) : 0)).slice(0, p.def.auto ? 6 : 99).sort((a, b) => pages.indexOf(a) - pages.indexOf(b))
       .map((o) => ({ page: o.ev.page, name: mainName(o.def), way: o.def.auto ? longDate(o.ev.date) : `${o.def.from} - ${o.def.to}` }));
-    const facts = cardFacts(p.ev, p.def, p.cs), card = { facts, file: cardFile(p.ev.page, facts) }, k = courses[p.ev.id], ours = k && k.giro ? giri.find((g) => g.id === k.giro) : null;
-    if (k && k.giro && !ours) throw new Error(`${p.ev.id}: ride ${k.giro} not found`);
-    const course = ours ? gpxOf(mainName(p.def), [{ name: mainName(p.def), pts: read(`data/giri/tracce/${ours.id}.json`).t }]) : "";
+    const facts = cardFacts(p.ev, p.def, p.cs), card = { facts, file: cardFile(p.ev.page, facts) }, k = courses[p.ev.id], ours = k && k.giro ? giri.find((g) => g.id === k.giro) : k && k.track ? read(`data/event_tracks/${p.ev.id}.json`) : null;
+    if (k && (k.giro || k.track) && !ours) throw new Error(`${p.ev.id}: ${k.giro ? `ride ${k.giro}` : "track"} not found`);
+    const course = ours ? gpxOf(mainName(p.def), [{ name: mainName(p.def), pts: ours.t || read(`data/giri/tracce/${ours.id}.json`).t }]) : "";
     return { ...p, card, course, gpx: tracks.length ? gpxOf(`${mainName(p.def)}: le salite`, tracks) : "", html: eventPage(p.ev, p.def, p.cs, { rides: near, gpx: tracks.length ? "salite.gpx" : "", others, route: courseOf(p.ev, k, ours), image: fs.existsSync(path.join(ROOT, "og", card.file)) ? `/og/${card.file}` : "" }) };
   });
 }
