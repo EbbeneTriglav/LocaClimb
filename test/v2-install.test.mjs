@@ -66,6 +66,18 @@ test("sw.js: pages and unversioned code always fresh; versioned files and vendor
   assert.equal(fresh("/data/osm_index.json"), false);
 });
 
+test("a GPX shared from another Android app: the manifest and sw.js agree, the file is kept, the ride builder opens whatever happens", async () => {
+  const m = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8")).share_target, on = {}, kept = [];
+  const ctx = { self: { addEventListener: (k, f) => { on[k] = f; }, location: { origin: "https://locaride.app" }, registration: { scope: "https://locaride.app/" } }, caches: { open: async () => ({ put: async (k, r) => { kept.push([k, r]); } }) }, URL, Response };
+  vm.runInNewContext(readFileSync(new URL("../sw.js", import.meta.url), "utf8"), ctx);
+  const share = async (body) => { let r; on.fetch({ request: new Request(new URL(m.action, "https://locaride.app/"), { method: m.method, body }), respondWith: (x) => { r = x; } }); return r; };
+  const f = new FormData(); f.append(m.params.files[0].name, new File(["<gpx/>"], "giro è.gpx"));
+  const r = await share(f); assert.equal(r.status, 303); assert.equal(r.headers.get("location"), "https://locaride.app/#/giro?gpx");
+  assert.equal(kept[0][0], "https://locaride.app/gpx-condiviso"); assert.equal(await kept[0][1].text(), "<gpx/>"); assert.equal(decodeURIComponent(kept[0][1].headers.get("x-name")), "giro è.gpx");
+  assert.equal((await share("x")).status, 303); assert.equal(kept.length, 1);
+  let other = false; on.fetch({ request: new Request("https://locaride.app/api/live/x", { method: "POST", body: "x" }), respondWith: () => { other = true; } }); assert.equal(other, false, "every other POST goes straight to the network");
+});
+
 test("updates without reinstalling: a higher ?v= on the published page is a new release", () => {
   const page = (v) => `<script type="module" src="v2/app.mjs?v=${v}"></script>`;
   assert.equal(releaseOf(page(56)), 56);

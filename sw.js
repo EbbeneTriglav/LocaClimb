@@ -64,8 +64,22 @@ function keep(req, res) {
   }).catch(function () {});
 }
 
+/* Android, app installata: "Condividi" su un GPX in un'altra app -> LocaRide (manifest.json, share_target).
+   Il file arriva qui come un modulo inviato: lo teniamo un attimo e apriamo il Giro, che lo prende e lo cancella
+   (takeShared in v2/app.mjs). Qualunque cosa vada storta, il Giro si apre lo stesso. */
+function takeGpx(req) {
+  return req.formData().then(function (d) {
+    var f = d.get("gpx");
+    if (!f || !f.size) return;
+    return caches.open(CACHE).then(function (c) {
+      return c.put(new URL("gpx-condiviso", self.registration.scope).href, new Response(f, { headers: { "X-Name": encodeURIComponent(f.name || "giro.gpx") } }));
+    });
+  }).catch(function () {}).then(function () { return Response.redirect(new URL("./#/giro?gpx", self.registration.scope).href, 303); });
+}
+
 self.addEventListener("fetch", function (e) {
   var req = e.request;
+  if (req.method === "POST" && req.url === new URL("apri-gpx", self.registration.scope).href) return e.respondWith(takeGpx(req));
   if (req.method !== "GET") return;
 
   var url;

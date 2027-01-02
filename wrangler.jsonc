@@ -22,7 +22,7 @@
     "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "none",
-    "run_worker_first": ["/__/*", "/api/*"]
+    "run_worker_first": ["/__/*", "/api/*", "/apri-gpx"]
   },
   // Anonymous usage counts (cf/stats.js): the D1 database "locaride-stats" bound as STATS_DB (the table
   // is created on first use) plus the secret STATS_TOKEN for GET /api/stats, set in the dashboard and
