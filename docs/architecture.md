@@ -79,7 +79,10 @@ the directory is named in exactly two places — `DATA_DIR` in `js/state.js` and
 - `event_pages.json` (human) — the facts of each event page; `road_events.json` gives the page its address (`"page"`). `scripts/build_event_pages.mjs` writes
   `/eventi/` at every deploy, never committed. No `"stage"`: a one-day race; `"route"`: the year its climbs come from, until the new course is out.
   Every event of `road_events.json` has a `"page"`: with no entry here, `autoDef()` in `scripts/lib/seo-events.mjs` builds it from the event's own facts (granfondo, rides, road closures).
-  `"route_gpx"`: [name, link] of the page that offers the GPX of the whole course; we link it, never copy it. `/eventi/condividi.js` is the Share button.
+  `/eventi/condividi.js` is the Share button.
+- `event_routes.json` (human) — where the GPX of an event's whole course is: a page of others, linked and never copied, or a ride of ours (`"giro"`), written as `percorso.gpx`.
+- `og/` (generated, committed) — the picture a chat shows with the link of each event page, drawn by `scripts/build_event_images.mjs` (by hand, it needs Playwright).
+  The name holds a hash of its facts: when the event or its climb changes, the page goes back to the icon until the script runs again.
 - `"fixed": true` on a pass of `passes_data.js` — its sides are hand-made and the rebuild in `curated_overrides.json` is not used (Passo Pantani).
 - `far_tracks/` (human) — GPX tracks of ours for roads OpenStreetMap does not have as roads (`"gpx"` in `far_climbs.json`).
 - `far_climbs.json` (human) — famous climbs where no region is built (e.g. Willunga Hill): the OSM ways of each side.

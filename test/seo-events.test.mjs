@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { stageClimbs, cutRow, eventPage, eventsHub, kmBars, longDate, gpxOf } from "../scripts/lib/seo-events.mjs";
 import { SHARE_JS, autoDef, officialSite } from "../scripts/lib/seo-events.mjs";
 import { buildPages, cutTrack } from "../scripts/build_event_pages.mjs";
+import { cardFacts, cardFile, cardHtml } from "../scripts/lib/event-card.mjs";
 
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const row = (side, o = {}) => ({ side, km: 10, gain: 800, start: 400, top: 1200, avg: 8, hard: 11, profile: Array.from({ length: 61 }, (_, i) => 400 + i * 800 / 60), ...o });
@@ -125,4 +126,22 @@ test("written at every deploy, never committed, with the strict policy and its o
   assert.match(read("robots.txt"), /Sitemap: https:\/\/locaride\.app\/eventi\/sitemap\.xml/);
   const h = read("_headers"), csp = (p) => { const i = h.indexOf(`\n${p}\n`); assert.ok(i > 0, p); return h.slice(i).split("\n")[2].trim(); };
   assert.equal(csp("/eventi/*"), csp("/salite/*").replace("script-src ", "script-src 'self' "), "one script of ours, no inline ones");
+});
+
+test("the GPX of the whole course: others' is linked, ours is written, and both say what they are (Rick 02/01/2027)", () => {
+  const R = JSON.parse(read("data/event_routes.json")).routes, built = buildPages(), of = (id) => built.find((b) => b.ev.id === id);
+  for (const [id, r] of Object.entries(R)) { assert.ok(of(id), id); assert.ok(r.giro ? !r.url : /^https:\/\//.test(r.url) && r.site && r.what, id); }
+  for (const b of built) { const r = R[b.ev.id]; assert.equal(/GPX del percorso intero<\/a>/.test(b.html), !!r, b.ev.id); assert.equal(!!b.course, !!(r && r.giro), b.ev.id); }
+  const m = of("marcialonga-cycling-2027"); assert.match(m.html, /href="\/eventi\/marcialonga-cycling-2027\/percorso\.gpx" download/); assert.match(m.html, /Traccia di LocaRide, 133,6 km/); assert.ok((m.course.match(/<trkpt/g) || []).length > 300);
+  assert.match(of("etape-du-tour-2027").html, /href="https:\/\/www\.intervals\.icu\/events\/14332\/" rel="nofollow"/);
+});
+
+test("the picture of an event: the race's own side, or one of the sides and it says so; a changed day gives another file", () => {
+  const auto = { ...ev, type: "granfondo", name: "GF" }, d = def([{ id: "a", side: "Da Sud" }]), find = (id) => book[id] || null;
+  const known = cardFacts(ev, d, stageClimbs(d, find)), a = { ...autoDef({ ...auto, climbs: ["a"] }, find) }, open = cardFacts(auto, a, stageClimbs(a, find));
+  assert.equal(known.climb.side, "Da Sud"); assert.match(open.climb.side, /^Uno dei versanti: da /);
+  assert.match(cardFile("gf", open), /^gf-[0-9a-f]{8}\.jpg$/); assert.notEqual(cardFile("gf", open), cardFile("gf", { ...open, when: "domani" }));
+  assert.match(cardHtml(known, {}), /Passo &lt;A&gt;/);
+  const h = eventPage(ev, d, stageClimbs(d, find), { image: "/og/x.jpg" }); assert.match(h, /og:image" content="https:\/\/locaride\.app\/og\/x\.jpg"/); assert.match(h, /summary_large_image/);
+  assert.match(eventPage(ev, d, stageClimbs(d, find)), /og:image" content="https:\/\/locaride\.app\/icon-512\.png"/);
 });

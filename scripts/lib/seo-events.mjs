@@ -15,8 +15,8 @@ const intIt = (x) => Math.round(x).toLocaleString("it-IT", { useGrouping: "alway
 const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 const DAYS = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
 export function longDate(iso) { const [y, m, d] = iso.split("-").map(Number); return `${DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${d} ${MONTHS[m - 1]} ${y}`; }
-const lowerDa = (s) => String(s).replace(/^(Da|Dal|Dall|Dalla|Dallo|Dai|Dagli|Dalle|Versante)\b/, (m) => m.toLowerCase());
-const pctIt = (r) => (r.pct ? `${it1(r.km)} km al ${it1(r.pct)}%` : `${it1(r.km)} km`).replace(/al (8|11)(,|%)/, "all'$1$2");
+export const lowerDa = (s) => String(s).replace(/^(Da|Dal|Dall|Dalla|Dallo|Dai|Dagli|Dalle|Versante)\b/, (m) => m.toLowerCase());
+export const pctIt = (r) => (r.pct ? `${it1(r.km)} km al ${it1(r.pct)}%` : `${it1(r.km)} km`).replace(/al (8|11)(,|%)/, "all'$1$2");
 export const WKG = [2.5, 3, 4];
 
 /* only the kilometres of the race, when it joins our side half way up: part = [from km, to km]. Checked against the race's own figures
@@ -86,13 +86,22 @@ document.querySelectorAll("[data-share]").forEach(function (b) {
   });
 });
 `;
-/* the whole course: another site's track, linked and never copied here; "route_gpx": [name, url] in event_pages.json */
-const routeLine = (ev, def) => (def.route_gpx ? `<p>Il percorso intero${def.route ? ` del ${esc(def.route)}` : ""} in GPX: <a href="${esc(def.route_gpx[1])}" rel="nofollow">${esc(def.route_gpx[0])}</a>.</p>\n`
-  : def.auto ? (ev.type !== "bikeday" && officialSite(ev.url) ? `<p>Il percorso ufficiale, con la traccia quando c'è, è sul <a href="${esc(ev.url)}" rel="nofollow">sito dell'evento</a>.</p>\n` : "")
+/* the whole course (data/event_routes.json): another site's track, linked and never copied here, or a ride of ours on the same roads.
+   route = { url, file, text }; null when nobody has published it yet */
+export function courseOf(ev, k, ride) {
+  if (!k) return null;
+  const what = k.what ? `${k.what}. ` : "";
+  return ride ? { url: `/eventi/${ev.page}/percorso.gpx`, file: true, text: `${what ? what[0].toUpperCase() + what.slice(1) : ""}Traccia di LocaRide, ${it1(ride.calcolo.km)} km e +${intIt(ride.calcolo.disl)} m, calcolata sulle strade di OpenStreetMap: può scostarsi di poco dal percorso ufficiale.` }
+    : { url: k.url, text: `${what ? `${k.site}, ${what}` : `${k.site}. `}Prima di partire confrontalo con il percorso ufficiale del ${ev.date.slice(0, 4)}.` };
+}
+const routeTop = (route) => (!route ? "" : ` <a class="gpx" href="${esc(route.url)}"${route.file ? " download" : ' rel="nofollow"'}>GPX del percorso intero</a>`);
+const routeText = (route) => (!route ? "" : `<p><small>GPX del percorso intero: ${esc(route.text)}</small></p>\n`);
+const noRoute = (ev, def, route) => (route ? "" : ev.type === "bikeday" ? "<p>Si pedala sulle strade di queste salite: le tracce sono nel GPX delle salite.</p>\n"
+  : def.auto ? (officialSite(ev.url) ? `<p>Il percorso ufficiale, con la traccia quando c'è, è sul <a href="${esc(ev.url)}" rel="nofollow">sito dell'evento</a>.</p>\n` : "")
     : "<p><small>Non abbiamo ancora trovato la traccia GPX del percorso intero: appena esce la mettiamo qui.</small></p>\n");
 
-/* one page. ev: the event (road_events.json); def: its entry in event_pages.json; cs: stageClimbs(); rides: [{ name, url }]; gpx: file name or "" */
-export function eventPage(ev, def, cs, { rides = [], gpx = "", others = [] } = {}) {
+/* one page. ev: the event (road_events.json); def: its entry in event_pages.json; cs: stageClimbs(); rides: [{ name, url }]; gpx: file name or ""; route: the whole course; image: address of its card (event-card.mjs) or "" */
+export function eventPage(ev, def, cs, { rides = [], gpx = "", others = [], route = null, image = "" } = {}) {
   const url = `${SITE}/eventi/${ev.page}/`, name = mainName(def), way = def.auto ? ev.where || "" : `${def.from} - ${def.to}`, when = longDate(ev.date) + (ev.end && ev.end !== ev.date ? ` - ${longDate(ev.end)}` : "");
   const uniq = [...new Set(cs.map((c) => c.name))], tot = cs.reduce((n, c) => n + c.rows.length, 0), bars = tot <= 14;   // many climbs, all their sides: the numbers, without the drawings
   const title = def.auto ? `${name} ${/20\d\d/.test(name) ? "" : ev.date.slice(0, 4)}: le salite`.replace(" :", ":") + " | LocaRide" : `${name}: ${def.hook} in bici | LocaRide`;
@@ -124,10 +133,10 @@ ${c.known && c.rows[0].part ? `<p>Il tratto della corsa: dal km ${esc(it1(c.rows
 ${way ? `<p class="way">${esc(way)}</p>` : ""}
 <p class="lead">${esc(def.say)}</p>
 ${def.route ? `<p><small>Il percorso del ${esc(ev.date.slice(0, 4))} non è ancora uscito: salite, ordine e numeri sono quelli del ${esc(def.route)}.</small></p>\n` : ""}<a class="cta" href="/#/eventi?e=${esc(encodeURIComponent(ev.id))}">Vedi le salite sulla mappa</a>
-<p class="acts">${shareButton(`${name}: le salite`)}${def.auto ? ` <a class="gpx" href="${esc(ev.url)}" rel="nofollow">${officialSite(ev.url) ? "Sito dell'evento" : "Fonte"}</a>` : ""}</p>
-${list}
+<p class="acts">${shareButton(`${name}: le salite`)}${def.auto ? ` <a class="gpx" href="${esc(ev.url)}" rel="nofollow">${officialSite(ev.url) ? "Sito dell'evento" : "Fonte"}</a>` : ""}${routeTop(route)}</p>
+${routeText(route)}${list}
 ${times}
-${def.auto ? "" : `<h2>Pedalarla anche tu</h2>\n<p>${esc(def.ride)}</p>\n`}${known.length > 1 && !def.auto ? `<p>Le salite con il versante noto fanno insieme ${esc(intIt(gain))} metri di dislivello${def.up ? `, sui ${esc(intIt(def.up))} della ${def.stage ? "tappa" : "corsa"}` : ""}.</p>\n` : ""}${gpx ? `<p><a class="gpx" href="/eventi/${esc(ev.page)}/${esc(gpx)}" download>Scarica le salite in GPX</a><br><small>${def.auto ? "Una traccia per ogni versante: non è il percorso dell'evento." : "Solo le salite con il versante noto, una traccia per ognuna: non è il percorso della corsa."}</small></p>\n` : ""}${routeLine(ev, def)}${rides.length ? `<p>Giri già pronti che passano di qui:</p>\n<ul class="list">${rides.map((r) => `<li><a href="${esc(r.url)}">${esc(r.name)}</a></li>`).join("")}</ul>\n` : ""}${def.auto ? "" : `<h2>Strade chiuse ${esc(longDate(ev.date).replace(/ \d{4}$/, ""))}</h2>
+${def.auto ? "" : `<h2>Pedalarla anche tu</h2>\n<p>${esc(def.ride)}</p>\n`}${known.length > 1 && !def.auto ? `<p>Le salite con il versante noto fanno insieme ${esc(intIt(gain))} metri di dislivello${def.up ? `, sui ${esc(intIt(def.up))} della ${def.stage ? "tappa" : "corsa"}` : ""}.</p>\n` : ""}${gpx ? `<p><a class="gpx" href="/eventi/${esc(ev.page)}/${esc(gpx)}" download>Scarica le salite in GPX</a><br><small>${def.auto ? "Una traccia per ogni versante: non è il percorso dell'evento." : "Solo le salite con il versante noto, una traccia per ognuna: non è il percorso della corsa."}</small></p>\n` : ""}${noRoute(ev, def, route)}${rides.length ? `<p>Giri già pronti che passano di qui:</p>\n<ul class="list">${rides.map((r) => `<li><a href="${esc(r.url)}">${esc(r.name)}</a></li>`).join("")}</ul>\n` : ""}${def.auto ? "" : `<h2>Strade chiuse ${esc(longDate(ev.date).replace(/ \d{4}$/, ""))}</h2>
 <p>Al passaggio della corsa le strade si chiudono, di solito qualche ora prima. Gli orari escono nelle ordinanze dei comuni a ridosso della gara: se vuoi salire in bici a vedere la ${def.stage ? "tappa" : "corsa"}, controlla lì e parti presto.</p>
 `}<h2>Salita per salita</h2>
 ${def.auto && cs.some((c) => c.rows.length > 1) ? "<p>Da che lato si sale lo dice il percorso dell'evento: ecco tutti i versanti.</p>\n" : ""}${known.length || bars ? gradeKey() : ""}
@@ -135,7 +144,7 @@ ${firsts.map(detail).join("\n")}
 ${others.length ? `<h2>${def.auto ? "Altri eventi" : def.stage ? "Altre tappe" : "Altre classiche"}</h2>\n<ul class="list">${others.map((o) => `<li><a href="/eventi/${esc(o.page)}/">${esc(o.name)}</a> <small>${esc(o.way)}</small></li>`).join("")}</ul>\n` : ""}<p><a href="/eventi/">Tutte le gare e gli eventi</a></p>\n<p><small>${def.auto ? "Fonte per data, percorso e salite" : `Fonti per ${def.stage ? "tappa" : "percorso"}, distanza e salite`}: ${def.sources.map(([n, u]) => `<a href="${esc(u)}" rel="nofollow">${esc(n)}</a>`).join(", ")}.${def.checked ? ` Verificato il ${esc(def.checked.split("-").reverse().map(Number).join("/"))}.` : " Prima di partire controlla data e percorso sul sito dell'evento."} Pagina indipendente: LocaRide non è legata agli organizzatori.</small></p>`;
   const jsonld = { "@context": "https://schema.org", "@type": "SportsEvent", name: way && !def.auto ? `${name}: ${way}` : name, description, url, startDate: ev.date, endDate: ev.end || ev.date, sport: "Ciclismo su strada",
     eventStatus: "https://schema.org/EventScheduled", location: { "@type": "Place", name: way || uniq[0], address: def.from || ev.where || uniq[0] }, ...(def.stage ? { superEvent: { "@type": "SportsEvent", name: def.race } } : {}) };
-  return shell({ title, description, canonical: url, body, jsonld, css: "/eventi/eventi.css", nav: ` <a href="/eventi/">Eventi</a>`, script: "/eventi/condividi.js" });
+  return shell({ title, description, canonical: url, body, jsonld, css: "/eventi/eventi.css", nav: ` <a href="/eventi/">Eventi</a>`, script: "/eventi/condividi.js", image });
 }
 
 const HUB_AUTO = { granfondo: "Granfondo", randonnee: "Randonnée", bikeday: "Strade chiuse ai veicoli", chiusura: "Strade chiuse ai veicoli" };

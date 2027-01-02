@@ -148,7 +148,7 @@ function pixel(canonical) {
 }
 
 /* css, nav: what only some pages add (the events: a sheet of their own and the link to the other events) */
-export function shell({ title, description, canonical, body, jsonld, css = "", nav = "", script = "" }) {
+export function shell({ title, description, canonical, body, jsonld, css = "", nav = "", script = "", image = "" }) {
   return `<!doctype html>
 <html lang="it">
 <head>
@@ -163,7 +163,7 @@ export function shell({ title, description, canonical, body, jsonld, css = "", n
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:image" content="${SITE}/icon-512.png">
+<meta property="og:image" content="${SITE}${esc(image || "/icon-512.png")}">${image ? '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">' : ""}
 <meta name="theme-color" content="#0d1014">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>\n` : ""}<link rel="stylesheet" href="/salite/salite.css">${css ? `
