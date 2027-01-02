@@ -10,8 +10,8 @@
  *   est = minutes guessed for a train that is in no timetable of ours, until the rider writes its hours.
  *   st: the place is a station (the journey ends on its platform, nobody rides the last kilometres).
  */
-import { havKm } from "./climb.mjs?v=133";
-import { itinView, rides, worth, known, BUFFER_MIN } from "./transit.mjs?v=133";
+import { havKm } from "./climb.mjs?v=134";
+import { itinView, rides, worth, known, BUFFER_MIN } from "./transit.mjs?v=134";
 
 export const MODES = ["bike", "train", "bus", "own"];
 const CODE = { bike: "b", train: "t", bus: "u", own: "o" }, MODE = { b: "bike", t: "train", u: "bus", o: "own" };

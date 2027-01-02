@@ -148,7 +148,7 @@ function pixel(canonical) {
 }
 
 /* css, nav: what only some pages add (the events: a sheet of their own and the link to the other events) */
-export function shell({ title, description, canonical, body, jsonld, css = "", nav = "" }) {
+export function shell({ title, description, canonical, body, jsonld, css = "", nav = "", script = "" }) {
   return `<!doctype html>
 <html lang="it">
 <head>
@@ -175,7 +175,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 ${body}
 </main>
 <footer>Dati delle strade © <a href="https://www.openstreetmap.org/copyright">contributori di OpenStreetMap</a> (ODbL). Quote da modelli del terreno, numeri calcolati da LocaRide: possono differire dai cartelli. <a href="/privacy">Privacy</a>${pixel(canonical)}</footer>
-</body>
+${script ? `<script src="${esc(script)}" defer></script>\n` : ""}</body>
 </html>
 `;
 }
