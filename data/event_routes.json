@@ -1,0 +1,24 @@
+{
+  "_comment": "The whole course of an event in GPX (human). Key = the event's id in road_events.json. site, url, what: the page of who publishes it, linked and never copied here. giro: a ride of ours (data/giri) on the same course, written as percorso.gpx. checked: the day the page was opened. Only whole courses: the climbs alone are already in salite.gpx.",
+  "checked": "2027-01-02",
+  "routes": {
+    "strade-bianche-2027": {"site": "CyclingStage", "url": "https://www.cyclingstage.com/gpx-2026-pro-cycling-races", "what": "percorso del 2026"},
+    "milano-sanremo-2027": {"site": "CyclingStage", "url": "https://www.cyclingstage.com/gpx-2026-pro-cycling-races", "what": "percorso del 2026"},
+    "giro-fiandre-2027": {"site": "CyclingStage", "url": "https://www.cyclingstage.com/gpx-2026-pro-cycling-races", "what": "percorso del 2026"},
+    "amstel-gold-race-2027": {"site": "CyclingStage", "url": "https://www.cyclingstage.com/gpx-2026-pro-cycling-races", "what": "percorso del 2026"},
+    "liegi-bastogne-liegi-2027": {"site": "CyclingStage", "url": "https://www.cyclingstage.com/gpx-2026-pro-cycling-races", "what": "percorso del 2026"},
+    "tour2027-t11": {"site": "intervals.icu", "url": "https://www.intervals.icu/events/14332/", "what": "152 km, la traccia dell'Étape du Tour 2027, che si corre sulle strade di questa tappa"},
+    "etape-du-tour-2027": {"site": "intervals.icu", "url": "https://www.intervals.icu/events/14332/", "what": "152 km, percorso del 2027"},
+    "nove-colli-2027": {"site": "Nove Colli", "url": "https://www.novecolli.it/en-GB/event/2026-gpx", "what": "percorsi lungo e medio del 2026, pubblicati dall'organizzazione"},
+    "oetztaler-2027": {"site": "Ötztaler Radmarathon", "url": "https://www.oetztaler-radmarathon.com/race-track", "what": "pubblicato dall'organizzazione"},
+    "maratona-dles-dolomites-2027": {"site": "intervals.icu", "url": "https://www.intervals.icu/events/12718/", "what": "percorso Maratona, 139 km"},
+    "cinque-terre-gf-2027": {"site": "intervals.icu", "url": "https://www.intervals.icu/events/14173/", "what": "percorso granfondo, 120 km"},
+    "sportful-dolomiti-race-2027": {"site": "intervals.icu", "url": "https://www.intervals.icu/events/12717/", "what": "percorso lungo del 2025, 204 km"},
+    "fausto-coppi-2027": {"site": "intervals.icu", "url": "https://www.intervals.icu/events/13388/", "what": "edizione 2025 con il Colle di Sampeyre, 171 km"},
+    "gf-livigno-2027": {"site": "intervals.icu", "url": "https://www.intervals.icu/events/14770/", "what": "percorso lungo, 167 km"},
+    "galibier-challenge-2027": {"site": "intervals.icu", "url": "https://www.intervals.icu/events/12639/", "what": "113 km"},
+    "marcialonga-cycling-2027": {"giro": "marcialonga-cycling-craft"},
+    "sellaronda-2027-06": {"giro": "sellaronda-bike-tour-in-senso-orario", "what": "i quattro passi in senso orario, da Selva di Val Gardena"},
+    "sellaronda-2027-09": {"giro": "sellaronda-bike-tour-in-senso-orario", "what": "i quattro passi in senso orario, da Selva di Val Gardena"}
+  }
+}

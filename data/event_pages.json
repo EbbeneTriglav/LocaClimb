@@ -408,7 +408,7 @@
       "checked": "2027-01-01"
     },
     "strade-bianche-2027": {
-      "race": "Strade Bianche 2027", "hook": "Sante Marie, Colle Pinzuto e Le Tolfe", "from": "Siena", "to": "Siena", "km": 203, "route": 2026, "route_gpx": ["CyclingStage", "https://www.cyclingstage.com/gpx-2026-pro-cycling-races"],
+      "race": "Strade Bianche 2027", "hook": "Sante Marie, Colle Pinzuto e Le Tolfe", "from": "Siena", "to": "Siena", "km": 203, "route": 2026,
       "say": "Apre la primavera delle classiche: circa 64 km di sterrato tra le Crete Senesi e arrivo in Piazza del Campo. Non ci sono salite lunghe, ma strappi cattivi uno dopo l'altro. Colle Pinzuto e Le Tolfe si fanno due volte, poi resta Via Santa Caterina.",
       "ride": "Gli sterrati sono aperti tutto l'anno e si fanno bene con gomme da 32 in su. Se hai poco tempo, parti da Siena e prova solo il finale: Colle Pinzuto, Le Tolfe e Via Santa Caterina. Monte Sante Marie è il settore più duro, portati l'acqua.",
       "climbs": [
@@ -425,7 +425,7 @@
       "checked": "2027-01-01"
     },
     "milano-sanremo-2027": {
-      "race": "Milano-Sanremo 2027", "hook": "Cipressa e Poggio", "from": "Pavia", "to": "Sanremo", "km": 298, "route": 2026, "route_gpx": ["CyclingStage", "https://www.cyclingstage.com/gpx-2026-pro-cycling-races"],
+      "race": "Milano-Sanremo 2027", "hook": "Cipressa e Poggio", "from": "Pavia", "to": "Sanremo", "km": 298, "route": 2026,
       "say": "La classica più lunga, quasi 300 km, si decide negli ultimi 25. Dopo il Turchino e i tre Capi arrivano la Cipressa e il Poggio, che si scollina a 5,6 km da Via Roma.",
       "ride": "Capo Berta, Cipressa e Poggio sono tutti tra Diano Marina e Sanremo: con la ciclabile sul mare per il ritorno è un giro facile anche d'inverno. Nessuna salita è dura, è la velocità che fa male.",
       "climbs": [
@@ -440,7 +440,7 @@
       "checked": "2027-01-01"
     },
     "giro-fiandre-2027": {
-      "race": "Giro delle Fiandre 2027", "hook": "Kwaremont, Paterberg e Koppenberg", "from": "Anversa", "to": "Oudenaarde", "km": 271, "route": 2026, "route_gpx": ["CyclingStage", "https://www.cyclingstage.com/gpx-2026-pro-cycling-races"],
+      "race": "Giro delle Fiandre 2027", "hook": "Kwaremont, Paterberg e Koppenberg", "from": "Anversa", "to": "Oudenaarde", "km": 271, "route": 2026,
       "say": "Sedici muri, quasi tutti negli ultimi 140 km e molti in pavé. L'Oude Kwaremont si fa tre volte, il Paterberg due: l'ultima coppia finisce a 13 km da Oudenaarde.",
       "ride": "I muri stanno tutti nel raggio di pochi chilometri da Oudenaarde e si fanno in un giorno, ma non con la fretta: il pavé bagnato sul Koppenberg si sale spesso a piedi. Gomme larghe e pressione bassa.",
       "climbs": [
@@ -465,7 +465,7 @@
       "checked": "2027-01-01"
     },
     "amstel-gold-race-2027": {
-      "race": "Amstel Gold Race 2027", "hook": "Cauberg, Keutenberg ed Eyserbosweg", "from": "Maastricht", "to": "Valkenburg", "km": 257.2, "route": 2026, "route_gpx": ["CyclingStage", "https://www.cyclingstage.com/gpx-2026-pro-cycling-races"],
+      "race": "Amstel Gold Race 2027", "hook": "Cauberg, Keutenberg ed Eyserbosweg", "from": "Maastricht", "to": "Valkenburg", "km": 257.2, "route": 2026,
       "say": "Trentatré côte in 257 km, tutte corte e mai una pausa. Qui trovi le nove del finale, dal Gulperberg in poi: l'ultima è il Cauberg, a meno di 2 km dal traguardo.",
       "ride": "Il Limburgo olandese è perfetto per un fine settimana: strade strette, asfalto buono, cartelli per le bici ovunque. Da Valkenburg fai Cauberg, Keutenberg ed Eyserbosweg in meno di 60 km.",
       "climbs": [
@@ -503,7 +503,7 @@
       "checked": "2027-01-01"
     },
     "liegi-bastogne-liegi-2027": {
-      "race": "Liegi-Bastogne-Liegi 2027", "hook": "Redoute, Stockeu e Roche-aux-Faucons", "from": "Liegi", "to": "Liegi", "km": 259.5, "up": 4400, "route": 2026, "route_gpx": ["CyclingStage", "https://www.cyclingstage.com/gpx-2026-pro-cycling-races"],
+      "race": "Liegi-Bastogne-Liegi 2027", "hook": "Redoute, Stockeu e Roche-aux-Faucons", "from": "Liegi", "to": "Liegi", "km": 259.5, "up": 4400, "route": 2026,
       "say": "La più antica delle classiche, e la più dura delle Ardenne: 11 côte e quasi 4.400 metri di dislivello. Wanne, Stockeu e Haute-Levée arrivano di fila, poi la Redoute a 34 km dal traguardo e la Roche-aux-Faucons a 13.",
       "ride": "Stavelot è la base giusta: da lì Stockeu, Haute-Levée e Wanne sono a portata di mano. La Redoute, sopra Remouchamps, merita una visita a parte: cerca il tratto al 20% a metà.",
       "climbs": [
