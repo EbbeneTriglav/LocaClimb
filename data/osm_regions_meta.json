@@ -878,5 +878,15 @@
   ],
   "target": "china-qinghai",
   "builtAt": "2027-01-02"
+ },
+ "osm_passes_sa.json": {
+  "bbox": [
+   36,
+   16.3,
+   45,
+   29.5
+  ],
+  "target": "saudi-arabia",
+  "builtAt": "2027-01-02"
  }
 }
