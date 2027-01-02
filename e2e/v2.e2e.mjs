@@ -261,7 +261,7 @@ if (chromium) {
       await page.goto(BASE_URL + "#/mappa");
       await page.waitForFunction(() => window.__map && window.__map.getLayer("c-dot"), null, { timeout: 45000 });
       const cam = () => page.evaluate(() => { const c = window.__map.getCenter(); return [c.lng, c.lat, window.__map.getZoom(), window.__map.getPitch()].map((x) => +x.toFixed(2)); });
-      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=134", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
+      const named = (id) => page.evaluate(async (id) => (await import(new URL("v2/lib/climb.mjs?v=135", document.baseURI).href)).climbHash(id), id);   // the address with the name (31/12/2026)
       const dot = async (other) => {   // a dot with nothing of the app on top of it
         const at = await page.waitForFunction((other) => { const m = window.__map, k = m.getCanvas().getBoundingClientRect(); if (m.isMoving()) return null;
           for (const f of m.queryRenderedFeatures({ layers: ["c-dot"] })) { const q = m.project(f.geometry.coordinates), p = { x: q.x + k.left, y: q.y + k.top };
@@ -847,6 +847,36 @@ if (chromium) {
       await page.waitForSelector("#evSel a[href*='/eventi/giro-d-italia-2027-tappa-16/']", { timeout: 45000 });
       assert.ok(await page.locator("#map.boxed").count(), "the map is inside the page");
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll");
+      assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  });
+}
+
+/* a GPX opened as a ride (Rick 02/01/2027, "like Garmin Connect"): the file's own line, kept through a reload, and the router is asked only
+   when the rider wants to edit it */
+if (chromium) {
+  test("giro: a GPX opens as a whole ride, stays as it is after a reload, and becomes editable on request", { timeout: 90000 }, async () => {
+    const browser = await chromium.launch();
+    try {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, serviceWorkers: "block" }); let asked = 0;
+      await ctx.addInitScript(() => { try { localStorage.setItem("locaride_lang", "it"); } catch { /* ignore */ } });
+      await ctx.route(/openfreemap\.org|amazonaws\.com|open-meteo\.com|nominatim\.openstreetmap\.org/, (r) => r.abort());
+      await ctx.route(/brouter\.de|routing\.openstreetmap\.de|project-osrm\.org/, (r) => { if (!/\/profile$/.test(r.request().url())) asked++; return r.abort(); });
+      const p = await ctx.newPage(), errors = []; p.on("pageerror", (e) => errors.push(e.message));
+      const pts = Array.from({ length: 401 }, (_, i) => `<trkpt lat="${(45.5 + i * 0.0005).toFixed(5)}" lon="10.70000"><ele>${200 + (i < 200 ? i * 3 : (400 - i) * 3)}</ele></trkpt>`).join("");
+      const file = { name: "domenica.gpx", mimeType: "application/gpx+xml", buffer: Buffer.from(`<gpx><trk><name>Domenica sul lago</name><trkseg>${pts}</trkseg></trk></gpx>`) };
+      const open = async (f) => { const [ch] = await Promise.all([p.waitForEvent("filechooser"), p.click("#gopen")]); await ch.setFiles(f); };
+      await p.goto(BASE_URL + "#/giro"); await p.waitForSelector("#gopen", { timeout: 45000 });
+      await open({ name: "x.gpx", mimeType: "application/gpx+xml", buffer: Buffer.from("niente") });
+      await p.waitForFunction(() => /non trovo una traccia/.test(document.body.innerText));
+      await open(file);
+      const shown = () => p.waitForFunction(() => { const t = document.querySelector("#panel").innerText; return /Domenica sul lago/.test(t) && /22,2/.test(t) && /\b600\b/.test(t) && !document.querySelector("#panel .stops"); }, null, { timeout: 20000 });
+      await shown(); await p.reload(); await p.waitForSelector("#gedit", { timeout: 45000 }); await shown();
+      assert.equal(asked, 0, "the file's line is not routed again");
+      const req = p.waitForRequest((r) => /brouter\?/.test(r.url()), { timeout: 20000 });
+      await p.evaluate(() => document.querySelector("#gedit").click()); await p.click("#askYes");
+      await p.waitForSelector("#panel .stops", { timeout: 20000 });
+      await p.waitForFunction(() => !document.querySelector("#gedit")); await req;                       // editing asks the router
       assert.deepEqual(errors, []);
     } finally { await browser.close(); }
   });

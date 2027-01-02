@@ -243,8 +243,9 @@ body.ev .chips, body.ev .legend { display: none; }
 .gscroll::-webkit-scrollbar { display: none; } .gscroll button { flex: none; }
 .gkf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 4px; }
 .gkf small { font-size: 12px; }
+button.gidea { background: none; min-height: 36px; } .gpxr { padding: 12px 14px; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 14px; } .gpxr b { overflow-wrap: anywhere; } .gpxr .note { margin: 4px 0 10px; } .gpxr .btn { width: 100%; } #rideGpx { margin-top: 10px; }
 .gidea { margin-left: auto; align-self: center; padding: 6px 12px; border: 1px solid var(--acc); border-radius: 999px; color: var(--acc); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.gidea:hover, .gidea:focus-visible { background: var(--acc); color: var(--acc-tx); }
+.gidea:hover, .gidea:focus-visible, button.gidea:hover, button.gidea:focus-visible { background: var(--acc); color: var(--acc-tx); }
 .note.warn { color: var(--g2); }
 .evu { justify-self: start; height: 38px; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; }
 .row { width: 100%; text-align: left; display: grid; grid-template-columns: 40px 1fr auto; gap: 4px 10px; align-items: center; padding: 12px 0; border: 0; border-top: 1px solid var(--line2); background: transparent; }

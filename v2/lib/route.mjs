@@ -3,7 +3,7 @@
  * Routing is BRouter (same server and profiles as the classic app, js/routebuilder.js), with
  * OSRM as a geometry-only fallback. Nothing here touches the DOM or the map.
  */
-import { havKm, speedKmh, vamFor, gradeColor, GRADE_STOPS } from "./climb.mjs?v=134";
+import { havKm, speedKmh, vamFor, gradeColor, GRADE_STOPS } from "./climb.mjs?v=135";
 
 export const BROUTER = "https://brouter.de/brouter";
 export const PROFILES = [["fastbike", "Solo asfalto"], ["safety", "Più ciclabili"], ["trekking", "Anche sterrato"], ["shortest", "Più corto"]];
@@ -442,13 +442,14 @@ export function readHints(s, n) {
   if (Array.isArray(s)) return s;
   return String(s || "").split(";").map((x) => x.split(",").map(Number)).filter((h) => h.length === 4 && h.every(Number.isFinite) && h[0] >= 0 && h[0] < n).map((h) => [h[0], h[1], h[2], 0, h[3]]);
 }
-export function rideDoc(name, stops, track, km, gain, now = Date.now(), hints = []) {
+export function rideDoc(name, stops, track, km, gain, now = Date.now(), hints = [], gpx = false) {
   let t = fitTrack(track, MAX_TRACK_PTS), enc = encodeTrack(t);
   if (enc.length > 900000) { t = fitTrack(track, 3000); enc = encodeTrack(t); }
   return {
     name: String(name || "Il mio giro").trim().slice(0, 80) || "Il mio giro",
     stops: stops.map((s) => ({ type: s.id ? "pass" : "point", name: String(s.name || "").slice(0, 80), lat: +s.lat, lon: +s.lon, elevation: s.elevation ?? null })),
-    track: enc, pts: t.length, distKm: +(+km).toFixed(2), ascent: gain == null ? 0 : Math.round(gain), savedAt: now, ...(hints && hints.length ? { hints: packHints(hints, track.length, t.length) } : {})
+    track: enc, pts: t.length, distKm: +(+km).toFixed(2), ascent: gain == null ? 0 : Math.round(gain), savedAt: now, ...(hints && hints.length ? { hints: packHints(hints, track.length, t.length) } : {}),
+    ...(gpx ? { gpx: true } : {})                                         // opened from a file: it opens again as it is (v2/lib/gpxin.mjs)
   };
 }
 

@@ -5,54 +5,55 @@
  */
 // MapLibre 6 is ESM only (no global): the namespace keeps the maplibregl.Map/Marker/Popup/LngLatBounds calls as they were.
 // The vendor folder is versioned by name; ?v= is only there because every v2 import carries it (test/v2-version).
-import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=134";
-import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=134";
-import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=134";
-import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=134";
-import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=134";
-import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=134";
-import { guide, radioSamples } from "./lib/guide.mjs?v=134";
-import { icon } from "./lib/icons.mjs?v=134";
-import { poisNear } from "./lib/poi.mjs?v=134";
-import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=134";
-import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=134";
-import { PROFILES, MAX_STOPS, legKey, joinLegs, isLong, cutPoints, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, ascent, encodeTrack, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, islandStop, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap, readHints } from "./lib/route.mjs?v=134";
-import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=134";
-import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=134";
-import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=134";
-import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_SOURCE, trafficLayers, roadSigns } from "./lib/maps.mjs?v=134";
-import { watchBasemap } from "./lib/basewatch.mjs?v=134";
-import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, saveTrip, listTrips, deleteTrip, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud, getPerson, myPersonName, savePerson, closePerson, shareRide, unshareRide, getShared, approvedOf } from "./lib/diary.mjs?v=134";
-import { cleanName, nameProblem, personHash, parsePersonHash, personDoc, packClimbs, readPerson, trimRide, MAX as PERSON_MAX } from "./lib/people.mjs?v=134";
-import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=134";
-import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=134";
-import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=134";
-import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=134";
-import { loadRegions, regionAt } from "./lib/regions.mjs?v=134";
-import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS, linkDoor, androidLink, doorHash } from "./lib/install.mjs?v=134";
-import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=134";
-import { tripBookHtml, legRows } from "./lib/tripbook.mjs?v=134";
-import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=134";
-import { HOURS as LIVE_HOURS, POLL_MS, OLD_MS, secret, seal, unseal, liveHash, parseLiveHash, packFix, goodFix, dueToSend, ageOf } from "./lib/live.mjs?v=134";
-import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace, reverseUrl, townOf } from "./lib/place.mjs?v=134";
-import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=134";
-import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=134";
-import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm, eventPoint, eventGroup, eventFeatures } from "./lib/events.mjs?v=134";
-import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=134";
-import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=134";
-import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=134";
-import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=134";
-import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=134";
-import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=134";
-import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=134";
-import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance, joinAt, joinLine, hintsOnTrack, spokenDist } from "./lib/nav.mjs?v=134";
-import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=134";
-import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, mateSpot, spread, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=134";
-import { nice, isBus, bikeRule, spreadOut, rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=134";
-import { makeLine, groupStops } from "./lib/brq.mjs?v=134";
-import { alongDem } from "./lib/dem.mjs?v=134";
-import { getLeg, putLeg } from "./lib/legstore.mjs?v=134";
-import { isTransit, MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine, gapOn, gapVia, viaGap, noBooking, EST_WAIT, tripTitle, tripDoc, tripDays, dayNo, namePt, legNear, reopenTrip } from "./lib/trip.mjs?v=134";
+import * as maplibregl from "./vendor/maplibre-gl-6.17.0/maplibre-gl.mjs?v=135";
+import mlcontour from "./vendor/maplibre-contour-0.2.0/maplibre-contour.mjs?v=135";
+import { loadIndex, loadWorld, onWorld, indexAt, inHome, addLive, inBounds, nearby, getClimb, geojson, cleanLabel, isGravel, placeHits, fewTrucks, COUNTRIES, countryNear, diffRange, moveRange, rangeText, DIFF_HI } from "./lib/data.mjs?v=135";
+import { GRADE_STOPS, gradeColor, difficultyColor, num, kmTable, hardestKm, hardKm, sideIndex, profileShapes, kmShapes, trackWithEle, gpx, positionOnClimb, implausible, sideStats, eleAt, hairpins, climbMinutes, clock, traffic, TRUCKS, alongTrack, parseClimbHash, mapViewFrom, climbHash } from "./lib/climb.mjs?v=135";
+import { findAll, didYouMean, vocabulary } from "./lib/find.mjs?v=135";
+import { FAMOUS, SEARCH_EXAMPLES, readCards, miniProfile, nearCards, bestToday, packHere, unpackHere, homeRides } from "./lib/home.mjs?v=135";
+import { guide, radioSamples } from "./lib/guide.mjs?v=135";
+import { icon } from "./lib/icons.mjs?v=135";
+import { poisNear } from "./lib/poi.mjs?v=135";
+import { pointAfter, roadNames, roadLabel, fetchRoads, landmarkAt, turnLine } from "./lib/radiolocal.mjs?v=135";
+import { dayVerdict, dayTemps, rideDay, verdictText, clothing, fetchForecast, fetchDaily, hourState, meteoSource } from "./lib/weather.mjs?v=135";
+import { PROFILES, MAX_STOPS, legKey, joinLegs, isLong, cutPoints, brouterUrl, osrmUrl, parseBrouter, asSide, etaMinutes, climbsOnRoute, routeFeatures, surfaceFeatures, surfaceShares, encodeStops, decodeStops, ascent, fitTrack, encodeTrack, routeGpx, highestIdx, rideDoc, rideIsOld, decodeTrack, rideProfile, rideFeatures, riskyDescents, riskyFeatures, rideColor, UP_STOPS, DOWN_STOPS, BROUTER, islandStop, nearestIdx, stopIndexes, insertPos, profileSrcUrl, patchProfile, tunnelSummary, tunnelFeatures, roadSafetyProfile, ROAD_SAFETY_BASE, serverProfile, osrmSnaps, nextSnap, readHints } from "./lib/route.mjs?v=135";
+import { getLang, setLang, startI18n, monthsFor, translate } from "./lib/i18n.mjs?v=135";
+import { haloPx, compassOf, headingOf, nextMode, STALE_MS } from "./lib/locate.mjs?v=135";
+import { distKm, nearest, arrowDeg, fmtDist } from "./lib/near.mjs?v=135";
+import { BASEMAPS, basemap, DEFAULT_MAP, GIRO_MAP, notteRoads, CYCLE_SOURCE, cycleLayers, EXPORT_MAP, exportLayer, GLYPHS, TRAFFIC_SOURCE, trafficLayers, roadSigns } from "./lib/maps.mjs?v=135";
+import { watchBasemap } from "./lib/basewatch.mjs?v=135";
+import { currentUser, signIn, loadClimbs, diaryStats, bestOf, dur, loadRatings, signInEmail, signUpEmail, resetPassword, authError, submitVote, myVote, recentComments, sendReport, REV_MAX, saveRoute, listRoutes, deleteRoute, saveTrip, listTrips, deleteTrip, whoAmI, sendProposal, myProposals, withdrawProposal, pendingProposals, approvedProposals, reviewProposal, onUser, signOut, saveBikeCloud, loadBikeCloud, getPerson, myPersonName, savePerson, closePerson, shareRide, unshareRide, getShared, approvedOf } from "./lib/diary.mjs?v=135";
+import { cleanName, nameProblem, personHash, parsePersonHash, personDoc, packClimbs, readPerson, trimRide, MAX as PERSON_MAX } from "./lib/people.mjs?v=135";
+import { approvedClimbs, loadHidden } from "./lib/proposals.mjs?v=135";
+import { SPORTS, sportOf, FOOT_PROFILES, FOOT_SETUPS, FOOT_FITNESS, footMinutes } from "./lib/sports.mjs?v=135";
+import { SETUPS as TOUR_SETUPS, FITNESS, setupOf, fitnessOf, tourMinutes, cutDays, daySummary, placesOnSide, placesQuery } from "./lib/tour.mjs?v=135";
+import { LEVELS, levelOf, nextLevel, points, facts, proposalProblem, proposalDoc, unflat, GLOBAL_LEVELS, pointsByArea } from "./lib/propose.mjs?v=135";
+import { loadRegions, regionAt } from "./lib/regions.mjs?v=135";
+import { installMode, shouldNudge, countVisit, snooze, SEEN_DAYS, newerRelease, UPDATE_AFTER_MS, linkDoor, androidLink, doorHash } from "./lib/install.mjs?v=135";
+import { CARD_W, CARD_H, MAP_H, drawCard, roadbookHtml, roadbookTourHtml, dayRide } from "./lib/rideout.mjs?v=135";
+import { tripBookHtml, legRows } from "./lib/tripbook.mjs?v=135";
+import { POST, STORY, drawPost } from "./lib/postcard.mjs?v=135";
+import { HOURS as LIVE_HOURS, POLL_MS, OLD_MS, secret, seal, unseal, liveHash, parseLiveHash, packFix, goodFix, dueToSend, ageOf } from "./lib/live.mjs?v=135";
+import { PLACE, coordText, placeHash, parsePlaceHash, roadName, heightPixel, heightOf, drawPlace, reverseUrl, townOf } from "./lib/place.mjs?v=135";
+import { KINDS, cleanBike, firstBike, readFront, readCassette, gearRange, ringLadder, climbInGear, gearWords, gearLadder, band } from "./lib/bike.mjs?v=135";
+import { coppiFor, meteoTitle } from "./lib/coppi.mjs?v=135";
+import { loadEvents, upcoming, forClimb, onDay, isoDay, EVENT_TYPES, EVENT_FILTERS, byMonth, eventKm, eventPoint, eventGroup, eventFeatures } from "./lib/events.mjs?v=135";
+import { loadClosures, closureFor, closureInfo, blocked, closureTag } from "./lib/closures.mjs?v=135";
+import { loadSfide, currentSfida, entro, CLUB_URL } from "./lib/club.mjs?v=135";
+import { loadGiri, loadGiriSalite, giriForClimb, pickGiri, giroHash, seasonOf, STAGIONI, LIVELLI as GIRI_LIVELLI, goodMonthsText, monthRuns, PAGE as GIRI_PAGE } from "./lib/giri.mjs?v=135";
+import { GEAR_WKG, CADENCE, SETUPS, setupKey, cleanSet, parts, gearChecks, gearsFor } from "./lib/gears.mjs?v=135";
+import { AXIS_W, yTicks, kmAtX, pointAt, kmNear, lineGradient } from "./lib/profile.mjs?v=135";
+import { metresPerPx, scaleBar, kmPoints, kmStep } from "./lib/mapmarks.mjs?v=135";
+import { loadShade, shadeFor, shadeWord, shadeTone, shadeCauses } from "./lib/shade.mjs?v=135";
+import { maneuvers, cumKm as navCum, gainLeft, follow as navFollowRoad, stopsAhead, sureOff, minutesLeft, pace as navPace, cueDist, thenLine, upcoming as navNext, fmtDistNav, routeBearing, voiceCue, voiceText, localCue, localText, reassureDue, reassureEvery, turnsPerKm, OK_CHOICES, fingerMoved, needsWakeLock, rerouteDue, rerouteDone, sayReroute, sidesByDistance, joinAt, joinLine, hintsOnTrack, spokenDist } from "./lib/nav.mjs?v=135";
+import { allowed as statsAllowed, createSession, addClimb, addSearch, addAct, fromOf, shown, hidden, takeBatch } from "./lib/stats.mjs?v=135";
+import { groupHash, parseGroupHash, groupMeta, readMeta, progress, nextMeet, groupRows, goodRider, gpxTrack, COLORS as GCOL, MAX_RIDERS, HOURS as GROUP_HOURS, EARLY, TICK_MS, mateSpot, spread, groupCue, groupWords, viaStops, WHERE_CHOICES } from "./lib/group.mjs?v=135";
+import { nice, isBus, bikeRule, spreadOut, rides, MIN_KM, stopsUrl, planUrl, departIso, minuteOfDay, hm, dur as trDur, pickStations, itinView, bikeable, trainFeatures, loadBikeRules, roadTableUrl, roadKm, guessHours, toStation, dayTrip, BUFFER_MIN, stillToday, trainFrom, worthIt, missingLines } from "./lib/transit.mjs?v=135";
+import { makeLine, groupStops } from "./lib/brq.mjs?v=135";
+import { alongDem } from "./lib/dem.mjs?v=135";
+import { gpxRides, hasHeights, withHeights, MAX_FILE as GPX_MAX } from "./lib/gpxin.mjs?v=135";
+import { getLeg, putLeg } from "./lib/legstore.mjs?v=135";
+import { isTransit, MAX_PTS, dayStr, at, firstDate, newTrip, insertPt, addPt, removePt, movePt, wayBack, viaStations, near, encodeTrip, decodeTrip, goodIts, clock as tripClock, dayTotals, tripFeatures, getOff, likeDay, shiftIts, lineBetween, viaLine, gapOn, gapVia, viaGap, noBooking, EST_WAIT, tripTitle, tripDoc, tripDays, dayNo, namePt, legNear, reopenTrip } from "./lib/trip.mjs?v=135";
 
 const LANG = getLang(), LOC = { en: "en-GB", es: "es-ES" }[LANG] || "it-IT";
 globalThis.LR_DEC = LANG === "en" ? "." : ",";   // decimal separator for num() (lib/climb.mjs)
@@ -1740,7 +1741,7 @@ function renderClimb() {
   const wr = $("#warnRep"); if (wr) wr.addEventListener("click", () => openReport(c, v.shut ? "strada" : undefined));
   $("#giroAdd").addEventListener("click", async () => {
     if (G.old && await ask({ title: "Hai un giro a metà", text: "È di un altro giorno. Aggiungo la salita a quello o ne comincio uno nuovo?", yes: "Comincia un giro nuovo", no: "Aggiungi a quello" })) dropGiro();
-    addStop({ lat: c.lat, lon: c.lon, id: String(c.id), name: c.name }); toast(`Nel giro · ${G.stops.length} ${G.stops.length === 1 ? "tappa" : "tappe"}`); });
+    if (addStop({ lat: c.lat, lon: c.lon, id: String(c.id), name: c.name })) toast(`Nel giro · ${G.stops.length} ${G.stops.length === 1 ? "tappa" : "tappe"}`); });
   if (S.verdict && S.verdict.id === c.id) paintVerdict(S.verdict);
   wireTimes(c, vs); wireGears();
   if (!WC.length) wcReady.then(() => { const vd = $("#verdict"), h = closureHtml(c); if (S.sel === c && vd && h && !panel.querySelector(".wc,.wcline")) { vd.insertAdjacentHTML("beforebegin", h); if (S.verdict && S.verdict.id === c.id) paintVerdict(S.verdict); } });
@@ -3218,34 +3219,35 @@ loadIndex().then((s) => { _idx = s; });
 /* ------------------------------------------------------------------ il tuo giro (route builder) */
 const GIRO_KEY = "lr_v2_giro";
 const G = { stops: [], sport: "bici", profile: "fastbike", res: null, side: null, rp: null, risk: [], eta: null, on: [], markers: [], seq: 0, err: "", day: 0, start: "08:00", wx: null, water: null };
-try { const o = JSON.parse(localStorage.getItem(GIRO_KEY) || "null"); if (o && Array.isArray(o.stops)) { G.stops = o.stops.slice(0, MAX_STOPS); G.profile = o.profile || G.profile; G.sport = sportOf(o.sport).k; G.t = +o.t || 0; G.old = G.stops.length > 0 && rideIsOld(G.t); } } catch { /* private mode */ }
+try { const o = JSON.parse(localStorage.getItem(GIRO_KEY) || "null"); if (o && Array.isArray(o.stops)) { G.stops = o.stops.slice(0, MAX_STOPS); G.profile = o.profile || G.profile; G.sport = sportOf(o.sport).k; G.t = +o.t || 0; G.old = G.stops.length > 0 && rideIsOld(G.t); if (o.gpx && o.gpx.track) { G.gpx = o.gpx; G.title = o.gpx.name || ""; } } } catch { /* private mode */ }
 function giroOn() { return panel.dataset.mode === "giro"; }
 function saveGiro() {
-  if (!G.keep) try { localStorage.setItem(GIRO_KEY, JSON.stringify({ stops: G.stops, profile: G.profile, sport: G.sport, t: G.t || 0 })); } catch { /* private mode */ }
-  if (giroOn()) history.replaceState(null, "", G.stops.length ? "#/giro?p=" + encodeStops(G.stops) + sportQ() : "#/giro");
+  if (!G.keep) try { localStorage.setItem(GIRO_KEY, JSON.stringify({ stops: G.stops, profile: G.profile, sport: G.sport, t: G.t || 0, ...(G.gpx ? { gpx: G.gpx } : {}) })); } catch { /* private mode */ }
+  if (giroOn()) history.replaceState(null, "", G.stops.length && !G.gpx ? "#/giro?p=" + encodeStops(G.stops) + sportQ() : "#/giro");
 }
 /* the sport in shared links (#/giro?p=...&s=escursione); the road bike is the default and stays out */
 function sportQ() { return G.sport && G.sport !== "bici" ? "&s=" + G.sport : ""; }
 function stopName(s, i) { return s.name || (i === 0 ? STOP_L[0] : i === G.stops.length - 1 ? STOP_L[1] : s.via ? STOP_L[3] : STOP_L[2] + " " + (i + 1)); }
 function addStop(s) {
-  if (G.stops.length >= MAX_STOPS) { toast(`Massimo ${MAX_STOPS} tappe`); return; }
+  if (G.gpx) { toast("È aperto un GPX: per aggiungere tappe tocca «Modifica il percorso»", 4000); return false; }
+  if (G.stops.length >= MAX_STOPS) { toast(`Massimo ${MAX_STOPS} tappe`); return false; }
   G.stops.push({ lat: +(+s.lat).toFixed(5), lon: +(+s.lon).toFixed(5), id: s.id || null, name: s.name || null });
-  giroChanged();
+  giroChanged(); return true;
 }
 async function clearGiro() {
   const n = G.stops.length, r = G.res;
-  if (n > 2 && !await ask({ title: "Svuotare il giro?", text: r && r.gain != null ? `Togli tutte le ${n} tappe: ${num(r.km, r.km < 100 ? 1 : 0)} km, +${r.gain} m.` : `Togli tutte le ${n} tappe.`,
+  if (n > 2 && !await ask({ title: "Svuotare il giro?", text: G.gpx ? "Chiudo la traccia aperta dal GPX. Il file resta sul tuo dispositivo." : r && r.gain != null ? `Togli tutte le ${n} tappe: ${num(r.km, r.km < 100 ? 1 : 0)} km, +${r.gain} m.` : `Togli tutte le ${n} tappe.`,
     note: r ? "Se vuoi rifarlo un altro giorno, salvalo prima." : "", yes: "Svuota il giro", no: "Tieni il giro" })) return;
   dropGiro(); giroChanged();
 }
-function dropGiro() { G.title = ""; G.stops = []; G.res = null; G.pre = null; G.side = null; G.rp = null; G.risk = []; G.on = []; G.old = false; paintRoute(); syncMarkers(); }
+function dropGiro() { G.gpx = null; G.title = ""; G.stops = []; G.res = null; G.pre = null; G.side = null; G.rp = null; G.risk = []; G.on = []; G.old = false; paintRoute(); syncMarkers(); }
 /* the ride of another day (Rick 29/12/2026): resume it or start again; the old one goes only with the first new stop */
 function renderResume() {
   const n = G.stops.length, d = G.t ? new Date(G.t).toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" }) : "";
   const a = stopName(G.stops[0], 0), z = stopName(G.stops[n - 1], n - 1), named = n > 1 && G.stops[0].name && G.stops[n - 1].name;
   rideVisible(false);
   panel.innerHTML = `<div class="handle"></div><div class="cl giro"><div class="ph" style="padding:4px 0 10px"><h2>Crea il tuo giro</h2><a class="gidea" href="#/giri">Giri consigliati</a></div>
-    <div class="resume" data-peek><b>Ne avevi uno a metà</b><p><span data-noi18n>${esc(d ? d.charAt(0).toUpperCase() + d.slice(1) + ", " : "")}</span><span>${n} ${n === 1 ? "tappa" : "tappe"}</span>${named ? `<span data-noi18n>: ${esc(a)} – ${esc(z)}</span>` : ""}</p>
+    <div class="resume" data-peek><b>Ne avevi uno a metà</b><p><span data-noi18n>${esc(d ? d.charAt(0).toUpperCase() + d.slice(1) + ", " : "")}</span>${G.gpx ? `<span data-noi18n>${esc(G.gpx.name)}</span>` : `<span>${n} ${n === 1 ? "tappa" : "tappe"}</span>`}${named ? `<span data-noi18n>: ${esc(a)} – ${esc(z)}</span>` : ""}</p>
       <button type="button" class="btn" id="gResume">Riprendi il giro</button></div>
     <button type="button" class="btn" id="gNew" data-peek>Comincia un giro nuovo</button></div>`;
   $("#gResume").addEventListener("click", () => { G.t = Date.now(); G.old = false; saveGiro(); rideVisible(true); syncMarkers(); renderGiro(); if (G.res) fitRoute(); else calcSoon(); });
@@ -3254,7 +3256,7 @@ function renderResume() {
 }
 function giroChanged() { G.t = Date.now(); G.old = false; G.keep = false; if (G.tr && G.tr.key !== trainKey()) G.tr = null; saveGiro(); syncMarkers(); if (giroOn()) renderGiro(); calcSoon(); }
 function giroClick(e) {
-  if (!giroOn() || G.old || NAV.on) return;                            // the card "Riprendi" is waiting for an answer
+  if (!giroOn() || G.old || NAV.on || G.gpx) return;                            // the card "Riprendi" is waiting for an answer
   if (G.noClick && Date.now() - G.noClick < 400) return;     // the click that ends a line drag
   const f = map.queryRenderedFeatures(e.point, { layers: ["c-dot", "c-glow"].filter((l) => map.getLayer(l)) })[0];
   if (!f && map.queryRenderedFeatures(e.point, { layers: ["route-line"].filter((l) => map.getLayer(l)) }).length) return;   // a tap ON the line: it is dragged, not a new stop
@@ -3277,6 +3279,7 @@ function openGiro(h) {
     const st = decodeStops(decodeURIComponent(m[1]));
     if (st.length && encodeStops(st) !== encodeStops(G.stops)) {
       G.stops = st.map((s) => { const c = s.id && loadIndexSync(s.id); return { ...s, name: c ? c.name : null }; });
+      if (G.gpx) { G.gpx = null; G.title = ""; }
       G.res = null; syncMarkers(); calcSoon();
       G.t = Date.now(); G.old = false;
       nameStops();
@@ -3295,7 +3298,7 @@ function openGiro(h) {
 let LD = null, LH = null, LDT = null, LDA = null;
 function lineDrag() {
   const hEl = document.createElement("div"); hEl.className = "wp via hd"; hEl.title = "Trascina per cambiare il percorso";
-  const ok = () => giroOn() && !NAV.on && G.res && G.res.track && G.res.track.length > 1 && G.stops.length < MAX_STOPS;
+  const ok = () => giroOn() && !NAV.on && !G.gpx && G.res && G.res.track && G.res.track.length > 1 && G.stops.length < MAX_STOPS;
   const start = (ll) => {
     const tr = G.res.track, k = nearestIdx(tr, ll.lat, ll.lng);
     const pos = insertPos(stopIndexes(tr, routeStops()), k);
@@ -3341,10 +3344,11 @@ function lineDrag() {
 function syncMarkers() {
   G.markers.forEach((m) => m.remove()); G.markers = [];
   G.stops.forEach((s, i) => {
+    if (G.gpx && i && i < G.stops.length - 1) return;                     // a GPX: only where it starts and ends, and they do not move
     const el = document.createElement("div");
     el.className = "wp" + (i === 0 ? " a" : i === G.stops.length - 1 && i ? " z" : s.via ? " via" : "");
-    el.textContent = String(i + 1); el.title = stopName(s, i);
-    const mk = new maplibregl.Marker({ element: el, draggable: true }).setLngLat([s.lon, s.lat]).addTo(map);
+    el.textContent = G.gpx ? (i ? "B" : "A") : String(i + 1); el.title = stopName(s, i);
+    const mk = new maplibregl.Marker({ element: el, draggable: !G.gpx }).setLngLat([s.lon, s.lat]).addTo(map);
     mk.on("dragend", () => { const p = mk.getLngLat(); Object.assign(G.stops[i], { lat: +p.lat.toFixed(5), lon: +p.lng.toFixed(5), id: null, name: null }); giroChanged(); });
     G.markers.push(mk);
   });
@@ -3452,6 +3456,7 @@ async function quickLine(st, seq) {
 }
 async function calcRoute() {
   const seq = ++G.seq; G.pre = null;
+  if (G.gpx && showGpx(seq)) return;
   if (G.stops.length < 2) { G.res = null; G.side = null; G.rp = null; G.risk = []; G.moved = null; G.busy = false; paintRoute(); if (giroOn()) renderGiro(); return; }
   G.busy = true; G.err = ""; G.moved = null; if (giroOn()) renderGiro();
   let res = null, err = "";
@@ -3522,7 +3527,7 @@ async function saveGiroDialog() {
   const u = await currentUser();
   if (!u) { openAccount(() => saveGiroDialog()); return; }
   const named = G.stops.filter((s) => s.name).map((s) => s.name);
-  const suggested = (named.length ? named.join(" - ") : "Giro di " + num(G.res.km, 0) + " km").slice(0, 60);
+  const suggested = (G.title ? G.title : named.length ? named.join(" - ") : "Giro di " + num(G.res.km, 0) + " km").slice(0, 60);
   const d = openDialog(`<form method="dialog" class="dform" id="saveForm"><h2>Salva il giro</h2>
     <label class="k" for="rideName">Nome</label><input id="rideName" maxlength="80" value="${esc(suggested)}">
     <p class="note small mu">${num(G.res.km, 1)} km · +${esc(G.res.gain ?? 0)} m · lo ritrovi nel Diario.</p>
@@ -3530,7 +3535,7 @@ async function saveGiroDialog() {
   $("#saveForm").addEventListener("submit", async (e) => {
     if (e.submitter && e.submitter.value !== "save") return;
     e.preventDefault();
-    try { await saveRoute(u, rideDoc($("#rideName").value, G.stops, G.res.track, G.res.km, G.res.gain, Date.now(), G.res.hints)); closeDialog(); toast("Giro salvato nel Diario"); }
+    try { await saveRoute(u, rideDoc($("#rideName").value, G.stops, G.res.track, G.res.km, G.res.gain, Date.now(), G.res.hints, !!G.gpx)); closeDialog(); toast("Giro salvato nel Diario"); }
     catch (err) { toast("Non salvato: " + ((err && err.message) || "errore")); }
   });
   d.querySelector("#rideName").select();
@@ -3538,13 +3543,63 @@ async function saveGiroDialog() {
 function openSaved(r) {
   const track = decodeTrack(r.track);
   if (track.length < 2) { toast("Traccia non valida"); return; }
-  G.seq++; G.err = ""; G.busy = false;
+  if (r.gpx) return putGpx({ name: r.name || "Giro", km: +r.distKm || 0, gain: r.ascent ?? null, track });
+  G.gpx = null; G.seq++; G.err = ""; G.busy = false;
   G.stops = (r.stops || []).map((s) => ({ lat: +s.lat, lon: +s.lon, id: null, name: s.type === "pass" ? s.name : null })).slice(0, MAX_STOPS);
   G.title = r.name || ""; G.t = Date.now(); G.old = false;
   saveGiro(); syncMarkers();
   location.hash = "#/giro";
   applyRoute({ track, km: +r.distKm || 0, gain: r.ascent ?? null, surf: null, segs: [], hints: readHints(r.hints, track.length), noEle: !track.some((q) => q[2] != null), saved: true }, G.seq);
 }
+/* ------------------------------------------------------------------ open a GPX as a ride (lib/gpxin.mjs, Rick 02/01/2027)
+   The line stays the file's own: no stops to move and nothing asked to the router, until the rider says "Modifica il percorso". It is
+   kept on the device with the ride; the stops underneath (one every 5 km or so) serve the link and the day it is edited. */
+function pickGpx() {
+  const inp = document.createElement("input"); inp.type = "file";
+  if (matchMedia("(pointer: fine)").matches) inp.accept = ".gpx,application/gpx+xml";   // a phone does not know the type and greys the files out
+  inp.addEventListener("change", () => openGpx(inp.files[0])); inp.click();
+}
+async function openGpx(file) {
+  if (!file) return;
+  const rides = file.size < GPX_MAX ? gpxRides(await file.text().catch(() => ""), file.name) : [];
+  if (!rides.length) { toast("Qui non trovo una traccia: prova con un altro GPX.", 4000); return; }
+  if (G.stops.length > 1 && !G.gpx && !await ask({ title: "Aprire il GPX?", text: "Prende il posto del giro che stavi disegnando.", yes: "Apri il GPX", no: "Tieni il giro" })) return;
+  const r = rides.length > 1 ? await chooseGpx(rides) : rides[0]; if (!r) return;
+  let track = r.track, gain = null, rough = false;
+  if (hasHeights(track)) gain = ascent(track);
+  else { toast("Il file non ha le quote: le leggo dal terreno…", 4000); const d = await alongDem(track.map((q) => [q[0], q[1]]), r.km, demTile).catch(() => null); track = d ? withHeights(track, d.track) : track.map((q) => [q[0], q[1], null]); if (d) { gain = d.gain; rough = true; } }
+  putGpx({ name: r.name, km: +r.km.toFixed(2), gain, rough, track });
+}
+/* a file with more than one ride inside: which one? */
+function chooseGpx(rides) {
+  const d = openDialog(`<div class="dform shr"><div class="dh"><h2>Quale apro?</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div><p class="note">In questo file c'è più di una traccia.</p>
+    ${rides.slice(0, 40).map((r, i) => `<button type="button" class="opt" data-gp="${i}"><span data-noi18n><b>${esc(r.name)}</b><small>${num(r.km, r.km < 100 ? 1 : 0)} km</small></span></button>`).join("")}</div>`);
+  return new Promise((res) => {
+    let r = null; d.querySelectorAll("[data-gp]").forEach((b) => b.addEventListener("click", () => { r = rides[+b.dataset.gp]; closeDialog(); }));
+    d.addEventListener("close", () => res(r), { once: true });
+  });
+}
+function putGpx({ name, km, gain, rough = false, track }) {
+  const t = fitTrack(track, 6000), via = viaStops(t, navCum(t), 5, 24), pt = (x) => +(+x).toFixed(5);
+  G.gpx = { name: String(name).slice(0, 80), km, gain, rough, track: encodeTrack(t) }; G.title = G.gpx.name;
+  G.stops = via.map((s, i) => ({ lat: pt(s.lat), lon: pt(s.lon), id: null, name: null, ...(i && i < via.length - 1 ? { via: true } : {}) }));
+  G.tr = null; G.res = null; G.moved = null; G.t = Date.now(); G.old = false; G.keep = false; S.giroOpen = false; S.sheet = "half";
+  saveGiro(); syncMarkers();
+  if (giroOn()) calcRoute(); else location.hash = "#/giro";
+}
+/* false: what was kept is not a track any more, the ride goes on from its stops */
+function showGpx(seq) {
+  const g = G.gpx, track = decodeTrack(g.track); if (track.length < 2) { G.gpx = null; return false; }
+  G.busy = false; G.err = ""; G.moved = null;
+  applyRoute({ track, km: +g.km || 0, gain: g.gain ?? null, surf: null, segs: [], hints: [], noEle: !track.some((q) => q[2] != null), saved: true }, seq);
+  return true;
+}
+async function editGpx() {
+  if (!await ask({ title: "Modificare il percorso?", text: "Lo ricalcolo sulle strade con tappe che puoi spostare: in qualche punto può cambiare rispetto al tuo file.", yes: "Modifica il percorso", no: "Tieni la traccia del file" })) return;
+  G.gpx = null; G.res = null; giroChanged();
+}
+/* an installed app on a computer: a GPX opened with LocaRide (manifest.json, file_handlers) */
+if ("launchQueue" in window) window.launchQueue.setConsumer(async (p) => { const h = p.files && p.files[0]; if (h) openGpx(await h.getFile().catch(() => null)); });
 /* ------------------------------------------------------------------ proponi una salita, livelli, revisione
    Same documents as the classic app (js/contribute.js); only on user action, nothing at startup. */
 async function proposeDialog() {
@@ -3644,10 +3699,12 @@ async function fillRides(u) {
   let list = [];
   try { list = await listRoutes(u.uid); } catch { el.innerHTML = `<h2>I tuoi giri</h2><p class="hsub">Non riesco a leggere i tuoi giri ora.</p>`; return; }
   if (!$("#rides")) return;
+  const gpx = `<button type="button" class="btn" id="rideGpx">Apri un GPX</button>`;
   el.innerHTML = `<h2>I tuoi giri</h2>${list.length ? `<p class="note">${list.length} ${list.length === 1 ? "giro salvato" : "giri salvati"} · ${num(list.reduce((a, r) => a + (+r.distKm || 0), 0), 0)} km · +${esc(list.reduce((a, r) => a + (+r.ascent || 0), 0))} m</p>
     <ul class="rides">${list.map((r, i) => `<li><div><b>${esc(r.name || "Giro")}</b><span class="mu">${num(+r.distKm || 0, 1)} km · +${esc(r.ascent || 0)} m · ${esc(new Date(r.savedAt || 0).toLocaleDateString(LOC))}</span></div>
       <div class="ra"><button type="button" class="btn" data-open="${i}">Apri</button><button type="button" class="btn" data-grp="${i}">Inizia il gruppo</button><button type="button" class="btn" data-gpx="${i}">GPX</button><button type="button" class="btn" data-del="${i}">Elimina</button></div></li>`).join("")}</ul>`
-    : `<p class="note">Nessun giro salvato. Costruiscilo nella scheda Giro e premi «Salva».</p>`}`;
+    : `<p class="note">Nessun giro salvato. Costruiscilo nella scheda Giro e premi «Salva».</p>`}${gpx}`;
+  $("#rideGpx").addEventListener("click", pickGpx);
   el.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => openSaved(list[+b.dataset.open])));
   el.querySelectorAll("[data-grp]").forEach((b) => b.addEventListener("click", () => { openSaved(list[+b.dataset.grp]); groupDialog(true); }));
   el.querySelectorAll("[data-gpx]").forEach((b) => b.addEventListener("click", () => {
@@ -4583,7 +4640,7 @@ function renderGiro() {
         <div><b>${r.gain != null ? "+" + esc(r.gain) : "–"}</b><span>dislivello</span></div>
         <div><b>${r.noEle ? "–" : clock(tot)}</b><span>${sportOf(G.sport).foot ? (sportOf(G.sport).pace === "run" ? "di corsa" : "a piedi") : "in sella"}</span></div>
         <div><b>${sh ? esc(sh.hi) : "–"}</b><span>quota max</span></div></div>`;
-    body = `${r.noEle ? `<p class="note warn" data-peek>Mostro solo la linea: una tappa non si raggiunge in bici, quindi niente dislivello né fondo. Spostala su una strada vicina.</p>` : ""}${movedHtml()}
+    body = `${G.gpx && r.noEle ? `<p class="note warn" data-peek>Il file non ha le quote e ora non riesco a leggerle dal terreno: mostro solo la linea.</p>` : G.gpx && G.gpx.rough ? `<p class="note small">Il file non ha le quote: dislivello e profilo sono indicativi, letti dal terreno.</p>` : ""}${r.noEle && !G.gpx ? `<p class="note warn" data-peek>Mostro solo la linea: una tappa non si raggiunge in bici, quindi niente dislivello né fondo. Spostala su una strada vicina.</p>` : ""}${movedHtml()}
       ${sh ? `<figure class="prof" id="giroProf">${profSvg(sd, 170, 8, "Profilo del giro", G.risk, G.rp ? rideColor : null)}
         <figcaption><span>0 km</span><span>${num(r.km, 0)} km</span></figcaption></figure>` : ""}
       ${G.rp ? `<div class="gleg rleg"><b>Salita</b>${UP_STOPS.map((g) => `<span style="--c:${g.color}">${esc(g.label)}</span>`).join("")}<i class="br"></i><b>Piano</b><span style="--c:#FFFFFF"></span><b>Discesa</b>${DOWN_STOPS.map((g) => `<span style="--c:${g.color}">${esc(g.label)}</span>`).join("")}</div>` : ""}
@@ -4602,18 +4659,18 @@ function renderGiro() {
   } else body = `<p class="note" data-peek>${n ? "Aggiungi almeno un'altra tappa." : "Tocca la mappa per mettere la partenza, poi le tappe. Puoi toccare anche una salita, o usare «Al giro» nella sua scheda."}</p>`
     + (n ? "" : `<a class="btn pri" href="#/giri" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px">Giri consigliati</a><button type="button" class="btn ggrp" id="ghave">${GROUP_ICON}<span>Ho il link di un gruppo</span></button>`);
   panel.innerHTML = `<div class="handle"></div><div class="cl giro">
-    <div class="ph" style="padding:4px 0 10px"><h2>Crea il tuo giro</h2><small>${n ? n + (n === 1 ? " tappa" : " tappe") : "nessuna tappa"}</small>${n ? `<a class="gidea" href="#/giri">Giri consigliati</a>` : ""}</div>
+    <div class="ph" style="padding:4px 0 10px"><h2>Crea il tuo giro</h2><small>${G.gpx ? "da un GPX" : n ? n + (n === 1 ? " tappa" : " tappe") : "nessuna tappa"}</small>${n ? `<a class="gidea" href="#/giri">Giri consigliati</a>` : `<button type="button" class="gidea" id="gopen">Apri un GPX</button>`}</div>
     ${sum}
-    ${n ? `<ol class="stops">${stops}</ol>` : ""}
-    ${n > 1 ? `<p class="note small mu">${matchMedia("(hover: hover)").matches ? "Trascina una tappa (in lista o sulla mappa) per spostarla, la linea per passare da un'altra strada." : "Trascina una tappa dalla maniglia o sulla mappa per spostarla. Tieni premuto sulla linea e trascina per passare da un'altra strada."}</p>` : ""}
+    ${G.gpx ? `<div class="gpxr"><b data-noi18n>${esc(G.gpx.name)}</b><p class="note small">La traccia è quella del tuo file, non la ricalcolo.</p><button type="button" class="btn" id="gedit">Modifica il percorso</button></div>` : n ? `<ol class="stops">${stops}</ol>` : ""}
+    ${n > 1 && !G.gpx ? `<p class="note small mu">${matchMedia("(hover: hover)").matches ? "Trascina una tappa (in lista o sulla mappa) per spostarla, la linea per passare da un'altra strada." : "Trascina una tappa dalla maniglia o sulla mappa per spostarla. Tieni premuto sulla linea e trascina per passare da un'altra strada."}</p>` : ""}
     <div class="sides sport" role="group" aria-label="Attività">${SPORTS.map((x) => `<button type="button" data-sport="${x.k}" aria-pressed="${G.sport === x.k}">${esc(x.label)}</button>`).join("")}</div>
-    <div class="sides" role="group" aria-label="Tipo di strada">${sportOf(G.sport).profiles.map(([k, l]) => `<button type="button" data-prof="${k}" aria-pressed="${G.profile === k}">${l}</button>`).join("")}</div>
-    ${trainHtml()}
+    ${G.gpx ? "" : `<div class="sides" role="group" aria-label="Tipo di strada">${sportOf(G.sport).profiles.map(([k, l]) => `<button type="button" data-prof="${k}" aria-pressed="${G.profile === k}">${l}</button>`).join("")}</div>
+    ${trainHtml()}`}
     ${body}
     ${r ? `<button type="button" class="btn ggrp" id="ggrp">${GROUP_ICON}<span>Inizia il gruppo</span></button>` : ""}
     ${n ? `<div class="actions gact">${r ? `<button type="button" class="btn pri" id="gnav">${ICON.nav}<span>Naviga</span></button><button type="button" class="btn" id="gsave">Salva</button><button type="button" class="btn" id="gshare">Condividi</button>` : ""}
       <button type="button" class="btn gmore" id="gmore" aria-expanded="false" aria-controls="gmenu">${ICON.more}<span>${r ? "Altro" : "Opzioni"}</span></button>
-      <div class="gmenu" id="gmenu" role="menu" hidden>${r ? `<button type="button" role="menuitem" id="gsend">Manda al dispositivo</button><button type="button" role="menuitem" id="ggpx">Scarica GPX</button><button type="button" role="menuitem" id="gbook">Road book da stampare</button><button type="button" role="menuitem" id="gprop">Proponi una salita</button>` : ""}<button type="button" role="menuitem" class="danger" id="gclear">Svuota il giro</button></div></div>` : ""}
+      <div class="gmenu" id="gmenu" role="menu" hidden>${r ? `<button type="button" role="menuitem" id="gsend">Manda al dispositivo</button><button type="button" role="menuitem" id="ggpx">Scarica GPX</button><button type="button" role="menuitem" id="gbook">Road book da stampare</button><button type="button" role="menuitem" id="gprop">Proponi una salita</button>` : ""}<button type="button" role="menuitem" id="gopen">Apri un GPX</button><button type="button" role="menuitem" class="danger" id="gclear">Svuota il giro</button></div></div>` : ""}
   </div>`;
   panel.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { G.stops.splice(+b.dataset.rm, 1); giroChanged(); }));
   const ol = panel.querySelector("ol.stops"); if (ol) wireStopDrag(ol);
@@ -4629,11 +4686,15 @@ function renderGiro() {
   panel.querySelectorAll("[data-sport]").forEach((b) => b.addEventListener("click", () => {
     const sp = sportOf(b.dataset.sport); if (sp.k === G.sport) return;
     G.sport = sp.k; G.profile = sp.profiles[0][0];
-    setBase(sp.map === "topo" ? "topo" : GIRO_MAP, true); giroChanged();
+    setBase(sp.map === "topo" ? "topo" : GIRO_MAP, true);
+    if (G.gpx) { if (G.res && !G.res.noEle) G.eta = giroEta(G.side); saveGiro(); renderGiro(); fillGiroWeather(G.seq); return; }   // the same line, another pace
+    giroChanged();
   }));
   panel.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => { G.day = +b.dataset.day; G.wx = null; renderGiro(); fillGiroWeather(G.seq); }));
   const gs = $("#gstart"); if (gs) gs.addEventListener("change", () => { G.start = gs.value || "08:00"; paintGiroWeather(); });
   const gg = $("#ggpx"); if (gg) gg.addEventListener("click", () => { const f = giroFile(); if (f) saveFile(f.name, f.text); });
+  const gop = $("#gopen"); if (gop) gop.addEventListener("click", pickGpx);
+  const ged = $("#gedit"); if (ged) ged.addEventListener("click", editGpx);
   const ggr = $("#ggrp"); if (ggr) ggr.addEventListener("click", () => groupDialog(true));
   const ghv = $("#ghave"); if (ghv) ghv.addEventListener("click", () => { G.res = null; groupDialog(true); });
   const gsv = $("#gsave"); if (gsv) gsv.addEventListener("click", saveGiroDialog);
@@ -4822,7 +4883,7 @@ function giroFile() {
   G.stops.forEach((s, i) => { if (s.name) wpts.push({ lat: s.lat, lon: s.lon, name: s.name, sym: "Summit" }); else if (i === 0 || i === G.stops.length - 1) wpts.push({ lat: s.lat, lon: s.lon, name: stopName(s, i), sym: "Flag, Blue" }); });
   for (const x of G.on) if (!wpts.some((w) => Math.abs(w.lat - x.c.lat) < 1e-4 && Math.abs(w.lon - x.c.lon) < 1e-4)) wpts.push({ lat: x.c.lat, lon: x.c.lon, ele: x.c.elevation, name: x.c.name, sym: "Summit" });
   for (const x of (G.water && G.water.list) || []) wpts.push({ lat: x.p.lat, lon: x.p.lon, name: "Acqua" + (x.p.name ? " - " + x.p.name : ""), sym: "Drinking Water" });
-  const name = "Giro LocaRide " + new Date().toLocaleDateString(LOC);
+  const name = G.gpx ? G.gpx.name : "Giro LocaRide " + new Date().toLocaleDateString(LOC);
   const track = G.res.noEle ? G.res.track : G.res.track.map((q) => [q[0], q[1], q[2]]);
   return { title: name, name: "giro_locaride_" + num(G.res.km, 0) + "km.gpx", text: routeGpx(name, track, wpts) };
 }
@@ -5021,7 +5082,8 @@ function weatherRows() {
 }
 function shareGiroDialog() {
   openDialog(`<div class="dform shr"><div class="dh"><h2>Condividi il giro</h2><button type="button" class="ib" data-close aria-label="Chiudi">${ICON.close}</button></div>
-    <button type="button" class="opt" id="shLink"><span class="oi">${ICON.share}</span><span><b>Link del giro</b><small>Chi lo apre vede lo stesso percorso in LocaRide</small></span></button>
+    <button type="button" class="opt" id="shLink"><span class="oi">${ICON.share}</span><span><b>Link del giro</b><small>${G.gpx ? "Chi lo apre vede il percorso ricalcolato sulle strade: può cambiare in qualche punto" : "Chi lo apre vede lo stesso percorso in LocaRide"}</small></span></button>
+    ${G.gpx ? `<button type="button" class="opt" id="shFile"><span class="oi">${icon("download")}</span><span><b>File GPX</b><small>La traccia identica alla tua</small></span></button>` : ""}
     <button type="button" class="opt" id="shImg"><span class="oi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg></span><span><b>Immagine</b><small>Per Instagram, WhatsApp, Strava: tracciato, profilo e numeri</small></span></button>
     <button type="button" class="opt" id="shLive"><span class="oi">${LIVE_ICON}</span><span><b>Dove sono adesso</b><small>Chi apre il link ti segue sulla mappa mentre pedali</small></span></button>
     <button type="button" class="opt" id="shGrp"><span class="oi">${GROUP_ICON}</span><span><b>Segui il Gruppetto</b><small>Tutti sulla mappa con questa traccia: chi arriva in cima e quando</small></span></button>
@@ -5029,6 +5091,7 @@ function shareGiroDialog() {
   $("#shLive").addEventListener("click", liveDialog); $("#shGrp").addEventListener("click", () => groupDialog());
   $("#shLink").addEventListener("click", () => shareLink("Il mio giro · LocaRide", giroUrl()));
   $("#shImg").addEventListener("click", shareImage);
+  const sf = $("#shFile"); if (sf) sf.addEventListener("click", () => { const f = giroFile(); if (f) sendToDevice(f.title, f.name, f.text); });
 }
 async function shareImage() {
   const d = rideData(), out = $("#shOut"); if (!d || !out) return;

@@ -26,6 +26,16 @@
       "url": "https://locaride.app/manifest.json"
     }
   ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/gpx+xml": [
+          ".gpx"
+        ]
+      }
+    }
+  ],
   "launch_handler": {
     "client_mode": [
       "navigate-existing",
