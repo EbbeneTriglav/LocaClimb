@@ -130,8 +130,8 @@ test("written at every deploy, never committed, with the strict policy and its o
 
 test("the GPX of the whole course: others' is linked, ours is written, and both say what they are (Rick 02/01/2027)", () => {
   const R = JSON.parse(read("data/event_routes.json")).routes, built = buildPages(), of = (id) => built.find((b) => b.ev.id === id);
-  for (const [id, r] of Object.entries(R)) { assert.ok(of(id), id); assert.ok(r.giro ? !r.url : /^https:\/\//.test(r.url) && r.site && r.what, id); }
-  for (const b of built) { const r = R[b.ev.id]; assert.equal(/GPX del percorso intero<\/a>/.test(b.html), !!r, b.ev.id); assert.equal(!!b.course, !!(r && r.giro), b.ev.id); }
+  for (const [id, r] of Object.entries(R)) { assert.ok(of(id), id); assert.ok(r.giro || r.track ? !r.url : /^https:\/\//.test(r.url) && r.site && r.what, id); }
+  for (const b of built) { const r = R[b.ev.id]; assert.equal(/GPX del percorso intero<\/a>/.test(b.html), !!r, b.ev.id); assert.equal(!!b.course, !!(r && (r.giro || r.track)), b.ev.id); }
   const m = of("marcialonga-cycling-2027"); assert.match(m.html, /href="\/eventi\/marcialonga-cycling-2027\/percorso\.gpx" download/); assert.match(m.html, /Traccia di LocaRide, 133,6 km/); assert.ok((m.course.match(/<trkpt/g) || []).length > 300);
   assert.match(of("etape-du-tour-2027").html, /href="https:\/\/www\.intervals\.icu\/events\/14332\/" rel="nofollow"/);
 });
@@ -144,4 +144,16 @@ test("the picture of an event: the race's own side, or one of the sides and it s
   assert.match(cardHtml(known, {}), /Passo &lt;A&gt;/);
   const h = eventPage(ev, d, stageClimbs(d, find), { image: "/og/x.jpg" }); assert.match(h, /og:image" content="https:\/\/locaride\.app\/og\/x\.jpg"/); assert.match(h, /summary_large_image/);
   assert.match(eventPage(ev, d, stageClimbs(d, find)), /og:image" content="https:\/\/locaride\.app\/icon-512\.png"/);
+});
+test("the rebuilt courses: near the official km, through the climbs of their page, said to be indicative", () => {
+  const R = JSON.parse(read("data/event_routes.json")).routes, built = buildPages(), ids = Object.keys(R).filter((id) => R[id].track); assert.ok(ids.length >= 12);
+  const km = (a, b) => Math.hypot((a[1] - b[1]) * 111.32 * Math.cos(a[0] * Math.PI / 180), (a[0] - b[0]) * 110.54);
+  for (const id of ids) {
+    const b = built.find((x) => x.ev.id === id), t = JSON.parse(read(`data/event_tracks/${id}.json`)); assert.ok(b, id);
+    const len = t.t.slice(1).reduce((s, q, i) => s + km(t.t[i], q), 0); assert.ok(Math.abs(len - t.km) < 2, id);
+    assert.ok(t.km / b.def.km > 0.94 && t.km / b.def.km < 1.1, `${id}: ${t.km} km, official ${b.def.km}`);   // ours starts in town, the race after the neutral stretch
+    assert.ok(t.t.every((q) => q.length === 3 && q.every(Number.isFinite)), id);
+    for (const c of b.cs.filter((x) => x.known)) { const top = Math.min(...t.t.map((q) => km(q, [c.lat, c.lon]))); assert.ok(top < 1.5, `${id}: ${c.name} ${top.toFixed(1)} km away`); }
+    assert.match(b.html, /Traccia indicativa di LocaRide/); assert.match(b.course, /<trkpt/);
+  }
 });

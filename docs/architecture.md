@@ -81,6 +81,7 @@ the directory is named in exactly two places — `DATA_DIR` in `js/state.js` and
   Every event of `road_events.json` has a `"page"`: with no entry here, `autoDef()` in `scripts/lib/seo-events.mjs` builds it from the event's own facts (granfondo, rides, road closures).
   `/eventi/condividi.js` is the Share button.
 - `event_routes.json` (human) — where the GPX of an event's whole course is: a page of others, linked and never copied, or a ride of ours (`"giro"`), written as `percorso.gpx`.
+- `event_tracks/<event id>.json` (rebuilt once, by hand) — `"track"` in `event_routes.json`: courses nobody has published yet, drawn with BRouter through the towns and km marks of the official profile; replace with a link when the organiser publishes the GPX.
 - `og/` (generated, committed) — the picture a chat shows with the link of each event page, drawn by `scripts/build_event_images.mjs` (by hand, it needs Playwright).
   The name holds a hash of its facts: when the event or its climb changes, the page goes back to the icon until the script runs again.
 - `"fixed": true` on a pass of `passes_data.js` — its sides are hand-made and the rebuild in `curated_overrides.json` is not used (Passo Pantani).
